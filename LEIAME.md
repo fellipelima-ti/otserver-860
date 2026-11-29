@@ -233,6 +233,21 @@ Montarias de verdade, compradas com **FolgaCoins (FOC)**. Elas **só aparecem no
 - Como funciona: o mod `folgaot` faz o OTClient se identificar como "FolgaOt" (sistema 20) e liga o recurso de montaria. O servidor só manda os dados de montaria para esse cliente. Por isso o Tibia original e OTClients sem o mod não quebram.
 - Para scripts: `player:addMount(id ou nome)`, `player:removeMount(...)`, `player:hasMount(...)`, `player:isMounted()`, `player:toggleMount(true/false)` e `Game.getMounts()`.
 
+## Itens com raridade
+
+Todo equipamento que cai de um monstro pode virar **Raro** (8%), **Épico** (2,5%) ou **Lendário** (0,5%):
+
+| Raridade | Bônus |
+|---|---|
+| Raro | +1 armadura, +2 ataque, +1 defesa, +3% acerto |
+| Épico | +2 armadura, +4 ataque, +2 defesa, +6% acerto |
+| Lendário | +3 armadura, +6 ataque, +3 defesa, +10% acerto, +1 defesa extra |
+
+- O nome do item mostra a raridade (ex.: `magic plate armor [Epico]`) e o look mostra os bônus. Os bônus valem de verdade no combate.
+- Quem pegou o loot recebe um aviso e há fogos de artifício no corpo. Um item **Lendário** é anunciado para o servidor inteiro.
+- Chances e bônus ficam em `data/scripts/helblazer/raridade.lua` (`HELBLAZER_RARIDADE`). Eventos podem aumentar as chances pelo `multiplicador`.
+- Itens com raridade não entram na loja de jogador (`!loja`), que guarda só o tipo do item. Use o trade normal entre jogadores.
+
 ## Premium
 
 `freePremium = true` no `config.lua`: todo mundo tem premium (magias premium, promoção etc.). Se um dia você quiser vender premium, mude para `false`.
