@@ -73,6 +73,13 @@ Depois abra **http://localhost/install** no navegador e siga o assistente:
 
 Pronto: os jogadores criam conta e personagem em **http://localhost** (de outro PC, troque `localhost` pelo IP do servidor). Os personagens nascem no templo de Thais, no level 8.
 
+**Tema do FolgaOt:** o site usa o tema próprio `folgaot` (fundo escuro, vermelho e dourado, com a arte do FolgaOt no topo). Ele traz:
+- **Laterais:** login, status do servidor, top 5 level e atalhos para os sistemas;
+- **Páginas próprias:** Sistemas, VIP e Store (mostra o saldo de FOC e os dias de VIP de quem está logado), Bosses, Comandos, Regras e Baixar cliente;
+- **Celular:** o layout se ajusta à tela.
+
+O `instalar-site.sh` copia o tema e o servidor ativa ele ao ligar. Se o site já estava instalado, rode `sudo ./instalar-site.sh` de novo para receber o tema (o resto é mantido). Os arquivos ficam em `site/templates/folgaot/`. Para voltar ao tema antigo: painel do MyAAC, Settings, Template.
+
 - Os personagens-modelo do site ("Knight Sample" etc.) são acertados sozinhos quando o servidor liga (`data/scripts/helblazer/site.lua`).
 - O MyAAC não entende `= nil` no `config.lua`. Por isso a linha `experienceStages = nil` fica comentada (dá no mesmo). O `instalar-site.sh` faz isso sozinho.
 

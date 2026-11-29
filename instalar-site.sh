@@ -45,6 +45,10 @@ if [ -d "$SITE/install" ]; then
 		ip route 2>/dev/null | awk '/^default/ {print $3}'
 	} | sort -u > "$SITE/install/ip.txt"
 fi
+# Tema do FolgaOt (site/templates/folgaot). Botoes e icones genericos vem do tema kathrine.
+mkdir -p "$SITE/templates/folgaot"
+cp -r --update=none "$SITE/templates/kathrine/images" "$SITE/templates/folgaot/" 2> /dev/null || cp -rn "$SITE/templates/kathrine/images" "$SITE/templates/folgaot/"
+cp -r "$DIR/site/templates/folgaot/." "$SITE/templates/folgaot/"
 chown -R www-data:www-data "$SITE"
 
 echo ">> [3/5] Liberando o site para ler o config.lua do servidor..."

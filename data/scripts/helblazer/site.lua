@@ -23,6 +23,14 @@ function ajuste.onStartup()
 		else
 			db.query("INSERT INTO `myaac_settings` (`name`, `key`, `value`) VALUES ('core', 'character_towns', '7')")
 		end
+
+		-- tema do site: folgaot (so se ninguem escolheu outro tema no painel do MyAAC)
+		local t = db.storeQuery("SELECT `id` FROM `myaac_settings` WHERE `name` = 'core' AND `key` = 'template'")
+		if t then
+			result.free(t)
+		else
+			db.query("INSERT INTO `myaac_settings` (`name`, `key`, `value`) VALUES ('core', 'template', 'folgaot')")
+		end
 	end
 	return true
 end
