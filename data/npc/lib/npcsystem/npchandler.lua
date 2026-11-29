@@ -600,6 +600,12 @@ if NpcHandler == nil then
 			return self:doNPCTalkALot(message, delay or 6000, focus)
 		end
 
+		-- sem jogador (falas soltas do NPC, ex.: thinkCallback): fala para todos em volta
+		if focus == nil then
+			selfSay(message)
+			return
+		end
+
 		if self.eventDelayedSay[focus] then
 			self:cancelNPCTalk(self.eventDelayedSay[focus])
 		end

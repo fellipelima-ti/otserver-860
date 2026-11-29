@@ -146,6 +146,23 @@ Level e preço ficam em `data/lib/core/helblazer.lua` (`HELBLAZER_PROMOCOES`).
 
 A 2ª promoção herda **todas** as magias, armas, wands/rods, poções e equipamentos da vocação. Os valores ficam em `data/XML/vocations.xml` (ids 9 a 12).
 
+## Magias exclusivas do FolgaOt
+
+Duas magias por vocação, que só existem aqui. Valem para as três vocações da linha (ex.: Knight, Elite Knight e Supreme Knight) e não precisam ser compradas.
+
+| Vocação | Magia | Palavras | Level | Mana | O que faz |
+|---|---|---|---|---|---|
+| Knight | Golpe da Lua Vermelha | `exori lua` | 70 | 180 | corte em volta (3x3), dano físico pelo skill e pela arma |
+| Knight | Grito do Guerreiro | `utito folga` | 50 | 220 | +20% de skill corpo a corpo por 12 s |
+| Paladin | Chuva de Flechas | `exevo flecha` | 70 | 320 | flechas em área no alvo, dano pelo distance |
+| Paladin | Luz Divina | `exura folga` | 60 | 260 | cura forte e tira paralisia |
+| Sorcerer | Tempestade Elétrica | `exevo folga vis` | 80 | 750 | área grande de energia em volta |
+| Sorcerer | Explosão Rubra | `exori folga flam` | 60 | 140 | golpe de fogo forte em um alvo |
+| Druid | Raízes da Terra | `exevo folga tera` | 80 | 700 | área de terra em volta que prende os inimigos por 3 s |
+| Druid | Bênção da Floresta | `exura gran folga` | 60 | 300 | cura forte e tira veneno e paralisia |
+
+Os efeitos visuais são novos e vêm do pacote de sprites do cliente FolgaOt. Num cliente sem o pacote, o servidor troca esses efeitos por um efeito clássico e a magia funciona igual. Valores e fórmulas ficam em `data/scripts/spells/folgaot.lua`.
+
 ## Loja de jogador
 
 Qualquer jogador pode montar uma loja na cidade. Um vendedor com a roupa dele, chamado **"Loja de Fulano"**, fica parado vendendo o tempo todo: com o dono online, offline ou caçando. A loja continua no lugar depois de reiniciar o servidor.

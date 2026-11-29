@@ -1736,6 +1736,10 @@ void ProtocolGame::sendDistanceShoot(const Position& from, const Position& to, u
 	msg.addByte(0x85);
 	msg.addPosition(from);
 	msg.addPosition(to);
+	// FolgaOt: projeteis novos (pacote de sprites estendido) so para o OTClient com o mod
+	if (!mountProtocol && type > CONST_ANI_EXPLOSION) {
+		type = CONST_ANI_ENERGY;
+	}
 	msg.addByte(type);
 	writeToOutputBuffer(msg);
 }
@@ -1744,6 +1748,11 @@ void ProtocolGame::sendMagicEffect(const Position& pos, uint8_t type)
 {
 	if (!canSee(pos)) {
 		return;
+	}
+
+	// FolgaOt: efeitos novos (pacote de sprites estendido) so para o OTClient com o mod
+	if (!mountProtocol && type > CONST_ME_DRAGONHEAD) {
+		type = CONST_ME_MAGIC_BLUE;
 	}
 
 	NetworkMessage msg;
