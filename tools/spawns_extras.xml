@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: spawns extras somados pelo tools/juntar_spawns_casas.py (opcao extras) -->
+<spawns>
+	<!-- Marinheiro Folga em cada porto e no templo das nossas cidades (lista em data/lib/core/helblazer_viagens.lua) -->
+	<spawn centerx="32309" centery="32210" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Thais -->
+	</spawn>
+	<spawn centerx="32387" centery="31819" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Carlin -->
+	</spawn>
+	<spawn centerx="32734" centery="31669" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Ab'Dendriel -->
+	</spawn>
+	<spawn centerx="32954" centery="32021" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Venore -->
+	</spawn>
+	<spawn centerx="33174" centery="31764" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Edron -->
+	</spawn>
+	<spawn centerx="33289" centery="32481" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Darashia -->
+	</spawn>
+	<spawn centerx="33092" centery="32882" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Ankrahmun -->
+	</spawn>
+	<spawn centerx="32528" centery="32784" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Port Hope -->
+	</spawn>
+	<spawn centerx="32284" centery="32892" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Liberty Bay -->
+	</spawn>
+	<spawn centerx="32340" centery="31108" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Svargrond -->
+	</spawn>
+	<spawn centerx="32805" centery="31271" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Yalahar -->
+	</spawn>
+	<spawn centerx="32658" centery="31957" centerz="15" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="15" spawntime="60" direction="2" /><!-- Kazordoon -->
+	</spawn>
+	<spawn centerx="31270" centery="31180" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Gengia -->
+	</spawn>
+	<spawn centerx="32013" centery="30341" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Oken -->
+	</spawn>
+	<spawn centerx="94" centery="117" centerz="7" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="7" spawntime="60" direction="2" /><!-- Trekolt -->
+	</spawn>
+	<spawn centerx="158" centery="387" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Rhyves -->
+	</spawn>
+	<spawn centerx="241" centery="429" centerz="12" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="12" spawntime="60" direction="2" /><!-- Varak -->
+	</spawn>
+	<spawn centerx="495" centery="172" centerz="7" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="7" spawntime="60" direction="2" /><!-- Jorvik -->
+	</spawn>
+	<spawn centerx="239" centery="566" centerz="7" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="7" spawntime="60" direction="2" /><!-- Saund -->
+	</spawn>
+	<!-- The Forgotten King (promocoes) no templo de Thais, a cidade principal -->
+	<spawn centerx="32366" centery="32240" centerz="7" radius="1">
+		<npc name="The Forgotten King" x="0" y="0" z="7" spawntime="60" direction="2" />
+	</spawn>
+</spawns>

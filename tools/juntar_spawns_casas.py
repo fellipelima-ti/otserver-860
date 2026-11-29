@@ -53,11 +53,26 @@ def main():
 	ap.add_argument('--cidade-offset', type=int, default=5)
 	ap.add_argument('--pular-cidades', default='')
 	ap.add_argument('--cidade-padrao', type=int, default=7, help='cidade (nova numeracao) para casas de cidades puladas')
+	ap.add_argument('--extras', default='', help='XML com spawns extras (ex.: tools/spawns_extras.xml)')
 	ap.add_argument('--log-servidor', default='', help='log do servidor: tira monstros das posicoes onde "Couldn\'t spawn"')
 	a = ap.parse_args()
 	pular = {int(x) for x in a.pular_cidades.split(',') if x.strip()}
 
 	mons = monstros_conhecidos()
+	# Marinheiros dos extras substituem os NPCs de viagem originais a ate 3 pisos deles
+	marinheiros = []
+	viajantes = set()
+	if a.extras:
+		for sp in ET.parse(a.extras).getroot().iter('spawn'):
+			for c in sp:
+				if c.tag == 'npc' and c.get('name') == 'Marinheiro Folga':
+					marinheiros.append((int(sp.get('centerx')), int(sp.get('centery')), int(sp.get('centerz'))))
+		for f in glob.glob('data/npc/*.xml'):
+			x = open(f, encoding='latin-1').read()
+			m = re.search(r'script="([^"]+)"', x)
+			if m and os.path.exists('data/npc/scripts/' + m.group(1)) and 'StdModule.travel' in open('data/npc/scripts/' + m.group(1), encoding='latin-1').read():
+				viajantes.add(re.search(r'name="([^"]+)"', x).group(1).lower())
+	n_subst = 0
 	bloqueadas = set()
 	if a.log_servidor and os.path.exists(a.log_servidor):
 		for m in re.finditer(r"Couldn't spawn monster \"[^\"]+\" on position: \( *(\d+) */ *(\d+) */ *(\d+) *\)", open(a.log_servidor, errors='ignore').read()):
@@ -98,6 +113,10 @@ def main():
 				c.set('name', real)
 				n_mons += 1
 			else:
+				pos = (int(sp.get('centerx')) + int(c.get('x', 0)), int(sp.get('centery')) + int(c.get('y', 0)), int(sp.get('centerz')))
+				if nome.lower() in viajantes and any(m[2] == pos[2] and abs(m[0] - pos[0]) <= 3 and abs(m[1] - pos[1]) <= 3 for m in marinheiros):
+					n_subst += 1
+					continue
 				if nome.lower() not in npcs:
 					npc_fora[nome] = 1
 					continue
@@ -109,6 +128,10 @@ def main():
 				sp.set('radius', '30')
 			at = ' '.join('%s=%s' % (k, quoteattr(v)) for k, v in sp.attrib.items())
 			blocos.append('\t<spawn %s>\n%s\n\t</spawn>' % (at, '\n'.join(linhas)))
+	if a.extras:
+		ex = open(a.extras, encoding='utf-8').read()
+		corpo = ex[ex.index('<spawns>') + len('<spawns>'):ex.rindex('</spawns>')]
+		blocos.append('\t<!-- ===== Extras (' + os.path.basename(a.extras) + ') ===== -->' + corpo.rstrip())
 	fim = nosso.rfind('</spawns>')
 	saida_spawn = nosso[:fim].rstrip() + '\n\t<!-- ===== Mapa global (otservme/global860) ===== -->\n' + '\n'.join(blocos) + '\n</spawns>\n'
 	open(os.path.join(a.saida, 'forgotten-spawn.xml'), 'w', encoding='latin-1').write(saida_spawn)
@@ -134,6 +157,7 @@ def main():
 	print('spawns globais: %d blocos, %d monstros, %d npcs' % (len(blocos), n_mons, n_npcs))
 	print('casas globais: %d' % len(novas))
 	print('monstros tirados de posicoes bloqueadas: %d' % n_bloq)
+	print('npcs de viagem substituidos pelo Marinheiro Folga: %d' % n_subst)
 	print('monstros descartados (%d tipos, %d spawns):' % (len(descartados), sum(descartados.values())))
 	for n, q in sorted(descartados.items(), key=lambda x: -x[1]):
 		print('   %4d %s' % (q, n))

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: barqueiro que leva a qualquer cidade (lista em data/lib/core/helblazer_viagens.lua).
+     Fica em cada porto e no templo das nossas 5 cidades (spawns em tools/spawns_extras.xml). -->
+<npc name="Marinheiro Folga" script="marinheiro.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100" />
+	<look type="129" head="19" body="88" legs="88" feet="114" addons="0" />
+</npc>

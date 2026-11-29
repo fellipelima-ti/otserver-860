@@ -47,10 +47,10 @@ INSERT INTO accounts (name, password, type, creation)
 INSERT INTO players (name, group_id, account_id, level, vocation, health, healthmax, experience,
 	mana, manamax, cap, town_id, posx, posy, posz, looktype, lookhead, lookbody, looklegs, lookfeet, sex, conditions)
 	VALUES ('$(esc "$NOME")', $GRUPO, LAST_INSERT_ID(), 8, $VOC, $HP, $HP, 4200,
-	$MANA, $MANA, $CAP, 1, 0, 0, 0, 128, 78, 69, 58, 76, 1, '');
+	$MANA, $MANA, $CAP, 7, 0, 0, 0, 128, 78, 69, 58, 76, 1, '');
 COMMIT;
 SQL
 
-echo "Conta '$CONTA' criada com o personagem '$NOME' ($VOC_NOME, level 8, em Trekolt)."
+echo "Conta '$CONTA' criada com o personagem '$NOME' ($VOC_NOME, level 8, em Thais)."
 [ "$ADMIN" = "--admin" ] && echo "Conta de ADMIN (God)."
 exit 0

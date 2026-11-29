@@ -8464,9 +8464,6 @@
 	<spawn centerx="32058" centery="30334" centerz="6" radius="1">
 		<monster name="Seagull" x="1" y="0" z="6" spawntime="45" />
 	</spawn>
-	<spawn centerx="32014" centery="30341" centerz="6" radius="1">
-		<npc name="Captain Bluebear" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
 	<spawn centerx="31391" centery="30347" centerz="6" radius="20">
 		<monster name="Dragon lord" x="-2" y="-8" z="6" spawntime="60" />
 		<monster name="Dragon lord" x="11" y="-4" z="6" spawntime="60" />
@@ -8729,9 +8726,6 @@
 	</spawn>
 	<spawn centerx="32059" centery="31108" centerz="6" radius="2">
 		<monster name="Mammoth" x="-1" y="0" z="6" spawntime="60" />
-	</spawn>
-	<spawn centerx="32342" centery="31108" centerz="6" radius="2">
-		<npc name="Captain Breezelda" x="-1" y="1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32046" centery="31110" centerz="6" radius="3">
 		<monster name="Frost Troll" x="-2" y="-3" z="6" spawntime="60" />
@@ -9062,9 +9056,6 @@
 		<monster name="Novice of the Cult" x="2" y="-1" z="6" spawntime="59" />
 		<monster name="Novice of the Cult" x="0" y="2" z="6" spawntime="59" />
 		<monster name="Novice of the Cult" x="-3" y="3" z="6" spawntime="59" />
-	</spawn>
-	<spawn centerx="31272" centery="31179" centerz="6" radius="1">
-		<npc name="Captain Bluebear" x="-1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32111" centery="31180" centerz="6" radius="6">
 		<monster name="Novice of the Cult" x="2" y="-5" z="6" spawntime="59" />
@@ -9521,9 +9512,6 @@
 	<spawn centerx="32351" centery="31271" centerz="6" radius="3">
 		<monster name="Frost Giant" x="-2" y="-2" z="6" spawntime="59" />
 		<monster name="Frost Giant" x="2" y="2" z="6" spawntime="59" />
-	</spawn>
-	<spawn centerx="32804" centery="31271" centerz="6" radius="3">
-		<npc name="Captain Cookie" x="0" y="-1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="33230" centery="31271" centerz="6" radius="4">
 		<monster name="Dragon" x="-2" y="1" z="6" spawntime="60" />
@@ -10777,9 +10765,6 @@
 		<monster name="Wasp" x="3" y="2" z="6" spawntime="120" />
 		<monster name="Wasp" x="-2" y="3" z="6" spawntime="120" />
 	</spawn>
-	<spawn centerx="32735" centery="31670" centerz="6" radius="3">
-		<npc name="Captain Seagull" x="-1" y="0" z="6" spawntime="61" />
-	</spawn>
 	<spawn centerx="33193" centery="31682" centerz="6" radius="1">
 		<monster name="Ghoul" x="1" y="1" z="6" spawntime="60" />
 	</spawn>
@@ -10925,9 +10910,6 @@
 		<monster name="Orc Spearman" x="0" y="-3" z="6" spawntime="60" />
 		<monster name="Orc Spearman" x="0" y="0" z="6" spawntime="60" />
 		<monster name="Orc Spearman" x="0" y="3" z="6" spawntime="60" />
-	</spawn>
-	<spawn centerx="33175" centery="31764" centerz="6" radius="3">
-		<npc name="Captain Seahorse" x="0" y="-1" z="6" spawntime="61" />
 	</spawn>
 	<spawn centerx="32543" centery="31765" centerz="6" radius="1">
 		<monster name="Rabbit" x="1" y="-1" z="6" spawntime="60" />
@@ -11137,9 +11119,6 @@
 		<monster name="Goblin" x="-2" y="2" z="6" spawntime="60" />
 		<monster name="Goblin" x="2" y="2" z="6" spawntime="60" />
 	</spawn>
-	<spawn centerx="32388" centery="31822" centerz="6" radius="3">
-		<npc name="Captain Greyhound" x="-2" y="-2" z="6" spawntime="60" />
-	</spawn>
 	<spawn centerx="32552" centery="31827" centerz="6" radius="1">
 		<monster name="Goblin" x="-1" y="1" z="6" spawntime="60" />
 	</spawn>
@@ -11310,9 +11289,6 @@
 	</spawn>
 	<spawn centerx="32568" centery="32018" centerz="6" radius="1">
 		<npc name="Kevin" x="0" y="0" z="6" spawntime="61" />
-	</spawn>
-	<spawn centerx="32955" centery="32020" centerz="6" radius="3">
-		<npc name="Captain Fearless" x="0" y="0" z="6" spawntime="61" />
 	</spawn>
 	<spawn centerx="33061" centery="32027" centerz="6" radius="1">
 		<monster name="Orc" x="-1" y="0" z="6" spawntime="60" />
@@ -11624,9 +11600,6 @@
 	<spawn centerx="33052" centery="32206" centerz="6" radius="2">
 		<monster name="Elf Scout" x="0" y="-1" z="6" spawntime="60" />
 	</spawn>
-	<spawn centerx="32310" centery="32209" centerz="6" radius="3">
-		<npc name="Captain Bluebear" x="0" y="1" z="6" spawntime="60" />
-	</spawn>
 	<spawn centerx="32362" centery="32210" centerz="6" radius="1">
 		<npc name="Todd" x="-1" y="0" z="6" spawntime="29" />
 	</spawn>
@@ -11881,9 +11854,6 @@
 	</spawn>
 	<spawn centerx="33062" centery="32477" centerz="6" radius="1">
 		<monster name="Skeleton" x="1" y="0" z="6" spawntime="60" />
-	</spawn>
-	<spawn centerx="33290" centery="32482" centerz="6" radius="3">
-		<npc name="Petros" x="0" y="-1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="33087" centery="32488" centerz="6" radius="1">
 		<monster name="Nomad" x="-1" y="1" z="6" spawntime="60" />
@@ -12303,9 +12273,6 @@
 		<monster name="Novice of the Cult" x="0" y="-2" z="6" spawntime="60" />
 		<monster name="Novice of the Cult" x="1" y="3" z="6" spawntime="60" />
 	</spawn>
-	<spawn centerx="32529" centery="32784" centerz="6" radius="2">
-		<npc name="Charles" x="0" y="-1" z="6" spawntime="60" />
-	</spawn>
 	<spawn centerx="32363" centery="32787" centerz="6" radius="2">
 		<npc name="Theodore Loveless" x="-1" y="0" z="6" spawntime="60" />
 	</spawn>
@@ -12527,9 +12494,6 @@
 	<spawn centerx="33083" centery="32884" centerz="6" radius="3">
 		<npc name="Guide Rahlkora" x="2" y="2" z="6" spawntime="60" />
 	</spawn>
-	<spawn centerx="33092" centery="32884" centerz="6" radius="2">
-		<npc name="Captain Sinbeard" x="-1" y="-1" z="6" spawntime="60" />
-	</spawn>
 	<spawn centerx="31986" centery="32886" centerz="6" radius="2">
 		<monster name="Pirate Marauder" x="1" y="0" z="6" spawntime="59" />
 	</spawn>
@@ -12541,9 +12505,6 @@
 	</spawn>
 	<spawn centerx="31995" centery="32890" centerz="6" radius="2">
 		<monster name="Pirate Marauder" x="-2" y="0" z="6" spawntime="59" />
-	</spawn>
-	<spawn centerx="32285" centery="32891" centerz="6" radius="2">
-		<npc name="Jack Fate" x="-1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32298" centery="32896" centerz="6" radius="3">
 		<npc name="Captain Max" x="0" y="-1" z="6" spawntime="60" />
@@ -75891,9 +75852,6 @@
 	<spawn centerx="32554" centery="31955" centerz="15" radius="1">
 		<monster name="Dwarf Soldier" x="1" y="1" z="15" spawntime="60" />
 	</spawn>
-	<spawn centerx="32659" centery="31956" centerz="15" radius="2">
-		<npc name="Brodrosch" x="0" y="1" z="15" spawntime="60" />
-	</spawn>
 	<spawn centerx="32558" centery="31957" centerz="15" radius="1">
 		<monster name="Dwarf Soldier" x="1" y="0" z="15" spawntime="60" />
 		<monster name="Carrion Worm" x="-1" y="1" z="15" spawntime="60" />
@@ -77488,5 +77446,68 @@
 		<monster name="Mahrdis" x="0" y="5" z="15" spawntime="60" />
 		<monster name="Flamethrower" x="-3" y="6" z="15" spawntime="60" />
 		<monster name="Flamethrower" x="2" y="6" z="15" spawntime="60" />
+	</spawn>
+	<!-- ===== Extras (spawns_extras.xml) ===== -->
+	<!-- Marinheiro Folga em cada porto e no templo das nossas cidades (lista em data/lib/core/helblazer_viagens.lua) -->
+	<spawn centerx="32309" centery="32210" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Thais -->
+	</spawn>
+	<spawn centerx="32387" centery="31819" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Carlin -->
+	</spawn>
+	<spawn centerx="32734" centery="31669" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Ab'Dendriel -->
+	</spawn>
+	<spawn centerx="32954" centery="32021" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Venore -->
+	</spawn>
+	<spawn centerx="33174" centery="31764" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Edron -->
+	</spawn>
+	<spawn centerx="33289" centery="32481" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Darashia -->
+	</spawn>
+	<spawn centerx="33092" centery="32882" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Ankrahmun -->
+	</spawn>
+	<spawn centerx="32528" centery="32784" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Port Hope -->
+	</spawn>
+	<spawn centerx="32284" centery="32892" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Liberty Bay -->
+	</spawn>
+	<spawn centerx="32340" centery="31108" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Svargrond -->
+	</spawn>
+	<spawn centerx="32805" centery="31271" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Yalahar -->
+	</spawn>
+	<spawn centerx="32658" centery="31957" centerz="15" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="15" spawntime="60" direction="2" /><!-- Kazordoon -->
+	</spawn>
+	<spawn centerx="31270" centery="31180" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Gengia -->
+	</spawn>
+	<spawn centerx="32013" centery="30341" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Oken -->
+	</spawn>
+	<spawn centerx="94" centery="117" centerz="7" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="7" spawntime="60" direction="2" /><!-- Trekolt -->
+	</spawn>
+	<spawn centerx="158" centery="387" centerz="6" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" direction="2" /><!-- Rhyves -->
+	</spawn>
+	<spawn centerx="241" centery="429" centerz="12" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="12" spawntime="60" direction="2" /><!-- Varak -->
+	</spawn>
+	<spawn centerx="495" centery="172" centerz="7" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="7" spawntime="60" direction="2" /><!-- Jorvik -->
+	</spawn>
+	<spawn centerx="239" centery="566" centerz="7" radius="0">
+		<npc name="Marinheiro Folga" x="0" y="0" z="7" spawntime="60" direction="2" /><!-- Saund -->
+	</spawn>
+	<!-- The Forgotten King (promocoes) no templo de Thais, a cidade principal -->
+	<spawn centerx="32366" centery="32240" centerz="7" radius="1">
+		<npc name="The Forgotten King" x="0" y="0" z="7" spawntime="60" direction="2" />
 	</spawn>
 </spawns>

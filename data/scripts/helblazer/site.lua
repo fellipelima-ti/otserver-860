@@ -8,8 +8,22 @@
 local ajuste = GlobalEvent("FolgaOtSiteModelos")
 
 function ajuste.onStartup()
-	db.query("UPDATE `players` SET `posx` = 0, `posy` = 0, `posz` = 0, `town_id` = 1 " ..
-		"WHERE `name` IN ('Rook Sample', 'Sorcerer Sample', 'Druid Sample', 'Paladin Sample', 'Knight Sample') AND `posx` <> 0")
+	-- Thais (cidade 7) e a cidade principal
+	db.query("UPDATE `players` SET `posx` = 0, `posy` = 0, `posz` = 0, `town_id` = 7 " ..
+		"WHERE `name` IN ('Rook Sample', 'Sorcerer Sample', 'Druid Sample', 'Paladin Sample', 'Knight Sample') AND (`posx` <> 0 OR `town_id` <> 7)")
+
+	-- personagens criados pelo site tambem nascem em Thais (configuracao "Towns List" do MyAAC)
+	local r = db.storeQuery("SELECT 1 FROM `information_schema`.`tables` WHERE `table_schema` = DATABASE() AND `table_name` = 'myaac_settings'")
+	if r then
+		result.free(r)
+		local s = db.storeQuery("SELECT `id` FROM `myaac_settings` WHERE `name` = 'core' AND `key` = 'character_towns'")
+		if s then
+			result.free(s)
+			db.query("UPDATE `myaac_settings` SET `value` = '7' WHERE `name` = 'core' AND `key` = 'character_towns'")
+		else
+			db.query("INSERT INTO `myaac_settings` (`name`, `key`, `value`) VALUES ('core', 'character_towns', '7')")
+		end
+	end
 	return true
 end
 

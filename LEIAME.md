@@ -46,7 +46,7 @@ Não existe "account manager" no TFS. Crie as contas pelo terminal:
 sudo ./criar-conta.sh minhaconta minhasenha "Nome Do Char" knight
 ```
 
-Vocações: `sorcerer`, `druid`, `paladin`, `knight`. O personagem começa no level 8, em Trekolt.
+Vocações: `sorcerer`, `druid`, `paladin`, `knight`. O personagem começa no level 8, em **Thais** (a cidade principal).
 
 Para a **sua conta de administrador (God)**, coloque `--admin` no final:
 
@@ -71,7 +71,7 @@ Depois abra **http://localhost/install** no navegador e siga o assistente:
 3. Importar schema: só aguarde.
 4. Conta de administrador: crie uma conta **nova** para o site (ex.: `adminsite`). Ela entra no painel em **http://localhost/admin**.
 
-Pronto: os jogadores criam conta e personagem em **http://localhost** (de outro PC, troque `localhost` pelo IP do servidor). Os personagens nascem no templo de Trekolt, no level 8.
+Pronto: os jogadores criam conta e personagem em **http://localhost** (de outro PC, troque `localhost` pelo IP do servidor). Os personagens nascem no templo de Thais, no level 8.
 
 - Os personagens-modelo do site ("Knight Sample" etc.) são acertados sozinhos quando o servidor liga (`data/scripts/helblazer/site.lua`).
 - O MyAAC não entende `= nil` no `config.lua`. Por isso a linha `experienceStages = nil` fica comentada (dá no mesmo). O `instalar-site.sh` faz isso sozinho.
@@ -103,23 +103,18 @@ O `install.sh` pode ser rodado de novo sem perigo: ele **não apaga** o banco ne
 
 **Alternativa: cliente Tibia 8.60 original** com o **OTLand IP Changer**. Cadastre o `Tibia.exe` em *Settings → Add new Tibia client* (versão `8.60`), escolha a versão, coloque o IP e clique em *Apply*. Se aparecer *"Video surface allocation failed (Error Code 13)"*, marque *Force graphics engine → OpenGL* no Settings do IP Changer.
 
-## Teleportes
+## Viagens entre cidades
 
-Tudo fica em `data/scripts/helblazer/teleports.lua`.
+**Thais é a cidade principal**: todo personagem novo nasce lá.
 
-**Portais físicos.** São criados automaticamente toda vez que o servidor liga:
+Não existe teleporte para cidades: as viagens são feitas falando com o **Marinheiro Folga**. Ele fica no barco de cada porto e no templo das nossas 5 cidades, que não têm porto.
 
-- No templo de **Trekolt**: portais para Rhyves, Varak, Jorvik e Saund
-- No templo de cada uma dessas cidades: um portal de volta para Trekolt
+- Fale `hi` e o nome da cidade (ex.: `edron`), depois `sim`. Cada viagem custa **100 gold**, pagos da mochila ou do banco.
+- Destinos: Thais, Venore, Carlin, Ab'Dendriel, Kazordoon, Edron, Darashia, Ankrahmun, Port Hope, Liberty Bay, Svargrond, Yalahar, Gengia, Oken, Trekolt, Rhyves, Varak, Jorvik e Saund.
+- Com battle, o marinheiro não deixa embarcar.
+- Lista, posições e preço ficam em `data/lib/core/helblazer_viagens.lua`. Os spawns dos marinheiros ficam em `tools/spawns_extras.xml`.
 
-**Comando `!tp`.** Digite `!tp` no jogo para ver a lista e `!tp jorvik` para ir.
-
-- Destinos: as 5 cidades e 10 hunts (trolls, rotworms, orcs, amazons, ghouls, cyclops, spiders, dragons, vampires e demons)
-- Cada hunt tem level mínimo e algumas cobram gold
-- Só funciona em protection zone (templo ou depot) e sem battle, para ninguém fugir de PvP
-- GMs e Gods não têm restrição
-
-Para adicionar um portal ou destino, basta incluir uma linha na tabela do arquivo. Para descobrir as coordenadas, fique no lugar dentro do jogo e digite `!pos`. Depois reinicie o servidor.
+**Hunts pelo `!tp`.** O comando `!tp` continua levando às hunts (trolls, rotworms, orcs, amazons, ghouls, cyclops, spiders, dragons, vampires e demons), com level mínimo e algumas cobrando gold. Só funciona em protection zone e sem battle. Os destinos ficam em `data/scripts/helblazer/teleports.lua`.
 
 ## Vocações e promoções
 
@@ -134,7 +129,7 @@ Não precisa de premium para promover. Existem duas promoções:
 
 **Como promover:**
 - Comando `!promote` mostra a próxima promoção, o level e o preço. `!promote sim` confirma.
-- Ou fale `hi` e depois `promocao` com o NPC **The Forgotten King**, no templo de Trekolt (na frente do monumento, ao norte de onde o personagem nasce).
+- Ou fale `hi` e depois `promocao` com o NPC **The Forgotten King**, que fica no templo de Thais e no templo de Trekolt.
 - O gold sai da mochila ou do banco.
 
 Level e preço ficam em `data/lib/core/helblazer.lua` (`HELBLAZER_PROMOCOES`).

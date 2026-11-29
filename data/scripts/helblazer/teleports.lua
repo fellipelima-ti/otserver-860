@@ -19,27 +19,14 @@ local VARAK   = Position(242, 429, 12)
 local JORVIK  = Position(496, 172, 7)
 local SAUND   = Position(240, 566, 7)
 
+-- FolgaOt: as viagens entre cidades agora sao pelo NPC "Marinheiro Folga" (data/lib/core/helblazer_viagens.lua).
+-- Para voltar a ter um portal, coloque uma linha aqui: { nome = "X", de = Position(...), para = Position(...) },
 HELBLAZER_PORTAIS = {
-	-- Templo de Trekolt -> outras cidades
-	{ nome = "Rhyves", de = Position(92, 114, 7),  para = RHYVES },
-	{ nome = "Varak",  de = Position(92, 117, 7),  para = VARAK },
-	{ nome = "Jorvik", de = Position(92, 120, 7),  para = JORVIK },
-	{ nome = "Saund",  de = Position(93, 114, 7),  para = SAUND },
-	-- Volta para Trekolt
-	{ nome = "Trekolt", de = Position(158, 389, 6), para = TREKOLT },
-	{ nome = "Trekolt", de = Position(240, 428, 12), para = TREKOLT },
-	{ nome = "Trekolt", de = Position(493, 169, 7), para = TREKOLT },
-	{ nome = "Trekolt", de = Position(237, 563, 7), para = TREKOLT },
 }
 
 -- Destinos do comando !tp. "level" = level minimo. "preco" = custo em gold (0 = gratis).
 HELBLAZER_DESTINOS = {
-	-- Cidades
-	{ nome = "trekolt",  pos = TREKOLT, level = 1,   preco = 0 },
-	{ nome = "rhyves",   pos = RHYVES,  level = 1,   preco = 0 },
-	{ nome = "varak",    pos = VARAK,   level = 1,   preco = 0 },
-	{ nome = "jorvik",   pos = JORVIK,  level = 1,   preco = 0 },
-	{ nome = "saund",    pos = SAUND,   level = 1,   preco = 0 },
+	-- (cidades: so pelo Marinheiro Folga, sem teleporte)
 	-- Hunts
 	{ nome = "trolls",   pos = Position(41, 97, 8),    level = 8,   preco = 0 },
 	{ nome = "rotworms", pos = Position(211, 386, 8),  level = 8,   preco = 0 },
@@ -74,7 +61,9 @@ function portais.onStartup()
 			end
 		end
 	end
-	print(string.format(">> FolgaOt: %d portais criados", criados))
+	if criados > 0 then
+		print(string.format(">> FolgaOt: %d portais criados", criados))
+	end
 	return true
 end
 
