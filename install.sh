@@ -80,6 +80,8 @@ echo "   IP do servidor: $IP"
 echo ">> [5/6] Criando usuario '$USUARIO' e o servico systemd..."
 id "$USUARIO" > /dev/null 2>&1 || useradd --system --home-dir "$DIR" --shell /usr/sbin/nologin "$USUARIO"
 chown -R "$USUARIO:$USUARIO" "$DIR"
+# A pasta passa a ser do usuario do servico: libera o "sudo git pull" (root) nela
+git config --global --get-all safe.directory 2>/dev/null | grep -qxF "$DIR" || git config --global --add safe.directory "$DIR"
 cat > /etc/systemd/system/$SERVICO.service <<EOF
 [Unit]
 Description=FolgaOt (TFS 1.5 8.60)
