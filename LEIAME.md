@@ -305,9 +305,26 @@ Vantagens: entrada nas **cidades VIP** (Edron e Liberty Bay, com as ilhas e as h
 - `!vip destino liberty bay`: escolhe para qual cidade VIP o portal leva.
 - `/vip Nome, 30`: (GM) dá dias de VIP para um jogador online.
 
-**Como entrar:** pelo portal do templo de Thais (andar de cima, entre as duas pedras azuis) ou pelo Marinheiro Folga. Quem não é VIP volta do portal e o Marinheiro não leva. Quando o VIP acaba, o jogador que estiver numa cidade VIP é levado para Thais (na hora, ou ao logar).
+**Como entrar:** só pelo portal do templo de Thais (andar de cima, entre as duas pedras azuis). As cidades VIP não aparecem nos barcos; o Marinheiro Folga de dentro delas serve para sair. Quem não é VIP volta do portal. Quando o VIP acaba, o jogador que estiver numa cidade VIP é levado para Thais (na hora, ou ao logar).
 
 **Oramond** já tem vaga na configuração, mas ainda não está no mapa: é uma cidade da versão 10 e o mapa global 8.60 não tem ela. Preços, vantagens e as áreas de cada cidade ficam em `data/lib/core/helblazer_vip.lua`.
+
+## Bosses com sala e baú de recompensa
+
+Cada cidade VIP tem um boss próprio, com sala exclusiva:
+
+| Boss | Cidade | Level | Portal |
+|---|---|---|---|
+| Cavaleiro Caído | Edron | 100+ | no templo de Edron |
+| Capitão Maré Negra | Liberty Bay | 80+ | no templo de Liberty Bay |
+
+- **Até 5 jogadores juntos:** o líder do grupo pisa no portal e leva os membros que estiverem perto (até 6 pisos). Sozinho também pode. Todos precisam ter o level e o VIP.
+- **Na sala:** o boss aparece em 5 segundos e o grupo tem 15 minutos para matar. O portal no canto da sala serve para fugir. Uma sala atende um grupo por vez; quando todo mundo sai ou morre, ela libera.
+- **Baú de recompensa:** quando o boss morre, aparece um baú. Cada participante abre uma vez e recebe uma bolsa com crystal coins, poções, gemas, FOC e 35% de chance de um equipamento Épico ou Lendário. A sala fecha 3 minutos depois.
+- **Tempo de espera:** 20 horas por personagem para enfrentar o mesmo boss de novo, contadas da entrada.
+- `!bosses`: mostra os bosses, se a sala está livre e quanto falta do seu tempo de espera.
+
+As salas são criadas pelo servidor ao ligar, numa área vazia do mapa, então não foi preciso editar o mapa. Recompensas, levels e tempos ficam em `data/scripts/helblazer/bosses.lua`.
 
 ## Premium
 

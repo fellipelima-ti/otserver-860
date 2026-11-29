@@ -1,0 +1,496 @@
+--[[
+	FolgaOt - salas de boss com tempo de espera e bau de recompensa
+
+	Cada cidade VIP tem um portal de boss no templo. O lider do grupo (ou quem estiver sozinho)
+	pisa no portal e leva junto os membros do grupo que estiverem perto. Na sala, o boss aparece em
+	poucos segundos e o grupo tem um tempo limite para matar. Quando o boss morre, aparece um bau:
+	cada participante abre uma vez e recebe a recompensa (FOC, itens e talvez um equipamento Epico
+	ou Lendario). Depois disso cada um espera o tempo de espera para enfrentar o boss de novo.
+
+	As salas sao criadas pelo servidor ao ligar, numa area vazia do mapa (nao precisa editar o mapa).
+
+	!bosses    lista os bosses, onde ficam e quanto falta do seu tempo de espera
+]]
+
+HELBLAZER_BOSSES = {
+	{
+		nome = "Cavaleiro Caido",
+		cidade = "Edron",
+		entrada = Position(33221, 31818, 8),  -- portal no templo de Edron
+		saida = Position(33217, 31814, 8),    -- para onde volta ao sair da sala
+		arena = {de = {x = 1000, y = 1000}, ate = {x = 1012, y = 1010}, z = 7},
+		piso = 407, -- black marble floor
+		levelMin = 100,
+		maxJogadores = 5,
+		vip = true,
+		esperaHoras = 20,
+		tempoLimiteMin = 15,
+		recompensa = {
+			foc = 5,
+			itens = { -- {nome, minimo, maximo, chance %}
+				{"crystal coin", 10, 25, 100},
+				{"great health potion", 20, 50, 70},
+				{"great mana potion", 20, 50, 70},
+				{"small diamond", 3, 8, 50},
+				{"gold ingot", 1, 2, 25},
+			},
+			chanceEquipamento = 35, -- % de vir um equipamento com raridade (so itens com armadura, ataque ou defesa)
+			chanceLendario = 20,    -- % desse equipamento ser Lendario (senao Epico)
+			equipamentos = {"demon helmet", "magic plate armor", "golden legs", "mastermind shield", "magic sword", "fire axe", "crown armor"},
+		},
+	},
+	{
+		nome = "Capitao Mare Negra",
+		cidade = "Liberty Bay",
+		entrada = Position(32320, 32829, 7),  -- portal no templo de Liberty Bay
+		saida = Position(32317, 32826, 7),
+		arena = {de = {x = 1030, y = 1000}, ate = {x = 1042, y = 1010}, z = 7},
+		piso = 231, -- sand
+		levelMin = 80,
+		maxJogadores = 5,
+		vip = true,
+		esperaHoras = 20,
+		tempoLimiteMin = 15,
+		recompensa = {
+			foc = 4,
+			itens = {
+				{"crystal coin", 8, 20, 100},
+				{"great health potion", 20, 50, 70},
+				{"great spirit potion", 20, 50, 70},
+				{"small sapphire", 3, 8, 50},
+				{"gold ingot", 1, 2, 20},
+			},
+			chanceEquipamento = 35,
+			chanceLendario = 20,
+			equipamentos = {"royal crossbow", "paladin armor", "royal helmet", "spellbook of mind control", "focus cape", "knight legs", "golden legs"},
+		},
+	},
+}
+
+local AID_ENTRADA = 47700  -- + indice do boss
+local AID_SAIDA = 47720
+local AID_BAU = 47740
+local STORAGE_ESPERA = 47800 -- + indice: quando pode enfrentar de novo (os.time())
+local PORTAL, BAU, BRASEIRO, BOLSA = 1387, 1746, 1484, 1987
+local TEMPO_BAU = 3 * 60 * 1000 -- depois de matar, a sala fecha em 3 minutos
+local RAIO_GRUPO = 6
+
+local estado = {} -- por indice: {ativa, participantes = {guid = true}, boss = id, pegou = {guid = true}, eventos}
+
+local function centro(b)
+	local a = b.arena
+	return Position(math.floor((a.de.x + a.ate.x) / 2), math.floor((a.de.y + a.ate.y) / 2), a.z)
+end
+
+local function dentro(b, pos)
+	local a = b.arena
+	return pos.z == a.z and pos.x >= a.de.x and pos.x <= a.ate.x and pos.y >= a.de.y and pos.y <= a.ate.y
+end
+
+local function posBau(b)
+	local c = centro(b)
+	return Position(c.x, c.y - 2, c.z)
+end
+
+local function posSaida(b)
+	return Position(b.arena.de.x + 1, b.arena.ate.y - 1, b.arena.z)
+end
+
+local function jogadoresNaSala(b)
+	local lista = {}
+	for _, p in ipairs(Game.getPlayers()) do
+		if dentro(b, p:getPosition()) then
+			lista[#lista + 1] = p
+		end
+	end
+	return lista
+end
+
+local function avisar(i, texto, tipo)
+	for _, p in ipairs(jogadoresNaSala(HELBLAZER_BOSSES[i])) do
+		p:sendTextMessage(tipo or MESSAGE_EVENT_ADVANCE, texto)
+	end
+end
+
+local function pararEventos(st)
+	for _, ev in pairs(st.eventos or {}) do
+		stopEvent(ev)
+	end
+	st.eventos = {}
+end
+
+-- Fecha a sala: tira o boss, o bau, os corpos e manda quem estiver la para a saida
+local function fecharSala(i)
+	local b = HELBLAZER_BOSSES[i]
+	local st = estado[i]
+	pararEventos(st)
+	if st.boss then
+		local m = Monster(st.boss)
+		if m then
+			m:remove()
+		end
+	end
+	for _, p in ipairs(jogadoresNaSala(b)) do
+		p:teleportTo(b.saida)
+		b.saida:sendMagicEffect(CONST_ME_TELEPORT)
+	end
+	-- limpa a sala (bau, corpos, summons), deixando piso, braseiros e o portal de saida
+	local a = b.arena
+	for x = a.de.x, a.ate.x do
+		for y = a.de.y, a.ate.y do
+			local tile = Tile(Position(x, y, a.z))
+			if tile then
+				for _, c in ipairs(tile:getCreatures() or {}) do
+					if c:isMonster() then
+						c:remove()
+					end
+				end
+				for _, item in ipairs(tile:getItems() or {}) do
+					local id = item:getId()
+					if id ~= BRASEIRO and not (id == PORTAL and item:getActionId() == AID_SAIDA + i) then
+						item:remove()
+					end
+				end
+			end
+		end
+	end
+	estado[i] = {ativa = false, participantes = {}, pegou = {}, eventos = {}}
+end
+
+-- Confere de tempos em tempos se ainda tem alguem na sala
+local function vigiar(i)
+	local st = estado[i]
+	if not st.ativa then
+		return
+	end
+	if #jogadoresNaSala(HELBLAZER_BOSSES[i]) == 0 then
+		fecharSala(i)
+		return
+	end
+	st.eventos.vigia = addEvent(vigiar, 5000, i)
+end
+
+local function criarSala(i, b)
+	local a = b.arena
+	for x = a.de.x, a.ate.x do
+		for y = a.de.y, a.ate.y do
+			local pos = Position(x, y, a.z)
+			local tile = Game.createTile(pos)
+			if tile and not tile:getGround() then
+				Game.createItem(b.piso, 1, pos)
+			end
+		end
+	end
+	for _, canto in ipairs({{a.de.x, a.de.y}, {a.ate.x, a.de.y}, {a.de.x, a.ate.y}, {a.ate.x, a.ate.y}}) do
+		Game.createItem(BRASEIRO, 1, Position(canto[1], canto[2], a.z))
+	end
+	local saida = Game.createItem(PORTAL, 1, posSaida(b))
+	if saida then
+		saida:setActionId(AID_SAIDA + i)
+	end
+	local tile = Tile(b.entrada)
+	if tile then
+		local entrada = Game.createItem(PORTAL, 1, b.entrada)
+		if entrada then
+			entrada:setActionId(AID_ENTRADA + i)
+		end
+	else
+		print(string.format(">> [Bosses] posicao da entrada de %s nao existe no mapa", b.nome))
+	end
+	estado[i] = {ativa = false, participantes = {}, pegou = {}, eventos = {}}
+end
+
+local iniciar = GlobalEvent("FolgaOtBossesSalas")
+function iniciar.onStartup()
+	for i, b in ipairs(HELBLAZER_BOSSES) do
+		criarSala(i, b)
+	end
+	return true
+end
+iniciar:register()
+
+local function textoTempo(seg)
+	local h, m = math.floor(seg / 3600), math.floor((seg % 3600) / 60)
+	if h > 0 then
+		return string.format("%dh%02dmin", h, m)
+	end
+	return string.format("%d min", math.max(1, m))
+end
+
+-- Quem entra com o lider: ele e os membros do grupo perto do portal
+local function montarGrupo(player, b)
+	local party = player:getParty()
+	if not party then
+		return {player}
+	end
+	if party:getLeader():getId() ~= player:getId() then
+		return nil, "So o lider do grupo pode levar o grupo para o boss."
+	end
+	local grupo = {player}
+	local pos = b.entrada
+	for _, m in ipairs(party:getMembers()) do
+		local mp = m:getPosition()
+		if mp.z == pos.z and math.max(math.abs(mp.x - pos.x), math.abs(mp.y - pos.y)) <= RAIO_GRUPO then
+			grupo[#grupo + 1] = m
+		end
+	end
+	return grupo
+end
+
+local function podeEntrar(p, b, i)
+	if p:getLevel() < b.levelMin then
+		return string.format("%s precisa de level %d.", p:getName(), b.levelMin)
+	end
+	if b.vip and helblazerEhVip and not helblazerEhVip(p) and not p:getGroup():getAccess() then
+		return string.format("%s nao e VIP.", p:getName())
+	end
+	local espera = p:getStorageValue(STORAGE_ESPERA + i) - os.time()
+	if espera > 0 then
+		return string.format("%s ainda espera %s para enfrentar o %s de novo.", p:getName(), textoTempo(espera), b.nome)
+	end
+	return nil
+end
+
+local function voltar(player, fromPosition, texto)
+	player:teleportTo(fromPosition, true)
+	player:sendCancelMessage(texto)
+	player:getPosition():sendMagicEffect(CONST_ME_POFF)
+end
+
+local entrada = MoveEvent()
+entrada:type("stepin")
+function entrada.onStepIn(creature, item, position, fromPosition)
+	local player = creature:getPlayer()
+	if not player then
+		return true
+	end
+	local i = item:getActionId() - AID_ENTRADA
+	local b, st = HELBLAZER_BOSSES[i], estado[i]
+	if not b or not st then
+		return true
+	end
+	if st.ativa then
+		voltar(player, fromPosition, string.format("Ja tem um grupo enfrentando o %s. Espere a sala liberar.", b.nome))
+		return true
+	end
+	local grupo, erro = montarGrupo(player, b)
+	if not grupo then
+		voltar(player, fromPosition, erro)
+		return true
+	end
+	if #grupo > b.maxJogadores then
+		voltar(player, fromPosition, string.format("No maximo %d jogadores por vez.", b.maxJogadores))
+		return true
+	end
+	for _, p in ipairs(grupo) do
+		local motivo = podeEntrar(p, b, i)
+		if motivo then
+			voltar(player, fromPosition, motivo)
+			return true
+		end
+	end
+
+	-- entra
+	st.ativa = true
+	st.participantes, st.pegou, st.eventos = {}, {}, {}
+	local c = centro(b)
+	for n, p in ipairs(grupo) do
+		st.participantes[p:getGuid()] = true
+		p:setStorageValue(STORAGE_ESPERA + i, os.time() + b.esperaHoras * 3600)
+		local destino = Position(c.x - 2 + ((n - 1) % 5), b.arena.ate.y - 1, c.z)
+		p:teleportTo(destino)
+		destino:sendMagicEffect(CONST_ME_TELEPORT)
+		p:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Boss] O %s chega em 5 segundos! Voces tem %d minutos. Para fugir, use o portal no canto da sala.",
+			b.nome, b.tempoLimiteMin))
+	end
+
+	st.eventos.boss = addEvent(function(idx)
+		local s = estado[idx]
+		if not s.ativa then
+			return
+		end
+		local bb = HELBLAZER_BOSSES[idx]
+		local m = Game.createMonster(bb.nome, centro(bb), false, true)
+		if not m then
+			avisar(idx, "[Boss] O boss nao conseguiu aparecer. Avise um GM.")
+			fecharSala(idx)
+			return
+		end
+		m:registerEvent("FolgaOtBossMorte")
+		s.boss = m:getId()
+		centro(bb):sendMagicEffect(CONST_ME_MORTAREA)
+	end, 5000, i)
+
+	st.eventos.limite = addEvent(function(idx)
+		local s = estado[idx]
+		if s.ativa and s.boss then
+			avisar(idx, "[Boss] O tempo acabou! O " .. HELBLAZER_BOSSES[idx].nome .. " venceu desta vez.")
+			fecharSala(idx)
+		end
+	end, b.tempoLimiteMin * 60 * 1000, i)
+
+	st.eventos.vigia = addEvent(vigiar, 10000, i)
+	return true
+end
+for i = 1, #HELBLAZER_BOSSES do
+	entrada:aid(AID_ENTRADA + i)
+end
+entrada:register()
+
+local saida = MoveEvent()
+saida:type("stepin")
+function saida.onStepIn(creature, item, position, fromPosition)
+	local player = creature:getPlayer()
+	local b = HELBLAZER_BOSSES[item:getActionId() - AID_SAIDA]
+	if not player or not b then
+		return true
+	end
+	player:teleportTo(b.saida)
+	b.saida:sendMagicEffect(CONST_ME_TELEPORT)
+	return true
+end
+for i = 1, #HELBLAZER_BOSSES do
+	saida:aid(AID_SAIDA + i)
+end
+saida:register()
+
+-- Boss morreu: aparece o bau
+local morte = CreatureEvent("FolgaOtBossMorte")
+function morte.onDeath(creature, corpse, killer, mostDamageKiller, lastHitUnjustified, mostDamageUnjustified)
+	for i, st in pairs(estado) do
+		if st.boss == creature:getId() then
+			local b = HELBLAZER_BOSSES[i]
+			st.boss = nil
+			if st.eventos.limite then
+				stopEvent(st.eventos.limite)
+				st.eventos.limite = nil
+			end
+			local bau = Game.createItem(BAU, 1, posBau(b))
+			if bau then
+				bau:setActionId(AID_BAU + i)
+			end
+			posBau(b):sendMagicEffect(CONST_ME_FIREWORK_YELLOW)
+			avisar(i, string.format("[Boss] O %s foi derrotado! Cada participante pode abrir o bau uma vez. A sala fecha em 3 minutos.", b.nome))
+			Game.broadcastMessage(string.format("[FolgaOt] O %s foi derrotado em %s!", b.nome, b.cidade), MESSAGE_STATUS_WARNING)
+			st.eventos.fim = addEvent(function(idx)
+				if estado[idx].ativa then
+					avisar(idx, "[Boss] A sala esta fechando.")
+					fecharSala(idx)
+				end
+			end, TEMPO_BAU, i)
+			break
+		end
+	end
+	return true
+end
+morte:register()
+
+-- Bau de recompensa
+local function montarRecompensa(b)
+	local bolsa = Game.createItem(BOLSA, 1)
+	if not bolsa then
+		return nil
+	end
+	bolsa:setAttribute(ITEM_ATTRIBUTE_NAME, "bolsa de recompensa")
+	bolsa:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Recompensa por derrotar o " .. b.nome .. ".")
+	local r = b.recompensa
+	local texto = {}
+	for _, it in ipairs(r.itens) do
+		local tipo = ItemType(it[1])
+		if tipo and tipo:getId() ~= 0 and math.random(100) <= it[4] then
+			local qtd = math.random(it[2], it[3])
+			if tipo:isStackable() then
+				bolsa:addItem(tipo:getId(), qtd)
+			else
+				for _ = 1, qtd do
+					bolsa:addItem(tipo:getId(), 1)
+				end
+			end
+			texto[#texto + 1] = string.format("%d %s", qtd, qtd > 1 and tipo:getPluralName() or tipo:getName())
+		end
+	end
+	if math.random(100) <= r.chanceEquipamento then
+		local tipo = ItemType(r.equipamentos[math.random(#r.equipamentos)])
+		if tipo and tipo:getId() ~= 0 then
+			local equip = bolsa:addItem(tipo:getId(), 1)
+			if equip and helblazerAplicarRaridade then
+				local raridade = math.random(100) <= r.chanceLendario and "Lendario" or "Epico"
+				helblazerAplicarRaridade(equip, raridade)
+				texto[#texto + 1] = equip:getName()
+			end
+		end
+	end
+	return bolsa, texto
+end
+
+local bau = Action()
+function bau.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	local i = item:getActionId() - AID_BAU
+	local b, st = HELBLAZER_BOSSES[i], estado[i]
+	if not b or not st then
+		return true
+	end
+	local guid = player:getGuid()
+	if not st.participantes[guid] then
+		player:sendCancelMessage("Este bau e so de quem enfrentou o boss.")
+		return true
+	end
+	if st.pegou[guid] then
+		player:sendCancelMessage("Voce ja pegou a sua recompensa.")
+		return true
+	end
+	local bolsa, texto = montarRecompensa(b)
+	if not bolsa then
+		return true
+	end
+	if player:addItemEx(bolsa) ~= RETURNVALUE_NOERROR then
+		bolsa:remove()
+		player:sendCancelMessage("Sem espaco ou capacidade para a recompensa. Libere e abra o bau de novo.")
+		return true
+	end
+	st.pegou[guid] = true
+	if b.recompensa.foc > 0 then
+		Loja.addCoins(player:getAccountId(), b.recompensa.foc)
+		texto[#texto + 1] = b.recompensa.foc .. " FOC"
+	end
+	player:getPosition():sendMagicEffect(CONST_ME_GIFT_WRAPS)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[Boss] Sua recompensa: " .. table.concat(texto, ", ") .. ".")
+	return true
+end
+for i = 1, #HELBLAZER_BOSSES do
+	bau:aid(AID_BAU + i)
+end
+bau:register()
+
+-- Quem deslogou dentro de uma sala volta para a saida
+local login = CreatureEvent("FolgaOtBossesLogin")
+function login.onLogin(player)
+	for i, b in ipairs(HELBLAZER_BOSSES) do
+		if dentro(b, player:getPosition()) then
+			local st = estado[i]
+			if not (st and st.ativa and st.participantes[player:getGuid()]) then
+				player:teleportTo(b.saida)
+			end
+		end
+	end
+	return true
+end
+login:register()
+
+local cmd = TalkAction("!bosses")
+function cmd.onSay(player, words, param)
+	local linhas = {"Bosses do FolgaOt", ""}
+	for i, b in ipairs(HELBLAZER_BOSSES) do
+		local espera = player:getStorageValue(STORAGE_ESPERA + i) - os.time()
+		linhas[#linhas + 1] = string.format("%s - %s%s", b.nome, b.cidade, b.vip and " (VIP)" or "")
+		linhas[#linhas + 1] = string.format("  Portal no templo. Level %d+, ate %d jogadores, %d min para matar.", b.levelMin, b.maxJogadores, b.tempoLimiteMin)
+		linhas[#linhas + 1] = "  " .. (espera > 0 and ("Voce pode enfrentar de novo em " .. textoTempo(espera) .. ".") or "Voce ja pode enfrentar.")
+		linhas[#linhas + 1] = "  " .. (estado[i] and estado[i].ativa and "Sala ocupada agora." or "Sala livre.")
+		linhas[#linhas + 1] = ""
+	end
+	linhas[#linhas + 1] = "Em grupo: o lider pisa no portal e leva quem estiver perto."
+	linhas[#linhas + 1] = "Ao matar, cada um abre o bau uma vez: FOC, itens e chance de equipamento Epico ou Lendario."
+	player:showTextDialog(BAU, table.concat(linhas, "\n"))
+	return false
+end
+cmd:register()

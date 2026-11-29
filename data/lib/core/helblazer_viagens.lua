@@ -3,7 +3,8 @@
 	Em cada porto (e no templo das nossas 5 cidades) fica um Marinheiro Folga que leva a
 	qualquer cidade da lista. As posicoes de "barqueiro" sao onde o NPC fica (o spawn dele esta em
 	tools/spawns_extras.xml); "chegada" e onde o jogador aparece no destino.
-	vip = true: so quem tem VIP viaja para la (ver helblazer_vip.lua).
+	As cidades VIP (Edron e Liberty Bay) nao ficam aqui: so se entra nelas pelo portal VIP de Thais.
+	O Marinheiro de dentro delas leva para fora. vip = true numa linha: so quem tem VIP viaja para la.
 	Para tirar uma cidade da lista, apague a linha. Para cobrar outro valor, mude o preco.
 ]]
 
@@ -15,11 +16,9 @@ HELBLAZER_VIAGENS = {
 	{nome = "Carlin", chegada = Position(32387, 31820, 6), barqueiro = Position(32387, 31819, 6)},
 	{nome = "Ab\'Dendriel", chegada = Position(32734, 31668, 6), barqueiro = Position(32734, 31669, 6)},
 	{nome = "Kazordoon", chegada = Position(32659, 31957, 15), barqueiro = Position(32658, 31957, 15)},
-	{nome = "Edron", vip = true, chegada = Position(33173, 31764, 6), barqueiro = Position(33174, 31764, 6)},
 	{nome = "Darashia", chegada = Position(33289, 32480, 6), barqueiro = Position(33289, 32481, 6)},
 	{nome = "Ankrahmun", chegada = Position(33092, 32883, 6), barqueiro = Position(33092, 32882, 6)},
 	{nome = "Port Hope", chegada = Position(32527, 32784, 6), barqueiro = Position(32528, 32784, 6)},
-	{nome = "Liberty Bay", vip = true, chegada = Position(32285, 32892, 6), barqueiro = Position(32284, 32892, 6)},
 	{nome = "Svargrond", chegada = Position(32341, 31108, 6), barqueiro = Position(32340, 31108, 6)},
 	{nome = "Yalahar", chegada = Position(32816, 31272, 6), barqueiro = Position(32805, 31271, 6)},
 	{nome = "Gengia", chegada = Position(31272, 31178, 6), barqueiro = Position(31270, 31180, 6)},

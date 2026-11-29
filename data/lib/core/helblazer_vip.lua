@@ -2,7 +2,7 @@
 	FolgaOt - VIP (comprado so com FolgaCoins)
 	O VIP fica na conta (coluna accounts.vip_ate, data de fim em segundos) e vale para todos os
 	personagens dela. Quem e VIP entra nas cidades VIP pelo portal do templo de Thais (andar de cima,
-	entre as pedras azuis) e pelo Marinheiro Folga. Quem nao e VIP e devolvido para Thais.
+	entre as pedras azuis). Elas nao estao nos barcos. Quem nao e VIP e devolvido para Thais.
 	Comandos: data/scripts/helblazer/vip.lua
 ]]
 
