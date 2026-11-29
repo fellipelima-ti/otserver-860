@@ -44,7 +44,9 @@ mkdir -p "$DIR/build"
 cd "$DIR/build"
 cmake .. -DCMAKE_BUILD_TYPE=Release > /dev/null
 make -j"$(nproc)"
-cp tfs "$DIR/tfs"
+# Copia com outro nome e renomeia: funciona mesmo com o servidor ligado ("Text file busy")
+cp tfs "$DIR/tfs.novo"
+mv -f "$DIR/tfs.novo" "$DIR/tfs"
 cd "$DIR"
 
 echo ">> [3/6] Configurando o banco de dados..."

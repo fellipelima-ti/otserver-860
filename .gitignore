@@ -13,3 +13,4 @@ data/logs/*
 # Mapa descomprimido (o GitHub guarda o forgotten.otbm.xz; o install.sh descomprime)
 data/world/forgotten.otbm
 __pycache__/
+*.novo
