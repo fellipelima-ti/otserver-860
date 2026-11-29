@@ -51,7 +51,7 @@ function helblazerAcharLootFoc(player)
 	return nil
 end
 
-local function criarLootFoc()
+function helblazerCriarLootFoc()
 	local bolsa = Game.createItem(LOOTFOC.itemId, 1)
 	if not bolsa then
 		return nil
@@ -73,7 +73,7 @@ function store.onSay(player, words, param)
 			player:sendCancelMessage(string.format("A LootFOC custa %d FOC e voce tem %d.", LOOTFOC.preco, foc))
 			return false
 		end
-		local bolsa = criarLootFoc()
+		local bolsa = helblazerCriarLootFoc()
 		if not bolsa then
 			player:sendCancelMessage("Nao foi possivel criar a LootFOC. Avise um GM.")
 			return false
@@ -92,13 +92,14 @@ function store.onSay(player, words, param)
 
 	player:showTextDialog(LOOTFOC.itemId, table.concat({
 		"Store FolgaOt - pague com FolgaCoins (FOC)",
+		"No OTClient FolgaOt use o botao Store: tem tudo isto e mais (XP Boost, bencaos, pocoes).",
 		string.format("Voce tem %d FOC.", foc),
 		"",
 		string.format("LootFOC - %d FOC", LOOTFOC.preco),
 		"  Bolsa que nao pesa, com 255 espacos. Recebe os itens do !autoloot.",
 		"  Comprar: !store comprar lootfoc",
 		"",
-		"VIP - 7, 30 ou 90 dias (cidades VIP, +XP, +raridade, barco gratis)",
+		"VIP - 30 dias = 30 FOC, 90 dias = 80 FOC (cidades VIP, +XP, +raridade, barco gratis)",
 		"  Ver: !vip | Comprar: !vip comprar 30",
 		"",
 		"Montarias - de 15 a 120 FOC",

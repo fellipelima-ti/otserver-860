@@ -9,9 +9,8 @@
 HELBLAZER_VIP = {
 	-- pacotes: dias e preco em FOC
 	pacotes = {
-		{dias = 7,  preco = 100},
-		{dias = 30, preco = 300},
-		{dias = 90, preco = 800},
+		{dias = 30, preco = 30},
+		{dias = 90, preco = 80},
 	},
 
 	-- vantagens

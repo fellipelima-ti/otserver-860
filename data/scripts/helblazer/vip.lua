@@ -2,7 +2,7 @@
 	FolgaOt - VIP (configuracao em data/lib/core/helblazer_vip.lua)
 
 	!vip                         mostra seu VIP, as vantagens e os pacotes
-	!vip comprar 30              compra 30 dias (pacotes: 7, 30 ou 90 dias)
+	!vip comprar 30              compra 30 dias (pacotes: 30 ou 90 dias)
 	!vip destino liberty bay     escolhe para qual cidade VIP o portal de Thais leva
 	/vip Nome, 30                (GM) da 30 dias de VIP para a conta do jogador (online)
 

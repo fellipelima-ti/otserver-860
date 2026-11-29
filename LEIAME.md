@@ -278,7 +278,19 @@ O God liga e desliga o evento na hora com `/luavermelha`. Chances, bônus, recom
 
 ## Store de FolgaCoins e LootFOC
 
-`!store` mostra o que se compra com FolgaCoins (FOC).
+**No OTClient FolgaOt:** clique no botão **Store** (moeda FOC dourada). A janela mostra o seu saldo de FOC e vende:
+
+| Categoria | O que tem |
+|---|---|
+| VIP | 30 dias (30 FOC) e 90 dias (80 FOC) |
+| Itens FolgaOt | LootFOC (450 FOC) |
+| Serviços | XP Boost (+30% por 1 hora, 15 FOC), todas as bênçãos (15 FOC), teleporte para o templo (3 FOC) |
+| Poções | pacotes de 100 (de 4 a 10 FOC) |
+| Montarias | todas as montarias, separadas por letra |
+
+O botão **History** mostra as compras da conta e o botão de presente (moeda com bonequinho) dá FOC para outro personagem. As ofertas e os preços ficam em `data/scripts/helblazer/store_janela.lua`.
+
+No cliente original 8.60, `!store` mostra o que se compra com FolgaCoins (FOC).
 
 **LootFOC (450 FOC):** `!store comprar lootfoc`. É uma bolsa (jewelled backpack) que:
 - **não pesa nada**, com o que tiver dentro;
@@ -294,14 +306,13 @@ O VIP é comprado com FOC e vale para **todos os personagens da conta**.
 
 | Pacote | Preço |
 |---|---|
-| 7 dias | 100 FOC |
-| 30 dias | 300 FOC |
-| 90 dias | 800 FOC |
+| 30 dias | 30 FOC |
+| 90 dias | 80 FOC |
 
 Vantagens: entrada nas **cidades VIP** (Edron e Liberty Bay, com as ilhas e as hunts delas), +10% de experiência de monstros, +10% de chance de item com raridade e viagem de barco grátis.
 
 - `!vip`: mostra seu VIP, as vantagens e os pacotes.
-- `!vip comprar 30`: compra 30 dias (ou 7, ou 90). Comprar com o VIP ativo soma os dias.
+- `!vip comprar 30`: compra 30 dias (ou 90). Comprar com o VIP ativo soma os dias. Também dá para comprar pela janela Store do OTClient.
 - `!vip destino liberty bay`: escolhe para qual cidade VIP o portal leva.
 - `/vip Nome, 30`: (GM) dá dias de VIP para um jogador online.
 

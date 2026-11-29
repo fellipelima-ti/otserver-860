@@ -43,7 +43,7 @@ for p in data modules mods init.lua; do
 done
 
 echo ">> [4/5] Aplicando o visual do FolgaOt..."
-cp -r "$DIR/init.lua" "$DIR/mods" "$DIR/data" "$DEST/"
+cp -r "$DIR/init.lua" "$DIR/mods" "$DIR/data" "$DIR/modules" "$DEST/"
 
 echo ">> [5/5] Pacote de sprites estendido (com montarias, ~51 MB)..."
 mkdir -p "$DEST/data/things/860"

@@ -1,0 +1,393 @@
+--[[
+	FolgaOt - janela Store do OTClient (modulo game_shop), paga com FolgaCoins (FOC)
+
+	O cliente conversa pelo extended opcode 201 em JSON. Aqui ficam as categorias e as ofertas.
+	O preco que vale e sempre o daqui (o que o cliente manda e ignorado).
+	O botao "Get" abre o site (LOJA_JANELA.site). O botao de presente transfere FOC para outro jogador.
+]]
+
+LOJA_JANELA = {
+	site = "http://" .. configManager.getString(configKeys.IP) .. "/",
+	xpBoost = {porcento = 30, minutos = 60, storage = 47060},
+}
+
+local OPCODE = 201
+local CAT_VIP, CAT_ITEM, CAT_BENCAO, CAT_MONTARIA, CAT_EXTRA = 0, 1, 2, 4, 5
+
+local categorias = {}   -- lista enviada ao cliente
+local ofertas = {}      -- [categoria] = {oferta, ...}
+local montado = false
+
+local function categoria(titulo, icone, tipo, pai)
+	categorias[#categorias + 1] = {title = titulo, iconId = icone, categoryId = tipo, parent = pai}
+	ofertas[titulo] = ofertas[titulo] or {}
+end
+
+-- id: numero = item (id do servidor) ou montaria (id do cliente); texto = imagem do modulo game_shop
+local function oferta(cat, tipo, nome, id, preco, qtd, descricao, entregar)
+	local clientId = id
+	if type(id) == "number" and (tipo == CAT_ITEM or tipo == CAT_EXTRA) then
+		clientId = ItemType(id):getClientId()
+	end
+	table.insert(ofertas[cat], {
+		parent = cat, name = nome, id = clientId, price = preco, count = qtd or 1,
+		isSecondPrice = false, categoryId = tipo,
+		descricao = descricao, entregar = entregar, serverId = id,
+	})
+end
+
+local function darItem(nome, qtd)
+	return function(player)
+		local it = ItemType(nome)
+		if not it or it:getId() == 0 then
+			return false, "Item indisponivel. Avise um GM."
+		end
+		local item = Game.createItem(it:getId(), qtd)
+		if not item then
+			return false, "Nao foi possivel criar o item."
+		end
+		if player:addItemEx(item) ~= RETURNVALUE_NOERROR then
+			item:remove()
+			return false, "Voce nao tem espaco ou capacidade. Libere e tente de novo."
+		end
+		return true
+	end
+end
+
+local function montar()
+	if montado then
+		return
+	end
+	montado = true
+
+	-- VIP
+	categoria("VIP", 20, CAT_VIP)
+	local imagens = {[30] = "30_days", [90] = "90_days", [180] = "180_days", [360] = "360_days"}
+	for _, p in ipairs(HELBLAZER_VIP.pacotes) do
+		oferta("VIP", CAT_VIP, string.format("VIP %d dias", p.dias), imagens[p.dias] or "30_days", p.preco, p.dias,
+			string.format("%d dias de VIP para todos os personagens da conta.\n\nEntrada nas cidades VIP (%s) pelo portal do templo de Thais, +%d%% de experiencia, +%d%% de chance de item com raridade e barco gratis.\n\nComprar com o VIP ativo soma os dias.",
+				p.dias, helblazerCidadesVipTexto(), HELBLAZER_VIP.bonusExp, math.floor((HELBLAZER_VIP.bonusRaridade - 1) * 100 + 0.5)),
+			function(player)
+				helblazerVipAdicionar(player:getAccountId(), p.dias)
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[VIP] Agora voce tem %d dia(s) de VIP.", helblazerVipDiasRestantes(player)))
+				return true
+			end)
+	end
+
+	-- Itens exclusivos
+	categoria("Itens FolgaOt", 9, CAT_ITEM)
+	oferta("Itens FolgaOt", CAT_ITEM, "LootFOC", LOOTFOC.itemId, LOOTFOC.preco, 1,
+		"Bolsa magica que NAO PESA e tem 255 espacos.\n\nCom ela no inventario, os itens da sua lista do !autoloot vao direto para ela. Para vender o loot, va a um NPC.",
+		function(player)
+			local bolsa = helblazerCriarLootFoc()
+			if not bolsa then
+				return false, "Nao foi possivel criar a LootFOC."
+			end
+			if player:addItemEx(bolsa) ~= RETURNVALUE_NOERROR then
+				bolsa:remove()
+				return false, "Voce nao tem espaco para a LootFOC. Libere um espaco e tente de novo."
+			end
+			return true
+		end)
+
+	-- Servicos
+	categoria("Servicos", 17, CAT_EXTRA)
+	local xb = LOJA_JANELA.xpBoost
+	oferta("Servicos", CAT_EXTRA, "XP Boost", "XP_Boost", 15, 1,
+		string.format("+%d%% de experiencia de monstros por %d minutos. Comprar de novo soma o tempo.", xb.porcento, xb.minutos),
+		function(player)
+			local fim = math.max(player:getStorageValue(xb.storage), os.time()) + xb.minutos * 60
+			player:setStorageValue(xb.storage, fim)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Store] XP Boost ativo por mais %d minutos.", math.ceil((fim - os.time()) / 60)))
+			return true
+		end)
+	oferta("Servicos", CAT_EXTRA, "Todas as bencaos", "All_regular_Blessings", 15, 1,
+		"As 5 bencaos de uma vez: ao morrer voce perde bem menos experiencia e itens.",
+		function(player)
+			local falta = false
+			for b = 1, 5 do
+				if not player:hasBlessing(b) then
+					falta = true
+				end
+			end
+			if not falta then
+				return false, "Voce ja tem todas as bencaos."
+			end
+			for b = 1, 5 do
+				if not player:hasBlessing(b) then
+					player:addBlessing(b)
+				end
+			end
+			player:getPosition():sendMagicEffect(CONST_ME_HOLYDAMAGE)
+			return true
+		end)
+	oferta("Servicos", CAT_EXTRA, "Teleporte para o templo", "Temple_Teleport", 3, 1,
+		"Leva voce na hora para o templo da sua cidade. Nao funciona com battle.",
+		function(player)
+			if player:isPzLocked() or player:getCondition(CONDITION_INFIGHT, CONDITIONID_DEFAULT) then
+				return false, "Nao da para usar com battle."
+			end
+			local town = player:getTown()
+			if not town then
+				return false, "Voce nao tem cidade."
+			end
+			player:getPosition():sendMagicEffect(CONST_ME_POFF)
+			player:teleportTo(town:getTemplePosition())
+			town:getTemplePosition():sendMagicEffect(CONST_ME_TELEPORT)
+			return true
+		end)
+
+	-- Pocoes
+	categoria("Pocoes", 10, CAT_ITEM)
+	for _, p in ipairs({
+		{"ultimate health potion", 10}, {"great health potion", 6}, {"great mana potion", 6},
+		{"great spirit potion", 6}, {"strong health potion", 4}, {"strong mana potion", 4},
+	}) do
+		local it = ItemType(p[1])
+		if it and it:getId() ~= 0 then
+			local nome = it:getName():gsub("(%a)(%a*)", function(a, b) return a:upper() .. b end)
+			oferta("Pocoes", CAT_ITEM, nome, it:getId(), p[2], 100,
+				string.format("100 %s, direto na sua mochila.", it:getPluralName()), darItem(p[1], 100))
+		end
+	end
+
+	-- Montarias (divididas por letra: a mensagem para o cliente tem tamanho maximo)
+	categoria("Montarias", 14, CAT_MONTARIA)
+	local faixas = {{"Montarias A-D", "a", "d"}, {"Montarias E-L", "e", "l"}, {"Montarias M-R", "m", "r"}, {"Montarias S-Z", "s", "z"}}
+	for _, f in ipairs(faixas) do
+		categoria(f[1], 14, CAT_MONTARIA, "Montarias")
+	end
+	local lista = Game.getMounts()
+	table.sort(lista, function(a, b) return a.name:lower() < b.name:lower() end)
+	for _, m in ipairs(lista) do
+		local letra = m.name:sub(1, 1):lower()
+		for _, f in ipairs(faixas) do
+			if letra >= f[2] and letra <= f[3] then
+				oferta(f[1], CAT_MONTARIA, m.name, m.clientId, helblazerPrecoMontaria(m), 1,
+					"Montaria " .. m.name .. ".\n\nMonte com Ctrl+R ou !montar. So aparece no cliente FolgaOt.",
+					function(player)
+						if player:hasMount(m.id) then
+							return false, "Voce ja tem essa montaria."
+						end
+						player:addMount(m.id)
+						return true
+					end)
+				break
+			end
+		end
+	end
+	-- a categoria "Montarias" so agrupa as subcategorias
+	ofertas["Montarias"] = nil
+end
+
+-- ============ banco: historico ============
+local function instalar()
+	db.query([[CREATE TABLE IF NOT EXISTS `folgaot_store_historico` (
+		`id` int NOT NULL AUTO_INCREMENT,
+		`account_id` int NOT NULL,
+		`player_id` int NOT NULL,
+		`data` bigint NOT NULL,
+		`titulo` varchar(120) NOT NULL,
+		`preco` int NOT NULL,
+		PRIMARY KEY (`id`), KEY `account_id` (`account_id`)
+	) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8]])
+end
+
+local function registrarHistorico(player, titulo, preco)
+	db.query(string.format("INSERT INTO `folgaot_store_historico` (`account_id`, `player_id`, `data`, `titulo`, `preco`) VALUES (%d, %d, %d, %s, %d)",
+		player:getAccountId(), player:getGuid(), os.time(), db.escapeString(titulo), preco))
+end
+
+-- ============ envio ao cliente ============
+local function enviar(player, acao, dados)
+	player:sendExtendedOpcode(OPCODE, json.encode({action = acao, data = dados}))
+end
+
+local function enviarPontos(player)
+	enviar(player, "points", {points = Loja.getCoins(player:getAccountId()), secondPoints = -1})
+end
+
+local function enviarHistorico(player)
+	local lista = {}
+	local r = db.storeQuery("SELECT `data`, `titulo`, `preco` FROM `folgaot_store_historico` WHERE `account_id` = " .. player:getAccountId() .. " ORDER BY `id` DESC LIMIT 50")
+	if r then
+		repeat
+			lista[#lista + 1] = {
+				date = os.date("%d/%m/%Y %H:%M", result.getNumber(r, "data")),
+				price = result.getNumber(r, "preco"),
+				isSecondPrice = false,
+				name = result.getString(r, "titulo"),
+			}
+		until not result.next(r)
+		result.free(r)
+	end
+	enviar(player, "history", lista)
+end
+
+local function msg(player, tipo, texto, fechar)
+	enviar(player, "msg", {type = tipo, msg = texto, close = fechar})
+end
+
+local function enviarTudo(player)
+	montar()
+	enviarPontos(player)
+	enviarHistorico(player)
+	enviar(player, "fetchBase", {categories = categorias, url = LOJA_JANELA.site})
+	for cat, lista in pairs(ofertas) do
+		local semDescricao = {}
+		for _, o in ipairs(lista) do
+			semDescricao[#semDescricao + 1] = {parent = o.parent, name = o.name, id = o.id, price = o.price,
+				count = o.count, isSecondPrice = false, categoryId = o.categoryId}
+		end
+		enviar(player, "fetchOffers", {category = cat, offers = semDescricao})
+	end
+end
+
+local function acharOferta(cat, nome)
+	for _, o in ipairs(ofertas[cat] or {}) do
+		if o.name == nome then
+			return o
+		end
+	end
+	-- busca: o cliente pode mandar a categoria "Search Results"
+	for _, lista in pairs(ofertas) do
+		for _, o in ipairs(lista) do
+			if o.name == nome then
+				return o
+			end
+		end
+	end
+	return nil
+end
+
+local exaustao = {}
+
+local function comprar(player, dados)
+	local agora = os.mtime()
+	if exaustao[player:getId()] and agora - exaustao[player:getId()] < 1000 then
+		return msg(player, "error", "Espere um pouco antes de comprar de novo.")
+	end
+	exaustao[player:getId()] = agora
+
+	local o = acharOferta(dados.originalCategory or dados.parent, dados.name)
+	if not o then
+		return msg(player, "error", "Oferta nao encontrada.")
+	end
+	local acc = player:getAccountId()
+	local foc = Loja.getCoins(acc)
+	if foc < o.price then
+		return msg(player, "error", string.format("%s custa %d FOC e voce tem %d FOC.", o.name, o.price, foc))
+	end
+	if not Loja.removeCoins(acc, o.price) then
+		return msg(player, "error", "Nao foi possivel tirar as FOC. Tente de novo.")
+	end
+	local ok, erro = o.entregar(player)
+	if not ok then
+		Loja.addCoins(acc, o.price) -- devolve
+		enviarPontos(player)
+		return msg(player, "error", erro or "Nao foi possivel concluir a compra.")
+	end
+	local titulo = (o.count > 1 and o.categoryId == CAT_ITEM) and string.format("%dx %s", o.count, o.name) or o.name
+	registrarHistorico(player, titulo, -o.price)
+	player:getPosition():sendMagicEffect(CONST_ME_GIFT_WRAPS)
+	enviarPontos(player)
+	enviarHistorico(player)
+	msg(player, "info", string.format("Voce comprou %s por %d FOC!", titulo, o.price), false)
+end
+
+local function transferir(player, dados)
+	local quantidade = math.floor(tonumber(dados.amount) or 0)
+	local alvoNome = tostring(dados.target or ""):gsub("^%s+", ""):gsub("%s+$", "")
+	if quantidade <= 0 then
+		return msg(player, "error", "Escolha quantas FOC quer dar.")
+	end
+	if alvoNome == "" then
+		return msg(player, "error", "Digite o nome do personagem que vai receber.")
+	end
+	local r = db.storeQuery("SELECT `id`, `account_id`, `name` FROM `players` WHERE `name` = " .. db.escapeString(alvoNome))
+	if not r then
+		return msg(player, "error", "Personagem nao encontrado.")
+	end
+	local alvoConta, alvoId, nomeReal = result.getNumber(r, "account_id"), result.getNumber(r, "id"), result.getString(r, "name")
+	result.free(r)
+	local acc = player:getAccountId()
+	if alvoConta == acc then
+		return msg(player, "error", "Nao da para dar FOC para a sua propria conta.")
+	end
+	if not Loja.removeCoins(acc, quantidade) then
+		return msg(player, "error", string.format("Voce nao tem %d FOC.", quantidade))
+	end
+	Loja.addCoins(alvoConta, quantidade)
+	registrarHistorico(player, "Presente para " .. nomeReal, -quantidade)
+	db.query(string.format("INSERT INTO `folgaot_store_historico` (`account_id`, `player_id`, `data`, `titulo`, `preco`) VALUES (%d, %d, %d, %s, %d)",
+		alvoConta, alvoId, os.time(), db.escapeString("Presente de " .. player:getName()), quantidade))
+	local alvo = Player(nomeReal)
+	if alvo then
+		alvo:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Store] %s te deu %d FOC!", player:getName(), quantidade))
+		enviarPontos(alvo)
+		enviarHistorico(alvo)
+	end
+	enviarPontos(player)
+	enviarHistorico(player)
+	msg(player, "info", string.format("Voce deu %d FOC para %s.", quantidade, nomeReal), false)
+end
+
+local evento = CreatureEvent("FolgaOtStore")
+function evento.onExtendedOpcode(player, opcode, buffer)
+	if opcode ~= OPCODE then
+		return true
+	end
+	local ok, pacote = pcall(json.decode, buffer)
+	if not ok or type(pacote) ~= "table" or type(pacote.data) ~= "table" then
+		return true
+	end
+	montar()
+	local acao, dados = pacote.action, pacote.data
+	if acao == "fetch" then
+		enviarTudo(player)
+	elseif acao == "getDescription" then
+		local o = acharOferta(dados.category, dados.name)
+		if o then
+			enviar(player, "fetchDescription", {category = dados.category, name = o.name, description = o.descricao})
+		end
+	elseif acao == "purchase" then
+		comprar(player, dados)
+	elseif acao == "transfer" then
+		transferir(player, dados)
+	end
+	return true
+end
+evento:register()
+
+local login = CreatureEvent("FolgaOtStoreLogin")
+function login.onLogin(player)
+	player:registerEvent("FolgaOtStore")
+	return true
+end
+login:register()
+
+local logout = CreatureEvent("FolgaOtStoreLogout")
+function logout.onLogout(player)
+	exaustao[player:getId()] = nil
+	return true
+end
+logout:register()
+
+local iniciar = GlobalEvent("FolgaOtStoreInstalar")
+function iniciar.onStartup()
+	instalar()
+	return true
+end
+iniciar:register()
+
+-- XP Boost
+local exp = EventCallback
+exp.onGainExperience = function(player, source, experiencia, rawExp)
+	local xb = LOJA_JANELA.xpBoost
+	if source and source:isMonster() and player:getStorageValue(xb.storage) > os.time() then
+		return experiencia * (1 + xb.porcento / 100)
+	end
+	return experiencia
+end
+exp:register()
+

@@ -19,9 +19,10 @@ local PRECOS = {         -- precos especiais (nome em minusculas)
 }
 local POR_PAGINA = 30
 
-local function preco(m)
+function helblazerPrecoMontaria(m)
 	return PRECOS[m.name:lower()] or PRECO_PADRAO
 end
+local preco = helblazerPrecoMontaria
 
 local function acharMontaria(nome)
 	nome = nome:lower():gsub("^%s+", ""):gsub("%s+$", "")
