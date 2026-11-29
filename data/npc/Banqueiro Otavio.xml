@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Banqueiro Otavio" script="global/Naji.lua" walkinterval="1000" floorchange="0">
+<health now="100" max="100"/>
+<look type="129" head="57" body="113" legs="76" feet="113" addons="0"/>
+<voices>
+<voice text="It's a wise idea to store your money in your bank account." interval2="100" margin="1" yell="no"/>
+</voices>
+ <parameters>
+        <parameter key="message_greet" value="Ola, |PLAYERNAME|! Sou o Banqueiro Otavio, do Banco Folga. Seu ouro fica seguro comigo: diga {depositar}, {sacar}, {saldo}, {transferir} ou {trocar}." />
+        <parameter key="message_farewell" value="Volte sempre ao Banco Folga, |PLAYERNAME|!" />
+	<parameter key="message_walkaway" value="Volte sempre ao Banco Folga, |PLAYERNAME|!" />
+        <parameter key="module_keywords" value="1" />
+    </parameters>
+</npc>

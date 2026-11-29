@@ -7,7 +7,7 @@ function onCreatureDisappear(cid)             npcHandler:onCreatureDisappear(cid
 function onCreatureSay(cid, type, msg)         npcHandler:onCreatureSay(cid, type, msg)     end
 function onThink()                             npcHandler:onThink()                         end
 
-npcHandler:setMessage(MESSAGE_GREET, "Greetings |PLAYERNAME|. Will you help me? If you do, I'll reward you with nice addons! Just say {addons},{help} or {trade} to buy addon items.")
+-- FolgaOt: saudacao no XML. npcHandler:setMessage(MESSAGE_GREET, "Greetings |PLAYERNAME|. Will you help me? If you do, I'll reward you with nice addons! Just say {addons},{help} or {trade} to buy addon items.")
 
 function playerBuyAddonNPC(cid, message, keywords, parameters, node)
     if(not npcHandler:isFocused(cid)) then

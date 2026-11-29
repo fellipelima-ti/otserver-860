@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Guia Lucas" script="global/Guide Luke.lua" walkinterval="2000" floorchange="0">
+<health now="100" max="100"/>
+<look type="131" head="132" body="39" legs="38" feet="114" addons="0"/>
+	<parameters>
+		<parameter key="message_walkaway" value="Boa aventura, |PLAYERNAME|!" />
+		<parameter key="message_farewell" value="Boa aventura, |PLAYERNAME|!" />
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Sou o Guia Lucas. Thais e a capital do FolgaOt: o templo fica ao sul do porto, o Banco Folga perto do mercado, e o Marinheiro Folga leva voce a qualquer cidade." />
+	</parameters>
+</npc>

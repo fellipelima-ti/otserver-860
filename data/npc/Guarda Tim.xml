@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<npc name="Miles, the guard" script="global/miles.lua" walkinterval="2000" floorchange="0">
+<npc name="Guarda Tim" script="global/tim.lua" walkinterval="2000" floorchange="0">
     <health now="100" max="100"/>
     <look type="131" head="19" body="19" legs="19" feet="19" addons="0"/>
     <parameters>
-        <parameter key="message_greet" value="LONG LIVE THE KING!"/>
-        <parameter key="message_farewell" value="LONG LIVE THE KING!"/>
+		<parameter key="message_walkaway" value="Circulando!" />
+        <parameter key="message_greet" value="Viva o Rei Tiberio! Estou de olho, |PLAYERNAME|." />
+        <parameter key="message_farewell" value="Circulando!" />
         <parameter key="module_keywords" value="1" />
         <parameter key="keywords" value="job;" />
         <parameter key="keyword_reply1" value="It's my duty to protect the city." />

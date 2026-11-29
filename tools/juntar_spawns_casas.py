@@ -79,6 +79,13 @@ def main():
 			bloqueadas.add(tuple(int(x) for x in m.groups()))
 	n_bloq = 0
 	npcs = npcs_conhecidos()
+	# NPCs renomeados pelo FolgaOt (tools/npcs_folgaot.json)
+	renomes = {}
+	if os.path.exists('tools/npcs_folgaot.json'):
+		import json
+		for antigo, cfg in json.load(open('tools/npcs_folgaot.json', encoding='utf-8')).items():
+			if not antigo.startswith('_'):
+				renomes[antigo.lower()] = cfg['nome']
 
 	# ---------- spawns ----------
 	nosso = open(a.spawn_nosso, encoding='latin-1').read()
@@ -113,6 +120,9 @@ def main():
 				c.set('name', real)
 				n_mons += 1
 			else:
+				if nome.lower() in renomes:
+					nome = renomes[nome.lower()]
+					c.set('name', nome)
 				pos = (int(sp.get('centerx')) + int(c.get('x', 0)), int(sp.get('centery')) + int(c.get('y', 0)), int(sp.get('centerz')))
 				if nome.lower() in viajantes and any(m[2] == pos[2] and abs(m[0] - pos[0]) <= 3 and abs(m[1] - pos[1]) <= 3 for m in marinheiros):
 					n_subst += 1

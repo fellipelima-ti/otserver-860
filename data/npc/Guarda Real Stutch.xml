@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Guarda Real Stutch" script="global/Harsky.lua" walkinterval="0" floorchange="0">
+<health now="100" max="100"/>
+<look type="131" head="79" body="79" legs="79" feet="79" addons="0"/>
+<parameters>
+		 <parameter key="message_farewell" value="VIVA O REI TIBERIO!" />
+		<parameter key="message_greet" value="Abaixe a cabeca diante do trono, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="VIVA O REI TIBERIO!" />
+	</parameters>
+</npc>

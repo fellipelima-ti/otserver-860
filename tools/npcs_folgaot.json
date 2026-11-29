@@ -1,0 +1,123 @@
+{
+	"_comentario": "FolgaOt: NPCs renomeados e com falas proprias. Aplicar com: python3 tools/renomear_npcs.py (o tools/juntar_spawns_casas.py tambem usa esta lista para os spawns).",
+	"Naji": {
+		"nome": "Banqueiro Otavio",
+		"greet": "Ola, |PLAYERNAME|! Sou o Banqueiro Otavio, do Banco Folga. Seu ouro fica seguro comigo: diga {depositar}, {sacar}, {saldo}, {transferir} ou {trocar}.",
+		"farewell": "Volte sempre ao Banco Folga, |PLAYERNAME|!"
+	},
+	"Suzy": {
+		"nome": "Banqueira Sueli",
+		"greet": "Bem-vindo ao Banco Folga, |PLAYERNAME|! Sou a Sueli. Posso {depositar}, {sacar}, ver o {saldo}, {transferir} ou {trocar} moedas para voce.",
+		"farewell": "Ate a proxima, |PLAYERNAME|. Cuide bem do seu ouro!"
+	},
+	"Guide Luke": {
+		"nome": "Guia Lucas",
+		"greet": "Ola, |PLAYERNAME|! Sou o Guia Lucas. Thais e a capital do FolgaOt: o templo fica ao sul do porto, o Banco Folga perto do mercado, e o Marinheiro Folga leva voce a qualquer cidade.",
+		"farewell": "Boa aventura, |PLAYERNAME|!"
+	},
+	"Towncryer": {
+		"nome": "Arauto Tiberio",
+		"greet": "Ouvi, ouvi, |PLAYERNAME|! Digite {!boosted} para saber a criatura do dia, {!task} para as tasks e {!diario} para a sua recompensa diaria!",
+		"farewell": "Que os ventos do FolgaOt te guiem!"
+	},
+	"King Tibianus": {
+		"nome": "Rei Tiberio",
+		"greet": "Ajoelhe-se, |PLAYERNAME|! Eu sou o Rei Tiberio, senhor de Thais e de todo o reino Folga.",
+		"farewell": "Pode se retirar, sudito."
+	},
+	"Quentin": {
+		"nome": "Frei Quintino",
+		"greet": "Paz, |PLAYERNAME|. Sou o Frei Quintino e cuido deste templo. Aqui voce esta protegido.",
+		"farewell": "Que os deuses te protejam, |PLAYERNAME|."
+	},
+	"Frodo": {
+		"nome": "Taverneiro Fredo",
+		"greet": "Ola, |PLAYERNAME|! Fome de aventureiro? Tenho comida para todo bolso. Diga {trade} ou {loja}.",
+		"farewell": "Volte quando a barriga roncar, |PLAYERNAME|!"
+	},
+	"Sam": {
+		"nome": "Ferreiro Samuel",
+		"greet": "Bem-vindo a forja, |PLAYERNAME|! Armas e armaduras forjadas aqui mesmo. Diga {trade} ou {loja}.",
+		"farewell": "Que sua lamina nunca cegue, |PLAYERNAME|!"
+	},
+	"Gorn": {
+		"nome": "Mercador Gorgonio",
+		"greet": "Entre, entre, |PLAYERNAME|! Cordas, pas, picaretas, mochilas... tudo para a sua aventura. Diga {trade} ou {loja}.",
+		"farewell": "Boa cacada, |PLAYERNAME|!"
+	},
+	"Alesar": {
+		"nome": "Armeiro Alessandro",
+		"greet": "Procurando equipamento de verdade, |PLAYERNAME|? Compro e vendo armas e armaduras raras. Diga {trade}.",
+		"farewell": "Volte com mais tesouros, |PLAYERNAME|."
+	},
+	"Nah'Bob": {
+		"nome": "Joalheiro Nabor",
+		"greet": "Ah, |PLAYERNAME|! Joias, aneis e amuletos: eu compro e vendo. Diga {trade}.",
+		"farewell": "Que seus aneis brilhem, |PLAYERNAME|."
+	},
+	"Haroun": {
+		"nome": "Mercador Haroldo",
+		"greet": "Saudacoes, |PLAYERNAME|! Tenho itens magicos e equipamentos de cacada. Diga {trade}.",
+		"farewell": "Ate a proxima negociacao, |PLAYERNAME|."
+	},
+	"Yaman": {
+		"nome": "Mercador Iago",
+		"greet": "Ola, |PLAYERNAME|! Compro os tesouros das suas cacadas pelo melhor preco. Diga {trade}.",
+		"farewell": "Volte com a mochila cheia, |PLAYERNAME|!"
+	},
+	"Xodet": {
+		"nome": "Mago Xavier",
+		"greet": "Ola, jovem |PLAYERNAME|. Runas, varinhas, rods e pocoes: tudo para quem usa magia. Diga {trade} ou {loja}.",
+		"farewell": "Que sua mana nunca acabe, |PLAYERNAME|."
+	},
+	"Donald McRonald": {
+		"nome": "Fazendeiro Donato",
+		"greet": "Hum... ola, |PLAYERNAME|. Esta e a Fazenda Folga. Diga {trade} se quiser comprar algo.",
+		"farewell": "Cuidado com as galinhas, |PLAYERNAME|."
+	},
+	"Sherry McRonald": {
+		"nome": "Fazendeira Cheila",
+		"greet": "Ola, |PLAYERNAME|! Bem-vindo a Fazenda Folga. Precisando de comida fresca, diga {trade}.",
+		"farewell": "Volte sempre a fazenda, |PLAYERNAME|!"
+	},
+	"Addoner": {
+		"nome": "Alfaiate Adalberto",
+		"greet": "Saudacoes, |PLAYERNAME|! Sou o Alfaiate Adalberto: troco itens por addons para a sua roupa. Pergunte pelos {addons}.",
+		"farewell": "Fique elegante, |PLAYERNAME|!"
+	},
+	"Grof, The Guard": {
+		"nome": "Guarda Grof",
+		"greet": "Alto la, |PLAYERNAME|! Thais esta sob a protecao da guarda do Rei Tiberio.",
+		"farewell": "Circulando!"
+	},
+	"Kulag, The Guard": {
+		"nome": "Guarda Kulag",
+		"greet": "Alto la, |PLAYERNAME|! Nada de confusao nos portoes de Thais.",
+		"farewell": "Circulando!"
+	},
+	"Miles, The Guard": {
+		"nome": "Guarda Miles",
+		"greet": "Viva o Rei Tiberio! Algum problema, |PLAYERNAME|?",
+		"farewell": "Circulando!"
+	},
+	"Tim, The Guard": {
+		"nome": "Guarda Tim",
+		"greet": "Viva o Rei Tiberio! Estou de olho, |PLAYERNAME|.",
+		"farewell": "Circulando!"
+	},
+	"Walter, The Guard": {
+		"nome": "Guarda Walter",
+		"greet": "Alto la, |PLAYERNAME|! Os portoes de Thais estao bem guardados.",
+		"farewell": "Circulando!"
+	},
+	"Harsky": {
+		"nome": "Guarda Real Harsky",
+		"greet": "MODOS, PLEBEU! Para falar com o Rei Tiberio, cumprimente-o com respeito!",
+		"farewell": "VIVA O REI TIBERIO!"
+	},
+	"Stutch": {
+		"nome": "Guarda Real Stutch",
+		"greet": "Abaixe a cabeca diante do trono, |PLAYERNAME|!",
+		"farewell": "VIVA O REI TIBERIO!"
+	}
+}

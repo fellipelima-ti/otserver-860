@@ -23,11 +23,11 @@ if not NpcSystem then
 	-- Global npc constants:
 
 	-- Greeting and unGreeting keywords. For more information look at the top of modules.lua
-	FOCUS_GREETWORDS = {'hi', 'hello'}
-	FOCUS_FAREWELLWORDS = {'bye', 'farewell'}
+	FOCUS_GREETWORDS = {'hi', 'hello', 'oi', 'ola'}
+	FOCUS_FAREWELLWORDS = {'bye', 'farewell', 'tchau', 'adeus'}
 
 	-- The word for requesting trade window. For more information look at the top of modules.lua
-	SHOP_TRADEREQUEST = {'trade'}
+	SHOP_TRADEREQUEST = {'trade', 'loja', 'comprar', 'vender', 'ofertas'}
 
 	-- The word for accepting/declining an offer. CAN ONLY CONTAIN ONE FIELD! For more information look at the top of modules.lua
 	SHOP_YESWORD = {'yes'}

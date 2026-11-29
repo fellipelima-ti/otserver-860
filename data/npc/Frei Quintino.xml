@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Frei Quintino" script="global/default.lua" walkinterval="2000" floorchange="0">
+<health now="100" max="100"/>
+<look type="57" head="0" body="0" legs="0" feet="0" addons="0"/>
+	<parameters>
+		<parameter key="message_walkaway" value="Que os deuses te protejam, |PLAYERNAME|." />
+		<parameter key="message_farewell" value="Que os deuses te protejam, |PLAYERNAME|." />
+	<parameter key="message_greet" value="Paz, |PLAYERNAME|. Sou o Frei Quintino e cuido deste templo. Aqui voce esta protegido." />
+
+	</parameters>
+	
+</npc>

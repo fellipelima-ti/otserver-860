@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<npc name="Yaman" script="global/Haroun.lua" walkinterval="2000" floorchange="0">
+<npc name="Mercador Iago" script="global/Haroun.lua" walkinterval="2000" floorchange="0">
 	<health now="100" max="100"/>
 	<look type="103" head="0" body="0" legs="0" feet="0" addons="0"/>
 	<parameters>
-			<parameter key="message_greet" value="Be greeted, human |PLAYERNAME|. How can a humble djinn be of service?" />
-		<parameter key="message_farewell" value="Farewell, human." />		
+			<parameter key="message_greet" value="Ola, |PLAYERNAME|! Compro os tesouros das suas cacadas pelo melhor preco. Diga {trade}." />
+		<parameter key="message_farewell" value="Volte com a mochila cheia, |PLAYERNAME|!" />		
 		<parameter key="message_buy" value="Do you want to purchase |ITEMCOUNT| |ITEMNAME| for |TOTALCOST| gold?" />
 		<parameter key="message_sell" value="Do you want to sell |ITEMCOUNT| |ITEMNAME| for |TOTALCOST| gold?" />
 		<parameter key="message_decline" value="Well, obviously not." />		
 		<parameter key="message_onbuy" value="It'll serve you well!" />
 		<parameter key="message_onsell" value="Thank you, human." />
-		<parameter key="message_walkaway" value="Farewell, human." />
+		<parameter key="message_walkaway" value="Volte com a mochila cheia, |PLAYERNAME|!" />
 		
 		<parameter key="module_keywords" value="1" />
 		<parameter key="keywords" value="job" />

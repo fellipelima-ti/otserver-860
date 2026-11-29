@@ -2,11 +2,11 @@
 
 if Modules == nil then
 	-- default words for greeting and ungreeting the npc. Should be a table containing all such words.
-	FOCUS_GREETWORDS = {"hi", "hello"}
-	FOCUS_FAREWELLWORDS = {"bye", "farewell"}
+	FOCUS_GREETWORDS = {"hi", "hello", "oi", "ola"}
+	FOCUS_FAREWELLWORDS = {"bye", "farewell", "tchau", "adeus"}
 
 	-- The words for requesting trade window.
-	SHOP_TRADEREQUEST = {"trade"}
+	SHOP_TRADEREQUEST = {"trade", "loja", "comprar", "vender", "ofertas"}
 
 	-- The word for accepting/declining an offer. CAN ONLY CONTAIN ONE FIELD! Should be a table with a single string value.
 	SHOP_YESWORD = {"yes"}
@@ -81,7 +81,7 @@ if Modules == nil then
 			elseif player:getLevel() < parameters.level then
 				npcHandler:say("I am sorry, but I can only promote you once you have reached level " .. parameters.level .. ".", cid)
 			elseif not player:removeTotalMoney(parameters.cost) then
-				npcHandler:say("You do not have enough money!", cid)
+				npcHandler:say("Voce nao tem dinheiro suficiente!", cid)
 			else
 				npcHandler:say(parameters.text, cid)
 				player:setVocation(promotion)
@@ -111,7 +111,7 @@ if Modules == nil then
 			elseif not player:canLearnSpell(parameters.spellName) then
 				npcHandler:say("You cannot learn this spell.", cid)
 			elseif not player:removeTotalMoney(parameters.price) then
-				npcHandler:say("You do not have enough money, this spell costs " .. parameters.price .. " gold.", cid)
+				npcHandler:say("Voce nao tem dinheiro suficiente, essa magia custa " .. parameters.price .. " gold.", cid)
 			else
 				npcHandler:say("You have learned " .. parameters.spellName .. ".", cid)
 				player:learnSpell(parameters.spellName)
@@ -138,7 +138,7 @@ if Modules == nil then
 			if player:hasBlessing(parameters.bless) then
 				npcHandler:say("Gods have already blessed you with this blessing!", cid)
 			elseif not player:removeTotalMoney(parameters.cost) then
-				npcHandler:say("You don't have enough money for blessing.", cid)
+				npcHandler:say("Voce nao tem dinheiro suficiente para a bencao.", cid)
 			else
 				player:addBlessing(parameters.bless)
 				npcHandler:say("You have been blessed by one of the five gods!", cid)
@@ -167,7 +167,7 @@ if Modules == nil then
 			elseif parameters.level and player:getLevel() < parameters.level then
 				npcHandler:say("You must reach level " .. parameters.level .. " before I can let you go there.", cid)
 			elseif not player:removeTotalMoney(parameters.cost) then
-				npcHandler:say("You don't have enough money.", cid)
+				npcHandler:say("Voce nao tem dinheiro suficiente.", cid)
 			else
 				npcHandler:say(parameters.msg or "Set the sails!", cid)
 				npcHandler:releaseFocus(cid)
@@ -180,7 +180,7 @@ if Modules == nil then
 				destination:sendMagicEffect(CONST_ME_TELEPORT)
 			end
 		else
-			npcHandler:say("I'm sorry, but you need a premium account in order to travel onboard our ships.", cid)
+			npcHandler:say("Desculpe, so contas premium podem viajar nos nossos barcos.", cid)
 		end
 		npcHandler:resetNpc(cid)
 		return true
@@ -421,7 +421,7 @@ if Modules == nil then
 		local destination = parameters.destination
 		local premium = parameters.premium
 
-		module.npcHandler:say("Do you want to travel to " .. keywords[1] .. " for " .. cost .. " gold coins?", cid)
+		module.npcHandler:say("Quer viajar para " .. keywords[1] .. " por " .. cost .. " gold?", cid)
 		return true
 	end
 
@@ -443,7 +443,7 @@ if Modules == nil then
 		local player = Player(cid)
 		if player:isPremium() or not shop_premium[cid] then
 			if not player:removeTotalMoney(cost) then
-				npcHandler:say("You do not have enough money!", cid)
+				npcHandler:say("Voce nao tem dinheiro suficiente!", cid)
 			elseif player:isPzLocked() then
 				npcHandler:say("Get out of there with this blood.", cid)
 			else
@@ -457,7 +457,7 @@ if Modules == nil then
 				destination:sendMagicEffect(CONST_ME_TELEPORT)
 			end
 		else
-			npcHandler:say("I can only allow premium players to travel there.", cid)
+			npcHandler:say("So posso levar jogadores premium para la.", cid)
 		end
 
 		npcHandler:resetNpc(cid)

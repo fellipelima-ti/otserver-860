@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<npc name="Sam" script="global/default.lua" walkinterval="2000" floorchange="0">
+<npc name="Ferreiro Samuel" script="global/default.lua" walkinterval="2000" floorchange="0">
     <health now="100" max="100"/>
     <look type="131" head="57" body="112" legs="48" feet="95" addons="0"/>
     <parameters>
-        <parameter key="message_greet" value="Welcome to my shop, adventurer |PLAYERNAME|! I {trade} with weapons and armor."/>
-        <parameter key="message_farewell" value="Good bye and come again, |PLAYERNAME|."/>
+		<parameter key="message_walkaway" value="Que sua lamina nunca cegue, |PLAYERNAME|!" />
+        <parameter key="message_greet" value="Bem-vindo a forja, |PLAYERNAME|! Armas e armaduras forjadas aqui mesmo. Diga {trade} ou {loja}." />
+        <parameter key="message_farewell" value="Que sua lamina nunca cegue, |PLAYERNAME|!" />
         <parameter key="module_keywords" value="1" />
         <parameter key="keywords" value="job;" />
         <parameter key="keyword_reply1" value="I am the blacksmith. If you need weapons or armor - just ask me." />

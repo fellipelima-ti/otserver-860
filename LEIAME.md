@@ -207,6 +207,13 @@ Sistemas inspirados em outros servidores 8.60. Tudo fica configurável em `data/
 
 **Criatura do dia (`!boosted`).** Todo dia um monstro sorteado dá **+50% de experiência** e tem o **loot sorteado duas vezes**. É anunciado no login e para todos quando o dia vira.
 
+## NPCs com a cara do FolgaOt
+
+- **Falas padrão em português** para todos os NPCs (saudação, despedida, compra, venda, viagem). Eles também entendem `oi`/`ola`, `tchau`/`adeus` e, nas lojas, `loja`/`comprar`/`vender` além de `trade`.
+- **Banco Folga:** todos os banqueiros falam português e aceitam `depositar`, `sacar`, `saldo`, `transferir` e `trocar` (além das palavras em inglês).
+- **NPCs renomeados** (começando por Thais): Banqueiro Otavio, Banqueira Sueli, Guia Lucas, Arauto Tiberio, Rei Tiberio, Frei Quintino, Taverneiro Fredo, Ferreiro Samuel, Mercador Gorgonio, Armeiro Alessandro, Joalheiro Nabor, Mercador Haroldo, Mercador Iago, Mago Xavier, Fazendeiro Donato, Fazendeira Cheila, Alfaiate Adalberto, os guardas e os guardas reais.
+- Para renomear mais NPCs: coloque-os em `tools/npcs_folgaot.json` (nome novo e falas) e rode `python3 tools/renomear_npcs.py`. Depois gere os spawns de novo com `tools/juntar_spawns_casas.py`, que usa a mesma lista.
+
 ## Premium
 
 `freePremium = true` no `config.lua`: todo mundo tem premium (magias premium, promoção etc.). Se um dia você quiser vender premium, mude para `false`.
