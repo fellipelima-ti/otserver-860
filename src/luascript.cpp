@@ -15318,10 +15318,8 @@ int LuaScriptInterface::luaActionRegister(lua_State* L)
 			pushBoolean(L, false);
 			return 1;
 		}
+		// registerLuaEvent assume a posse e apaga o objeto: nao usar 'action' depois daqui
 		pushBoolean(L, g_actions->registerLuaEvent(action));
-		action->getActionIdRange().clear();
-		action->getItemIdRange().clear();
-		action->getUniqueIdRange().clear();
 	} else {
 		lua_pushnil(L);
 	}
@@ -15685,11 +15683,8 @@ int LuaScriptInterface::luaMoveEventRegister(lua_State* L)
 			pushBoolean(L, g_moveEvents->registerLuaFunction(moveevent));
 			return 1;
 		}
+		// registerLuaEvent assume a posse e apaga o objeto: nao usar 'moveevent' depois daqui
 		pushBoolean(L, g_moveEvents->registerLuaEvent(moveevent));
-		moveevent->clearItemIdRange();
-		moveevent->clearActionIdRange();
-		moveevent->clearUniqueIdRange();
-		moveevent->clearPosList();
 	} else {
 		lua_pushnil(L);
 	}

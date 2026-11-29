@@ -97,6 +97,15 @@ bool Monsters::reload()
 ConditionDamage* Monsters::getDamageCondition(ConditionType_t conditionType,
         int32_t maxDamage, int32_t minDamage, int32_t startDamage, uint32_t tickInterval)
 {
+	// FolgaOt: so tipos de dano viram ConditionDamage (outro tipo corrompia a memoria)
+	switch (conditionType) {
+		case CONDITION_POISON: case CONDITION_FIRE: case CONDITION_ENERGY: case CONDITION_BLEEDING:
+		case CONDITION_DROWN: case CONDITION_FREEZING: case CONDITION_DAZZLED: case CONDITION_CURSED:
+			break;
+		default:
+			return nullptr;
+	}
+
 	ConditionDamage* condition = static_cast<ConditionDamage*>(Condition::createCondition(CONDITIONID_COMBAT, conditionType, 0, 0));
 	condition->setParam(CONDITION_PARAM_TICKINTERVAL, tickInterval);
 	condition->setParam(CONDITION_PARAM_MINVALUE, minDamage);
@@ -308,7 +317,10 @@ bool Monsters::deserializeSpell(const pugi::xml_node& node, spellBlock_t& sb, co
 
 			if (conditionType != CONDITION_NONE) {
 				Condition* condition = getDamageCondition(conditionType, maxDamage, minDamage, 0, tickInterval);
-				combat->addCondition(condition);
+				// condicoes que nao sao de dano (drunk, outfit...) ja sao tratadas pelo nome do ataque
+				if (condition) {
+					combat->addCondition(condition);
+				}
 			}
 
 			sb.range = 1;
@@ -496,7 +508,10 @@ bool Monsters::deserializeSpell(const pugi::xml_node& node, spellBlock_t& sb, co
 			}
 
 			Condition* condition = getDamageCondition(conditionType, maxDamage, minDamage, startDamage, tickInterval);
-			combat->addCondition(condition);
+			// condicoes que nao sao de dano (drunk, outfit...) ja sao tratadas pelo nome do ataque
+			if (condition) {
+				combat->addCondition(condition);
+			}
 		} else if (tmpName == "strength") {
 			//
 		} else if (tmpName == "effect") {
@@ -634,7 +649,10 @@ bool Monsters::deserializeSpell(MonsterSpell* spell, spellBlock_t& sb, const std
 			int32_t startDamage = std::abs(spell->conditionStartDamage);
 
 			Condition* condition = getDamageCondition(conditionType, conMaxDamage, conMinDamage, startDamage, tickInterval);
-			combat->addCondition(condition);
+			// condicoes que nao sao de dano (drunk, outfit...) ja sao tratadas pelo nome do ataque
+			if (condition) {
+				combat->addCondition(condition);
+			}
 		}
 
 		std::string tmpName = asLowerCaseString(spell->name);
