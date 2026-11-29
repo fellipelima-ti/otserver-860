@@ -134,6 +134,10 @@ class ConfigManager
 			VIP_PREMIUM_LIMIT,
 			DEPOT_FREE_LIMIT,
 			DEPOT_PREMIUM_LIMIT,
+			LIGHT_DAY_LEVEL,
+			LIGHT_NIGHT_LEVEL,
+			LIGHT_NIGHT_COLOR,
+			LIGHT_DAWN_COLOR,
 
 			LAST_INTEGER_CONFIG /* this must be the last one */
 		};

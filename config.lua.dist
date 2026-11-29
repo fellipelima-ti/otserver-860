@@ -127,6 +127,14 @@ serverSaveShutdown = true
 -- FolgaOt: experiencia fixa de 50x (rateExp). Para usar stages, troque nil por uma tabela.
 -- experienceStages = nil  (comentado: o site MyAAC nao entende "nil"; sem a linha, vale nil)
 
+-- FolgaOt: ciclo de dia e noite (cada hora real e um dia no jogo; noite das 20h as 6h do jogo)
+-- luz: 0 (escuro total) a 255 (claro). Cor no formato do Tibia: vermelho*36 + verde*6 + azul (cada um de 0 a 5).
+-- Exemplos de cor: 215 = branca, 200 = laranja (amanhecer/por do sol), 88 = azul de lua, 52 = azul escuro
+luzDia = 250
+luzNoite = 25
+corNoite = 88
+corAmanhecer = 200
+
 -- Rates
 -- NOTE: rateExp is not used if you have enabled stages above
 rateExp = 50

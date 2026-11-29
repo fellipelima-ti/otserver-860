@@ -298,6 +298,11 @@ bool ConfigManager::load()
 	integer[STAIRHOP_DELAY] = getGlobalNumber(L, "stairJumpExhaustion", 2000);
 	integer[EXP_FROM_PLAYERS_LEVEL_RANGE] = getGlobalNumber(L, "expFromPlayersLevelRange", 75);
 	integer[MAX_PACKETS_PER_SECOND] = getGlobalNumber(L, "maxPacketsPerSecond", 25);
+	// FolgaOt: ciclo de dia e noite (luz 0-255; cor no formato do Tibia: vermelho*36 + verde*6 + azul, cada um 0-5)
+	integer[LIGHT_DAY_LEVEL] = getGlobalNumber(L, "luzDia", 250);
+	integer[LIGHT_NIGHT_LEVEL] = getGlobalNumber(L, "luzNoite", 40);
+	integer[LIGHT_NIGHT_COLOR] = getGlobalNumber(L, "corNoite", 215);
+	integer[LIGHT_DAWN_COLOR] = getGlobalNumber(L, "corAmanhecer", 215);
 	integer[SERVER_SAVE_NOTIFY_DURATION] = getGlobalNumber(L, "serverSaveNotifyDuration", 5);
 	integer[YELL_MINIMUM_LEVEL] = getGlobalNumber(L, "yellMinimumLevel", 2);
 	integer[MINIMUM_LEVEL_TO_SEND_PRIVATE] = getGlobalNumber(L, "minimumLevelToSendPrivate", 1);

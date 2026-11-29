@@ -70,6 +70,7 @@ void Game::start(ServiceManager* manager)
 	updateWorldTime();
 
 	if (g_config.getBoolean(ConfigManager::DEFAULT_WORLD_LIGHT)) {
+		updateWorldLightLevel(); // FolgaOt: ja liga com a luz certa da hora do jogo
 		g_scheduler.addEvent(createSchedulerTask(EVENT_LIGHTINTERVAL, std::bind(&Game::checkLight, this)));
 	}
 	g_scheduler.addEvent(createSchedulerTask(EVENT_CREATURE_THINK_INTERVAL, std::bind(&Game::checkCreatures, this, 0)));
@@ -4441,9 +4442,10 @@ void Game::checkLight()
 {
 	g_scheduler.addEvent(createSchedulerTask(EVENT_LIGHTINTERVAL, std::bind(&Game::checkLight, this)));
 	uint8_t previousLightLevel = lightLevel;
+	uint8_t previousLightColor = lightColor;
 	updateWorldLightLevel();
-	
-	if (previousLightLevel != lightLevel) {
+
+	if (previousLightLevel != lightLevel || previousLightColor != lightColor) {
 		LightInfo lightInfo = getWorldLightInfo();
 
 		for (const auto& it : players) {
@@ -4454,14 +4456,27 @@ void Game::checkLight()
 
 void Game::updateWorldLightLevel()
 {
-	if (getWorldTime() >= GAME_SUNRISE && getWorldTime() <= GAME_DAYTIME) {
-		lightLevel = ((GAME_DAYTIME - GAME_SUNRISE) - (GAME_DAYTIME - getWorldTime())) * float(LIGHT_CHANGE_SUNRISE) + LIGHT_NIGHT;
-	} else if (getWorldTime() >= GAME_SUNSET && getWorldTime() <= GAME_NIGHTTIME) {
-		lightLevel = LIGHT_DAY - ((getWorldTime() - GAME_SUNSET) * float(LIGHT_CHANGE_SUNSET));
-	} else if (getWorldTime() >= GAME_NIGHTTIME || getWorldTime() < GAME_SUNRISE) {
-		lightLevel = LIGHT_NIGHT;
+	// FolgaOt: niveis e cores configuraveis (luzDia, luzNoite, corNoite, corAmanhecer no config.lua)
+	const int32_t dia = std::clamp<int32_t>(g_config.getNumber(ConfigManager::LIGHT_DAY_LEVEL), 0, 255);
+	const int32_t noite = std::clamp<int32_t>(g_config.getNumber(ConfigManager::LIGHT_NIGHT_LEVEL), 0, dia);
+	const uint8_t corNoite = static_cast<uint8_t>(std::clamp<int32_t>(g_config.getNumber(ConfigManager::LIGHT_NIGHT_COLOR), 0, 215));
+	const uint8_t corAmanhecer = static_cast<uint8_t>(std::clamp<int32_t>(g_config.getNumber(ConfigManager::LIGHT_DAWN_COLOR), 0, 215));
+	const int16_t t = getWorldTime();
+
+	if (t >= GAME_SUNRISE && t <= GAME_DAYTIME) {
+		// amanhecer: sobe da noite ao dia, com a cor do amanhecer
+		lightLevel = noite + (dia - noite) * (t - GAME_SUNRISE) / (GAME_DAYTIME - GAME_SUNRISE);
+		lightColor = (t - GAME_SUNRISE) < (GAME_DAYTIME - GAME_SUNRISE) * 3 / 4 ? corAmanhecer : 215;
+	} else if (t >= GAME_SUNSET && t <= GAME_NIGHTTIME) {
+		// por do sol: desce do dia a noite, com a cor do amanhecer
+		lightLevel = dia - (dia - noite) * (t - GAME_SUNSET) / (GAME_NIGHTTIME - GAME_SUNSET);
+		lightColor = (t - GAME_SUNSET) > (GAME_NIGHTTIME - GAME_SUNSET) / 4 ? corAmanhecer : 215;
+	} else if (t >= GAME_NIGHTTIME || t < GAME_SUNRISE) {
+		lightLevel = noite;
+		lightColor = corNoite;
 	} else {
-		lightLevel = LIGHT_DAY;
+		lightLevel = dia;
+		lightColor = 215;
 	}
 }
 
