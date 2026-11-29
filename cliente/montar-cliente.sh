@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# FolgaOt - monta o OTClient completo (Windows) numa pasta, a partir do Ubuntu/WSL.
+# Uso:  sudo ./cliente/montar-cliente.sh [PASTA]
+#       PASTA padrao: /mnt/c/FolgaOt  (= C:\FolgaOt no Windows)
+#
+# Faz tudo:
+#  1) baixa o OTClient Redemption 4.2 para Windows (OpenGL)
+#  2) baixa as pastas data, modules e mods da mesma versao (o .exe sozinho nao abre)
+#  3) aplica o visual do FolgaOt (init.lua, mods/folgaot, fundo)
+#  4) baixa o pacote de sprites estendido (com montarias) em data/things/860
+# Pode rodar de novo para atualizar: o que for do FolgaOt e sobrescrito.
+set -euo pipefail
+
+DIR="$(cd "$(dirname "$0")" && pwd)"
+DEST="${1:-/mnt/c/FolgaOt}"
+VERSAO="4.2"
+EXE_URL="https://github.com/mehah/otclient/releases/download/$VERSAO/otclient-windows-solution-opengl.zip"
+SRC_URL="https://github.com/mehah/otclient"
+SPRITES_URL="https://github.com/Brunowots/OTClient-V8-Realmap/raw/4bc6262c5e5f24b98638a317ad9f85b1d8977cf0/data/things/860.rar"
+# Para usar um 860.rar ja baixado: FOLGAOT_SPRITES=/caminho/860.rar sudo -E ./cliente/montar-cliente.sh
+
+if [ "$(id -u)" -ne 0 ]; then
+	echo "Rode com sudo: sudo ./cliente/montar-cliente.sh"
+	exit 1
+fi
+
+echo ">> [1/5] Instalando ferramentas (unzip, git, extrator de .rar)..."
+export DEBIAN_FRONTEND=noninteractive
+apt-get install -y -qq unzip git curl libarchive-tools > /dev/null
+
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+mkdir -p "$DEST"
+
+echo ">> [2/5] Baixando o OTClient $VERSAO (executavel para Windows)..."
+curl -sSfL -o "$TMP/otc.zip" "$EXE_URL"
+unzip -o -q "$TMP/otc.zip" 'otclient_gl_x64.exe' -d "$DEST"
+
+echo ">> [3/5] Baixando as pastas data, modules e mods do OTClient $VERSAO..."
+git clone -q --depth 1 -b "$VERSAO" "$SRC_URL" "$TMP/src" 2> /dev/null
+for p in data modules mods init.lua; do
+	cp -r "$TMP/src/$p" "$DEST/"
+done
+
+echo ">> [4/5] Aplicando o visual do FolgaOt..."
+cp -r "$DIR/init.lua" "$DIR/mods" "$DIR/data" "$DEST/"
+
+echo ">> [5/5] Pacote de sprites estendido (com montarias, ~51 MB)..."
+mkdir -p "$DEST/data/things/860"
+if [ -f "$DEST/data/things/860/Tibia.spr" ] && [ "$(stat -c %s "$DEST/data/things/860/Tibia.spr")" -gt 200000000 ]; then
+	echo "   ja instalado, mantendo."
+else
+	if [ -n "${FOLGAOT_SPRITES:-}" ] && [ -f "$FOLGAOT_SPRITES" ]; then
+		cp "$FOLGAOT_SPRITES" "$TMP/860.rar"
+	else
+		curl -sSfL -o "$TMP/860.rar" "$SPRITES_URL"
+	fi
+	bsdtar -xf "$TMP/860.rar" -C "$TMP"
+	cp "$TMP/860/Tibia.dat" "$TMP/860/Tibia.spr" "$TMP/860/Tibia.otfi" "$DEST/data/things/860/"
+fi
+
+echo
+echo "=============================================="
+echo " OTClient do FolgaOt pronto em: $DEST"
+case "$DEST" in
+	/mnt/c/*) echo " No Windows: abra C:$(echo "${DEST#/mnt/c}" | tr '/' '\\')\\otclient_gl_x64.exe" ;;
+esac
+echo " (o Ubuntu com o servidor precisa estar aberto)"
+echo "=============================================="

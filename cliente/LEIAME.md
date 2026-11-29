@@ -1,5 +1,17 @@
 # Cliente FolgaOt (OTClient Redemption 4.2)
 
+## Jeito fácil (tudo automático)
+
+No terminal do Ubuntu, na pasta do servidor:
+
+```bash
+sudo ./cliente/montar-cliente.sh
+```
+
+Ele monta o OTClient completo em `C:\FolgaOt`: o programa, as pastas `data`/`modules`/`mods`, o visual do FolgaOt e o pacote de sprites com montarias. Depois é só abrir `C:\FolgaOt\otclient_gl_x64.exe`. Para outra pasta: `sudo ./cliente/montar-cliente.sh /mnt/c/OutraPasta`.
+
+## Jeito manual
+
 Esta pasta tem a mesma estrutura do OTClient. **Copie tudo o que está aqui para dentro da pasta do OTClient**, aceitando substituir os arquivos.
 
 | Arquivo | O que faz |
