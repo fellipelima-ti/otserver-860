@@ -261,7 +261,8 @@ O mapa junta o **nosso mapa original** (5 cidades) com o **continente do Tibia g
 - **Memória:** com o mapa inteiro, o servidor usa uns **2,5 GB de RAM**. No Ubuntu do Windows (WSL), o padrão é a metade da RAM do PC, o que basta para um PC de 8 GB ou mais.
 - O mapa fica **comprimido** no GitHub (`data/world/forgotten.otbm.xz`), porque o arquivo inteiro passa de 100 MB. O `install.sh` descomprime sozinho. Por isso, **sempre rode o `install.sh` depois de atualizar**.
 - Para editar o mapa, use o **Remere's Map Editor** com os arquivos do cliente 8.60. Os spawns ficam em `forgotten-spawn.xml` e as casas em `forgotten-house.xml`. Depois de editar, comprima de novo com `xz -9 -k data/world/forgotten.otbm`.
-- Como o mapa foi montado: `tools/juntar_mapas.py` (junta os .otbm e renumera casas e cidades) e `tools/juntar_spawns_casas.py` (junta spawns e casas).
+- Como o mapa foi montado: `tools/juntar_mapas.py` (junta os .otbm, renumera casas e cidades, **traduz os itens** do mapa global pela tabela `tools/traducao_global860.json` e tira os itens de `tools/remover_itens.txt`) e `tools/juntar_spawns_casas.py` (junta spawns e casas).
+- **Por que traduzir:** o mapa global foi feito para o TFS 0.4, que numera alguns itens diferente do nosso. Sem a tradução, 284 mil itens apareciam trocados (pisos bloqueados, objetos errados). A tabela usa o desenho do item (client id) como ponte: `tools/tabela_traducao.py`.
 
 ## Créditos e licença
 

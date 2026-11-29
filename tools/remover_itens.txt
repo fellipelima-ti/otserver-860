@@ -1,0 +1,18 @@
+# FolgaOt: itens do mapa global tirados ao juntar os mapas (x,y,z,item)
+# Teleportes sem destino (0,0,0) que o servidor original tinha nos templos
+32208,31131,7,1387  # Svargrond
+32728,31631,7,1387  # Ab'Dendriel
+32360,31776,7,1387  # Carlin
+32654,31921,11,1387  # Kazordoon
+32365,32236,7,1387  # Thais
+32373,32236,7,1387  # Thais
+32590,32744,7,1387  # Port Hope
+32785,31277,7,1387  # Yalahar
+32788,31277,7,1387  # Yalahar
+33210,31804,8,1387  # Edron
+33217,31809,8,1387  # Edron
+32953,32074,7,1387  # Venore
+33210,32451,1,1387  # Darashia
+32313,32818,7,1387  # Liberty Bay
+32313,32826,7,1387  # Liberty Bay
+33192,32851,8,1387  # Ankrahmun

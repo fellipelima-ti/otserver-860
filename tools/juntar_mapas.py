@@ -87,20 +87,146 @@ class Leitor:
 		return d[ini:p]
 
 
-def copiar_area(leitor, saida, casa_offset):
-	"""Copia um TILE_AREA; nas HOUSETILE soma casa_offset ao numero da casa."""
+def copiar_tile_removendo(leitor, saida, ids_remover):
+	"""Copia um TILE/HOUSETILE pulando os itens (filhos) cujo id esta em ids_remover."""
+	d = leitor.d
+	tipo = d[leitor.p + 1]
+	leitor.p += 2
+	saida.write(bytes([START, tipo]) + escapar(leitor.props_ate_filho()))
+	removidos = 0
+	while d[leitor.p] == START:
+		if d[leitor.p + 1] == T_ITEM:
+			ini = leitor.p
+			leitor.p += 2
+			pr = leitor.ler_props(2)
+			iid = struct.unpack('<H', pr)[0]
+			leitor.p = ini
+			cru = leitor.pular_no_cru()
+			if iid in ids_remover:
+				removidos += 1
+				continue
+			saida.write(cru)
+		else:
+			saida.write(leitor.pular_no_cru())
+	assert d[leitor.p] == END
+	saida.write(bytes([END]))
+	leitor.p += 1
+	return removidos
+
+
+REMOVIDOS = [0]
+TRADUZIDOS = [0]
+
+
+def copiar_item_traduzindo(leitor, saida, tab):
+	"""Copia um no ITEM (e os itens dentro dele) trocando o id pela tabela."""
+	d = leitor.d
+	leitor.p += 2
+	pr = leitor.props_ate_filho()
+	iid = struct.unpack('<H', pr[:2])[0]
+	novo = tab.get(iid)
+	if novo is not None:
+		pr = struct.pack('<H', novo) + pr[2:]
+		TRADUZIDOS[0] += 1
+	saida.write(bytes([START, T_ITEM]) + escapar(pr))
+	while d[leitor.p] == START:
+		if d[leitor.p + 1] == T_ITEM:
+			copiar_item_traduzindo(leitor, saida, tab)
+		else:
+			saida.write(leitor.pular_no_cru())
+	assert d[leitor.p] == END
+	saida.write(bytes([END]))
+	leitor.p += 1
+
+
+def copiar_area_completa(leitor, saida, casa_offset, remover, tab):
+	"""Copia um TILE_AREA abrindo cada tile: casas (+offset), remocoes e traducao de ids."""
+	d = leitor.d
+	saida.write(bytes([START, T_TILEAREA]))
+	leitor.p += 2
+	pa = leitor.props_ate_filho()
+	bx, by, bz = struct.unpack('<HHB', pa[:5])
+	saida.write(escapar(pa))
+	casas = 0
+	while d[leitor.p] == START:
+		tipo = d[leitor.p + 1]
+		if tipo not in (T_TILE, T_HOUSETILE):
+			saida.write(leitor.pular_no_cru())
+			continue
+		leitor.p += 2
+		pr = bytearray(leitor.props_ate_filho())
+		pos = (bx + pr[0], by + pr[1], bz)
+		i = 2
+		if tipo == T_HOUSETILE:
+			casa = struct.unpack('<I', pr[2:6])[0] + casa_offset
+			pr[2:6] = struct.pack('<I', casa)
+			casas += 1
+			i = 6
+		while i < len(pr):  # atributos do tile: 3 = flags (u32), 9 = item inline (u16)
+			a = pr[i]
+			i += 1
+			if a == 3:
+				i += 4
+			elif a == 9:
+				iid = struct.unpack('<H', pr[i:i + 2])[0]
+				if iid in tab:
+					pr[i:i + 2] = struct.pack('<H', tab[iid])
+					TRADUZIDOS[0] += 1
+				i += 2
+			else:
+				break
+		saida.write(bytes([START, tipo]) + escapar(bytes(pr)))
+		ids_rem = remover.get(pos, ())
+		while d[leitor.p] == START:
+			if d[leitor.p + 1] == T_ITEM:
+				if ids_rem:
+					ini = leitor.p
+					leitor.p += 2
+					iid = struct.unpack('<H', leitor.ler_props(2))[0]
+					leitor.p = ini
+					if iid in ids_rem:
+						leitor.pular_no_cru()
+						REMOVIDOS[0] += 1
+						continue
+				copiar_item_traduzindo(leitor, saida, tab)
+			else:
+				saida.write(leitor.pular_no_cru())
+		assert d[leitor.p] == END
+		saida.write(bytes([END]))
+		leitor.p += 1
+	assert d[leitor.p] == END
+	saida.write(bytes([END]))
+	leitor.p += 1
+	return casas
+
+
+def copiar_area(leitor, saida, casa_offset, remover=None):
+	"""Copia um TILE_AREA; nas HOUSETILE soma casa_offset ao numero da casa; tira itens de 'remover'."""
 	d = leitor.d
 	assert d[leitor.p] == START and d[leitor.p + 1] == T_TILEAREA
-	if casa_offset == 0:
+	remover = remover or {}
+	if casa_offset == 0 and not remover:
 		saida.write(leitor.pular_no_cru())
 		return 0
 	casas = 0
 	saida.write(bytes([START, T_TILEAREA]))
 	leitor.p += 2
-	saida.write(escapar(leitor.props_ate_filho()))  # x, y, z da area
+	pa = leitor.props_ate_filho()
+	bx, by, bz = struct.unpack('<HHB', pa[:5])
+	saida.write(escapar(pa))  # x, y, z da area
 	while d[leitor.p] == START:
 		tipo = d[leitor.p + 1]
-		if tipo == T_HOUSETILE:
+		if remover:
+			# posicao do tile: 2 primeiros bytes das propriedades (podem estar escapados)
+			ini = leitor.p
+			leitor.p += 2
+			xy = leitor.ler_props(2)
+			leitor.p = ini
+			pos = (bx + xy[0], by + xy[1], bz)
+			if pos in remover and tipo != T_HOUSETILE:
+				REMOVIDOS[0] += copiar_tile_removendo(leitor, saida, remover[pos])
+				continue
+		if tipo == T_HOUSETILE and casa_offset:
 			leitor.p += 2
 			cab = leitor.ler_props(6)  # x(1) y(1) casa(4)
 			casa = struct.unpack('<I', cab[2:6])[0] + casa_offset
@@ -182,14 +308,17 @@ def abrir_mapa(caminho):
 	return l, (versao, larg, alt, maj, mino), props_mapa
 
 
-def processar_filhos(l, saida, casa_offset, cid_offset, pular):
+def processar_filhos(l, saida, casa_offset, cid_offset, pular, remover=None, tab=None):
 	"""Copia as areas e devolve (cidades, waypoints, n_areas, n_casas)."""
 	d = l.d
 	cidades, wps, areas, casas = [], [], 0, 0
 	while d[l.p] == START:
 		tipo = d[l.p + 1]
 		if tipo == T_TILEAREA:
-			casas += copiar_area(l, saida, casa_offset)
+			if tab:
+				casas += copiar_area_completa(l, saida, casa_offset, remover or {}, tab)
+			else:
+				casas += copiar_area(l, saida, casa_offset, remover)
 			areas += 1
 		elif tipo == T_TOWNS:
 			cidades = ler_cidades(l, cid_offset, pular)
@@ -209,8 +338,17 @@ def main():
 	ap.add_argument('--casa-offset', type=int, default=10000)
 	ap.add_argument('--cidade-offset', type=int, default=5)
 	ap.add_argument('--pular-cidades', default='', help='ids (do mapa global) de cidades para nao incluir')
+	ap.add_argument('--traduzir', default='', help='tabela JSON {id_origem: id_nosso} (tools/tabela_traducao.py) para os itens do mapa GLOBAL')
+	ap.add_argument('--remover-itens', default='', help='arquivo com linhas "x,y,z,itemid" (itens do mapa GLOBAL a tirar)')
 	a = ap.parse_args()
 	pular = set(int(x) for x in a.pular_cidades.split(',') if x.strip())
+	remover = {}
+	if a.remover_itens:
+		for linha in open(a.remover_itens):
+			linha = linha.split('#')[0].strip()
+			if linha:
+				x, y, z, iid = (int(v) for v in linha.split(','))
+				remover.setdefault((x, y, z), set()).add(iid)
 
 	l1, cab1, props1 = abrir_mapa(a.nosso)
 	l2, cab2, _ = abrir_mapa(a.global_)
@@ -223,7 +361,11 @@ def main():
 		s.write(bytes([START, T_ROOT]) + escapar(cab))
 		s.write(bytes([START, T_MAPDATA]) + escapar(props1))
 		c1, w1, a1, h1 = processar_filhos(l1, s, 0, 0, set())
-		c2, w2, a2, h2 = processar_filhos(l2, s, a.casa_offset, a.cidade_offset, pular)
+		tab = None
+		if a.traduzir:
+			import json
+			tab = {int(k): v for k, v in json.load(open(a.traduzir)).items()}
+		c2, w2, a2, h2 = processar_filhos(l2, s, a.casa_offset, a.cidade_offset, pular, remover, tab)
 		ids = [c[0] for c in c1 + c2]
 		if len(ids) != len(set(ids)):
 			sys.exit('ERRO: numeros de cidade repetidos; aumente --cidade-offset')
@@ -243,6 +385,10 @@ def main():
 	for tid, nome, x, y, z in c1 + c2:
 		print('  %3d %-16s %d, %d, %d' % (tid, nome.decode('latin-1'), x, y, z))
 	print('waypoints: %d + %d' % (len(w1), len(w2)))
+	if remover:
+		print('itens removidos: %d (de %d pedidos)' % (REMOVIDOS[0], sum(len(v) for v in remover.values())))
+	if a.traduzir:
+		print('itens traduzidos (id do mapa global -> nosso): %d' % TRADUZIDOS[0])
 
 
 if __name__ == '__main__':

@@ -564,7 +564,7 @@ void ProtocolGame::GetTileDescription(const Tile* tile, NetworkMessage& msg)
 	int32_t count;
 	Item* ground = tile->getGround();
 	if (ground) {
-		msg.addItem(ground);
+		addItemCliente(msg, ground);
 		count = 1;
 	} else {
 		count = 0;
@@ -573,7 +573,7 @@ void ProtocolGame::GetTileDescription(const Tile* tile, NetworkMessage& msg)
 	const TileItemVector* items = tile->getItemList();
 	if (items) {
 		for (auto it = items->getBeginTopItem(), end = items->getEndTopItem(); it != end; ++it) {
-			msg.addItem(*it);
+			addItemCliente(msg, *it);
 
 			if (++count == 10) {
 				break;
@@ -599,7 +599,7 @@ void ProtocolGame::GetTileDescription(const Tile* tile, NetworkMessage& msg)
 
 	if (items && count < 10) {
 		for (auto it = items->getBeginDownItem(), end = items->getEndDownItem(); it != end; ++it) {
-			msg.addItem(*it);
+			addItemCliente(msg, *it);
 
 			if (++count == 10) {
 				return;
@@ -817,6 +817,68 @@ void ProtocolGame::parseSetOutfit(NetworkMessage& msg)
 		newOutfit.lookMount = msg.get<uint16_t>();
 	}
 	addGameTask(&Game::playerChangeOutfit, player->getID(), newOutfit);
+}
+
+// Itens que so o Tibia.dat estendido trata como empilhaveis (o cliente le 1 byte de quantidade)
+// e itens que so o servidor empilha (o cliente nao le a quantidade). Lista gerada comparando
+// data/items/items.otb com o Tibia.dat estendido (tools/ler_dat.py).
+static bool empilhaSoNoDatEstendido(uint16_t id)
+{
+	switch (id) {
+		case 2127: case 2134: case 2153: case 2154: case 2155: case 2156: case 2158: case 2177:
+		case 2193: case 2747: case 7290: case 7439: case 7440: case 7443:
+		case 9992: case 9993: case 9994: case 9995: case 9996: case 9997: case 9998: case 9999:
+		case 10000: case 10001:
+			return true;
+		default:
+			return false;
+	}
+}
+
+static bool empilhaSoNoServidor(uint16_t id)
+{
+	return id == 12425; // hunter's quiver
+}
+
+void ProtocolGame::addItemCliente(NetworkMessage& msg, uint16_t id, uint8_t count)
+{
+	if (!mountProtocol) {
+		msg.addItem(id, count);
+		return;
+	}
+	const ItemType& it = Item::items[id];
+	msg.add<uint16_t>(it.clientId);
+	if (empilhaSoNoServidor(id)) {
+		return;
+	}
+	if (it.stackable) {
+		msg.addByte(count);
+	} else if (it.isSplash() || it.isFluidContainer()) {
+		msg.addByte(fluidMap[count & 7]);
+	} else if (empilhaSoNoDatEstendido(id)) {
+		msg.addByte(1);
+	}
+}
+
+void ProtocolGame::addItemCliente(NetworkMessage& msg, const Item* item)
+{
+	if (!mountProtocol) {
+		msg.addItem(item);
+		return;
+	}
+	const uint16_t id = item->getID();
+	const ItemType& it = Item::items[id];
+	msg.add<uint16_t>(it.clientId);
+	if (empilhaSoNoServidor(id)) {
+		return;
+	}
+	if (it.stackable) {
+		msg.addByte(std::min<uint16_t>(0xFF, item->getItemCount()));
+	} else if (it.isSplash() || it.isFluidContainer()) {
+		msg.addByte(fluidMap[item->getFluidType() & 7]);
+	} else if (empilhaSoNoDatEstendido(id)) {
+		msg.addByte(1);
+	}
 }
 
 void ProtocolGame::parseToggleMount(NetworkMessage& msg)
@@ -1322,7 +1384,7 @@ void ProtocolGame::sendContainer(uint8_t cid, const Container* container, bool h
 
 	msg.addByte(cid);
 
-	msg.addItem(container);
+	addItemCliente(msg, container);
 	msg.addString(container->getName());
 
 	msg.addByte(container->capacity());
@@ -1334,7 +1396,7 @@ void ProtocolGame::sendContainer(uint8_t cid, const Container* container, bool h
 	uint32_t i = 0;
 	const ItemDeque& itemList = container->getItemList();
 	for (ItemDeque::const_iterator cit = itemList.begin() + firstIndex, end = itemList.end(); i < 0xFF && cit != end; ++cit, ++i) {
-		msg.addItem(*cit);
+		addItemCliente(msg, *cit);
 	}
 	writeToOutputBuffer(msg);
 }
@@ -1507,11 +1569,11 @@ void ProtocolGame::sendTradeItemRequest(const std::string& traderName, const Ite
 
 		msg.addByte(itemList.size());
 		for (const Item* listItem : itemList) {
-			msg.addItem(listItem);
+			addItemCliente(msg, listItem);
 		}
 	} else {
 		msg.addByte(0x01);
-		msg.addItem(item);
+		addItemCliente(msg, item);
 	}
 	writeToOutputBuffer(msg);
 }
@@ -1733,7 +1795,7 @@ void ProtocolGame::sendAddTileItem(const Position& pos, uint32_t stackpos, const
 	msg.addByte(0x6A);
 	msg.addPosition(pos);
 	msg.addByte(stackpos);
-	msg.addItem(item);
+	addItemCliente(msg, item);
 	writeToOutputBuffer(msg);
 }
 
@@ -1747,7 +1809,7 @@ void ProtocolGame::sendUpdateTileItem(const Position& pos, uint32_t stackpos, co
 	msg.addByte(0x6B);
 	msg.addPosition(pos);
 	msg.addByte(stackpos);
-	msg.addItem(item);
+	addItemCliente(msg, item);
 	writeToOutputBuffer(msg);
 }
 
@@ -1990,7 +2052,7 @@ void ProtocolGame::sendInventoryItem(slots_t slot, const Item* item)
 	if (item) {
 		msg.addByte(0x78);
 		msg.addByte(slot);
-		msg.addItem(item);
+		addItemCliente(msg, item);
 	} else {
 		msg.addByte(0x79);
 		msg.addByte(slot);
@@ -2003,7 +2065,7 @@ void ProtocolGame::sendAddContainerItem(uint8_t cid, const Item* item)
 	NetworkMessage msg;
 	msg.addByte(0x70);
 	msg.addByte(cid);
-	msg.addItem(item);
+	addItemCliente(msg, item);
 	writeToOutputBuffer(msg);
 }
 
@@ -2013,7 +2075,7 @@ void ProtocolGame::sendUpdateContainerItem(uint8_t cid, uint16_t slot, const Ite
 	msg.addByte(0x71);
 	msg.addByte(cid);
 	msg.addByte(slot);
-	msg.addItem(item);
+	addItemCliente(msg, item);
 	writeToOutputBuffer(msg);
 }
 
@@ -2031,7 +2093,7 @@ void ProtocolGame::sendTextWindow(uint32_t windowTextId, Item* item, uint16_t ma
 	NetworkMessage msg;
 	msg.addByte(0x96);
 	msg.add<uint32_t>(windowTextId);
-	msg.addItem(item);
+	addItemCliente(msg, item);
 
 	if (canWrite) {
 		msg.add<uint16_t>(maxlen);
@@ -2064,7 +2126,7 @@ void ProtocolGame::sendTextWindow(uint32_t windowTextId, uint32_t itemId, const 
 	NetworkMessage msg;
 	msg.addByte(0x96);
 	msg.add<uint32_t>(windowTextId);
-	msg.addItem(itemId, 1);
+	addItemCliente(msg, itemId, 1);
 	msg.add<uint16_t>(text.size());
 	msg.addString(text);
 	msg.add<uint16_t>(0x00);

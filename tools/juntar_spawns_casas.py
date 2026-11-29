@@ -142,6 +142,20 @@ def main():
 		ex = open(a.extras, encoding='utf-8').read()
 		corpo = ex[ex.index('<spawns>') + len('<spawns>'):ex.rindex('</spawns>')]
 		blocos.append('\t<!-- ===== Extras (' + os.path.basename(a.extras) + ') ===== -->' + corpo.rstrip())
+	# nos nossos spawns tambem: tira monstros das posicoes recusadas pelo servidor
+	if bloqueadas:
+		def _limpa(m):
+			cx, cy, cz = int(m.group(1)), int(m.group(2)), int(m.group(3))
+			corpo = m.group(5)
+			def _mon(mm):
+				x = int(re.search(r'x="(-?\d+)"', mm.group(0)).group(1))
+				y = int(re.search(r'y="(-?\d+)"', mm.group(0)).group(1))
+				return '' if (cx + x, cy + y, cz) in bloqueadas else mm.group(0)
+			corpo = re.sub(r'[ \t]*<monster [^>]*/>\n?', _mon, corpo)
+			if '<monster' not in corpo and '<npc' not in corpo:
+				return ''  # spawn ficou vazio
+			return m.group(0).replace(m.group(5), corpo)
+		nosso = re.sub(r'<spawn centerx="(\d+)" centery="(\d+)" centerz="(\d+)"([^>]*)>(.*?)</spawn>', _limpa, nosso, flags=re.S)
 	fim = nosso.rfind('</spawns>')
 	saida_spawn = nosso[:fim].rstrip() + '\n\t<!-- ===== Mapa global (otservme/global860) ===== -->\n' + '\n'.join(blocos) + '\n</spawns>\n'
 	open(os.path.join(a.saida, 'forgotten-spawn.xml'), 'w', encoding='latin-1').write(saida_spawn)

@@ -344,19 +344,14 @@
 		<monster name="Wasp" x="-1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="94" centery="73" centerz="7" radius="5">
-		<monster name="Snake" x="-2" y="-1" z="7" spawntime="60" />
 		<monster name="Wolf" x="3" y="3" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="85" centery="74" centerz="7" radius="5">
-		<monster name="Snake" x="-3" y="-4" z="7" spawntime="60" />
 		<monster name="Snake" x="2" y="1" z="7" spawntime="60" />
 	</spawn>
-	<spawn centerx="66" centery="79" centerz="7" radius="5">
-		<monster name="spider" x="0" y="-1" z="7" spawntime="60" />
-	</spawn>
+	
 	<spawn centerx="78" centery="79" centerz="7" radius="5">
 		<monster name="Snake" x="-1" y="-1" z="7" spawntime="60" />
-		<monster name="spider" x="-3" y="1" z="7" spawntime="60" />
 		<monster name="Snake" x="4" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="110" centery="80" centerz="7" radius="5">
@@ -4328,6 +4323,12 @@
 		<monster name="Dragon lord" x="-1" y="1" z="4" spawntime="60" />
 		<monster name="Dragon lord" x="1" y="3" z="4" spawntime="60" />
 	</spawn>
+	<spawn centerx="33158" centery="31058" centerz="4" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="4" spawntime="60" />
+	</spawn>
+	<spawn centerx="33162" centery="31059" centerz="4" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="4" spawntime="60" />
+	</spawn>
 	<spawn centerx="32776" centery="31067" centerz="4" radius="7">
 		<monster name="Tarantula" x="-6" y="-2" z="4" spawntime="60" />
 		<monster name="Tarantula" x="6" y="0" z="4" spawntime="60" />
@@ -4340,8 +4341,14 @@
 	<spawn centerx="32891" centery="31069" centerz="4" radius="2">
 		<monster name="Necromancer" x="0" y="1" z="4" spawntime="60" />
 	</spawn>
+	<spawn centerx="33154" centery="31071" centerz="4" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="4" spawntime="60" />
+	</spawn>
 	<spawn centerx="32905" centery="31075" centerz="4" radius="2">
 		<monster name="Dark Magician" x="-2" y="0" z="4" spawntime="60" />
+	</spawn>
+	<spawn centerx="33175" centery="31075" centerz="4" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="4" spawntime="60" />
 	</spawn>
 	<spawn centerx="32764" centery="31076" centerz="4" radius="3">
 		<monster name="Tarantula" x="1" y="0" z="4" spawntime="60" />
@@ -4354,6 +4361,12 @@
 	</spawn>
 	<spawn centerx="32927" centery="31079" centerz="4" radius="3">
 		<monster name="Necromancer" x="0" y="2" z="4" spawntime="60" />
+	</spawn>
+	<spawn centerx="33164" centery="31079" centerz="4" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="4" spawntime="60" />
+	</spawn>
+	<spawn centerx="33169" centery="31079" centerz="4" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="4" spawntime="60" />
 	</spawn>
 	<spawn centerx="32776" centery="31088" centerz="4" radius="4">
 		<monster name="Giant Spider" x="0" y="-1" z="4" spawntime="60" />
@@ -5827,6 +5840,9 @@
 	<spawn centerx="32912" centery="31018" centerz="5" radius="2">
 		<npc name="Tamoril" x="0" y="0" z="5" spawntime="60" />
 	</spawn>
+	<spawn centerx="33179" centery="31024" centerz="5" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="5" spawntime="60" />
+	</spawn>
 	<spawn centerx="32872" centery="31027" centerz="5" radius="2">
 		<monster name="Hero" x="0" y="-1" z="5" spawntime="60" />
 	</spawn>
@@ -5918,6 +5934,9 @@
 	<spawn centerx="32229" centery="31055" centerz="5" radius="2">
 		<monster name="Deer" x="1" y="0" z="5" spawntime="60" />
 	</spawn>
+	<spawn centerx="33198" centery="31055" centerz="5" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="5" spawntime="60" />
+	</spawn>
 	<spawn centerx="32193" centery="31056" centerz="5" radius="2">
 		<monster name="Winter Wolf" x="-1" y="1" z="5" spawntime="60" />
 	</spawn>
@@ -5939,6 +5958,9 @@
 		<monster name="Winter Wolf" x="3" y="-2" z="5" spawntime="60" />
 		<monster name="Winter Wolf" x="-3" y="1" z="5" spawntime="60" />
 		<monster name="Winter Wolf" x="1" y="3" z="5" spawntime="60" />
+	</spawn>
+	<spawn centerx="33189" centery="31058" centerz="5" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="5" spawntime="60" />
 	</spawn>
 	<spawn centerx="32123" centery="31059" centerz="5" radius="3">
 		<monster name="Mammoth" x="-1" y="0" z="5" spawntime="60" />
@@ -6131,6 +6153,13 @@
 	<spawn centerx="32128" centery="31109" centerz="5" radius="2">
 		<monster name="Frost Troll" x="-1" y="0" z="5" spawntime="60" />
 	</spawn>
+	<spawn centerx="33063" centery="31109" centerz="5" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="5" spawntime="60" />
+	</spawn>
+	<spawn centerx="33070" centery="31109" centerz="5" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="5" spawntime="60" />
+		<monster name="Dragon Hatchling" x="0" y="1" z="5" spawntime="60" />
+	</spawn>
 	<spawn centerx="32934" centery="31110" centerz="5" radius="4">
 		<monster name="Dark Magician" x="4" y="-2" z="5" spawntime="60" />
 		<monster name="Dark Magician" x="-3" y="0" z="5" spawntime="60" />
@@ -6145,6 +6174,12 @@
 	</spawn>
 	<spawn centerx="32874" centery="31112" centerz="5" radius="1">
 		<monster name="Efreet" x="0" y="0" z="5" spawntime="60" />
+	</spawn>
+	<spawn centerx="33069" centery="31112" centerz="5" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="5" spawntime="60" />
+	</spawn>
+	<spawn centerx="33072" centery="31112" centerz="5" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="5" spawntime="60" />
 	</spawn>
 	<spawn centerx="32146" centery="31115" centerz="5" radius="2">
 		<monster name="Frost Troll" x="-2" y="-2" z="5" spawntime="60" />
@@ -8606,6 +8641,21 @@
 	<spawn centerx="33205" centery="31029" centerz="6" radius="1">
 		<monster name="Death Blob" x="1" y="0" z="6" spawntime="60" />
 	</spawn>
+	<spawn centerx="33168" centery="31030" centerz="6" radius="1">
+		<monster name="Mutated Tiger" x="1" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33203" centery="31031" centerz="6" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33157" centery="31033" centerz="6" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33182" centery="31038" centerz="6" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33186" centery="31039" centerz="6" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="6" spawntime="60" />
+	</spawn>
 	<spawn centerx="33193" centery="31039" centerz="6" radius="1">
 		<monster name="Death Blob" x="1" y="0" z="6" spawntime="60" />
 	</spawn>
@@ -8615,14 +8665,27 @@
 	<spawn centerx="33230" centery="31040" centerz="6" radius="1">
 		<monster name="Mutated Bat" x="1" y="0" z="6" spawntime="60" />
 	</spawn>
+	<spawn centerx="33183" centery="31042" centerz="6" radius="1">
+		<monster name="Mutated Tiger" x="1" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33175" centery="31043" centerz="6" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="6" spawntime="60" />
+	</spawn>
 	<spawn centerx="32875" centery="31044" centerz="6" radius="3">
 		<monster name="Enlightened of the Cult" x="-2" y="1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="33157" centery="31044" centerz="6" radius="1">
 		<monster name="Death Blob" x="1" y="0" z="6" spawntime="60" />
+		<monster name="Death Blob" x="1" y="1" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33158" centery="31044" centerz="6" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="31946" centery="31046" centerz="6" radius="4">
 		<npc name="Captain Haba Ship" x="-1" y="-3" z="6" spawntime="59" />
+	</spawn>
+	<spawn centerx="33269" centery="31048" centerz="6" radius="1">
+		<monster name="Mutated Tiger" x="1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32874" centery="31055" centerz="6" radius="2">
 		<monster name="Enlightened of the Cult" x="-1" y="0" z="6" spawntime="60" />
@@ -8632,6 +8695,9 @@
 	</spawn>
 	<spawn centerx="33142" centery="31056" centerz="6" radius="1">
 		<monster name="Mutated Bat" x="1" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33152" centery="31056" centerz="6" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32903" centery="31057" centerz="6" radius="3">
 		<monster name="Ice Witch" x="1" y="-3" z="6" spawntime="60" />
@@ -8644,11 +8710,32 @@
 	<spawn centerx="33159" centery="31058" centerz="6" radius="1">
 		<monster name="Mutated Rat" x="1" y="0" z="6" spawntime="60" />
 	</spawn>
+	<spawn centerx="33164" centery="31058" centerz="6" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33148" centery="31059" centerz="6" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33165" centery="31059" centerz="6" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="6" spawntime="60" />
+	</spawn>
 	<spawn centerx="33164" centery="31061" centerz="6" radius="1">
 		<monster name="Mutated Bat" x="1" y="0" z="6" spawntime="60" />
 	</spawn>
+	<spawn centerx="33166" centery="31061" centerz="6" radius="1">
+		<monster name="Mutated Rat" x="1" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33152" centery="31062" centerz="6" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33148" centery="31063" centerz="6" radius="1">
+		<monster name="Mutated Rat" x="1" y="0" z="6" spawntime="60" />
+	</spawn>
 	<spawn centerx="33155" centery="31064" centerz="6" radius="1">
 		<monster name="Mutated Tiger" x="1" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33159" centery="31064" centerz="6" radius="1">
+		<monster name="Mutated Rat" x="1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32891" centery="31066" centerz="6" radius="2">
 		<monster name="Necromancer" x="-1" y="-1" z="6" spawntime="60" />
@@ -8658,6 +8745,9 @@
 	</spawn>
 	<spawn centerx="32917" centery="31067" centerz="6" radius="2">
 		<monster name="Ice Witch" x="1" y="1" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33156" centery="31069" centerz="6" radius="1">
+		<monster name="Mutated Rat" x="1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="33157" centery="31069" centerz="6" radius="1">
 		<monster name="Mutated Tiger" x="1" y="0" z="6" spawntime="60" />
@@ -9003,6 +9093,10 @@
 		<monster name="Frost Troll" x="-2" y="1" z="6" spawntime="60" />
 		<monster name="Mammoth" x="0" y="3" z="6" spawntime="60" />
 	</spawn>
+	<spawn centerx="33093" centery="31164" centerz="6" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="6" spawntime="60" />
+		<monster name="Dragon Hatchling" x="1" y="1" z="6" spawntime="60" />
+	</spawn>
 	<spawn centerx="31233" centery="31167" centerz="6" radius="5">
 		<npc name="Mercador Gorgonio" x="1" y="0" z="6" spawntime="60" />
 	</spawn>
@@ -9216,6 +9310,10 @@
 		<monster name="Frost Troll" x="0" y="-1" z="6" spawntime="59" />
 		<monster name="Frost Troll" x="-1" y="3" z="6" spawntime="59" />
 	</spawn>
+	<spawn centerx="33108" centery="31223" centerz="6" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="6" spawntime="60" />
+		<monster name="Dragon Hatchling" x="-1" y="1" z="6" spawntime="60" />
+	</spawn>
 	<spawn centerx="31146" centery="31224" centerz="6" radius="5">
 		<monster name="Hydra" x="3" y="-4" z="6" spawntime="60" />
 		<monster name="Hydra" x="-4" y="0" z="6" spawntime="60" />
@@ -9291,6 +9389,9 @@
 	</spawn>
 	<spawn centerx="32789" centery="31235" centerz="6" radius="1">
 		<npc name="Gree Dee" x="0" y="1" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33105" centery="31235" centerz="6" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32028" centery="31236" centerz="6" radius="2">
 		<monster name="Mammoth" x="-2" y="-1" z="6" spawntime="60" />
@@ -13245,8 +13346,14 @@
 	<spawn centerx="32748" centery="31039" centerz="7" radius="2">
 		<monster name="Zombie" x="1" y="1" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33152" centery="31040" centerz="7" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="32830" centery="31041" centerz="7" radius="3">
 		<monster name="Hellspawn" x="1" y="1" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33192" centery="31041" centerz="7" radius="1">
+		<monster name="Mutated Rat" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33178" centery="31042" centerz="7" radius="1">
 		<monster name="Death Blob" x="1" y="0" z="7" spawntime="60" />
@@ -13294,6 +13401,9 @@
 	<spawn centerx="32890" centery="31045" centerz="7" radius="2">
 		<monster name="Cat" x="0" y="-1" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33149" centery="31045" centerz="7" radius="1">
+		<monster name="Mutated Rat" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="33195" centery="31045" centerz="7" radius="1">
 		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
@@ -13307,6 +13417,9 @@
 	<spawn centerx="33139" centery="31047" centerz="7" radius="1">
 		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
 		<monster name="Death Blob" x="0" y="1" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33211" centery="31047" centerz="7" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32784" centery="31049" centerz="7" radius="2">
 		<monster name="Nightmare" x="-1" y="1" z="7" spawntime="60" />
@@ -13399,12 +13512,19 @@
 	<spawn centerx="32796" centery="31058" centerz="7" radius="2">
 		<monster name="Nightmare" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33166" centery="31058" centerz="7" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="32714" centery="31059" centerz="7" radius="2">
 		<monster name="Zombie" x="2" y="-1" z="7" spawntime="60" />
 		<monster name="Nightstalker" x="-1" y="2" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33159" centery="31059" centerz="7" radius="1">
 		<monster name="Death Blob" x="1" y="0" z="7" spawntime="60" />
+		<monster name="Mutated Bat" x="0" y="1" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33209" centery="31059" centerz="7" radius="1">
+		<monster name="Mutated Tiger" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32405" centery="31060" centerz="7" radius="1">
 		<monster name="Rat" x="-1" y="-1" z="7" spawntime="60" />
@@ -13418,6 +13538,13 @@
 	<spawn centerx="32763" centery="31060" centerz="7" radius="2">
 		<monster name="Zombie" x="1" y="1" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33204" centery="31060" centerz="7" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
+		<monster name="Mutated Tiger" x="1" y="1" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33270" centery="31060" centerz="7" radius="1">
+		<monster name="Toad" x="1" y="1" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="32293" centery="31061" centerz="7" radius="4">
 		<monster name="Polar Bear" x="4" y="-3" z="7" spawntime="60" />
 		<monster name="Winter Wolf" x="-2" y="-1" z="7" spawntime="60" />
@@ -13426,6 +13553,13 @@
 	</spawn>
 	<spawn centerx="32894" centery="31061" centerz="7" radius="2">
 		<npc name="Tamara" x="-2" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33130" centery="31061" centerz="7" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33141" centery="31061" centerz="7" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="7" spawntime="60" />
+		<monster name="Death Blob" x="1" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33159" centery="31061" centerz="7" radius="1">
 		<monster name="Death Blob" x="1" y="0" z="7" spawntime="60" />
@@ -13445,6 +13579,9 @@
 	<spawn centerx="32868" centery="31062" centerz="7" radius="2">
 		<monster name="Gozzler" x="-1" y="0" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33131" centery="31062" centerz="7" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="32284" centery="31063" centerz="7" radius="2">
 		<monster name="Polar Bear" x="1" y="1" z="7" spawntime="60" />
 	</spawn>
@@ -13453,6 +13590,12 @@
 	</spawn>
 	<spawn centerx="32788" centery="31063" centerz="7" radius="2">
 		<monster name="Nightmare" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33143" centery="31063" centerz="7" radius="1">
+		<monster name="Mutated Rat" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33178" centery="31063" centerz="7" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33190" centery="31063" centerz="7" radius="1">
 		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
@@ -13499,6 +13642,9 @@
 	<spawn centerx="32439" centery="31069" centerz="7" radius="2">
 		<monster name="Chakoya Toolshaper" x="-1" y="0" z="7" spawntime="60" />
 		<monster name="Chakoya Toolshaper" x="2" y="2" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33154" centery="31069" centerz="7" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33243" centery="31069" centerz="7" radius="1">
 		<monster name="Mutated Tiger" x="1" y="0" z="7" spawntime="60" />
@@ -13547,6 +13693,9 @@
 	<spawn centerx="32690" centery="31073" centerz="7" radius="3">
 		<monster name="Bog Raider" x="0" y="2" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33187" centery="31073" centerz="7" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="33267" centery="31073" centerz="7" radius="1">
 		<monster name="Mutated Tiger" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
@@ -13571,6 +13720,9 @@
 	</spawn>
 	<spawn centerx="32721" centery="31076" centerz="7" radius="2">
 		<monster name="Zombie" x="-1" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33164" centery="31076" centerz="7" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32448" centery="31077" centerz="7" radius="1">
 		<monster name="Chakoya Tribewarden" x="-1" y="0" z="7" spawntime="60" />
@@ -13628,6 +13780,9 @@
 	<spawn centerx="32924" centery="31080" centerz="7" radius="3">
 		<monster name="Infernalist" x="-1" y="-1" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33208" centery="31080" centerz="7" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="32101" centery="31081" centerz="7" radius="3">
 		<monster name="Frost Troll" x="0" y="-2" z="7" spawntime="60" />
 		<monster name="Frost Troll" x="-1" y="1" z="7" spawntime="60" />
@@ -13647,8 +13802,14 @@
 	<spawn centerx="32470" centery="31082" centerz="7" radius="1">
 		<monster name="Chakoya Tribewarden" x="0" y="1" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33133" centery="31082" centerz="7" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="32460" centery="31083" centerz="7" radius="1">
 		<monster name="Chakoya Toolshaper" x="0" y="1" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33209" centery="31083" centerz="7" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32277" centery="31084" centerz="7" radius="2">
 		<monster name="Winter Wolf" x="-1" y="0" z="7" spawntime="60" />
@@ -13728,10 +13889,16 @@
 	<spawn centerx="32828" centery="31089" centerz="7" radius="2">
 		<monster name="Novice of the Cult" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33179" centery="31089" centerz="7" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="32126" centery="31091" centerz="7" radius="3">
 		<monster name="Novice of the Cult" x="2" y="-1" z="7" spawntime="59" />
 		<monster name="Novice of the Cult" x="0" y="2" z="7" spawntime="59" />
 		<monster name="Novice of the Cult" x="-2" y="3" z="7" spawntime="59" />
+	</spawn>
+	<spawn centerx="33152" centery="31091" centerz="7" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33256" centery="31091" centerz="7" radius="1">
 		<monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60" />
@@ -13833,6 +14000,9 @@
 		<monster name="Chakoya Toolshaper" x="-2" y="-1" z="7" spawntime="60" />
 		<monster name="Chakoya Tribewarden" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33145" centery="31100" centerz="7" radius="1">
+		<monster name="Haunted Treeling" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="32759" centery="31101" centerz="7" radius="2">
 		<monster name="Zombie" x="-1" y="-2" z="7" spawntime="60" />
 		<monster name="Zombie" x="1" y="2" z="7" spawntime="60" />
@@ -13861,6 +14031,9 @@
 	</spawn>
 	<spawn centerx="32848" centery="31104" centerz="7" radius="3">
 		<monster name="Novice of the Cult" x="0" y="-1" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33123" centery="31105" centerz="7" radius="1">
+		<monster name="Haunted Treeling" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32750" centery="31106" centerz="7" radius="2">
 		<monster name="Necromancer" x="1" y="0" z="7" spawntime="60" />
@@ -13900,6 +14073,9 @@
 		<monster name="Winter Wolf" x="-1" y="-1" z="7" spawntime="60" />
 		<monster name="Winter Wolf" x="1" y="1" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33162" centery="31110" centerz="7" radius="1">
+		<monster name="Haunted Treeling" x="-1" y="1" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="32471" centery="31111" centerz="7" radius="1">
 		<monster name="Chakoya Tribewarden" x="-1" y="1" z="7" spawntime="60" />
 	</spawn>
@@ -13915,6 +14091,9 @@
 	</spawn>
 	<spawn centerx="32795" centery="31111" centerz="7" radius="2">
 		<monster name="Ghoul" x="-1" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33120" centery="31111" centerz="7" radius="1">
+		<monster name="Haunted Treeling" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32319" centery="31112" centerz="7" radius="1">
 		<npc name="Bertha" x="0" y="1" z="7" spawntime="60" />
@@ -13971,6 +14150,9 @@
 	<spawn centerx="32872" centery="31116" centerz="7" radius="1">
 		<monster name="Green Djinn" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33118" centery="31116" centerz="7" radius="1">
+		<monster name="Haunted Treeling" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="32478" centery="31117" centerz="7" radius="2">
 		<monster name="Chakoya Toolshaper" x="1" y="-1" z="7" spawntime="60" />
 		<monster name="Chakoya Tribewarden" x="-1" y="1" z="7" spawntime="60" />
@@ -14024,6 +14206,9 @@
 	<spawn centerx="33122" centery="31119" centerz="7" radius="1">
 		<monster name="Haunted Treeling" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33205" centery="31119" centerz="7" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="32148" centery="31120" centerz="7" radius="3">
 		<monster name="Novice of the Cult" x="-1" y="0" z="7" spawntime="59" />
 		<monster name="Novice of the Cult" x="3" y="2" z="7" spawntime="59" />
@@ -14049,6 +14234,9 @@
 	<spawn centerx="31249" centery="31122" centerz="7" radius="8">
 		<monster name="Wolf" x="5" y="-3" z="7" spawntime="60" />
 		<monster name="Wolf" x="-5" y="3" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33203" centery="31122" centerz="7" radius="1">
+		<monster name="Mutated Bat" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32476" centery="31123" centerz="7" radius="2">
 		<monster name="Winter Wolf" x="1" y="-2" z="7" spawntime="60" />
@@ -14140,6 +14328,9 @@
 	<spawn centerx="32810" centery="31130" centerz="7" radius="2">
 		<monster name="Blue Djinn" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33167" centery="31130" centerz="7" radius="1">
+		<monster name="Haunted Treeling" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="33343" centery="31130" centerz="7" radius="2">
 		<monster name="Death Blob" x="1" y="-1" z="7" spawntime="60" />
 	</spawn>
@@ -14176,6 +14367,7 @@
 	</spawn>
 	<spawn centerx="33098" centery="31134" centerz="7" radius="1">
 		<monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60" />
+		<monster name="Dragon Hatchling" x="1" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32319" centery="31135" centerz="7" radius="2">
 		<npc name="Lurik" x="-1" y="0" z="7" spawntime="60" />
@@ -14272,6 +14464,9 @@
 	<spawn centerx="32217" centery="31142" centerz="7" radius="3">
 		<npc name="Eirik" x="2" y="0" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33144" centery="31142" centerz="7" radius="1">
+		<monster name="Haunted Treeling" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="33321" centery="31142" centerz="7" radius="3">
 		<monster name="Mutated Tiger" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
@@ -14354,6 +14549,9 @@
 	<spawn centerx="32868" centery="31157" centerz="7" radius="2">
 		<monster name="Mad Scientist" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33061" centery="31157" centerz="7" radius="1">
+		<monster name="Dragon Hatchling" x="0" y="1" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="33062" centery="31157" centerz="7" radius="1">
 		<monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
@@ -14379,6 +14577,9 @@
 	</spawn>
 	<spawn centerx="32713" centery="31160" centerz="7" radius="2">
 		<monster name="Mutated Rat" x="0" y="1" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33060" centery="31160" centerz="7" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32201" centery="31161" centerz="7" radius="1">
 		<npc name="Dankwart" x="1" y="0" z="7" spawntime="60" />
@@ -14409,6 +14610,9 @@
 	<spawn centerx="32725" centery="31167" centerz="7" radius="2">
 		<monster name="Slime" x="-1" y="0" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33168" centery="31167" centerz="7" radius="1">
+		<monster name="Haunted Treeling" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="32482" centery="31168" centerz="7" radius="3">
 		<monster name="Penguin" x="-2" y="-1" z="7" spawntime="60" />
 		<monster name="Ghoul" x="1" y="-1" z="7" spawntime="60" />
@@ -14428,6 +14632,9 @@
 	<spawn centerx="32668" centery="31169" centerz="7" radius="2">
 		<monster name="Death Blob" x="-1" y="-1" z="7" spawntime="60" />
 		<monster name="Death Blob" x="2" y="2" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33097" centery="31169" centerz="7" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32471" centery="31170" centerz="7" radius="3">
 		<monster name="Penguin" x="2" y="0" z="7" spawntime="60" />
@@ -14534,6 +14741,9 @@
 	</spawn>
 	<spawn centerx="32659" centery="31188" centerz="7" radius="2">
 		<monster name="Mutated Tiger" x="-1" y="1" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33044" centery="31188" centerz="7" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="31974" centery="31190" centerz="7" radius="2">
 		<monster name="Barbarian Headsplitter" x="1" y="-1" z="7" spawntime="59" />
@@ -14679,6 +14889,12 @@
 	<spawn centerx="32641" centery="31214" centerz="7" radius="2">
 		<monster name="Wolf" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33050" centery="31214" centerz="7" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33099" centery="31214" centerz="7" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="32080" centery="31215" centerz="7" radius="2">
 		<monster name="Polar Bear" x="1" y="2" z="7" spawntime="60" />
 	</spawn>
@@ -14695,6 +14911,9 @@
 	</spawn>
 	<spawn centerx="32701" centery="31216" centerz="7" radius="3">
 		<monster name="Terror Bird" x="-1" y="-1" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33100" centery="31216" centerz="7" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="31182" centery="31217" centerz="7" radius="5">
 		<monster name="Dragon Hatchling" x="-2" y="2" z="7" spawntime="50" />
@@ -14724,6 +14943,9 @@
 	<spawn centerx="32821" centery="31221" centerz="7" radius="1">
 		<npc name="Soilance" x="0" y="1" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33095" centery="31221" centerz="7" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="31206" centery="31222" centerz="7" radius="5">
 		<monster name="Dragon Hatchling" x="2" y="-3" z="7" spawntime="50" />
 		<monster name="Dragon" x="1" y="-2" z="7" spawntime="50" />
@@ -14749,6 +14971,9 @@
 		<monster name="Snake" x="-2" y="-3" z="7" spawntime="60" />
 		<monster name="Toad" x="1" y="1" z="7" spawntime="60" />
 		<monster name="Wolf" x="4" y="3" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33094" centery="31225" centerz="7" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="31993" centery="31226" centerz="7" radius="2">
 		<monster name="Barbarian Headsplitter" x="-1" y="0" z="7" spawntime="60" />
@@ -14930,11 +15155,17 @@
 		<npc name="A Grumpy Cyclops" x="1" y="-1" z="7" spawntime="60" />
 		<npc name="Morpel" x="0" y="1" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="33067" centery="31239" centerz="7" radius="1">
+		<monster name="Dragon Hatchling" x="0" y="1" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="32660" centery="31240" centerz="7" radius="2">
 		<monster name="Mutated Rat" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32801" centery="31240" centerz="7" radius="3">
 		<monster name="Cat" x="1" y="1" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33064" centery="31240" centerz="7" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="31289" centery="31241" centerz="7" radius="1">
 		<monster name="Dragon lord" x="-1" y="0" z="7" spawntime="30" />
@@ -31376,11 +31607,24 @@
 	<spawn centerx="32836" centery="31082" centerz="8" radius="3">
 		<monster name="Hellspawn" x="1" y="1" z="8" spawntime="60" />
 	</spawn>
+	<spawn centerx="33053" centery="31082" centerz="8" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="8" spawntime="60" />
+		<monster name="Death Blob" x="-1" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33080" centery="31082" centerz="8" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33081" centery="31082" centerz="8" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="8" spawntime="60" />
+	</spawn>
 	<spawn centerx="31919" centery="31083" centerz="8" radius="2">
 		<monster name="Blood Crab" x="-1" y="0" z="8" spawntime="59" />
 	</spawn>
 	<spawn centerx="32774" centery="31083" centerz="8" radius="2">
 		<monster name="Braindeath" x="0" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33086" centery="31083" centerz="8" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="32804" centery="31084" centerz="8" radius="3">
 		<monster name="Adept of the Cult" x="-1" y="-3" z="8" spawntime="60" />
@@ -31405,6 +31649,9 @@
 	<spawn centerx="32874" centery="31087" centerz="8" radius="3">
 		<monster name="Hellspawn" x="2" y="1" z="8" spawntime="60" />
 	</spawn>
+	<spawn centerx="33052" centery="31088" centerz="8" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="8" spawntime="60" />
+	</spawn>
 	<spawn centerx="31943" centery="31090" centerz="8" radius="2">
 		<monster name="Blood Crab" x="1" y="0" z="8" spawntime="59" />
 	</spawn>
@@ -31413,6 +31660,9 @@
 	</spawn>
 	<spawn centerx="31909" centery="31091" centerz="8" radius="2">
 		<monster name="Blood Crab" x="1" y="0" z="8" spawntime="59" />
+	</spawn>
+	<spawn centerx="33070" centery="31091" centerz="8" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="32421" centery="31092" centerz="8" radius="1">
 		<monster name="Chakoya Tribewarden" x="-1" y="-1" z="8" spawntime="60" />
@@ -31432,6 +31682,9 @@
 	<spawn centerx="33221" centery="31094" centerz="8" radius="1">
 		<monster name="Toad" x="1" y="0" z="8" spawntime="60" />
 	</spawn>
+	<spawn centerx="33093" centery="31095" centerz="8" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="8" spawntime="60" />
+	</spawn>
 	<spawn centerx="31274" centery="31096" centerz="8" radius="8">
 		<monster name="Warlock" x="-1" y="-2" z="8" spawntime="60" />
 		<monster name="Warlock" x="-1" y="7" z="8" spawntime="60" />
@@ -31443,10 +31696,16 @@
 	<spawn centerx="32732" centery="31096" centerz="8" radius="2">
 		<monster name="Banshee" x="0" y="-1" z="8" spawntime="60" />
 	</spawn>
+	<spawn centerx="33083" centery="31096" centerz="8" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="8" spawntime="60" />
+	</spawn>
 	<spawn centerx="32687" centery="31097" centerz="8" radius="6">
 		<monster name="Death Blob" x="0" y="-4" z="8" spawntime="60" />
 		<monster name="Braindeath" x="-2" y="1" z="8" spawntime="60" />
 		<monster name="Death Blob" x="2" y="3" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33084" centery="31097" centerz="8" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="31944" centery="31098" centerz="8" radius="2">
 		<monster name="Blood Crab" x="2" y="1" z="8" spawntime="59" />
@@ -31465,6 +31724,9 @@
 	</spawn>
 	<spawn centerx="32428" centery="31108" centerz="8" radius="1">
 		<monster name="Chakoya Toolshaper" x="-1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33050" centery="31108" centerz="8" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="32434" centery="31109" centerz="8" radius="1">
 		<monster name="Chakoya Tribewarden" x="-1" y="-1" z="8" spawntime="60" />
@@ -31505,6 +31767,9 @@
 	</spawn>
 	<spawn centerx="32712" centery="31122" centerz="8" radius="2">
 		<monster name="Mutated Human" x="1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33089" centery="31122" centerz="8" radius="1">
+		<monster name="Death Blob" x="1" y="1" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="32651" centery="31124" centerz="8" radius="5">
 		<monster name="Bog Raider" x="0" y="-5" z="8" spawntime="60" />
@@ -31666,6 +31931,12 @@
 	<spawn centerx="32824" centery="31163" centerz="8" radius="2">
 		<monster name="Cave Rat" x="0" y="1" z="8" spawntime="59" />
 	</spawn>
+	<spawn centerx="33075" centery="31166" centerz="8" radius="1">
+		<monster name="Mutated Rat" x="1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33070" centery="31167" centerz="8" radius="1">
+		<monster name="Mutated Rat" x="1" y="0" z="8" spawntime="60" />
+	</spawn>
 	<spawn centerx="32830" centery="31168" centerz="8" radius="2">
 		<monster name="Cave Rat" x="0" y="1" z="8" spawntime="59" />
 	</spawn>
@@ -31676,6 +31947,9 @@
 		<monster name="Cave Rat" x="-2" y="-3" z="8" spawntime="59" />
 		<monster name="Cave Rat" x="2" y="-2" z="8" spawntime="59" />
 		<monster name="Cave Rat" x="-2" y="3" z="8" spawntime="59" />
+	</spawn>
+	<spawn centerx="33070" centery="31170" centerz="8" radius="1">
+		<monster name="Centipede" x="1" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="33080" centery="31172" centerz="8" radius="1">
 		<npc name="Yaman the Wayfarer" x="0" y="1" z="8" spawntime="60" />
@@ -31709,9 +31983,15 @@
 		<monster name="Slime" x="-2" y="-2" z="8" spawntime="60" />
 		<monster name="Slime" x="1" y="1" z="8" spawntime="60" />
 	</spawn>
+	<spawn centerx="33075" centery="31179" centerz="8" radius="1">
+		<monster name="Centipede" x="1" y="0" z="8" spawntime="60" />
+	</spawn>
 	<spawn centerx="32824" centery="31180" centerz="8" radius="2">
 		<monster name="Cave Rat" x="1" y="-1" z="8" spawntime="59" />
 		<monster name="Cave Rat" x="-2" y="0" z="8" spawntime="59" />
+	</spawn>
+	<spawn centerx="33077" centery="31180" centerz="8" radius="1">
+		<monster name="Centipede" x="1" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="32483" centery="31181" centerz="8" radius="6">
 		<monster name="Mummy" x="1" y="-4" z="8" spawntime="60" />
@@ -31719,6 +31999,9 @@
 		<monster name="Mummy" x="-1" y="1" z="8" spawntime="60" />
 		<monster name="Ghoul" x="-5" y="2" z="8" spawntime="60" />
 		<monster name="Ghoul" x="5" y="3" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33074" centery="31181" centerz="8" radius="1">
+		<monster name="Centipede" x="1" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="32670" centery="31182" centerz="8" radius="2">
 		<monster name="Nightmare Scion" x="-1" y="0" z="8" spawntime="60" />
@@ -31733,6 +32016,9 @@
 		<monster name="Cave Rat" x="0" y="-2" z="8" spawntime="59" />
 		<monster name="Cave Rat" x="3" y="2" z="8" spawntime="59" />
 	</spawn>
+	<spawn centerx="33077" centery="31183" centerz="8" radius="1">
+		<monster name="Centipede" x="1" y="0" z="8" spawntime="60" />
+	</spawn>
 	<spawn centerx="32843" centery="31187" centerz="8" radius="2">
 		<monster name="Cave Rat" x="-1" y="0" z="8" spawntime="59" />
 	</spawn>
@@ -31742,6 +32028,9 @@
 	</spawn>
 	<spawn centerx="32750" centery="31189" centerz="8" radius="2">
 		<monster name="Cave Rat" x="0" y="-1" z="8" spawntime="59" />
+	</spawn>
+	<spawn centerx="33073" centery="31190" centerz="8" radius="1">
+		<monster name="Mutated Rat" x="1" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="32664" centery="31192" centerz="8" radius="2">
 		<monster name="Nightmare Scion" x="1" y="-1" z="8" spawntime="60" />
@@ -40797,6 +41086,9 @@
 	<spawn centerx="32802" centery="31085" centerz="9" radius="3">
 		<monster name="Acolyte of the Cult" x="-1" y="1" z="9" spawntime="60" />
 	</spawn>
+	<spawn centerx="33069" centery="31085" centerz="9" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="9" spawntime="60" />
+	</spawn>
 	<spawn centerx="32468" centery="31086" centerz="9" radius="2">
 		<monster name="Chakoya Toolshaper" x="-1" y="-1" z="9" spawntime="60" />
 		<monster name="Chakoya Toolshaper" x="2" y="-1" z="9" spawntime="60" />
@@ -40817,6 +41109,9 @@
 	</spawn>
 	<spawn centerx="32761" centery="31087" centerz="9" radius="2">
 		<monster name="Ghoul" x="-2" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33069" centery="31087" centerz="9" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="32062" centery="31088" centerz="9" radius="5">
 		<monster name="Frost Troll" x="1" y="-3" z="9" spawntime="60" />
@@ -40885,6 +41180,9 @@
 	<spawn centerx="32773" centery="31096" centerz="9" radius="2">
 		<monster name="Ghoul" x="-1" y="0" z="9" spawntime="60" />
 	</spawn>
+	<spawn centerx="33083" centery="31096" centerz="9" radius="1">
+		<monster name="Death Blob" x="0" y="1" z="9" spawntime="60" />
+	</spawn>
 	<spawn centerx="32687" centery="31097" centerz="9" radius="6">
 		<monster name="Nightmare" x="2" y="-3" z="9" spawntime="60" />
 		<monster name="Nightmare Scion" x="-3" y="-2" z="9" spawntime="60" />
@@ -40914,6 +41212,9 @@
 	<spawn centerx="32802" centery="31100" centerz="9" radius="2">
 		<monster name="Acolyte of the Cult" x="1" y="0" z="9" spawntime="60" />
 	</spawn>
+	<spawn centerx="33083" centery="31100" centerz="9" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="9" spawntime="60" />
+	</spawn>
 	<spawn centerx="32107" centery="31101" centerz="9" radius="3">
 		<monster name="Frost Troll" x="-3" y="-2" z="9" spawntime="60" />
 		<monster name="Frost Troll" x="3" y="-2" z="9" spawntime="60" />
@@ -40935,8 +41236,24 @@
 		<monster name="Ghoul" x="-4" y="-3" z="9" spawntime="60" />
 		<monster name="Crypt Shambler" x="2" y="1" z="9" spawntime="60" />
 	</spawn>
+	<spawn centerx="33081" centery="31101" centerz="9" radius="1">
+		<monster name="Death Blob" x="1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33084" centery="31101" centerz="9" radius="1">
+		<monster name="Death Blob" x="0" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33090" centery="31101" centerz="9" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="9" spawntime="60" />
+		<monster name="Death Blob" x="0" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33089" centery="31102" centerz="9" radius="1">
+		<monster name="Death Blob" x="1" y="1" z="9" spawntime="60" />
+	</spawn>
 	<spawn centerx="31957" centery="31103" centerz="9" radius="3">
 		<monster name="Sea Serpent" x="-1" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33089" centery="31103" centerz="9" radius="1">
+		<monster name="Death Blob" x="1" y="1" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="31947" centery="31104" centerz="9" radius="3">
 		<monster name="Sea Serpent" x="-2" y="1" z="9" spawntime="60" />
@@ -40947,6 +41264,12 @@
 	</spawn>
 	<spawn centerx="32774" centery="31104" centerz="9" radius="2">
 		<monster name="Ghoul" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33088" centery="31104" centerz="9" radius="1">
+		<monster name="Death Blob" x="1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33089" centery="31104" centerz="9" radius="1">
+		<monster name="Death Blob" x="1" y="1" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="32419" centery="31106" centerz="9" radius="1">
 		<monster name="Chakoya Toolshaper" x="0" y="-1" z="9" spawntime="60" />
@@ -41018,9 +41341,15 @@
 	<spawn centerx="32779" centery="31116" centerz="9" radius="2">
 		<monster name="Ghoul" x="0" y="1" z="9" spawntime="60" />
 	</spawn>
+	<spawn centerx="33081" centery="31116" centerz="9" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="9" spawntime="60" />
+	</spawn>
 	<spawn centerx="32761" centery="31117" centerz="9" radius="2">
 		<monster name="Skeleton" x="-2" y="-1" z="9" spawntime="60" />
 		<monster name="Skeleton" x="1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33083" centery="31117" centerz="9" radius="1">
+		<monster name="Death Blob" x="-1" y="1" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="32461" centery="31118" centerz="9" radius="1">
 		<monster name="Chakoya Tribewarden" x="0" y="-1" z="9" spawntime="60" />
@@ -42378,8 +42707,12 @@
 	<spawn centerx="32954" centery="31461" centerz="9" radius="2">
 		<monster name="Mutated Bat" x="1" y="1" z="9" spawntime="60" />
 	</spawn>
+	<spawn centerx="33148" centery="31462" centerz="9" radius="5">
+		<monster name="Centipede" x="0" y="2" z="9" spawntime="60" />
+	</spawn>
 	<spawn centerx="33131" centery="31463" centerz="9" radius="5">
 		<monster name="Centipede" x="-3" y="0" z="9" spawntime="60" />
+		<monster name="Centipede" x="2" y="0" z="9" spawntime="60" />
 	</spawn>
 	<spawn centerx="33164" centery="31463" centerz="9" radius="5">
 		<monster name="Centipede" x="-3" y="0" z="9" spawntime="60" />
@@ -51296,6 +51629,9 @@
 		<monster name="Sea Serpent" x="0" y="-5" z="10" spawntime="60" />
 		<monster name="Sea Serpent" x="1" y="2" z="10" spawntime="60" />
 	</spawn>
+	<spawn centerx="33096" centery="31080" centerz="10" radius="1">
+		<monster name="Death Blob" x="0" y="1" z="10" spawntime="60" />
+	</spawn>
 	<spawn centerx="32148" centery="31081" centerz="10" radius="3">
 		<monster name="Acolyte of the Cult" x="2" y="-1" z="10" spawntime="60" />
 		<monster name="Acolyte of the Cult" x="-2" y="1" z="10" spawntime="60" />
@@ -51303,6 +51639,12 @@
 	<spawn centerx="32449" centery="31082" centerz="10" radius="1">
 		<monster name="Chakoya Toolshaper" x="1" y="-1" z="10" spawntime="60" />
 		<monster name="Chakoya Toolshaper" x="1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="33060" centery="31082" centerz="10" radius="1">
+		<monster name="Dragon Lord Hatchling" x="1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="33096" centery="31082" centerz="10" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="10" spawntime="60" />
 	</spawn>
 	<spawn centerx="32025" centery="31083" centerz="10" radius="3">
 		<monster name="Ice Golem" x="2" y="1" z="10" spawntime="60" />
@@ -51318,12 +51660,24 @@
 		<monster name="Acolyte of the Cult" x="0" y="-1" z="10" spawntime="60" />
 		<monster name="Acolyte of the Cult" x="2" y="1" z="10" spawntime="60" />
 	</spawn>
+	<spawn centerx="33059" centery="31084" centerz="10" radius="1">
+		<monster name="Dragon lord" x="1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="33073" centery="31085" centerz="10" radius="1">
+		<monster name="Dragon Lord Hatchling" x="1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="33075" centery="31085" centerz="10" radius="1">
+		<monster name="Dragon Hatchling" x="0" y="1" z="10" spawntime="60" />
+	</spawn>
 	<spawn centerx="32792" centery="31086" centerz="10" radius="2">
 		<monster name="Adept of the Cult" x="0" y="-1" z="10" spawntime="60" />
 	</spawn>
 	<spawn centerx="32095" centery="31087" centerz="10" radius="3">
 		<monster name="Gargoyle" x="-2" y="-2" z="10" spawntime="60" />
 		<monster name="Gargoyle" x="1" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="33075" centery="31087" centerz="10" radius="1">
+		<monster name="Dragon Hatchling" x="0" y="1" z="10" spawntime="60" />
 	</spawn>
 	<spawn centerx="31979" centery="31088" centerz="10" radius="3">
 		<monster name="Ice Golem" x="-1" y="-1" z="10" spawntime="60" />
@@ -51349,6 +51703,12 @@
 		<monster name="Chakoya Toolshaper" x="1" y="2" z="10" spawntime="32256" />
 		<monster name="Chakoya Toolshaper" x="2" y="2" z="10" spawntime="60" />
 	</spawn>
+	<spawn centerx="33058" centery="31093" centerz="10" radius="1">
+		<monster name="Dragon Hatchling" x="0" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="33072" centery="31093" centerz="10" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="10" spawntime="60" />
+	</spawn>
 	<spawn centerx="31931" centery="31094" centerz="10" radius="5">
 		<monster name="Sea Serpent" x="-3" y="-5" z="10" spawntime="60" />
 		<monster name="Sea Serpent" x="0" y="5" z="10" spawntime="60" />
@@ -51364,6 +51724,9 @@
 		<monster name="Ice Golem" x="3" y="-1" z="10" spawntime="60" />
 		<monster name="Ice Golem" x="0" y="2" z="10" spawntime="60" />
 	</spawn>
+	<spawn centerx="33059" centery="31094" centerz="10" radius="1">
+		<monster name="Dragon Hatchling" x="0" y="1" z="10" spawntime="60" />
+	</spawn>
 	<spawn centerx="32506" centery="31095" centerz="10" radius="2">
 		<monster name="Chakoya Windcaller" x="-1" y="-2" z="10" spawntime="60" />
 		<monster name="Chakoya Toolshaper" x="2" y="-1" z="10" spawntime="60" />
@@ -51372,8 +51735,17 @@
 	<spawn centerx="32792" centery="31095" centerz="10" radius="2">
 		<monster name="Enlightened of the Cult" x="0" y="0" z="10" spawntime="60" />
 	</spawn>
+	<spawn centerx="33072" centery="31095" centerz="10" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="10" spawntime="60" />
+	</spawn>
 	<spawn centerx="32782" centery="31096" centerz="10" radius="2">
 		<monster name="Adept of the Cult" x="0" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="33068" centery="31096" centerz="10" radius="1">
+		<monster name="Dragon lord" x="1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="33073" centery="31097" centerz="10" radius="1">
+		<monster name="Dragon Lord Hatchling" x="1" y="0" z="10" spawntime="60" />
 	</spawn>
 	<spawn centerx="31915" centery="31098" centerz="10" radius="5">
 		<monster name="Sea Serpent" x="-2" y="-4" z="10" spawntime="60" />
@@ -51460,6 +51832,9 @@
 	<spawn centerx="32447" centery="31114" centerz="10" radius="1">
 		<monster name="Chakoya Toolshaper" x="0" y="1" z="10" spawntime="60" />
 	</spawn>
+	<spawn centerx="33088" centery="31114" centerz="10" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="1" z="10" spawntime="60" />
+	</spawn>
 	<spawn centerx="31978" centery="31115" centerz="10" radius="4">
 		<monster name="Acolyte of the Cult" x="4" y="-3" z="10" spawntime="60" />
 		<monster name="Acolyte of the Cult" x="1" y="1" z="10" spawntime="60" />
@@ -51479,6 +51854,12 @@
 		<monster name="Adept of the Cult" x="-2" y="-2" z="10" spawntime="60" />
 		<monster name="Adept of the Cult" x="3" y="0" z="10" spawntime="60" />
 		<monster name="Enlightened of the Cult" x="-2" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="33058" centery="31115" centerz="10" radius="1">
+		<monster name="Dragon Lord Hatchling" x="1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="33089" centery="31115" centerz="10" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="10" spawntime="60" />
 	</spawn>
 	<spawn centerx="31920" centery="31116" centerz="10" radius="3">
 		<monster name="Sea Serpent" x="0" y="-2" z="10" spawntime="59" />
@@ -51506,6 +51887,12 @@
 		<monster name="Acolyte of the Cult" x="1" y="-2" z="10" spawntime="60" />
 		<monster name="Ice Golem" x="-2" y="0" z="10" spawntime="60" />
 		<monster name="Ice Golem" x="0" y="4" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="33049" centery="31122" centerz="10" radius="1">
+		<monster name="Dragon Lord Hatchling" x="1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="33053" centery="31122" centerz="10" radius="1">
+		<monster name="Dragon Lord Hatchling" x="1" y="0" z="10" spawntime="60" />
 	</spawn>
 	<spawn centerx="32101" centery="31124" centerz="10" radius="3">
 		<monster name="Gargoyle" x="0" y="1" z="10" spawntime="60" />
@@ -57977,6 +58364,10 @@
 		<monster name="Enlightened of the Cult" x="1" y="-2" z="11" spawntime="60" />
 		<monster name="Lost Soul" x="1" y="3" z="11" spawntime="60" />
 	</spawn>
+	<spawn centerx="33064" centery="31075" centerz="11" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="11" spawntime="60" />
+		<monster name="Death Blob" x="0" y="1" z="11" spawntime="60" />
+	</spawn>
 	<spawn centerx="32821" centery="31077" centerz="11" radius="2">
 		<monster name="Enlightened of the Cult" x="1" y="0" z="11" spawntime="60" />
 	</spawn>
@@ -58001,6 +58392,10 @@
 	<spawn centerx="33053" centery="31081" centerz="11" radius="1">
 		<monster name="Wyrm" x="1" y="0" z="11" spawntime="60" />
 	</spawn>
+	<spawn centerx="33108" centery="31081" centerz="11" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="11" spawntime="60" />
+		<monster name="Dragon Hatchling" x="1" y="1" z="11" spawntime="60" />
+	</spawn>
 	<spawn centerx="32067" centery="31082" centerz="11" radius="3">
 		<monster name="Destroyer" x="0" y="1" z="11" spawntime="60" />
 	</spawn>
@@ -58017,6 +58412,9 @@
 	<spawn centerx="33060" centery="31082" centerz="11" radius="1">
 		<monster name="Wyrm" x="0" y="1" z="11" spawntime="60" />
 	</spawn>
+	<spawn centerx="33108" centery="31082" centerz="11" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="1" z="11" spawntime="60" />
+	</spawn>
 	<spawn centerx="33110" centery="31082" centerz="11" radius="1">
 		<monster name="Dragon Hatchling" x="0" y="1" z="11" spawntime="60" />
 	</spawn>
@@ -58028,10 +58426,16 @@
 		<monster name="Crystal Spider" x="-1" y="1" z="11" spawntime="60" />
 		<monster name="Crystal Spider" x="2" y="3" z="11" spawntime="60" />
 	</spawn>
+	<spawn centerx="33109" centery="31083" centerz="11" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="1" z="11" spawntime="60" />
+	</spawn>
 	<spawn centerx="32449" centery="31085" centerz="11" radius="2">
 		<monster name="Chakoya Toolshaper" x="-1" y="-2" z="11" spawntime="60" />
 		<monster name="Chakoya Toolshaper" x="2" y="-1" z="11" spawntime="60" />
 		<monster name="Chakoya Toolshaper" x="0" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="33110" centery="31085" centerz="11" radius="1">
+		<monster name="Dragon Hatchling" x="1" y="0" z="11" spawntime="60" />
 	</spawn>
 	<spawn centerx="32198" centery="31086" centerz="11" radius="3">
 		<monster name="Nightmare" x="2" y="0" z="11" spawntime="60" />
@@ -58044,6 +58448,7 @@
 	</spawn>
 	<spawn centerx="33106" centery="31088" centerz="11" radius="1">
 		<monster name="Dragon lord" x="1" y="0" z="11" spawntime="60" />
+		<monster name="Dragon" x="1" y="1" z="11" spawntime="60" />
 	</spawn>
 	<spawn centerx="32447" centery="31091" centerz="11" radius="1">
 		<monster name="Chakoya Tribewarden" x="-1" y="0" z="11" spawntime="60" />
@@ -58057,6 +58462,12 @@
 	<spawn centerx="32792" centery="31092" centerz="11" radius="2">
 		<monster name="Enlightened of the Cult" x="1" y="0" z="11" spawntime="60" />
 	</spawn>
+	<spawn centerx="33065" centery="31092" centerz="11" radius="1">
+		<monster name="Dragon lord" x="1" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="33091" centery="31092" centerz="11" radius="1">
+		<monster name="Dragon lord" x="1" y="0" z="11" spawntime="60" />
+	</spawn>
 	<spawn centerx="33068" centery="31093" centerz="11" radius="1">
 		<monster name="Dragon Lord Hatchling" x="1" y="0" z="11" spawntime="60" />
 	</spawn>
@@ -58067,6 +58478,9 @@
 	</spawn>
 	<spawn centerx="33096" centery="31094" centerz="11" radius="1">
 		<monster name="Dragon Lord Hatchling" x="1" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="33091" centery="31095" centerz="11" radius="1">
+		<monster name="Dragon lord" x="1" y="0" z="11" spawntime="60" />
 	</spawn>
 	<spawn centerx="32799" centery="31096" centerz="11" radius="2">
 		<monster name="Adept of the Cult" x="1" y="0" z="11" spawntime="60" />
@@ -58108,12 +58522,21 @@
 	<spawn centerx="32436" centery="31102" centerz="11" radius="1">
 		<monster name="Chakoya Tribewarden" x="1" y="0" z="11" spawntime="60" />
 	</spawn>
+	<spawn centerx="33098" centery="31103" centerz="11" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="11" spawntime="60" />
+	</spawn>
 	<spawn centerx="32151" centery="31104" centerz="11" radius="3">
 		<monster name="Nightmare" x="1" y="0" z="11" spawntime="60" />
 	</spawn>
 	<spawn centerx="32432" centery="31104" centerz="11" radius="1">
 		<monster name="Chakoya Toolshaper" x="1" y="-1" z="11" spawntime="60" />
 		<monster name="Chakoya Toolshaper" x="0" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="33095" centery="31104" centerz="11" radius="1">
+		<monster name="Dragon lord" x="1" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="33099" centery="31105" centerz="11" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="11" spawntime="60" />
 	</spawn>
 	<spawn centerx="32042" centery="31107" centerz="11" radius="5">
 		<monster name="Plaguesmith" x="-2" y="-3" z="11" spawntime="60" />
@@ -62891,6 +63314,9 @@
 		<monster name="Lost Soul" x="-2" y="3" z="12" spawntime="60" />
 		<monster name="Plaguesmith" x="1" y="4" z="12" spawntime="60" />
 	</spawn>
+	<spawn centerx="33099" centery="31095" centerz="12" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="12" spawntime="60" />
+	</spawn>
 	<spawn centerx="32199" centery="31098" centerz="12" radius="3">
 		<monster name="Nightmare" x="-1" y="0" z="12" spawntime="60" />
 	</spawn>
@@ -62907,6 +63333,9 @@
 	</spawn>
 	<spawn centerx="32068" centery="31104" centerz="12" radius="3">
 		<monster name="Demon" x="0" y="-1" z="12" spawntime="60" />
+	</spawn>
+	<spawn centerx="33093" centery="31104" centerz="12" radius="1">
+		<monster name="Death Blob" x="1" y="0" z="12" spawntime="60" />
 	</spawn>
 	<spawn centerx="32189" centery="31105" centerz="12" radius="3">
 		<monster name="Crystal Spider" x="-1" y="0" z="12" spawntime="60" />
@@ -62932,12 +63361,18 @@
 		<monster name="Nightmare" x="3" y="-2" z="12" spawntime="60" />
 		<monster name="Nightmare" x="-2" y="2" z="12" spawntime="60" />
 	</spawn>
+	<spawn centerx="33054" centery="31112" centerz="12" radius="1">
+		<monster name="Dragon lord" x="1" y="0" z="12" spawntime="60" />
+	</spawn>
 	<spawn centerx="32149" centery="31114" centerz="12" radius="3">
 		<monster name="Nightmare" x="-1" y="-2" z="12" spawntime="60" />
 		<monster name="Nightmare" x="2" y="2" z="12" spawntime="60" />
 	</spawn>
 	<spawn centerx="32215" centery="31117" centerz="12" radius="3">
 		<monster name="Nightmare" x="1" y="2" z="12" spawntime="60" />
+	</spawn>
+	<spawn centerx="33056" centery="31117" centerz="12" radius="1">
+		<monster name="Dragon lord" x="1" y="0" z="12" spawntime="60" />
 	</spawn>
 	<spawn centerx="32104" centery="31119" centerz="12" radius="3">
 		<monster name="Plaguesmith" x="1" y="0" z="12" spawntime="60" />
@@ -71640,6 +72075,24 @@
 		<monster name="Nightmare" x="4" y="0" z="14" spawntime="60" />
 		<monster name="Nightmare" x="-2" y="4" z="14" spawntime="60" />
 	</spawn>
+	<spawn centerx="33092" centery="31100" centerz="14" radius="1">
+		<monster name="Undead Dragon" x="1" y="0" z="14" spawntime="60" />
+	</spawn>
+	<spawn centerx="33092" centery="31103" centerz="14" radius="1">
+		<monster name="Undead Dragon" x="1" y="0" z="14" spawntime="60" />
+	</spawn>
+	<spawn centerx="33084" centery="31104" centerz="14" radius="1">
+		<monster name="Undead Dragon" x="1" y="0" z="14" spawntime="60" />
+	</spawn>
+	<spawn centerx="33060" centery="31105" centerz="14" radius="1">
+		<monster name="Undead Dragon" x="1" y="0" z="14" spawntime="60" />
+	</spawn>
+	<spawn centerx="33055" centery="31107" centerz="14" radius="1">
+		<monster name="Undead Dragon" x="1" y="0" z="14" spawntime="60" />
+	</spawn>
+	<spawn centerx="33046" centery="31115" centerz="14" radius="1">
+		<monster name="Undead Dragon" x="1" y="0" z="14" spawntime="60" />
+	</spawn>
 	<spawn centerx="32241" centery="31142" centerz="14" radius="3">
 		<monster name="Destroyer" x="-2" y="-2" z="14" spawntime="60" />
 		<monster name="Destroyer" x="0" y="0" z="14" spawntime="60" />
@@ -74912,6 +75365,24 @@
 		<monster name="Stalker" x="0" y="3" z="14" spawntime="60" />
 		<monster name="Shredderthrower" x="-2" y="5" z="14" spawntime="60" />
 		<monster name="Shredderthrower" x="2" y="5" z="14" spawntime="60" />
+	</spawn>
+	<spawn centerx="33100" centery="31088" centerz="15" radius="1">
+		<monster name="Undead Dragon" x="1" y="0" z="15" spawntime="60" />
+	</spawn>
+	<spawn centerx="33098" centery="31090" centerz="15" radius="1">
+		<monster name="Undead Dragon" x="1" y="0" z="15" spawntime="60" />
+	</spawn>
+	<spawn centerx="33057" centery="31116" centerz="15" radius="1">
+		<monster name="Undead Dragon" x="1" y="0" z="15" spawntime="60" />
+	</spawn>
+	<spawn centerx="33088" centery="31117" centerz="15" radius="1">
+		<monster name="Undead Dragon" x="1" y="0" z="15" spawntime="60" />
+	</spawn>
+	<spawn centerx="33097" centery="31117" centerz="15" radius="1">
+		<monster name="Undead Dragon" x="1" y="0" z="15" spawntime="60" />
+	</spawn>
+	<spawn centerx="33089" centery="31118" centerz="15" radius="1">
+		<monster name="Undead Dragon" x="1" y="0" z="15" spawntime="60" />
 	</spawn>
 	<spawn centerx="32216" centery="31156" centerz="15" radius="10">
 		<monster name="Destroyer" x="-2" y="-9" z="15" spawntime="60" />

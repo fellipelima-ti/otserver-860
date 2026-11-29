@@ -98,6 +98,12 @@ class ProtocolGame final : public Protocol
 		void parseAutoWalk(NetworkMessage& msg);
 		void parseSetOutfit(NetworkMessage& msg);
 		void parseToggleMount(NetworkMessage& msg);
+
+		// FolgaOt: escreve um item levando em conta o Tibia.dat do cliente.
+		// O pacote de sprites estendido (OTClient com o mod folgaot) tem itens que empilham
+		// diferente do 8.60 original; sem isso o cliente le um byte a mais/a menos e trava.
+		void addItemCliente(NetworkMessage& msg, uint16_t id, uint8_t count);
+		void addItemCliente(NetworkMessage& msg, const Item* item);
 		void parseSay(NetworkMessage& msg);
 		void parseLookAt(NetworkMessage& msg);
 		void parseLookInBattleList(NetworkMessage& msg);
