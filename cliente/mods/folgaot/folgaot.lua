@@ -2,6 +2,7 @@
 -- 1) Na primeira vez, liga as opcoes graficas bonitas (o jogador pode mudar depois em Options).
 -- 2) Esconde o que nao usamos: painel de baixo (boosted/eventos de servidor web) e links de Discord/YouTube.
 -- 3) Nome FolgaOt no titulo da janela.
+-- 4) Montarias (precisa do pacote de sprites estendido em data/things/860).
 
 local VERSAO_GRAFICOS = 1 -- aumente para aplicar os padroes de novo em todos os jogadores
 
@@ -57,8 +58,21 @@ local function ajustarLogin()
 	janela:setText('FolgaOt')
 end
 
+-- Montarias: o servidor so manda montaria para quem se identifica como FolgaOt (CLIENTOS_FOLGAOT = 20)
+-- e o OTClient precisa do recurso GamePlayerMounts ligado no 8.60.
+local CLIENTOS_FOLGAOT = 20
+
+local function ligarMontarias(versao)
+	if versao and versao > 0 and versao < 870 then
+		g_game.enableFeature(GamePlayerMounts)
+	end
+end
+
 function init()
 	g_window.setTitle('FolgaOt')
+	g_game.setCustomOs(CLIENTOS_FOLGAOT)
+	connect(g_game, { onClientVersionChange = ligarMontarias })
+	ligarMontarias(g_game.getClientVersion())
 	limparInterface()
 	scheduleEvent(function()
 		aplicarGraficos()
@@ -68,4 +82,5 @@ function init()
 end
 
 function terminate()
+	disconnect(g_game, { onClientVersionChange = ligarMontarias })
 end

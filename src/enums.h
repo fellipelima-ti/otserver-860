@@ -141,6 +141,8 @@ enum OperatingSystem_t : uint8_t {
 	CLIENTOS_OTCLIENT_LINUX = 10,
 	CLIENTOS_OTCLIENT_WINDOWS = 11,
 	CLIENTOS_OTCLIENT_MAC = 12,
+
+	CLIENTOS_FOLGAOT = 20, // OTClient com o mod folgaot (entende montarias)
 };
 
 enum SpellGroup_t : uint8_t {
@@ -490,6 +492,7 @@ struct Outfit_t {
 	uint8_t lookLegs = 0;
 	uint8_t lookFeet = 0;
 	uint8_t lookAddons = 0;
+	uint16_t lookMount = 0; // FolgaOt: so enviado ao OTClient com o mod folgaot
 };
 
 struct LightInfo {

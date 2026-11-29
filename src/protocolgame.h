@@ -97,6 +97,7 @@ class ProtocolGame final : public Protocol
 		//Parse methods
 		void parseAutoWalk(NetworkMessage& msg);
 		void parseSetOutfit(NetworkMessage& msg);
+		void parseToggleMount(NetworkMessage& msg);
 		void parseSay(NetworkMessage& msg);
 		void parseLookAt(NetworkMessage& msg);
 		void parseLookInBattleList(NetworkMessage& msg);
@@ -289,6 +290,7 @@ class ProtocolGame final : public Protocol
 		uint8_t challengeRandom = 0;
 
 		bool debugAssertSent = false;
+		bool mountProtocol = false; // FolgaOt: OTClient com o mod folgaot (CLIENTOS_FOLGAOT)
 		bool acceptPackets = false;
 };
 

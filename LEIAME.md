@@ -214,6 +214,23 @@ Sistemas inspirados em outros servidores 8.60. Tudo fica configurável em `data/
 - **NPCs renomeados** (começando por Thais): Banqueiro Otavio, Banqueira Sueli, Guia Lucas, Arauto Tiberio, Rei Tiberio, Frei Quintino, Taverneiro Fredo, Ferreiro Samuel, Mercador Gorgonio, Armeiro Alessandro, Joalheiro Nabor, Mercador Haroldo, Mercador Iago, Mago Xavier, Fazendeiro Donato, Fazendeira Cheila, Alfaiate Adalberto, os guardas e os guardas reais.
 - Para renomear mais NPCs: coloque-os em `tools/npcs_folgaot.json` (nome novo e falas) e rode `python3 tools/renomear_npcs.py`. Depois gere os spawns de novo com `tools/juntar_spawns_casas.py`, que usa a mesma lista.
 
+## Montarias
+
+Montarias de verdade, compradas com **FolgaCoins (FOC)**. Elas **só aparecem no OTClient** com a pasta `cliente/` deste repositório e o **pacote de sprites estendido** (veja `cliente/LEIAME.md`). Quem usa o Tibia 8.60 original continua jogando normalmente, só não vê as montarias.
+
+| Comando | O que faz |
+|---|---|
+| `!montarias` | Mostra as suas montarias e quantos FOC você tem |
+| `!montarias loja [pagina]` | Lista as 203 montarias à venda e o preço de cada uma |
+| `!montaria comprar <nome>` | Compra com FOC (ex.: `!montaria comprar war bear`) |
+| `!montar` | Monta ou desmonta (no OTClient também dá para usar **Ctrl+R** ou o menu do botão direito) |
+| `/montaria Nome, Montaria` | (grupo God) dá uma montaria de presente |
+
+- A montaria é escolhida na janela de roupa (*Set Outfit*) do OTClient. Montado, o jogador ganha velocidade extra.
+- Preços (padrão 50 FOC, com alguns especiais) ficam em `data/scripts/helblazer/montarias.lua`. A lista de montarias fica em `data/XML/mounts.xml`.
+- Como funciona: o mod `folgaot` faz o OTClient se identificar como "FolgaOt" (sistema 20) e liga o recurso de montaria. O servidor só manda os dados de montaria para esse cliente. Por isso o Tibia original e OTClients sem o mod não quebram.
+- Para scripts: `player:addMount(id ou nome)`, `player:removeMount(...)`, `player:hasMount(...)`, `player:isMounted()`, `player:toggleMount(true/false)` e `Game.getMounts()`.
+
 ## Premium
 
 `freePremium = true` no `config.lua`: todo mundo tem premium (magias premium, promoção etc.). Se um dia você quiser vender premium, mude para `false`.
