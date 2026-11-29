@@ -2417,6 +2417,7 @@ void LuaScriptInterface::registerFunctions()
 	registerMethod("Player", "isMounted", LuaScriptInterface::luaPlayerIsMounted);
 	registerMethod("Player", "toggleMount", LuaScriptInterface::luaPlayerToggleMount);
 	registerMethod("Game", "getMounts", LuaScriptInterface::luaGameGetMounts);
+	registerMethod("Game", "setLightOverride", LuaScriptInterface::luaGameSetLightOverride);
 	registerMethod("Player", "addOutfitAddon", LuaScriptInterface::luaPlayerAddOutfitAddon);
 	registerMethod("Player", "removeOutfit", LuaScriptInterface::luaPlayerRemoveOutfit);
 	registerMethod("Player", "removeOutfitAddon", LuaScriptInterface::luaPlayerRemoveOutfitAddon);
@@ -9334,6 +9335,19 @@ int LuaScriptInterface::luaPlayerToggleMount(lua_State* L)
 		return 1;
 	}
 	pushBoolean(L, player->toggleMount(getBoolean(L, 2)));
+	return 1;
+}
+
+int LuaScriptInterface::luaGameSetLightOverride(lua_State* L)
+{
+	// Game.setLightOverride(level, color) liga a luz forcada; Game.setLightOverride() desliga
+	if (lua_gettop(L) >= 2) {
+		g_game.setLightOverride(true, getNumber<uint8_t>(L, 1), getNumber<uint8_t>(L, 2));
+	} else {
+		g_game.setLightOverride(false, 0, 215);
+	}
+	g_game.updateAndSendLight();
+	pushBoolean(L, true);
 	return 1;
 }
 

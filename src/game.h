@@ -435,6 +435,12 @@ class Game
 		void checkCreatureAttack(uint32_t creatureId);
 		void checkCreatures(size_t index);
 		void checkLight();
+		void updateAndSendLight();
+		void setLightOverride(bool ativo, uint8_t level, uint8_t color) {
+			lightOverride = ativo;
+			lightOverrideLevel = level;
+			lightOverrideColor = color;
+		}
 
 		bool combatBlockHit(CombatDamage& damage, Creature* attacker, Creature* target, bool checkDefense, bool checkArmor, bool field, bool ignoreResistances = false);
 
@@ -570,6 +576,9 @@ class Game
 
 		uint8_t lightLevel = LIGHT_DAY;
 		uint8_t lightColor = 215;
+		bool lightOverride = false; // FolgaOt: luz forcada por script (ex.: Noite da Lua Vermelha)
+		uint8_t lightOverrideLevel = 0;
+		uint8_t lightOverrideColor = 215;
 		int16_t worldTime = 0;
 
 		GameState_t gameState = GAME_STATE_NORMAL;

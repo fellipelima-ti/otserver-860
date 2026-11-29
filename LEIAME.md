@@ -248,6 +248,17 @@ Todo equipamento que cai de um monstro pode virar **Raro** (8%), **Épico** (2,5
 - Chances e bônus ficam em `data/scripts/helblazer/raridade.lua` (`HELBLAZER_RARIDADE`). Eventos podem aumentar as chances pelo `multiplicador`.
 - Itens com raridade não entram na loja de jogador (`!loja`), que guarda só o tipo do item. Use o trade normal entre jogadores.
 
+## Noite da Lua Vermelha
+
+Quando a noite começa no jogo (uma vez por hora real), há **25% de chance** de ser uma Noite da Lua Vermelha. Até o amanhecer (uns 25 minutos reais):
+
+- o céu fica **vermelho**;
+- os monstros que nascem têm **30% mais vida**;
+- **+50% de experiência** e o **triplo** de chance de itens com raridade;
+- o boss **Senhor da Lua Vermelha** aparece numa hunt do `!tp` (o aviso diz qual). O loot dele sempre sai **Épico ou Lendário**, e cada jogador que causou dano ganha **10 FOC** (quem causou mais dano ganha mais 20).
+
+O God liga e desliga o evento na hora com `/luavermelha`. Chances, bônus, recompensas e os lugares do boss ficam em `data/scripts/helblazer/lua_vermelha.lua` (`LUA_VERMELHA`).
+
 ## Premium
 
 `freePremium = true` no `config.lua`: todo mundo tem premium (magias premium, promoção etc.). Se um dia você quiser vender premium, mude para `false`.

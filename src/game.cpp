@@ -4469,6 +4469,11 @@ void Game::checkDecay()
 void Game::checkLight()
 {
 	g_scheduler.addEvent(createSchedulerTask(EVENT_LIGHTINTERVAL, std::bind(&Game::checkLight, this)));
+	updateAndSendLight();
+}
+
+void Game::updateAndSendLight()
+{
 	uint8_t previousLightLevel = lightLevel;
 	uint8_t previousLightColor = lightColor;
 	updateWorldLightLevel();
@@ -4490,6 +4495,12 @@ void Game::updateWorldLightLevel()
 	const uint8_t corNoite = static_cast<uint8_t>(std::clamp<int32_t>(g_config.getNumber(ConfigManager::LIGHT_NIGHT_COLOR), 0, 215));
 	const uint8_t corAmanhecer = static_cast<uint8_t>(std::clamp<int32_t>(g_config.getNumber(ConfigManager::LIGHT_DAWN_COLOR), 0, 215));
 	const int16_t t = getWorldTime();
+
+	if (lightOverride) {
+		lightLevel = lightOverrideLevel;
+		lightColor = lightOverrideColor;
+		return;
+	}
 
 	if (t >= GAME_SUNRISE && t <= GAME_DAYTIME) {
 		// amanhecer: sobe da noite ao dia, com a cor do amanhecer
