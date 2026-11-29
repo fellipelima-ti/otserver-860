@@ -23,8 +23,11 @@ HELBLAZER_RARIDADE = {
 	anunciarLendario = true, -- avisa o servidor inteiro quando cai um Lendario
 }
 
-local function sortearRaridade()
+local function sortearRaridade(dono)
 	local m = HELBLAZER_RARIDADE.multiplicador or 1
+	if dono and helblazerEhVip and helblazerEhVip(dono) then
+		m = m * (HELBLAZER_VIP.bonusRaridade or 1)
+	end
 	local r = math.random() * 100
 	local acumulado = 0
 	for _, c in ipairs(HELBLAZER_RARIDADE.chances) do
@@ -109,7 +112,7 @@ raridade.onDropLoot = function(monster, corpse)
 	end
 	local dono = Player(corpse:getCorpseOwner())
 	for _, item in ipairs(itens) do
-		local r = sortearRaridade()
+		local r = sortearRaridade(dono)
 		if r then
 			local texto = helblazerAplicarRaridade(item, r)
 			if texto then

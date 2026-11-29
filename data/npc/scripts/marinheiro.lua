@@ -10,11 +10,18 @@ function onThink()                          npcHandler:onThink()                
 
 local destino = {} -- cid -> viagem escolhida
 
-local function precoTexto()
-	if HELBLAZER_VIAGEM_PRECO <= 0 then
+local function preco(player)
+	if HELBLAZER_VIP.viagemGratis and helblazerEhVip(player) then
+		return 0
+	end
+	return HELBLAZER_VIAGEM_PRECO
+end
+
+local function precoTexto(player)
+	if preco(player) <= 0 then
 		return "de graca"
 	end
-	return string.format("por %d gold", HELBLAZER_VIAGEM_PRECO)
+	return string.format("por %d gold", preco(player))
 end
 
 local function aqui(viagem)
@@ -37,7 +44,11 @@ local function creatureSayCallback(cid, type, msg)
 			npcHandler:say("Com battle eu nao deixo ninguem subir no barco. Volte mais tarde.", cid)
 			return true
 		end
-		if HELBLAZER_VIAGEM_PRECO > 0 and not player:removeTotalMoney(HELBLAZER_VIAGEM_PRECO) then
+		if v.vip and not helblazerEhVip(player) then
+			npcHandler:say(string.format("%s e uma cidade VIP. Compre VIP com FolgaCoins: !vip", v.nome), cid)
+			return true
+		end
+		if preco(player) > 0 and not player:removeTotalMoney(preco(player)) then
 			npcHandler:say(string.format("Voce nao tem %d gold (nem na mochila, nem no banco).", HELBLAZER_VIAGEM_PRECO), cid)
 			return true
 		end
@@ -64,8 +75,12 @@ local function creatureSayCallback(cid, type, msg)
 			npcHandler:say(string.format("Voce ja esta em %s!", v.nome), cid)
 			return true
 		end
+		if v.vip and not helblazerEhVip(player) then
+			npcHandler:say(string.format("%s e uma cidade VIP: so levo quem tem VIP. Compre com FolgaCoins: !vip", v.nome), cid)
+			return true
+		end
 		destino[cid] = v
-		npcHandler:say(string.format("Quer viajar para {%s} %s? ({sim}/{nao})", v.nome, precoTexto()), cid)
+		npcHandler:say(string.format("Quer viajar para {%s} %s? ({sim}/{nao})", v.nome, precoTexto(player)), cid)
 		return true
 	end
 	return false

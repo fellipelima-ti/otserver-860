@@ -1,0 +1,124 @@
+--[[
+	FolgaOt - VIP (comprado so com FolgaCoins)
+	O VIP fica na conta (coluna accounts.vip_ate, data de fim em segundos) e vale para todos os
+	personagens dela. Quem e VIP entra nas cidades VIP pelo portal do templo de Thais (andar de cima,
+	entre as pedras azuis) e pelo Marinheiro Folga. Quem nao e VIP e devolvido para Thais.
+	Comandos: data/scripts/helblazer/vip.lua
+]]
+
+HELBLAZER_VIP = {
+	-- pacotes: dias e preco em FOC
+	pacotes = {
+		{dias = 7,  preco = 100},
+		{dias = 30, preco = 300},
+		{dias = 90, preco = 800},
+	},
+
+	-- vantagens
+	bonusExp = 10,           -- % a mais de experiencia de monstros
+	bonusRaridade = 1.10,    -- chance de item com raridade x1.10 (+10%)
+	viagemGratis = true,     -- Marinheiro Folga nao cobra
+
+	-- portal do templo de Thais (andar 6) e o piso onde quem nao e VIP volta
+	portal = Position(32369, 32246, 6),
+	portalVolta = Position(32369, 32245, 6),
+	-- para onde quem nao e VIP e mandado se estiver numa cidade VIP
+	expulsar = Position(32369, 32241, 7),
+	cidadeExpulsar = 7, -- Thais
+
+	-- cidades VIP: area = retangulo (todos os andares) que conta como "dentro da cidade VIP"
+	cidades = {
+		{nome = "Edron", ativa = true, cidadeId = 16, chegada = Position(33217, 31814, 8),
+			de = {x = 33078, y = 31623}, ate = {x = 33341, y = 31928}},
+		{nome = "Liberty Bay", ativa = true, cidadeId = 12, chegada = Position(32317, 32826, 7),
+			de = {x = 32153, y = 32676}, ate = {x = 32460, y = 32898}},
+		-- Oramond ainda nao esta no mapa (e uma cidade da versao 10). Quando entrar, ponha
+		-- ativa = true, a chegada e a area.
+		{nome = "Oramond", ativa = false, cidadeId = 0, chegada = Position(0, 0, 0),
+			de = {x = 0, y = 0}, ate = {x = 0, y = 0}},
+	},
+}
+
+HELBLAZER_STORAGE_VIP = 47050     -- copia da data de fim do VIP (carregada da conta ao logar)
+HELBLAZER_STORAGE_VIP_DEST = 47051 -- cidade VIP escolhida para o portal (indice em cidades)
+
+function helblazerVipInstalar()
+	local r = db.storeQuery("SELECT 1 FROM `information_schema`.`columns` WHERE `table_schema` = DATABASE() AND `table_name` = 'accounts' AND `column_name` = 'vip_ate'")
+	if r then
+		result.free(r)
+	else
+		db.query("ALTER TABLE `accounts` ADD `vip_ate` int unsigned NOT NULL DEFAULT 0")
+	end
+end
+
+function helblazerVipFimConta(accountId)
+	local r = db.storeQuery("SELECT `vip_ate` FROM `accounts` WHERE `id` = " .. accountId)
+	if not r then
+		return 0
+	end
+	local fim = result.getNumber(r, "vip_ate")
+	result.free(r)
+	return fim
+end
+
+-- Recarrega o VIP da conta no personagem (ao logar e depois de comprar)
+function helblazerVipCarregar(player)
+	player:setStorageValue(HELBLAZER_STORAGE_VIP, helblazerVipFimConta(player:getAccountId()))
+end
+
+function helblazerEhVip(player)
+	return player:getStorageValue(HELBLAZER_STORAGE_VIP) > os.time()
+end
+
+function helblazerVipDiasRestantes(player)
+	local resta = player:getStorageValue(HELBLAZER_STORAGE_VIP) - os.time()
+	if resta <= 0 then
+		return 0
+	end
+	return math.ceil(resta / 86400)
+end
+
+-- Soma dias ao VIP da conta (se ainda estiver ativo, soma no fim) e atualiza quem estiver online
+function helblazerVipAdicionar(accountId, dias)
+	local agora = os.time()
+	local fim = math.max(helblazerVipFimConta(accountId), agora) + dias * 86400
+	db.query(string.format("UPDATE `accounts` SET `vip_ate` = %d WHERE `id` = %d", fim, accountId))
+	for _, p in ipairs(Game.getPlayers()) do
+		if p:getAccountId() == accountId then
+			p:setStorageValue(HELBLAZER_STORAGE_VIP, fim)
+		end
+	end
+	return fim
+end
+
+-- Cidade VIP (tabela) em que a posicao esta, ou nil
+function helblazerCidadeVipEm(pos)
+	for _, c in ipairs(HELBLAZER_VIP.cidades) do
+		if c.ativa and pos.x >= c.de.x and pos.x <= c.ate.x and pos.y >= c.de.y and pos.y <= c.ate.y then
+			return c
+		end
+	end
+	return nil
+end
+
+function helblazerCidadeVipPorNome(nome)
+	local limpa = nome:lower():gsub("[^a-z]", "")
+	if limpa == "" then
+		return nil, nil
+	end
+	for i, c in ipairs(HELBLAZER_VIP.cidades) do
+		local n = c.nome:lower():gsub("[^a-z]", "")
+		if limpa:find(n, 1, true) or n:find(limpa, 1, true) then
+			return c, i
+		end
+	end
+	return nil, nil
+end
+
+function helblazerCidadesVipTexto()
+	local nomes = {}
+	for _, c in ipairs(HELBLAZER_VIP.cidades) do
+		nomes[#nomes + 1] = c.ativa and c.nome or (c.nome .. " (em breve)")
+	end
+	return table.concat(nomes, ", ")
+end

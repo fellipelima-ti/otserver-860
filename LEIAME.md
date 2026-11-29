@@ -288,6 +288,27 @@ O God liga e desliga o evento na hora com `/luavermelha`. Chances, bônus, recom
 
 O peso zero e os 255 espaços são feitos no servidor (`LOOTFOC_ACTIONID` em `src/const.h`). Preço e aparência ficam em `data/scripts/helblazer/lootfoc.lua`.
 
+## VIP (só com FolgaCoins)
+
+O VIP é comprado com FOC e vale para **todos os personagens da conta**.
+
+| Pacote | Preço |
+|---|---|
+| 7 dias | 100 FOC |
+| 30 dias | 300 FOC |
+| 90 dias | 800 FOC |
+
+Vantagens: entrada nas **cidades VIP** (Edron e Liberty Bay, com as ilhas e as hunts delas), +10% de experiência de monstros, +10% de chance de item com raridade e viagem de barco grátis.
+
+- `!vip`: mostra seu VIP, as vantagens e os pacotes.
+- `!vip comprar 30`: compra 30 dias (ou 7, ou 90). Comprar com o VIP ativo soma os dias.
+- `!vip destino liberty bay`: escolhe para qual cidade VIP o portal leva.
+- `/vip Nome, 30`: (GM) dá dias de VIP para um jogador online.
+
+**Como entrar:** pelo portal do templo de Thais (andar de cima, entre as duas pedras azuis) ou pelo Marinheiro Folga. Quem não é VIP volta do portal e o Marinheiro não leva. Quando o VIP acaba, o jogador que estiver numa cidade VIP é levado para Thais (na hora, ou ao logar).
+
+**Oramond** já tem vaga na configuração, mas ainda não está no mapa: é uma cidade da versão 10 e o mapa global 8.60 não tem ela. Preços, vantagens e as áreas de cada cidade ficam em `data/lib/core/helblazer_vip.lua`.
+
 ## Premium
 
 `freePremium = true` no `config.lua`: todo mundo tem premium (magias premium, promoção etc.). Se um dia você quiser vender premium, mude para `false`.

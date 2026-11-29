@@ -98,6 +98,9 @@ function store.onSay(player, words, param)
 		"  Bolsa que nao pesa, com 255 espacos. Recebe os itens do !autoloot.",
 		"  Comprar: !store comprar lootfoc",
 		"",
+		"VIP - 7, 30 ou 90 dias (cidades VIP, +XP, +raridade, barco gratis)",
+		"  Ver: !vip | Comprar: !vip comprar 30",
+		"",
 		"Montarias - de 15 a 120 FOC",
 		"  Ver: !montarias loja | Comprar: !montaria comprar <nome>",
 	}, "\n"))
