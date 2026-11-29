@@ -512,6 +512,10 @@ static constexpr int32_t CHANNEL_PRIVATE = 0xFFFF;
 
 //Reserved player storage key ranges;
 //[10000000 - 20000000];
+// FolgaOt: action id da LootFOC (bolsa sem peso, 255 espacos, usada pelo !autoloot)
+static constexpr uint16_t LOOTFOC_ACTIONID = 47600;
+static constexpr uint32_t LOOTFOC_CAPACITY = 255;
+
 static constexpr int32_t PSTRG_RESERVED_RANGE_START = 10000000;
 static constexpr int32_t PSTRG_RESERVED_RANGE_SIZE = 10000000;
 //[1000 - 1500];

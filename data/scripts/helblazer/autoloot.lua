@@ -1,6 +1,7 @@
 --[[
 	FolgaOt - Autoloot
-	Quando um monstro morre, os itens da sua lista saem do corpo e vao direto para a sua mochila.
+	Quando um monstro morre, os itens da sua lista saem do corpo e vao direto para a sua mochila
+	(ou para a LootFOC, se voce tiver uma: ver data/scripts/helblazer/lootfoc.lua).
 
 	!autoloot                      mostra a lista e a ajuda
 	!autoloot add dragon ham       poe um item na lista (pelo nome, em ingles, como aparece no jogo)
@@ -136,6 +137,7 @@ coleta.onDropLoot = function(monster, corpse)
 	end
 
 	local coletados, gold, cheio = {}, 0, false
+	local lootfoc = helblazerAcharLootFoc and helblazerAcharLootFoc(player)
 	-- de tras para frente, porque os itens saem do corpo durante o laco
 	for i = corpse:getSize() - 1, 0, -1 do
 		local item = corpse:getItem(i)
@@ -146,7 +148,9 @@ coleta.onDropLoot = function(monster, corpse)
 				item:remove()
 			elseif quer[id] and not cheio then
 				local copia = item:clone()
-				if player:addItemEx(copia) == RETURNVALUE_NOERROR then
+				-- com LootFOC: vai para ela (sem peso); se ela estiver cheia, vai para a mochila
+				local foi = lootfoc and lootfoc:addItemEx(copia) == RETURNVALUE_NOERROR
+				if foi or player:addItemEx(copia) == RETURNVALUE_NOERROR then
 					coletados[#coletados + 1] = item:getCount() > 1 and string.format("%d %s", item:getCount(), ItemType(id):getPluralName()) or ItemType(id):getName()
 					item:remove()
 				else

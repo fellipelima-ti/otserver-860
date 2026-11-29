@@ -259,6 +259,18 @@ Quando a noite começa no jogo (uma vez por hora real), há **25% de chance** de
 
 O God liga e desliga o evento na hora com `/luavermelha`. Chances, bônus, recompensas e os lugares do boss ficam em `data/scripts/helblazer/lua_vermelha.lua` (`LUA_VERMELHA`).
 
+## Store de FolgaCoins e LootFOC
+
+`!store` mostra o que se compra com FolgaCoins (FOC).
+
+**LootFOC (450 FOC):** `!store comprar lootfoc`. É uma bolsa (jewelled backpack) que:
+- **não pesa nada**, com o que tiver dentro;
+- tem **255 espaços** (empilháveis cabem 100 por espaço);
+- recebe os itens da lista do `!autoloot` (`!autoloot add <item>`). Quando ela enche, o autoloot volta a mandar para a mochila;
+- abre como uma mochila normal. Para vender o loot, vá a um **NPC**: a janela de troca enxerga os itens dentro dela.
+
+O peso zero e os 255 espaços são feitos no servidor (`LOOTFOC_ACTIONID` em `src/const.h`). Preço e aparência ficam em `data/scripts/helblazer/lootfoc.lua`.
+
 ## Premium
 
 `freePremium = true` no `config.lua`: todo mundo tem premium (magias premium, promoção etc.). Se um dia você quiser vender premium, mude para `false`.
