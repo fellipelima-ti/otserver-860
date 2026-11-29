@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+# FolgaOt - instala o site MyAAC (criar conta e personagem, ranking, quem esta online, noticias)
+# Uso (dentro da pasta do servidor, depois do install.sh):  sudo ./instalar-site.sh
+# Depois abra http://localhost/install no navegador e siga o assistente.
+set -euo pipefail
+
+DIR="$(cd "$(dirname "$0")" && pwd)"
+SITE="/var/www/folgaot"
+VERSAO="1.9.7"
+USUARIO_OT="otserver"
+
+if [ "$(id -u)" -ne 0 ]; then
+	echo "Rode como root: sudo ./instalar-site.sh"
+	exit 1
+fi
+if [ ! -f "$DIR/config.lua" ]; then
+	echo "Rode o ./install.sh antes (o site usa o banco e o config.lua do servidor)."
+	exit 1
+fi
+
+echo ">> [1/5] Instalando nginx e PHP..."
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq
+apt-get install -y -qq nginx php-fpm php-mysql php-xml php-gd php-zip php-curl php-mbstring php-bcmath unzip curl
+PHPV="$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;')"
+
+echo ">> [2/5] Baixando o MyAAC $VERSAO..."
+if [ ! -f "$SITE/index.php" ]; then
+	TMP="$(mktemp -d)"
+	curl -sSfL -o "$TMP/myaac.zip" "https://github.com/slawkens/myaac/releases/download/v$VERSAO/myaac-$VERSAO.zip"
+	unzip -q "$TMP/myaac.zip" -d "$TMP"
+	mkdir -p "$(dirname "$SITE")"
+	mv "$TMP/myaac-$VERSAO" "$SITE"
+	rm -rf "$TMP"
+else
+	echo "   $SITE ja existe, mantendo."
+fi
+
+# O assistente de instalacao so aceita IPs listados em install/ip.txt.
+# Libera o proprio PC e, no WSL, o IP do Windows (gateway).
+if [ -d "$SITE/install" ]; then
+	{
+		echo "127.0.0.1"
+		echo "::1"
+		ip route 2>/dev/null | awk '/^default/ {print $3}'
+	} | sort -u > "$SITE/install/ip.txt"
+fi
+chown -R www-data:www-data "$SITE"
+
+echo ">> [3/5] Liberando o site para ler o config.lua do servidor..."
+if id "$USUARIO_OT" > /dev/null 2>&1; then
+	usermod -aG "$USUARIO_OT" www-data
+	chgrp "$USUARIO_OT" "$DIR/config.lua"
+fi
+chmod 640 "$DIR/config.lua"
+# O MyAAC nao entende "= nil" no config.lua. Sem a linha o valor e o mesmo (nil).
+sed -i 's/^experienceStages = nil$/-- experienceStages = nil  (comentado: o site MyAAC nao entende "nil"; sem a linha, vale nil)/' "$DIR/config.lua"
+chmod o+x "$DIR"
+
+echo ">> [4/5] Configurando o nginx..."
+cat > /etc/nginx/sites-available/folgaot <<EOF
+server {
+	listen 80 default_server;
+	root $SITE;
+	index index.php;
+	server_name _;
+	client_max_body_size 10M;
+
+	# protege logs, cache e configuracoes do MyAAC
+	location ~ /system { deny all; }
+	location ~ \.(ht|md|json|dist|sql)$ { deny all; }
+	location ~ /\.git { deny all; }
+
+	location / {
+		try_files \$uri \$uri/ /index.php?\$query_string;
+	}
+
+	location ~ \.php$ {
+		include snippets/fastcgi-php.conf;
+		fastcgi_read_timeout 240;
+		fastcgi_pass unix:/run/php/php$PHPV-fpm.sock;
+	}
+}
+EOF
+ln -sf /etc/nginx/sites-available/folgaot /etc/nginx/sites-enabled/folgaot
+rm -f /etc/nginx/sites-enabled/default
+nginx -t
+
+echo ">> [5/5] Ligando o site..."
+systemctl enable "php$PHPV-fpm" nginx > /dev/null 2>&1 || true
+systemctl restart "php$PHPV-fpm"
+systemctl restart nginx
+if command -v ufw > /dev/null 2>&1 && ufw status | grep -q "Status: active"; then
+	ufw allow 80/tcp > /dev/null
+fi
+
+DB_PASS="$(grep -oP '^mysqlPass = "\K[^"]*' "$DIR/config.lua")"
+echo
+echo "=============================================="
+echo " Site instalado! Agora termine no navegador:"
+echo "   http://localhost/install"
+echo
+echo " No passo de configuracao, use:"
+echo "   Server path:  $DIR"
+echo "   Client:       8.60"
+echo "   (o banco e lido sozinho do config.lua; a senha e: $DB_PASS)"
+echo "=============================================="

@@ -125,7 +125,7 @@ serverSaveShutdown = true
 -- maxlevel is OPTIONAL, but is considered infinite by default
 -- to disable stages, create a stage with minlevel 1 and no maxlevel
 -- FolgaOt: experiencia fixa de 50x (rateExp). Para usar stages, troque nil por uma tabela.
-experienceStages = nil
+-- experienceStages = nil  (comentado: o site MyAAC nao entende "nil"; sem a linha, vale nil)
 
 -- Rates
 -- NOTE: rateExp is not used if you have enabled stages above

@@ -54,7 +54,27 @@ Para a **sua conta de administrador (God)**, coloque `--admin` no final:
 sudo ./criar-conta.sh admin SenhaForte123 "GM Folga" sorcerer --admin
 ```
 
-Mais tarde dá para instalar um site (MyAAC ou Znote AAC) para os jogadores criarem contas sozinhos.
+Ou instale o site (abaixo) para os jogadores criarem conta e personagem sozinhos.
+
+## Site (criar conta, ranking, quem está online)
+
+O site usa o **MyAAC**. Depois do `install.sh`, rode:
+
+```bash
+sudo ./instalar-site.sh
+```
+
+Depois abra **http://localhost/install** no navegador e siga o assistente:
+
+1. Idioma: *Brazilian Portuguese*.
+2. Configuração: em **Caminho da pasta do servidor**, coloque `/opt/helblazer`. Em **Fuso horário**, escolha `America/Sao_Paulo`. Em **Client**, escolha `8.60`.
+3. Importar schema: só aguarde.
+4. Conta de administrador: crie uma conta **nova** para o site (ex.: `adminsite`). Ela entra no painel em **http://localhost/admin**.
+
+Pronto: os jogadores criam conta e personagem em **http://localhost** (de outro PC, troque `localhost` pelo IP do servidor). Os personagens nascem no templo de Trekolt, no level 8.
+
+- Os personagens-modelo do site ("Knight Sample" etc.) são acertados sozinhos quando o servidor liga (`data/scripts/helblazer/site.lua`).
+- O MyAAC não entende `= nil` no `config.lua`. Por isso a linha `experienceStages = nil` fica comentada (dá no mesmo). O `instalar-site.sh` faz isso sozinho.
 
 ## Comandos do dia a dia
 
