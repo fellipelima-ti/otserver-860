@@ -64,7 +64,7 @@ local function montar()
 	categoria("VIP", 20, CAT_VIP)
 	local imagens = {[30] = "30_days", [90] = "90_days", [180] = "180_days", [360] = "360_days"}
 	for _, p in ipairs(HELBLAZER_VIP.pacotes) do
-		oferta("VIP", CAT_VIP, string.format("VIP %d dias", p.dias), imagens[p.dias] or "30_days", p.preco, p.dias,
+		oferta("VIP", CAT_VIP, string.format("VIP %d dias", p.dias), imagens[p.dias] or "30_days", p.preco, 1,
 			string.format("%d dias de VIP para todos os personagens da conta.\n\nEntrada nas cidades VIP (%s) pelo portal do templo de Thais, +%d%% de experiencia, +%d%% de chance de item com raridade e barco gratis.\n\nComprar com o VIP ativo soma os dias.",
 				p.dias, helblazerCidadesVipTexto(), HELBLAZER_VIP.bonusExp, math.floor((HELBLAZER_VIP.bonusRaridade - 1) * 100 + 0.5)),
 			function(player)
