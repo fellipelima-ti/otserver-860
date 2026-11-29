@@ -1,6 +1,7 @@
 -- FolgaOt: visual do cliente
 -- 1) Na primeira vez, liga as opcoes graficas bonitas (o jogador pode mudar depois em Options).
 -- 2) Esconde o que nao usamos: painel de baixo (boosted/eventos de servidor web) e links de Discord/YouTube.
+--    Login no centro da tela.
 -- 3) Nome FolgaOt no titulo da janela.
 -- 4) Montarias (precisa do pacote de sprites estendido em data/things/860).
 
@@ -44,17 +45,15 @@ local function limparInterface()
 	end
 end
 
--- Janela de login no canto de baixo, para a logo do fundo aparecer
+-- Janela de login no centro da tela, com o titulo FolgaOt
 local function ajustarLogin()
 	local janela = rootWidget:recursiveGetChildById('enterGame')
 	if not janela then
 		return
 	end
 	janela:breakAnchors()
-	janela:addAnchor(AnchorRight, 'parent', AnchorRight)
-	janela:addAnchor(AnchorBottom, 'parent', AnchorBottom)
-	janela:setMarginRight(30)
-	janela:setMarginBottom(30)
+	janela:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+	janela:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
 	janela:setText('FolgaOt')
 end
 

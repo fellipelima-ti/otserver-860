@@ -17,7 +17,7 @@ Esta pasta tem a mesma estrutura do OTClient. **Copie tudo o que está aqui para
 | Arquivo | O que faz |
 |---|---|
 | `init.lua` | Nome **FolgaOt** na janela, servidor já configurado (`127.0.0.1`, porta 7171, 8.60), português como idioma padrão e sem baixar arquivos do Tibia moderno |
-| `mods/folgaot/` | Liga as **montarias** (o cliente se identifica como FolgaOt para o servidor). Na primeira vez que o jogador abre o cliente, liga os gráficos bonitos (luzes, sombras, antialiasing "Smooth Retro", vsync); esconde os painéis vazios e os botões de Discord/YouTube; põe o login no canto para a logo aparecer |
+| `mods/folgaot/` | Liga as **montarias** (o cliente se identifica como FolgaOt para o servidor). Na primeira vez que o jogador abre o cliente, liga os gráficos bonitos (luzes, sombras, antialiasing "Smooth Retro", vsync); esconde os painéis vazios e os botões de Discord/YouTube; login no centro da tela |
 | `data/images/background.png` | Fundo da tela de login do FolgaOt |
 
 Também é preciso colocar os arquivos de sprites em `data/things/860/`. Eles não estão aqui por causa do tamanho:
