@@ -25,11 +25,19 @@ esac
 echo ">> [1/6] Instalando dependencias..."
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq build-essential cmake git curl \
+apt-get install -y -qq build-essential cmake git curl xz-utils \
 	libluajit-5.1-dev libmysqlclient-dev libpugixml-dev libcrypto++-dev libfmt-dev libgmp-dev \
 	libboost-system-dev libboost-iostreams-dev libboost-filesystem-dev libboost-date-time-dev \
 	mariadb-server
 systemctl enable --now mariadb
+
+# O mapa fica comprimido no GitHub (o arquivo inteiro passa de 100 MB). Descomprime quando o .xz e mais novo.
+MAPA="$DIR/data/world/forgotten.otbm"
+if [ -f "$MAPA.xz" ] && { [ ! -f "$MAPA" ] || [ "$MAPA.xz" -nt "$MAPA" ]; }; then
+	echo ">> Descomprimindo o mapa (uns 20 segundos)..."
+	xz -dkf "$MAPA.xz"
+	touch "$MAPA"
+fi
 
 echo ">> [2/6] Compilando o servidor (pode levar alguns minutos)..."
 mkdir -p "$DIR/build"
@@ -101,7 +109,8 @@ LimitCORE=infinity
 WantedBy=multi-user.target
 EOF
 systemctl daemon-reload
-systemctl enable --now $SERVICO
+systemctl enable $SERVICO > /dev/null 2>&1
+systemctl restart $SERVICO
 
 echo ">> [6/6] Liberando as portas 7171 e 7172 no firewall..."
 if command -v ufw > /dev/null && ufw status | grep -q "Status: active"; then

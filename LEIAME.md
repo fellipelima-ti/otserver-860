@@ -231,12 +231,25 @@ Sistemas inspirados em outros servidores 8.60. Tudo fica configurável em `data/
 
 ## Mapa
 
-O mapa é o `data/world/forgotten.otbm`, com 5 cidades: Trekolt, Rhyves, Varak, Jorvik e Saund. Para editar o mapa, use o **Remere's Map Editor** com os arquivos do cliente 8.60. Os spawns ficam em `forgotten-spawn.xml` e as casas em `forgotten-house.xml`.
+O mapa junta o **nosso mapa original** (5 cidades) com o **continente do Tibia global 8.60**. As coordenadas não se sobrepõem, então os dois convivem no mesmo arquivo.
+
+| Nossas cidades | Cidades globais |
+|---|---|
+| Trekolt (inicial), Rhyves, Varak, Jorvik, Saund | Venore, Thais, Kazordoon, Carlin, Ab'Dendriel, Rookgaard, Liberty Bay, Port Hope, Ankrahmun, Darashia, Edron, Svargrond, Yalahar, Gengia, Oken, Vilarejo e "gm" |
+
+- As cidades globais têm os spawns originais (uns 38 mil monstros), 1026 casas e 550 NPCs: lojas, bancos e barcos entre as cidades.
+- Monstros de versões depois da 8.60 (os lizards e draken de Zao, por exemplo) ficaram de fora, porque não existem nos gráficos do 8.60.
+- **Memória:** com o mapa inteiro, o servidor usa uns **2,5 GB de RAM**. No Ubuntu do Windows (WSL), o padrão é a metade da RAM do PC, o que basta para um PC de 8 GB ou mais.
+- O mapa fica **comprimido** no GitHub (`data/world/forgotten.otbm.xz`), porque o arquivo inteiro passa de 100 MB. O `install.sh` descomprime sozinho. Por isso, **sempre rode o `install.sh` depois de atualizar**.
+- Para editar o mapa, use o **Remere's Map Editor** com os arquivos do cliente 8.60. Os spawns ficam em `forgotten-spawn.xml` e as casas em `forgotten-house.xml`. Depois de editar, comprima de novo com `xz -9 -k data/world/forgotten.otbm`.
+- Como o mapa foi montado: `tools/juntar_mapas.py` (junta os .otbm e renumera casas e cidades) e `tools/juntar_spawns_casas.py` (junta spawns e casas).
 
 ## Créditos e licença
 
 - The Forgotten Server, por Mark Samman e a comunidade OTLand
 - Downgrade 8.60 por Nekiro
 - Monstros adicionados do TFS 1.4.2 oficial
+- 305 monstros da era 8.60: [otg-br/global860](https://github.com/otg-br/global860) (GPL-2)
+- Mapa global 8.60, NPCs e spawns: [otservme/global860](https://github.com/otservme/global860) (Global 8.60 do Chaito, TFS 0.4)
 
 Licença GPL-2.0 (veja `LICENSE`). O `key.pem` é a chave RSA padrão do OT, a mesma que o OTClient usa.

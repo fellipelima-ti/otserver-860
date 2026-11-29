@@ -9,3 +9,6 @@ build/
 *.log
 data/logs/*
 !data/logs/.gitignore
+
+# Mapa descomprimido (o GitHub guarda o forgotten.otbm.xz; o install.sh descomprime)
+data/world/forgotten.otbm
