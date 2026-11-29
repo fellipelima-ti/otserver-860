@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Guia Daniela" script="global/Guide Davina.lua" walkinterval="2000" floorchange="0">
+<health now="100" max="100"/>
+<look type="157" head="94" body="96" legs="78" feet="114" addons="3"/>
+	<parameters>
+		<parameter key="message_walkaway" value="Boa aventura por Liberty Bay, |PLAYERNAME|!" />
+		<parameter key="message_farewell" value="Boa aventura por Liberty Bay, |PLAYERNAME|!" />
+		<parameter key="message_greet" value="Bem-vindo a Liberty Bay, |PLAYERNAME|! Sou Guia Daniela. Liberty Bay e uma cidade VIP. Enfrente o Capitao Mare Negra pelo portal do templo (!bosses). Para viajar, procure o Marinheiro Folga no porto." />
+	</parameters>
+</npc>

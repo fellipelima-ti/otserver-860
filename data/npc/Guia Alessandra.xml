@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Guia Alessandra" script="global/Guide Alexena.lua" walkinterval="2000" floorchange="0">
+<health now="100" max="100"/>
+<look type="137" head="115" body="94" legs="78" feet="114" addons="0"/>
+	<parameters>
+		<parameter key="message_walkaway" value="Boa aventura por Carlin, |PLAYERNAME|!" />
+		<parameter key="message_farewell" value="Boa aventura por Carlin, |PLAYERNAME|!" />
+		<parameter key="message_greet" value="Bem-vindo a Carlin, |PLAYERNAME|! Sou Guia Alessandra. Carlin e governada pela Rainha Eloisa e e a cidade mais organizada do norte. Para viajar, procure o Marinheiro Folga no porto." />
+	</parameters>
+</npc>

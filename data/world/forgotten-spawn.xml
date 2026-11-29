@@ -1772,7 +1772,7 @@
 		<monster name="Witch" x="-1" y="1" z="1" spawntime="60" />
 	</spawn>
 	<spawn centerx="33213" centery="32454" centerz="1" radius="2">
-		<npc name="Kasmir" x="0" y="-1" z="1" spawntime="60" />
+		<npc name="Xeique Kasim" x="0" y="-1" z="1" spawntime="60" />
 	</spawn>
 	<spawn centerx="33102" centery="32520" centerz="1" radius="1">
 		<npc name="Gabel" x="-1" y="0" z="1" spawntime="60" />
@@ -3968,7 +3968,7 @@
 		<npc name="Pino" x="0" y="-1" z="3" spawntime="60" />
 	</spawn>
 	<spawn centerx="33256" centery="31837" centerz="3" radius="2">
-		<npc name="Alexander" x="0" y="2" z="3" spawntime="61" />
+		<npc name="Arcanista Alexandre" x="0" y="2" z="3" spawntime="61" />
 	</spawn>
 	<spawn centerx="33281" centery="31845" centerz="3" radius="2">
 		<npc name="Arkulius" x="-1" y="0" z="3" spawntime="61" />
@@ -6453,7 +6453,7 @@
 		<monster name="Ice Golem" x="-1" y="2" z="5" spawntime="60" />
 	</spawn>
 	<spawn centerx="32789" centery="31236" centerz="5" radius="1">
-		<npc name="Chuckles" x="1" y="0" z="5" spawntime="60" />
+		<npc name="Mago Chico" x="1" y="0" z="5" spawntime="60" />
 	</spawn>
 	<spawn centerx="31182" centery="31237" centerz="5" radius="5">
 		<monster name="Dragon lord" x="-2" y="0" z="5" spawntime="50" />
@@ -8202,7 +8202,7 @@
 		<npc name="Perod" x="-1" y="1" z="5" spawntime="60" />
 	</spawn>
 	<spawn centerx="32622" centery="32740" centerz="5" radius="1">
-		<npc name="Tandros" x="-1" y="0" z="5" spawntime="60" />
+		<npc name="Xama Tadeu" x="-1" y="0" z="5" spawntime="60" />
 	</spawn>
 	<spawn centerx="32407" centery="32742" centerz="5" radius="2">
 		<monster name="Nightstalker" x="1" y="0" z="5" spawntime="60" />
@@ -8328,7 +8328,7 @@
 		<monster name="Pirate Cutthroat" x="0" y="-1" z="5" spawntime="59" />
 	</spawn>
 	<spawn centerx="33130" centery="32819" centerz="5" radius="1">
-		<npc name="Fenech" x="1" y="1" z="5" spawntime="60" />
+		<npc name="Escriba Fenix" x="1" y="1" z="5" spawntime="60" />
 	</spawn>
 	<spawn centerx="31975" centery="32822" centerz="5" radius="2">
 		<monster name="Pirate Cutthroat" x="1" y="0" z="5" spawntime="59" />
@@ -10852,10 +10852,10 @@
 		<monster name="Orc Warrior" x="0" y="1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32670" centery="31657" centerz="6" radius="1">
-		<npc name="Shiriel" x="-1" y="0" z="6" spawntime="61" />
+		<npc name="Encantadora Shirley" x="-1" y="0" z="6" spawntime="61" />
 	</spawn>
 	<spawn centerx="32725" centery="31662" centerz="6" radius="4">
-		<npc name="Guide Thelandil" x="1" y="0" z="6" spawntime="61" />
+		<npc name="Guia Telmo" x="1" y="0" z="6" spawntime="61" />
 	</spawn>
 	<spawn centerx="32652" centery="31665" centerz="6" radius="1">
 		<npc name="Ukea" x="-1" y="0" z="6" spawntime="61" />
@@ -11080,7 +11080,7 @@
 		<monster name="Orc Shaman" x="-2" y="1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="33182" centery="31773" centerz="6" radius="3">
-		<npc name="Guide Jonathan" x="-1" y="-2" z="6" spawntime="61" />
+		<npc name="Guia Joao" x="-1" y="-2" z="6" spawntime="61" />
 	</spawn>
 	<spawn centerx="32519" centery="31775" centerz="6" radius="1">
 		<monster name="Goblin" x="1" y="0" z="6" spawntime="60" />
@@ -11152,7 +11152,7 @@
 		<monster name="Orc Warrior" x="0" y="4" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="33213" centery="31792" centerz="6" radius="2">
-		<npc name="Willard" x="1" y="1" z="6" spawntime="60" />
+		<npc name="Ferreiro Vilardo" x="1" y="1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32615" centery="31793" centerz="6" radius="1">
 		<monster name="Goblin" x="0" y="1" z="6" spawntime="60" />
@@ -11207,7 +11207,7 @@
 		<npc name="Rudolph" x="1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32381" centery="31814" centerz="6" radius="3">
-		<npc name="Guide Alexena" x="2" y="1" z="6" spawntime="60" />
+		<npc name="Guia Alessandra" x="2" y="1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32542" centery="31817" centerz="6" radius="1">
 		<monster name="Goblin" x="0" y="1" z="6" spawntime="60" />
@@ -11399,7 +11399,7 @@
 		<monster name="Snake" x="1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32952" centery="32031" centerz="6" radius="2">
-		<npc name="Guide Elena" x="-1" y="0" z="6" spawntime="61" />
+		<npc name="Guia Helena" x="-1" y="0" z="6" spawntime="61" />
 	</spawn>
 	<spawn centerx="32882" centery="32033" centerz="6" radius="6">
 		<npc name="Christoph" x="1" y="-1" z="6" spawntime="61" />
@@ -11422,7 +11422,7 @@
 		<npc name="Carina" x="1" y="-1" z="6" spawntime="61" />
 	</spawn>
 	<spawn centerx="33021" centery="32053" centerz="6" radius="1">
-		<npc name="Rokyn" x="0" y="0" z="6" spawntime="61" />
+		<npc name="Banqueiro Rui" x="0" y="0" z="6" spawntime="61" />
 	</spawn>
 	<spawn centerx="33007" centery="32054" centerz="6" radius="4">
 		<npc name="Jean Claude" x="1" y="-1" z="6" spawntime="61" />
@@ -11487,7 +11487,7 @@
 		<npc name="Chephan" x="-1" y="0" z="6" spawntime="61" />
 	</spawn>
 	<spawn centerx="32970" centery="32079" centerz="6" radius="1">
-		<npc name="Frans" x="0" y="1" z="6" spawntime="61" />
+		<npc name="Mago Francisco" x="0" y="1" z="6" spawntime="61" />
 	</spawn>
 	<spawn centerx="32921" centery="32080" centerz="6" radius="7">
 		<npc name="Dustrunner" x="-7" y="-4" z="6" spawntime="61" />
@@ -11521,7 +11521,7 @@
 		<npc name="Ashtamor" x="1" y="-1" z="6" spawntime="61" />
 	</spawn>
 	<spawn centerx="32954" centery="32102" centerz="6" radius="1">
-		<npc name="Norbert" x="0" y="1" z="6" spawntime="61" />
+		<npc name="Armeiro Norberto" x="0" y="1" z="6" spawntime="61" />
 	</spawn>
 	<spawn centerx="32942" centery="32104" centerz="6" radius="1">
 		<npc name="Velvet" x="1" y="-1" z="6" spawntime="61" />
@@ -12301,13 +12301,13 @@
 		<npc name="Gail" x="1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32635" centery="32738" centerz="6" radius="1">
-		<npc name="Ferks" x="-1" y="1" z="6" spawntime="60" />
+		<npc name="Banqueiro Fernando" x="-1" y="1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32620" centery="32747" centerz="6" radius="1">
 		<npc name="Ray" x="0" y="-1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32635" centery="32747" centerz="6" radius="1">
-		<npc name="Brengus" x="-1" y="0" z="6" spawntime="60" />
+		<npc name="Armeiro Bento" x="-1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="33049" centery="32748" centerz="6" radius="1">
 		<monster name="Energy Elemental" x="1" y="0" z="6" spawntime="60" />
@@ -12364,7 +12364,7 @@
 		<monster name="Novice of the Cult" x="0" y="3" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32532" centery="32777" centerz="6" radius="2">
-		<npc name="Guide Tiko" x="-1" y="0" z="6" spawntime="60" />
+		<npc name="Guia Tico" x="-1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32417" centery="32782" centerz="6" radius="3">
 		<monster name="Witch" x="1" y="-2" z="6" spawntime="60" />
@@ -12420,7 +12420,7 @@
 		<npc name="Ahmet" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="33134" centery="32810" centerz="6" radius="1">
-		<npc name="Memech" x="1" y="0" z="6" spawntime="60" />
+		<npc name="Armeiro Mequi" x="1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="31978" centery="32812" centerz="6" radius="2">
 		<monster name="Smuggler" x="-2" y="-1" z="6" spawntime="59" />
@@ -12437,7 +12437,7 @@
 		<npc name="Jezzara" x="0" y="1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="33134" centery="32820" centerz="6" radius="1">
-		<npc name="Tesha" x="1" y="1" z="6" spawntime="60" />
+		<npc name="Banqueira Tessa" x="1" y="1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="31935" centery="32821" centerz="6" radius="5">
 		<monster name="Smuggler" x="-1" y="-5" z="6" spawntime="59" />
@@ -12615,7 +12615,7 @@
 		<monster name="Smuggler" x="0" y="1" z="6" spawntime="59" />
 	</spawn>
 	<spawn centerx="32275" centery="32897" centerz="6" radius="3">
-		<npc name="Guide Davina" x="0" y="-1" z="6" spawntime="60" />
+		<npc name="Guia Daniela" x="0" y="-1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="31943" centery="32899" centerz="6" radius="4">
 		<monster name="Smuggler" x="3" y="-3" z="6" spawntime="59" />
@@ -14350,7 +14350,7 @@
 		<monster name="Skeleton" x="0" y="-1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32212" centery="31133" centerz="7" radius="3">
-		<npc name="Kjesse" x="-1" y="-1" z="7" spawntime="60" />
+		<npc name="Sacerdotisa Kjersti" x="-1" y="-1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33332" centery="31133" centerz="7" radius="2">
 		<monster name="Mutated Bat" x="0" y="0" z="7" spawntime="60" />
@@ -15153,7 +15153,7 @@
 	</spawn>
 	<spawn centerx="32821" centery="31239" centerz="7" radius="1">
 		<npc name="A Grumpy Cyclops" x="1" y="-1" z="7" spawntime="60" />
-		<npc name="Morpel" x="0" y="1" z="7" spawntime="60" />
+		<npc name="Armeiro Morfeu" x="0" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33067" centery="31239" centerz="7" radius="1">
 		<monster name="Dragon Hatchling" x="0" y="1" z="7" spawntime="60" />
@@ -15312,7 +15312,7 @@
 		<monster name="Troll" x="-1" y="2" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32821" centery="31250" centerz="7" radius="1">
-		<npc name="Znozel" x="1" y="0" z="7" spawntime="60" />
+		<npc name="Banqueiro Zeno" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="31195" centery="31251" centerz="7" radius="5">
 		<monster name="Dragon Hatchling" x="0" y="-2" z="7" spawntime="50" />
@@ -15834,7 +15834,7 @@
 		<monster name="Elf" x="2" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32787" centery="31277" centerz="7" radius="1">
-		<npc name="Lorietta" x="0" y="0" z="7" spawntime="60" />
+		<npc name="Madre Loreta" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32869" centery="31277" centerz="7" radius="1">
 		<monster name="Dog" x="0" y="-1" z="7" spawntime="59" />
@@ -18891,7 +18891,7 @@
 		<monster name="Spider" x="1" y="1" z="7" spawntime="120" />
 	</spawn>
 	<spawn centerx="32732" centery="31633" centerz="7" radius="3">
-		<npc name="Maealil" x="-1" y="0" z="7" spawntime="61" />
+		<npc name="Sacerdotisa Maelia" x="-1" y="0" z="7" spawntime="61" />
 	</spawn>
 	<spawn centerx="33211" centery="31633" centerz="7" radius="1">
 		<monster name="Rabbit" x="1" y="1" z="7" spawntime="60" />
@@ -20084,7 +20084,7 @@
 	</spawn>
 	<spawn centerx="32314" centery="31754" centerz="7" radius="2">
 		<npc name="Barbara" x="1" y="-2" z="7" spawntime="60" />
-		<npc name="Queen Eloise" x="0" y="0" z="7" spawntime="60" />
+		<npc name="Rainha Eloisa" x="0" y="0" z="7" spawntime="60" />
 		<npc name="Fenbala" x="1" y="2" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32861" centery="31754" centerz="7" radius="2">
@@ -20304,7 +20304,7 @@
 		<npc name="Falk" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32325" centery="31779" centerz="7" radius="1">
-		<npc name="Eva" x="1" y="1" z="7" spawntime="60" />
+		<npc name="Banqueira Eva" x="1" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32453" centery="31779" centerz="7" radius="3">
 		<monster name="Rabbit" x="1" y="2" z="7" spawntime="120" />
@@ -20337,7 +20337,7 @@
 		<monster name="Orc Warrior" x="0" y="2" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32360" centery="31782" centerz="7" radius="2">
-		<npc name="Alia" x="1" y="0" z="7" spawntime="60" />
+		<npc name="Madre Alice" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32430" centery="31782" centerz="7" radius="3">
 		<monster name="Rabbit" x="-2" y="-3" z="7" spawntime="120" />
@@ -20490,7 +20490,7 @@
 		<monster name="Rabbit" x="-1" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32325" centery="31795" centerz="7" radius="2">
-		<npc name="Rowenna" x="-1" y="-1" z="7" spawntime="60" />
+		<npc name="Armeira Rovena" x="-1" y="-1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32335" centery="31795" centerz="7" radius="2">
 		<npc name="Cornelia" x="0" y="-1" z="7" spawntime="60" />
@@ -20575,7 +20575,7 @@
 		<npc name="Bonifacius" x="0" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33173" centery="31800" centerz="7" radius="1">
-		<npc name="Ebenizer" x="0" y="1" z="7" spawntime="60" />
+		<npc name="Banqueiro Benedito" x="0" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32766" centery="31801" centerz="7" radius="2">
 		<monster name="Wolf" x="0" y="-1" z="7" spawntime="60" />
@@ -20871,7 +20871,7 @@
 		<monster name="Wasp" x="3" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32342" centery="31828" centerz="7" radius="2">
-		<npc name="Rachel" x="1" y="0" z="7" spawntime="60" />
+		<npc name="Feiticeira Raquel" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32827" centery="31829" centerz="7" radius="3">
 		<monster name="Deer" x="-3" y="-2" z="7" spawntime="60" />
@@ -22455,7 +22455,7 @@
 		<monster name="Bear" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32957" centery="32076" centerz="7" radius="3">
-		<npc name="Yberius" x="0" y="0" z="7" spawntime="61" />
+		<npc name="Padre Ivo" x="0" y="0" z="7" spawntime="61" />
 	</spawn>
 	<spawn centerx="33092" centery="32076" centerz="7" radius="1">
 		<monster name="Snake" x="1" y="0" z="7" spawntime="60" />
@@ -24853,7 +24853,7 @@
 		<monster name="Deer" x="2" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33221" centery="32389" centerz="7" radius="1">
-		<npc name="Muzir" x="1" y="0" z="7" spawntime="60" />
+		<npc name="Banqueiro Munir" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32374" centery="32390" centerz="7" radius="1">
 		<monster name="Cyclops" x="-1" y="-1" z="7" spawntime="60" />
@@ -24930,7 +24930,7 @@
 		<monster name="Nomad" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33220" centery="32403" centerz="7" radius="1">
-		<npc name="Asima" x="0" y="0" z="7" spawntime="60" />
+		<npc name="Alquimista Samira" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32144" centery="32404" centerz="7" radius="2">
 		<monster name="Wolf" x="1" y="0" z="7" spawntime="60" />
@@ -25074,7 +25074,7 @@
 		<monster name="Nomad" x="0" y="-1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33217" centery="32431" centerz="7" radius="1">
-		<npc name="Azil" x="0" y="0" z="7" spawntime="60" />
+		<npc name="Mercador Azim" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33105" centery="32434" centerz="7" radius="1">
 		<monster name="Nomad" x="1" y="1" z="7" spawntime="60" />
@@ -28436,7 +28436,7 @@
 		<monster name="Nomad" x="1" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32594" centery="32745" centerz="7" radius="2">
-		<npc name="Brewster" x="1" y="0" z="7" spawntime="60" />
+		<npc name="Frei Bruno" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32830" centery="32745" centerz="7" radius="1">
 		<monster name="Spit Nettle" x="1" y="0" z="7" spawntime="60" />
@@ -29003,7 +29003,7 @@
 		<monster name="Bug" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32345" centery="32807" centerz="7" radius="1">
-		<npc name="Frederik" x="0" y="1" z="7" spawntime="60" />
+		<npc name="Boticario Frederico" x="0" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32758" centery="32808" centerz="7" radius="1">
 		<monster name="Spider" x="1" y="0" z="7" spawntime="60" />
@@ -29069,7 +29069,7 @@
 		<npc name="Melchior" x="-17" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32293" centery="32817" centerz="7" radius="2">
-		<npc name="Cedrik" x="-1" y="1" z="7" spawntime="60" />
+		<npc name="Armeiro Cedrico" x="-1" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32676" centery="32817" centerz="7" radius="1">
 		<monster name="Butterfly" x="1" y="0" z="7" spawntime="60" />
@@ -29156,7 +29156,7 @@
 		<monster name="Wasp" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32317" centery="32824" centerz="7" radius="2">
-		<npc name="Tyrias" x="-1" y="-1" z="7" spawntime="60" />
+		<npc name="Padre Tiago" x="-1" y="-1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32596" centery="32824" centerz="7" radius="1">
 		<monster name="Butterfly" x="1" y="0" z="7" spawntime="60" />
@@ -29267,7 +29267,7 @@
 		<monster name="Tarantula" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32338" centery="32833" centerz="7" radius="1">
-		<npc name="Jefrey" x="0" y="1" z="7" spawntime="60" />
+		<npc name="Banqueiro Jefferson" x="0" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32626" centery="32833" centerz="7" radius="1">
 		<monster name="Cave Rat" x="1" y="0" z="7" spawntime="60" />
@@ -29474,7 +29474,7 @@
 		<monster name="Lizard Sentinel" x="1" y="6" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33194" centery="32851" centerz="7" radius="3">
-		<npc name="Rahkem" x="2" y="0" z="7" spawntime="60" />
+		<npc name="Sacerdote Rakim" x="2" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32594" centery="32852" centerz="7" radius="1">
 		<monster name="Butterfly" x="1" y="0" z="7" spawntime="60" />
@@ -33442,7 +33442,7 @@
 		<monster name="Rat" x="2" y="2" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="32686" centery="31687" centerz="8" radius="1">
-		<npc name="Finarfin" x="0" y="-1" z="8" spawntime="59" />
+		<npc name="Banqueiro Fineas" x="0" y="-1" z="8" spawntime="59" />
 	</spawn>
 	<spawn centerx="33239" centery="31687" centerz="8" radius="1">
 		<monster name="Dwarf Guard" x="-1" y="-1" z="8" spawntime="60" />
@@ -34177,7 +34177,7 @@
 		<monster name="Rotworm" x="0" y="1" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="33217" centery="31814" centerz="8" radius="4">
-		<npc name="Amanda" x="0" y="-1" z="8" spawntime="60" />
+		<npc name="Irma Amanda" x="0" y="-1" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="32613" centery="31815" centerz="8" radius="2">
 		<monster name="Rotworm" x="-2" y="2" z="8" spawntime="60" />

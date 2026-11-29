@@ -119,5 +119,220 @@
 		"nome": "Guarda Real Stutch",
 		"greet": "Abaixe a cabeca diante do trono, |PLAYERNAME|!",
 		"farewell": "VIVA O REI TIBERIO!"
+	},
+	"Rokyn": {
+		"nome": "Banqueiro Rui",
+		"greet": "Ola, |PLAYERNAME|! Sou Rui, da agencia do Banco Folga em Venore. Diga {depositar}, {sacar}, {saldo}, {transferir} ou {trocar}.",
+		"farewell": "O Banco Folga agradece, |PLAYERNAME|!"
+	},
+	"Yberius": {
+		"nome": "Padre Ivo",
+		"greet": "Paz, |PLAYERNAME|. Sou o Padre Ivo, guardiao do templo de Venore, a cidade dos mercadores. Diga {bless} para receber as bencaos ou {heal} se estiver ferido.",
+		"farewell": "Que a luz de Venore te acompanhe."
+	},
+	"Frans": {
+		"nome": "Mago Francisco",
+		"greet": "Bem-vindo a Casa das Runas de Venore! Runas, pocoes, wands e rods para voce, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Que sua mana nunca acabe, |PLAYERNAME|!"
+	},
+	"Norbert": {
+		"nome": "Armeiro Norberto",
+		"greet": "Olha so quem chegou na minha loja! Armas e armaduras para todo aventureiro, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Volte com mais ouro, |PLAYERNAME|!"
+	},
+	"Guide Elena": {
+		"nome": "Guia Helena",
+		"greet": "Bem-vindo a Venore, |PLAYERNAME|! Sou Guia Helena. Venore e a cidade do comercio: aqui tudo se compra e tudo se vende. Para viajar, procure o Marinheiro Folga no porto.",
+		"farewell": "Boa aventura por Venore, |PLAYERNAME|!"
+	},
+	"Eva": {
+		"nome": "Banqueira Eva",
+		"greet": "Ola, |PLAYERNAME|! Sou Eva, da agencia do Banco Folga em Carlin. Diga {depositar}, {sacar}, {saldo}, {transferir} ou {trocar}.",
+		"farewell": "O Banco Folga agradece, |PLAYERNAME|!"
+	},
+	"Alia": {
+		"nome": "Madre Alice",
+		"greet": "Paz, |PLAYERNAME|. Sou a Madre Alice e cuido do templo de Carlin. Diga {bless} para receber as bencaos ou {heal} se estiver ferido.",
+		"farewell": "Que a luz de Carlin te acompanhe."
+	},
+	"Rachel": {
+		"nome": "Feiticeira Raquel",
+		"greet": "Ola! Bem-vindo a botica magica de Carlin. Runas, pocoes, wands e rods para voce, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Que sua mana nunca acabe, |PLAYERNAME|!"
+	},
+	"Rowenna": {
+		"nome": "Armeira Rovena",
+		"greet": "As melhores laminas do reino estao aqui! Armas e armaduras para todo aventureiro, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Volte com mais ouro, |PLAYERNAME|!"
+	},
+	"Guide Alexena": {
+		"nome": "Guia Alessandra",
+		"greet": "Bem-vindo a Carlin, |PLAYERNAME|! Sou Guia Alessandra. Carlin e governada pela Rainha Eloisa e e a cidade mais organizada do norte. Para viajar, procure o Marinheiro Folga no porto.",
+		"farewell": "Boa aventura por Carlin, |PLAYERNAME|!"
+	},
+	"Queen Eloise": {
+		"nome": "Rainha Eloisa",
+		"greet": "Curve-se, |PLAYERNAME|. Eu sou a Rainha Eloisa, soberana de Carlin.",
+		"farewell": "Esta dispensado, |PLAYERNAME|."
+	},
+	"Finarfin": {
+		"nome": "Banqueiro Fineas",
+		"greet": "Ola, |PLAYERNAME|! Sou Fineas, da agencia do Banco Folga em Ab'Dendriel. Diga {depositar}, {sacar}, {saldo}, {transferir} ou {trocar}.",
+		"farewell": "O Banco Folga agradece, |PLAYERNAME|!"
+	},
+	"Maealil": {
+		"nome": "Sacerdotisa Maelia",
+		"greet": "Paz, |PLAYERNAME|. Sou Maelia, sacerdotisa das arvores de Ab'Dendriel. Diga {bless} para receber as bencaos ou {heal} se estiver ferido.",
+		"farewell": "Que a luz de Ab'Dendriel te acompanhe."
+	},
+	"Shiriel": {
+		"nome": "Encantadora Shirley",
+		"greet": "As arvores me contaram que voce viria! Runas, pocoes, wands e rods para voce, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Que sua mana nunca acabe, |PLAYERNAME|!"
+	},
+	"Guide Thelandil": {
+		"nome": "Guia Telmo",
+		"greet": "Bem-vindo a Ab'Dendriel, |PLAYERNAME|! Sou Guia Telmo. Ab'Dendriel e a cidade dos elfos, construida entre as arvores. Para viajar, procure o Marinheiro Folga no porto.",
+		"farewell": "Boa aventura por Ab'Dendriel, |PLAYERNAME|!"
+	},
+	"Ebenizer": {
+		"nome": "Banqueiro Benedito",
+		"greet": "Ola, |PLAYERNAME|! Sou Benedito, da agencia do Banco Folga em Edron. Diga {depositar}, {sacar}, {saldo}, {transferir} ou {trocar}.",
+		"farewell": "O Banco Folga agradece, |PLAYERNAME|!"
+	},
+	"Amanda": {
+		"nome": "Irma Amanda",
+		"greet": "Paz, |PLAYERNAME|. Sou a Irma Amanda, do templo de Edron, a cidade VIP dos cavaleiros. Diga {bless} para receber as bencaos ou {heal} se estiver ferido.",
+		"farewell": "Que a luz de Edron te acompanhe."
+	},
+	"Alexander": {
+		"nome": "Arcanista Alexandre",
+		"greet": "Bem-vindo ao Circulo Arcano de Edron! Runas, pocoes, wands e rods para voce, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Que sua mana nunca acabe, |PLAYERNAME|!"
+	},
+	"Willard": {
+		"nome": "Ferreiro Vilardo",
+		"greet": "Que Banor te guarde! A forja de Edron esta acesa. Armas e armaduras para todo aventureiro, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Volte com mais ouro, |PLAYERNAME|!"
+	},
+	"Guide Jonathan": {
+		"nome": "Guia Joao",
+		"greet": "Bem-vindo a Edron, |PLAYERNAME|! Sou Guia Joao. Edron e uma cidade VIP. Enfrente o Cavaleiro Caido pelo portal do templo (!bosses). Para viajar, procure o Marinheiro Folga no porto.",
+		"farewell": "Boa aventura por Edron, |PLAYERNAME|!"
+	},
+	"Muzir": {
+		"nome": "Banqueiro Munir",
+		"greet": "Ola, |PLAYERNAME|! Sou Munir, da agencia do Banco Folga em Darashia. Diga {depositar}, {sacar}, {saldo}, {transferir} ou {trocar}.",
+		"farewell": "O Banco Folga agradece, |PLAYERNAME|!"
+	},
+	"Kasmir": {
+		"nome": "Xeique Kasim",
+		"greet": "Paz, |PLAYERNAME|. Sou o Xeique Kasim, guardiao do templo de Darashia. Diga {bless} para receber as bencaos ou {heal} se estiver ferido.",
+		"farewell": "Que a luz de Darashia te acompanhe."
+	},
+	"Asima": {
+		"nome": "Alquimista Samira",
+		"greet": "Que as areias te tragam sorte! Runas, pocoes, wands e rods para voce, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Que sua mana nunca acabe, |PLAYERNAME|!"
+	},
+	"Azil": {
+		"nome": "Mercador Azim",
+		"greet": "Eu ja sabia que voce viria! Armas e armaduras para todo aventureiro, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Volte com mais ouro, |PLAYERNAME|!"
+	},
+	"Tesha": {
+		"nome": "Banqueira Tessa",
+		"greet": "Ola, |PLAYERNAME|! Sou Tessa, da agencia do Banco Folga em Ankrahmun. Diga {depositar}, {sacar}, {saldo}, {transferir} ou {trocar}.",
+		"farewell": "O Banco Folga agradece, |PLAYERNAME|!"
+	},
+	"Rahkem": {
+		"nome": "Sacerdote Rakim",
+		"greet": "Seja lamentado, peregrino de carne. Sou o Sacerdote Rakim. Diga {bless} para as bencaos.",
+		"farewell": "Que a morte te encontre preparado."
+	},
+	"Fenech": {
+		"nome": "Escriba Fenix",
+		"greet": "Saudacoes do deserto! Runas, pocoes, wands e rods para voce, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Que sua mana nunca acabe, |PLAYERNAME|!"
+	},
+	"Memech": {
+		"nome": "Armeiro Mequi",
+		"greet": "Seja lamentado, peregrino! Veja minhas armas e armaduras. Armas e armaduras para todo aventureiro, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Volte com mais ouro, |PLAYERNAME|!"
+	},
+	"Ferks": {
+		"nome": "Banqueiro Fernando",
+		"greet": "Ola, |PLAYERNAME|! Sou Fernando, da agencia do Banco Folga em Port Hope. Diga {depositar}, {sacar}, {saldo}, {transferir} ou {trocar}.",
+		"farewell": "O Banco Folga agradece, |PLAYERNAME|!"
+	},
+	"Brewster": {
+		"nome": "Frei Bruno",
+		"greet": "Paz, |PLAYERNAME|. Sou o Frei Bruno, da capela de Port Hope. Diga {bless} para receber as bencaos ou {heal} se estiver ferido.",
+		"farewell": "Que a luz de Port Hope te acompanhe."
+	},
+	"Tandros": {
+		"nome": "Xama Tadeu",
+		"greet": "A selva tem segredos, e eu vendo alguns! Runas, pocoes, wands e rods para voce, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Que sua mana nunca acabe, |PLAYERNAME|!"
+	},
+	"Brengus": {
+		"nome": "Armeiro Bento",
+		"greet": "Na selva, quem nao tem boa armadura nao volta! Armas e armaduras para todo aventureiro, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Volte com mais ouro, |PLAYERNAME|!"
+	},
+	"Guide Tiko": {
+		"nome": "Guia Tico",
+		"greet": "Bem-vindo a Port Hope, |PLAYERNAME|! Sou Guia Tico. Port Hope fica na selva de Tiquanda: cuidado com os bichos! Para viajar, procure o Marinheiro Folga no porto.",
+		"farewell": "Boa aventura por Port Hope, |PLAYERNAME|!"
+	},
+	"Jefrey": {
+		"nome": "Banqueiro Jefferson",
+		"greet": "Ola, |PLAYERNAME|! Sou Jefferson, da agencia do Banco Folga em Liberty Bay. Diga {depositar}, {sacar}, {saldo}, {transferir} ou {trocar}.",
+		"farewell": "O Banco Folga agradece, |PLAYERNAME|!"
+	},
+	"Tyrias": {
+		"nome": "Padre Tiago",
+		"greet": "Paz, |PLAYERNAME|. Sou o Padre Tiago, do templo de Liberty Bay, a cidade VIP do mar. Diga {bless} para receber as bencaos ou {heal} se estiver ferido.",
+		"farewell": "Que a luz de Liberty Bay te acompanhe."
+	},
+	"Frederik": {
+		"nome": "Boticario Frederico",
+		"greet": "Ahoy! Pocoes frescas direto do porto. Runas, pocoes, wands e rods para voce, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Que sua mana nunca acabe, |PLAYERNAME|!"
+	},
+	"Cedrik": {
+		"nome": "Armeiro Cedrico",
+		"greet": "Bem-vindo! Quer enfrentar o Capitao Mare Negra? Vai precisar disto. Armas e armaduras para todo aventureiro, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Volte com mais ouro, |PLAYERNAME|!"
+	},
+	"Guide Davina": {
+		"nome": "Guia Daniela",
+		"greet": "Bem-vindo a Liberty Bay, |PLAYERNAME|! Sou Guia Daniela. Liberty Bay e uma cidade VIP. Enfrente o Capitao Mare Negra pelo portal do templo (!bosses). Para viajar, procure o Marinheiro Folga no porto.",
+		"farewell": "Boa aventura por Liberty Bay, |PLAYERNAME|!"
+	},
+	"Kjesse": {
+		"nome": "Sacerdotisa Kjersti",
+		"greet": "Paz, |PLAYERNAME|. Sou Kjersti e mantenho o fogo sagrado de Svargrond aceso. Diga {bless} para receber as bencaos ou {heal} se estiver ferido.",
+		"farewell": "Que a luz de Svargrond te acompanhe."
+	},
+	"Znozel": {
+		"nome": "Banqueiro Zeno",
+		"greet": "Ola, |PLAYERNAME|! Sou Zeno, da agencia do Banco Folga em Yalahar. Diga {depositar}, {sacar}, {saldo}, {transferir} ou {trocar}.",
+		"farewell": "O Banco Folga agradece, |PLAYERNAME|!"
+	},
+	"Lorietta": {
+		"nome": "Madre Loreta",
+		"greet": "Paz, |PLAYERNAME|. Sou a Madre Loreta, do templo de Yalahar. Diga {bless} para receber as bencaos ou {heal} se estiver ferido.",
+		"farewell": "Que a luz de Yalahar te acompanhe."
+	},
+	"Chuckles": {
+		"nome": "Mago Chico",
+		"greet": "Ha! Mais um cliente! Runas, pocoes, wands e rods para voce, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Que sua mana nunca acabe, |PLAYERNAME|!"
+	},
+	"Morpel": {
+		"nome": "Armeiro Morfeu",
+		"greet": "Eu estava te esperando! Armas e armaduras para todo aventureiro, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"farewell": "Volte com mais ouro, |PLAYERNAME|!"
 	}
 }

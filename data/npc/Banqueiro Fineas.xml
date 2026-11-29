@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Banqueiro Fineas" script="global/Naji.lua" walkinterval="2000" floorchange="0">
+<health now="100" max="100"/>
+ <look type="63" head="20" body="30" legs="40" feet="50" corpse="6011"/>
+<voices>
+<voice text="It's a wise idea to store your money on your bank account." interval2="100" margin="1" yell="no"/>
+</voices>
+<parameters>
+<parameter key="module_keywords" value="1" />
+        <parameter key="keywords" value="bank;" />
+        <parameter key="keyword_reply1" value="We can change money for you. You can also access your bank account." />
+        <parameter key="message_greet" value="Ola, |PLAYERNAME|! Sou Fineas, da agencia do Banco Folga em Ab'Dendriel. Diga {depositar}, {sacar}, {saldo}, {transferir} ou {trocar}." />
+        <parameter key="message_farewell" value="O Banco Folga agradece, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="O Banco Folga agradece, |PLAYERNAME|!" />
+    </parameters>
+
+</npc>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Mago Chico" script="global/Asima.lua" walkinterval="2000" floorchange="0">
+<health now="100" max="100"/>
+<look type="99" head="0" body="0" legs="0" feet="1" addons="0"/>
+<voices>
+<voice text="My old bones feel a storm approaching. chuckles" interval2="90" margin="1" yell="no"/>
+<voice text="chuckles!" interval2="90" margin="1" yell="no"/>
+</voices>
+	<parameters>
+		<parameter key="message_walkaway" value="Que sua mana nunca acabe, |PLAYERNAME|!" />
+		<parameter key="message_farewell" value="Que sua mana nunca acabe, |PLAYERNAME|!" />
+		<parameter key="message_greet" value="Ha! Mais um cliente! Runas, pocoes, wands e rods para voce, |PLAYERNAME|. Diga {trade} ou {loja}." />
+	</parameters>
+</npc>

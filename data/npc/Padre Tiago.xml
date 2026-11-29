@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Padre Tiago" script="global/Tyrias.lua" walkinterval="2000" floorchange="0">
+<health now="100" max="100"/>
+<look type="133" head="57" body="113" legs="95" feet="113" addons="0"/>
+<parameter key="message_greet" value="Paz, |PLAYERNAME|. Sou o Padre Tiago, do templo de Liberty Bay, a cidade VIP do mar. Diga {bless} para receber as bencaos ou {heal} se estiver ferido." />
+	<parameters>
+<parameter key="message_greet" value="Welcome, adventurer |PLAYERNAME|. If you are new in Tibia, ask me for help. If you need {healing} or {blessings} I can help you with that."/>
+<parameter key="message_walkaway" value="Que a luz de Liberty Bay te acompanhe." />
+<parameter key="message_farewell" value="Que a luz de Liberty Bay te acompanhe." />
+<parameter key="message_idletimeout" value="May the gods be with you, |PLAYERNAME|!"/>
+	</parameters>
+</npc>
