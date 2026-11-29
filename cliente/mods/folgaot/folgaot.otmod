@@ -1,0 +1,11 @@
+Module
+  name: folgaot
+  description: Visual do FolgaOt (graficos no maximo, interface limpa)
+  author: FolgaOt
+  website: https://github.com/fellipelima-ti/otserver-860
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1001
+  scripts: [ folgaot ]
+  @onLoad: init()
+  @onUnload: terminate()
