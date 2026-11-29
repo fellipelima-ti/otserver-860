@@ -76,6 +76,8 @@ Pronto: os jogadores criam conta e personagem em **http://localhost** (de outro 
 - Os personagens-modelo do site ("Knight Sample" etc.) são acertados sozinhos quando o servidor liga (`data/scripts/helblazer/site.lua`).
 - O MyAAC não entende `= nil` no `config.lua`. Por isso a linha `experienceStages = nil` fica comentada (dá no mesmo). O `instalar-site.sh` faz isso sozinho.
 
+**Kit de GM:** com um personagem God, digite `/kit` no jogo para receber 10 kk de gold no banco, o set completo da vocação (equipado) e uma mochila com poções e runas. `/kit Nome` dá o kit para outro jogador online. Fica em `data/scripts/helblazer/kit_gm.lua`.
+
 ## Comandos do dia a dia
 
 | O que fazer | Comando |
