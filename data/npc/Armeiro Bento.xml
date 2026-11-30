@@ -12,6 +12,6 @@
         <parameter key="message_greet" value="Na selva, quem nao tem boa armadura nao volta! Armas e armaduras para todo aventureiro, |PLAYERNAME|. Diga {trade} ou {loja}." />
         <parameter key="message_farewell" value="Volte com mais ouro, |PLAYERNAME|!" />
 		<parameter key="message_walkaway" value="Volte com mais ouro, |PLAYERNAME|!" />
-		<parameter key="message_sendtrade" value="Of course, just browse through my wares." />
+		<parameter key="message_sendtrade" value="Claro, fique a vontade para ver minhas mercadorias." />
 </parameters>
 </npc>

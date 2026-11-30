@@ -11,6 +11,6 @@
         <parameter key="message_greet" value="Olha so quem chegou na minha loja! Armas e armaduras para todo aventureiro, |PLAYERNAME|. Diga {trade} ou {loja}." />
         <parameter key="message_farewell" value="Volte com mais ouro, |PLAYERNAME|!" />
 		<parameter key="message_walkaway" value="Volte com mais ouro, |PLAYERNAME|!" />
-		<parameter key="message_sendtrade" value="Of course, just browse through my wonderful clothes." />
+		<parameter key="message_sendtrade" value="Claro, fique a vontade para ver minhas lindas roupas." />
 </parameters>
 </npc>

@@ -2,10 +2,10 @@
     <health now="150" max="150"/>
     <look type="57" head="115" body="113" legs="31" feet="38" addons="3"/>
 	<parameters>
-<parameter key="message_greet" value="Welcome |PLAYERNAME|! Rarely I can welcome visitors in these days."/>
-<parameter key="message_placedinqueue" value="Please wait a minute, |PLAYERNAME|."/>
-<parameter key="message_walkaway" value="Take care, it's dangerous out there."/>
-<parameter key="message_farewell" value="Good bye, |PLAYERNAME|!"/>
-<parameter key="message_idletimeout" value="Good bye, |PLAYERNAME|!"/>
+<parameter key="message_greet" value="Bem-vindo, |PLAYERNAME|! Hoje em dia sao raras as visitas."/>
+<parameter key="message_placedinqueue" value="Espere um minuto, por favor, |PLAYERNAME|."/>
+<parameter key="message_walkaway" value="Se cuide, la fora e perigoso."/>
+<parameter key="message_farewell" value="Tchau, |PLAYERNAME|!"/>
+<parameter key="message_idletimeout" value="Tchau, |PLAYERNAME|!"/>
 	</parameters>
 </npc>

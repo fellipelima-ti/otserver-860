@@ -60,7 +60,7 @@ function creatureSayCallback(cid, type, msg)
 			selfSay('You have not passed the seal of sacrifice yet. Return to me when you are better prepared.',cid)
 			talk_state = 0
     	elseif msgcontains(msg, 'no') and talk_state == 2 then
-			selfSay('Then try to be better prepared next time we meet.',cid)
+			selfSay('Entao tente estar mais preparado da proxima vez.',cid)
 			talk_state = 0
  
     	elseif msgcontains(msg, 'yes') and talk_state == 3 and primeiro_selo == 1 then
@@ -70,7 +70,7 @@ function creatureSayCallback(cid, type, msg)
 			selfSay('You have not found the hidden seal yet. Return when you are better prepared.',cid)
 			talk_state = 0
     	elseif msgcontains(msg, 'no') and talk_state == 3 then
-			selfSay('Then try to be better prepared next time we meet.',cid)
+			selfSay('Entao tente estar mais preparado da proxima vez.',cid)
 			talk_state = 0
  
     	elseif msgcontains(msg, 'yes') and talk_state == 4 and segundo_selo == 1 then
@@ -80,7 +80,7 @@ function creatureSayCallback(cid, type, msg)
 			selfSay('You have not faced the plagueseal yet. Return to me when you are better prepared.',cid)
 			talk_state = 0
     	elseif msgcontains(msg, 'no') and talk_state == 4 then
-			selfSay('Then try to be better prepared next time we meet.',cid)
+			selfSay('Entao tente estar mais preparado da proxima vez.',cid)
 			talk_state = 0
  
     	elseif msgcontains(msg, 'yes') and talk_state == 5 and terceiro_selo == 1 then
@@ -90,7 +90,7 @@ function creatureSayCallback(cid, type, msg)
 			selfSay('You are not filled with the fury of the imprisoned demon. Return when you are better prepared.',cid)
 			talk_state = 0
     	elseif msgcontains(msg, 'no') and talk_state == 5 then
-			selfSay('Then try to be better prepared next time we meet.',cid)
+			selfSay('Entao tente estar mais preparado da proxima vez.',cid)
 			talk_state = 0
  
     	elseif msgcontains(msg, 'yes') and talk_state == 6 and quinto_selo == 1 then
@@ -100,7 +100,7 @@ function creatureSayCallback(cid, type, msg)
 			selfSay('You have not found your 1 path yet. Return when you are better prepared.',cid)
 			talk_state = 0
     	elseif msgcontains(msg, 'no') and talk_state == 6 then
-			selfSay('Then try to be better prepared next time we meet.',cid)
+			selfSay('Entao tente estar mais preparado da proxima vez.',cid)
 			talk_state = 0
  
     	elseif msgcontains(msg, 'yes') and talk_state == 7 and sexto_selo == 1 then
@@ -110,7 +110,7 @@ function creatureSayCallback(cid, type, msg)
 			selfSay('You have not found your 1 path yet. Return to meh when you are better prepared.',cid)
 			talk_state = 0
     	elseif msgcontains(msg, 'no') and talk_state == 7 then
-			selfSay('Then try to be better prepared next time we meet.',cid)
+			selfSay('Entao tente estar mais preparado da proxima vez.',cid)
 			talk_state = 0
  
     	elseif (msgcontains(msg, 'spectral dress')) then
@@ -137,7 +137,7 @@ function creatureSayCallback(cid, type, msg)
                 doNPCTalkALot(msgs4,9000) --if the 2750 is ommited, it uses 3000 alway
                 talkState[talkUser] = 16
             else
-                selfSay('Then not.',cid)
+                selfSay('Entao nao.',cid)
             end
  
         elseif talkState[talkUser] == 16 then
@@ -146,7 +146,7 @@ function creatureSayCallback(cid, type, msg)
 				selfSay('Thank you. I will wait for your return.',cid)
 				talkState[talkUser] = 0
             else
-                selfSay('Then not.',cid)
+                selfSay('Entao nao.',cid)
             end
  
  

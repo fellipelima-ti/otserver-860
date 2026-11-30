@@ -22,22 +22,22 @@ function key(cid, message, keywords, parameters, node)
 	
          if player_money >= 1000 then
         if doPlayerRemoveMoney(cid,1000) then
-            npcHandler:say('Here it is.', cid)
+            npcHandler:say('Aqui esta.', cid)
             local playerID = getPlayerGUID(cid)
                  local item = doPlayerAddItem(cid, 2089, 1)
              doItemSetAttribute(item, "aid", 3142)
         end
         else
-            npcHandler:say('You do not have enough gold.', cid)
+            npcHandler:say('Voce nao tem gold suficiente.', cid)
     end
 end	
 
-node1 = keywordHandler:addKeyword({'key'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'I would sell you a key for 1000 gold, ok?'})
+node1 = keywordHandler:addKeyword({'key'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Te vendo uma chave por 1000 gold, pode ser?'})
 node1:addChildKeyword({'yes'}, key, {})
-node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Ok, then not.', reset = true})
+node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem, entao nao.', reset = true})
 
-node2 = keywordHandler:addKeyword({'mission'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'I would sell you a key for 1000 gold, ok?'})
+node2 = keywordHandler:addKeyword({'mission'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Te vendo uma chave por 1000 gold, pode ser?'})
 node2:addChildKeyword({'yes'}, key, {})
-node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Ok, then not.', reset = true})
+node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem, entao nao.', reset = true})
 
 npcHandler:addModule(FocusModule:new())

@@ -10,9 +10,9 @@
 <parameters>
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_sellable" value="i,11213,45"/>
-		<parameter key="message_sendtrade" value="Got any compasses for me?" />
-        <parameter key="message_greet" value="Ho ho, *HICKS*. Captain Buddel is always at your service!"/>
-        <parameter key="message_farewell" value="Bye."/>
-		<parameter key="message_walkaway" value="Bye." />
+		<parameter key="message_sendtrade" value="Tem alguma bussola para mim?" />
+        <parameter key="message_greet" value="Ho ho, *HIC*. O Capitao Buddel esta sempre as suas ordens!"/>
+        <parameter key="message_farewell" value="Tchau."/>
+		<parameter key="message_walkaway" value="Tchau." />
 </parameters>
 </npc>

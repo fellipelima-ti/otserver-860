@@ -3,7 +3,7 @@
 <health now="100" max="100"/>
 <look type="130" head="0" body="25" legs="59" feet="115" addons="0"/>
 <parameters>
-<parameter key="message_greet" value="Greetings, |PLAYERNAME|. I do not see your face, but I can read a thousand things in your voice!"/>
-<parameter key="message_farewell" value="Farewell, stranger. May Uman the Wise guide your steps in this treacherous land."/>
+<parameter key="message_greet" value="Saudacoes, |PLAYERNAME|. Nao vejo seu rosto, mas leio mil coisas na sua voz!"/>
+<parameter key="message_farewell" value="Adeus, forasteiro. Que Uman, o Sabio, guie seus passos nesta terra traicoeira."/>
 </parameters>
 </npc>

@@ -9,9 +9,9 @@
 <parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="arrow,2544,3;bolt,2543,4;bow,2456,400;crossbow,2455,500;spear,2389,10" />
 		<parameter key="shop_sellable" value="spear,2389,3" />
-        <parameter key="message_greet" value="Greetings, |PLAYERNAME|. Welcome to the distance fighting booth of the Ironhouse where you can buy bows, crossbows and ammunition."/>
-        <parameter key="message_farewell" value="Goodbye |PLAYERNAME|, and may the gods be with you."/>
-		<parameter key="message_walkaway" value="Goodbye |PLAYERNAME|, and may the gods be with you." />
-		<parameter key="message_sendtrade" value="Of course, just browse through my wares." />
+        <parameter key="message_greet" value="Saudacoes, |PLAYERNAME|. Bem-vindo a banca de armas de distancia da Ironhouse: arcos, bestas e municao."/>
+        <parameter key="message_farewell" value="Tchau, |PLAYERNAME|, e que os deuses estejam com voce."/>
+		<parameter key="message_walkaway" value="Tchau, |PLAYERNAME|, e que os deuses estejam com voce." />
+		<parameter key="message_sendtrade" value="Claro, fique a vontade para ver minhas mercadorias." />
 </parameters>
 </npc>

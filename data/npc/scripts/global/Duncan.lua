@@ -55,11 +55,11 @@ end
 
 node1 = keywordHandler:addKeyword({'sabre'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'To get pirate sabre you need give me 100 hooks, 100 peg legs and 100 eye patches. Do you have them with you?'})
 node1:addChildKeyword({'yes'}, PirateFirst, {})
-node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got all neccessary items.', reset = true})
+node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver todos os itens necessarios.', reset = true})
 
 node2 = keywordHandler:addKeyword({'addon'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'To get pirate sabre you need give me 100 hooks, 100 peg legs and 100 eye patches. Do you have them with you?'})
 node2:addChildKeyword({'yes'}, PirateFirst, {})
-node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got all neccessary items.', reset = true})
+node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver todos os itens necessarios.', reset = true})
 
 
 npcHandler:addModule(FocusModule:new())

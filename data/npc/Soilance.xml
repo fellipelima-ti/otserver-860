@@ -6,9 +6,9 @@
 <voice text="Come have a drink in the Hard Rock Racing Track." interval2="120" margin="1" yell="no"/>
 </voices>
 <parameters>
-        <parameter key="message_greet" value="Hi, |PLAYERNAME|. I assume you are here for a good old trade."/>
-        <parameter key="message_farewell" value="You'll come back when you are hungry enough."/>
-		<parameter key="message_walkaway" value="You'll come back when you are hungry enough." />
-		<parameter key="message_sendtrade" value="Of course, take a look at the great food I sell." />
+        <parameter key="message_greet" value="Ola, |PLAYERNAME|. Imagino que veio negociar."/>
+        <parameter key="message_farewell" value="Voce volta quando estiver com fome."/>
+		<parameter key="message_walkaway" value="Voce volta quando estiver com fome." />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada na otima comida que eu vendo." />
 </parameters>
 </npc>

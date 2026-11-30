@@ -114,7 +114,7 @@ function creatureSayCallback(cid, type, msg)
 				customCallbackOnSell(cid, itemid, subType, amount, ignoreCap, inBackpacks, items)
 			end
 		)
-		npcHandler:say("Of course, just browse through my wares.", cid) -- buy fix 7gp
+		npcHandler:say("Claro, fique a vontade para ver minhas mercadorias.", cid) -- buy fix 7gp
 		Topic[talkUser] = 0
 	end
 	return TRUE

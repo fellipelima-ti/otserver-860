@@ -18,12 +18,12 @@ local endstorage = 9901
 
 if msgcontains(msg, 'wooden stake') and getPlayerStorageValue(cid, talkstoragea) == -1 then
 	if  getPlayerStorageValue(cid, endstorage) == 10 or getPlayerStorageValue(cid, endstorage) == 11 then
-		npcHandler:say("Ten prayers for a blessed stake? Don't tell me they made you travel whole Tibia for it! Listen, child, if you bring me a wooden stake, I'll bless it for you. <chuckles>", cid)
+		npcHandler:say("Dez oracoes para uma estaca abencoada? Nao me diga que te fizeram rodar Tibia inteira por isso! Escute, crianca, traga uma estaca de madeira que eu abencoo para voce. <risada>", cid)
 		setPlayerStorageValue(cid, talkstoragea, 1)
 end
 elseif msgcontains(msg, 'wooden stake') then	
 	if getPlayerStorageValue(cid, talkstoragea) == 1 then
-		npcHandler:say("Would you like to receive a spiritual prayer to bless your stake?", cid)
+		npcHandler:say("Quer receber uma oracao espiritual para abencoar a sua estaca?", cid)
 		setPlayerStorageValue(cid, talkstorage, 1)
 	end
 elseif msgcontains(msg, 'yes') then	

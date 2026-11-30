@@ -8,9 +8,9 @@
 <parameters>
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_sellable" value="axe,2033,250;xe,2158,5000;xe,2155,5000;xe,2156,1000;xe,2153,10000;xe,2154,1000" />
-        <parameter key="message_greet" value="I welcome thee, |PLAYERNAME|! I suppose you are looking for a trade in fine jewelery!"/>
-        <parameter key="message_farewell" value="Goodbye and please bring more gold next time. I mean, it would be nice to see you again."/>
-		<parameter key="message_walkaway" value="Goodbye and please bring more gold next time. I mean, it would be nice to see you again." />
-		<parameter key="message_sendtrade" value="Of course." />
+        <parameter key="message_greet" value="Seja bem-vindo, |PLAYERNAME|! Imagino que procura joias finas!"/>
+        <parameter key="message_farewell" value="Tchau, e traga mais ouro da proxima vez. Quer dizer, seria bom te ver de novo."/>
+		<parameter key="message_walkaway" value="Tchau, e traga mais ouro da proxima vez. Quer dizer, seria bom te ver de novo." />
+		<parameter key="message_sendtrade" value="Claro." />
 </parameters>
 </npc>

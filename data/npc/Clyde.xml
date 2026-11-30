@@ -6,9 +6,9 @@
 <voice text="Sit down, have a drink and relax!" interval2="120" margin="1" yell="no"/>
 </voices>
 <parameters>
-        <parameter key="message_greet" value="Greetings, dear customer. Have a {drink} and some {food}."/>
-        <parameter key="message_farewell" value="Good bye, visit us again."/>
-		<parameter key="message_walkaway" value="Good bye." />
-		<parameter key="message_sendtrade" value="Sure, browse through my offers." />
+        <parameter key="message_greet" value="Saudacoes, caro cliente. Tome uma bebida ({drink}) e coma alguma coisa ({food})."/>
+        <parameter key="message_farewell" value="Tchau, volte a nos visitar."/>
+		<parameter key="message_walkaway" value="Tchau." />
+		<parameter key="message_sendtrade" value="Claro, veja as minhas ofertas." />
 </parameters>
 </npc>

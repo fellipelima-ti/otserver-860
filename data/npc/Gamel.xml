@@ -11,8 +11,8 @@
         <parameter key="keywords" value="buy;" />
 		<parameter key="shop_buyable" value="brass helmet,2460,120;dagger,2379,5;mace,2398,90;staff,2401,40;throwing knife,2410,25"/>
         <parameter key="keyword_reply1" value="I sell maces, staffs, daggers and brass helmets. Ask me for a {trade}."/>
-        <parameter key="message_greet" value="Pssst! Be silent. Do you wish to {buy} something?"/>
-        <parameter key="message_farewell" value="Bye. Tell others about... my little shop here."/>
-		<parameter key="message_walkaway" value="Bye. Tell others about... my little shop here." />
+        <parameter key="message_greet" value="Psiu! Fale baixo. Quer comprar ({buy}) alguma coisa?"/>
+        <parameter key="message_farewell" value="Tchau. Fale da minha lojinha para os outros."/>
+		<parameter key="message_walkaway" value="Tchau. Fale da minha lojinha para os outros." />
 </parameters>
 </npc>

@@ -6,8 +6,8 @@
 <voice text="Passages to Kazordoon! Gotta try the beer there." interval2="120" margin="1" yell="no"/>
 </voices>
 <parameters>
-        <parameter key="message_greet" value="Welcome, |PLAYERNAME|! Lovely steamboat, ain't it? I can bring you to {Kazordoon} or {Farmine} if you like."/>
-        <parameter key="message_farewell" value="Until next time."/>
-		<parameter key="message_walkaway" value="Until next time." />
+        <parameter key="message_greet" value="Bem-vindo, |PLAYERNAME|! Belo barco a vapor, ne? Posso te levar para {Kazordoon} ou {Farmine}."/>
+        <parameter key="message_farewell" value="Ate a proxima."/>
+		<parameter key="message_walkaway" value="Ate a proxima." />
 </parameters>
 </npc>

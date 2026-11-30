@@ -28,10 +28,10 @@ keywordHandler:addKeyword({'ferumbras'}, StdModule.say, {npcHandler = npcHandler
 keywordHandler:addKeyword({'crunor'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Gods are eternal. They learn so much in their existence."})
 keywordHandler:addKeyword({'excalibug'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "It's a weapon of times long gone. It's lost for our time."})
 keywordHandler:addKeyword({'new'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I know nothing of importance."})
-keywordHandler:addKeyword({'offer'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I can sell gems, pearls, and jewels."})
-keywordHandler:addKeyword({'good'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I can sell gems, pearls, and jewels."})
-keywordHandler:addKeyword({'sell'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I can sell gems, pearls, and jewels."})
-keywordHandler:addKeyword({'have'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I can sell gems, pearls, and jewels."})
+keywordHandler:addKeyword({'offer'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Vendo gemas, perolas e joias."})
+keywordHandler:addKeyword({'good'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Vendo gemas, perolas e joias."})
+keywordHandler:addKeyword({'sell'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Vendo gemas, perolas e joias."})
+keywordHandler:addKeyword({'have'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Vendo gemas, perolas e joias."})
 keywordHandler:addKeyword({'gem'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "You can buy and sell small diamonds, sapphires, rubies, emeralds, and amethysts."})
 keywordHandler:addKeyword({'pearl'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I have white and black pearls for sale, but you also can sell me some."})
 keywordHandler:addKeyword({'jewel'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "You can purchase our fine dwarfish wares like wedding rings, golden amulets, and ruby necklaces."})
@@ -60,13 +60,13 @@ if msgcontains(msg, 'fine vase') and getPlayerStorageValue(cid, rstorage) == 7 a
 	Topic[cid] = 1
 	elseif Topic[cid] == 1 then
 	if msgcontains(msg, 'yes') and doPlayerRemoveMoney(cid,1000) then
-		npcHandler:say("Here you are.",cid)
+		npcHandler:say("Aqui esta.",cid)
 		doPlayerAddItem(cid,7582,1)
 	if setPlayerStorageValue(cid,100158) == 10 then
 		setPlayerStorageValue(cid,100158, 11)
 	end
 	else
-	    npcHandler:say("You dont have enough of money to buy it.",cid)
+	    npcHandler:say("Voce nao tem dinheiro para comprar isso.",cid)
 	end	
 	Topic[cid] = 0
 	end

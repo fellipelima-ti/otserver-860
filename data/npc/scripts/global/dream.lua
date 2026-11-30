@@ -65,15 +65,15 @@ function creatureSayCallback(cid, type, msg)
 				doPlayerRemoveItem(cid, config.demonic_id ,ranks[1][rank][1])
 				setPlayerStorageValue(cid,100106,14)
 				if(rank == 2) then
-					npcHandler:say('You are worthy of an advancement. I grand you the rank of a '.. ranks[1][rank][2] ..' of our order. Take this shield as a symbol of your new status.',cid)
+					npcHandler:say('Voce merece subir de posto. Te concedo o posto de '.. ranks[1][rank][2] ..' of our order. Take this shield as a symbol of your new status.',cid)
 					doPlayerAddItem(cid, config.shield_id,1)
 					setPlayerStorageValue(cid,100106,16)
 				elseif(rank == 3) then
-					npcHandler:say('You are worthy of an advancement. I grand you the rank of a '.. ranks[1][rank][2] ..' of our order. You are able now to enter this room and create documents.',cid)
+					npcHandler:say('Voce merece subir de posto. Te concedo o posto de '.. ranks[1][rank][2] ..' of our order. You are able now to enter this room and create documents.',cid)
 					setPlayerStorageValue(cid, config.doors_aid,1)
 					setPlayerStorageValue(cid,100106,18)
 				else
-					npcHandler:say('You are worthy of an advancement. I grand you the rank of a '.. ranks[1][rank][2] ..' of our order.',cid)
+					npcHandler:say('Voce merece subir de posto. Te concedo o posto de '.. ranks[1][rank][2] ..' of our order.',cid)
 				end
 				setPlayerStorageValue(cid,config.storage_rank,rank+1)
 			else
@@ -110,9 +110,9 @@ function creatureSayCallback(cid, type, msg)
 		if(rank < 1) then
 			npcHandler:say('You are not member of our order',cid)
 		elseif(rank == 1) then
-			npcHandler:say('You are '.. basic_rank ..' of our order',cid)
+			npcHandler:say('Voce e '.. basic_rank ..' of our order',cid)
 		else
-			npcHandler:say('You are '.. ranks[1][rank-1][2] ..' of our order',cid)
+			npcHandler:say('Voce e '.. ranks[1][rank-1][2] ..' of our order',cid)
 		end
 	
 	elseif (msgcontains(msg, 'no') and talkState[talkUser] > 0) then 

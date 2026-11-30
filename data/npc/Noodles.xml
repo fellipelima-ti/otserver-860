@@ -3,8 +3,8 @@
 <health now="100" max="100"/>
 <look type="32" head="0" body="0" legs="0" feet="0" addons="0"/>
 <parameters>
-		<parameter key="message_greet" value="sniff Woof! sniff"/>
-		<parameter key="message_farewell" value="Woof! wiggle"/>
-		<parameter key="message_walkaway" value="Woof! wiggle" />
+		<parameter key="message_greet" value="*fareja* Au! *fareja*"/>
+		<parameter key="message_farewell" value="Au! *abana o rabo*"/>
+		<parameter key="message_walkaway" value="Au! *abana o rabo*" />
 	</parameters>
 </npc>

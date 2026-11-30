@@ -5,11 +5,11 @@
 <parameters>
 <parameter key="module_shop" value="1" />
 <parameter key="shop_buyable" value="helmet of the deep,5461,5000" />
-<parameter key="message_farewell" value="Good bye." />
-<parameter key="message_walkaway" value="Good bye." />
+<parameter key="message_farewell" value="Tchau." />
+<parameter key="message_walkaway" value="Tchau." />
  <parameter key="module_keywords" value="1" />
  <parameter key="keywords" value="passage;" />
  <parameter key="keyword_reply1" value="Welcome on board, noble |PLAYERNAME|. I can bring you to {Calassa} or {Yalahar}, but only if you have the according mission from {Berenice} or {Wyrdin}." />
- <parameter key="message_greet" value="Ahoy, |PLAYERNAME|. On a mission for the explorer society, eh?"/>
+ <parameter key="message_greet" value="Ahoy, |PLAYERNAME|. Em missao para a Sociedade dos Exploradores, e?"/>
 </parameters>
 </npc>

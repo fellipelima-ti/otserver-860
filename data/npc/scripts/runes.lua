@@ -7,7 +7,7 @@ function onCreatureDisappear(cid)           npcHandler:onCreatureDisappear(cid) 
 function onCreatureSay(cid, type, msg)      npcHandler:onCreatureSay(cid, type, msg)    end
 function onThink()                          npcHandler:onThink()                        end
 
-local voices = { {text = "Runes, wands, rods, health and mana potions! Have a look!"} }
+local voices = { {text = "Runas, wands, rods, pocoes de vida e mana! De uma olhada!"} }
 npcHandler:addModule(VoiceModule:new(voices))
 
 local shopModule = ShopModule:new()
@@ -132,7 +132,7 @@ function creatureSayCallback(cid, type, msg)
 		end
 		npcHandler.topic[cid] = 0
 	elseif msgcontains(msg, 'no') and npcHandler.topic[cid] == 1 then
-		selfSay('Ok then.', cid)
+		selfSay('Tudo bem, entao.', cid)
 		npcHandler.topic[cid] = 0
 	end
 

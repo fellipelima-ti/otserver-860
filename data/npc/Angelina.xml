@@ -3,11 +3,11 @@
 <health now="100" max="100"/>
 <look type="136" head="57" body="79" legs="98" feet="95" addons="0"/>
 	<parameters>
-<parameter key="message_greet" value="The gods must be praised that I am finally saved."/>
-<parameter key="message_placedinqueue" value="Please wait."/>
-<parameter key="message_walkaway" value="May the gods bless you."/>
-<parameter key="message_farewell" value="May the gods bless you."/>
-<parameter key="message_idletimeout" value="May the gods bless you."/>
+<parameter key="message_greet" value="Louvados sejam os deuses, finalmente estou salvo."/>
+<parameter key="message_placedinqueue" value="Espere, por favor."/>
+<parameter key="message_walkaway" value="Que os deuses te abencoem."/>
+<parameter key="message_farewell" value="Que os deuses te abencoem."/>
+<parameter key="message_idletimeout" value="Que os deuses te abencoem."/>
 	</parameters>
 </npc>
 

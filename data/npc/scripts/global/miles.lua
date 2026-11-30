@@ -26,13 +26,13 @@ function messageDefaultCallback(cid, type, msg)
 	local v = getPlayerStorageValue(cid, storage)
 	if not npcHandler:isFocused(cid) then return false end
 	if msgcontains(msg, 'no') and talk[cid] >= 1 then
-		npcHandler:say("Not then.",cid)
+		npcHandler:say("Entao nao.",cid)
 		talk[cid] = 0
 		return false
 	end
 	
 	if (msgcontains(msg, 'asshole') or msgcontains(msg, 'whore') or msgcontains(msg, 'fuck') or msgcontains(msg, 'bitch')) then
-		selfSay("Take this!")
+		selfSay("Tome isto!")
 		doCreatureSay(cid, "Ouch!", TALKTYPE_ORANGE_1)
 		doTargetCombatCondition(0, cid, fire, CONST_ME_NONE)
 		doSendMagicEffect(getCreaturePosition(getNpcCid()),13)
@@ -40,7 +40,7 @@ function messageDefaultCallback(cid, type, msg)
 	end	
 	
    	if getPlayerStorageValue(cid, storage) == 1 and getPlayerStorageValue(cid,90000) == 2 then
-      		return npcHandler:say("I don't feel like chatting.", cid)
+      		return npcHandler:say("Nao estou a fim de conversa.", cid)
    	end
 
 	if talk[cid] == 3 then

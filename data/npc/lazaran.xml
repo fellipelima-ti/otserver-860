@@ -2,6 +2,6 @@
 <npc name="Lazaran" script="global/unna.lua" walkinterval="2000" floorchange="0">
 	<look type="128" head="17" body="54" legs="114" feet="0" addons="2"/>
 	<parameters>
-		<parameter key="message_greet" value="Me greet."/>
+		<parameter key="message_greet" value="Eu cumprimentar."/>
 	</parameters>
 </npc>

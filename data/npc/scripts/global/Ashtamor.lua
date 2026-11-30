@@ -17,9 +17,9 @@ keywordHandler:addKeyword({'dea'}, StdModule.say, {npcHandler = npcHandler, only
 keywordHandler:addKeyword({'venore'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "You come to this world naked, and leave it this way, so there's no need to hold back your money, especially not in a place like Venore."})
 keywordHandler:addKeyword({'king'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Kings, queens ... I've seen them come and go. Everything fades, even the glory and wealth of the richest."})
 keywordHandler:addKeyword({'monster'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Oh yes, monsters can grant you a passage to the afterlife also, but it's not a comfortable trip. <chuckles>"})
-keywordHandler:addKeyword({'buy'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I am offering vases and amphoras, the perfect vessel for dusty remains of whatever sort."})
-keywordHandler:addKeyword({'sell'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I am offering vases and amphoras, the perfect vessel for dusty remains of whatever sort."})
-keywordHandler:addKeyword({'have'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I am offering vases and amphoras, the perfect vessel for dusty remains of whatever sort."})
-keywordHandler:addKeyword({'offer'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I am offering vases and amphoras, the perfect vessel for dusty remains of whatever sort."})
+keywordHandler:addKeyword({'buy'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Vendo vasos e anforas, o recipiente perfeito para restos empoeirados de qualquer tipo."})
+keywordHandler:addKeyword({'sell'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Vendo vasos e anforas, o recipiente perfeito para restos empoeirados de qualquer tipo."})
+keywordHandler:addKeyword({'have'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Vendo vasos e anforas, o recipiente perfeito para restos empoeirados de qualquer tipo."})
+keywordHandler:addKeyword({'offer'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Vendo vasos e anforas, o recipiente perfeito para restos empoeirados de qualquer tipo."})
 
 npcHandler:addModule(FocusModule:new())

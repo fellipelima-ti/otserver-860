@@ -5,9 +5,9 @@
 <parameters>
 <parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="orichalcum pearl,5022,80" />
-        <parameter key="message_greet" value="Greetings, what can I do for you? If you're interested in the {explorer society}, just ask me."/>
-        <parameter key="message_farewell" value="Good bye."/>
-		<parameter key="message_walkaway" value="How rude!" />
-		<parameter key="message_sendtrade" value="Of course." />
+        <parameter key="message_greet" value="Saudacoes, o que posso fazer por voce? Se tem interesse na Sociedade dos Exploradores ({explorer society}), e so perguntar."/>
+        <parameter key="message_farewell" value="Tchau."/>
+		<parameter key="message_walkaway" value="Que grosseria!" />
+		<parameter key="message_sendtrade" value="Claro." />
 </parameters>
 </npc>

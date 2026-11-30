@@ -6,9 +6,9 @@
 <voice text="Let me mourn in peace." interval2="100" margin="1" yell="no"/>
 </voices>
 <parameters>
-        <parameter key="message_greet" value="Be greeted, |PLAYERNAME|... mortal."/>
-        <parameter key="message_farewell" value="Good bye."/>
-		<parameter key="message_walkaway" value="Good bye." />
+        <parameter key="message_greet" value="Saudacoes, |PLAYERNAME|... mortal."/>
+        <parameter key="message_farewell" value="Tchau."/>
+		<parameter key="message_walkaway" value="Tchau." />
         <parameter key="module_keywords" value="1" />
         <parameter key="keywords" value="job;name;" />
         <parameter key="keyword_reply1" value="Once I was Vashresamun's favourite handmaid. But I have fallen from grace and now I'm exiled from her tomb." />

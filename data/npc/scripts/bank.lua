@@ -66,24 +66,24 @@ local function creatureSayCallback(cid, type, msg)
 	elseif msgcontains(msg, "deposit") then
 		count[cid] = player:getMoney()
 		if count[cid] < 1 then
-			npcHandler:say("You do not have enough gold.", cid)
+			npcHandler:say("Voce nao tem gold suficiente.", cid)
 			npcHandler.topic[cid] = topicList.NONE
 			return false
 		end
 		if msgcontains(msg, "all") then
 			count[cid] = player:getMoney()
-			npcHandler:say("Would you really like to deposit " .. count[cid] .. " gold?", cid)
+			npcHandler:say("Quer mesmo depositar " .. count[cid] .. " gold?", cid)
 			npcHandler.topic[cid] = topicList.DEPOSIT_CONSENT
 			return true
 		else
 			if string.match(msg,"%d+") then
 				count[cid] = getMoneyCount(msg)
 				if count[cid] < 1 then
-					npcHandler:say("You do not have enough gold.", cid)
+					npcHandler:say("Voce nao tem gold suficiente.", cid)
 					npcHandler.topic[cid] = topicList.NONE
 					return false
 				end
-				npcHandler:say("Would you really like to deposit " .. count[cid] .. " gold?", cid)
+				npcHandler:say("Quer mesmo depositar " .. count[cid] .. " gold?", cid)
 				npcHandler.topic[cid] = topicList.DEPOSIT_CONSENT
 				return true
 			else
@@ -100,11 +100,11 @@ local function creatureSayCallback(cid, type, msg)
 	elseif npcHandler.topic[cid] == topicList.DEPOSIT_GOLD then
 		count[cid] = getMoneyCount(msg)
 		if isValidMoney(count[cid]) then
-			npcHandler:say("Would you really like to deposit " .. count[cid] .. " gold?", cid)
+			npcHandler:say("Quer mesmo depositar " .. count[cid] .. " gold?", cid)
 			npcHandler.topic[cid] = topicList.DEPOSIT_CONSENT
 			return true
 		else
-			npcHandler:say("You do not have enough gold.", cid)
+			npcHandler:say("Voce nao tem gold suficiente.", cid)
 			npcHandler.topic[cid] = topicList.NONE
 			return true
 		end
@@ -114,7 +114,7 @@ local function creatureSayCallback(cid, type, msg)
 				player:depositMoney(count[cid])
 				npcHandler:say("Alright, we have added the amount of " .. count[cid] .. " gold to your {balance}. You can {withdraw} your money anytime you want to.", cid)
 			else
-				npcHandler:say("You do not have enough gold.", cid)
+				npcHandler:say("Voce nao tem gold suficiente.", cid)
 			end
 		elseif msgcontains(msg, "no") then
 			npcHandler:say("As you wish. Is there something else I can do for you?", cid)
@@ -128,7 +128,7 @@ local function creatureSayCallback(cid, type, msg)
 				npcHandler:say("Are you sure you wish to withdraw " .. count[cid] .. " gold from your bank account?", cid)
 				npcHandler.topic[cid] = topicList.WITHDRAW_GOLD
 			else
-				npcHandler:say("There is not enough gold in your account.", cid)
+				npcHandler:say("Nao ha gold suficiente na sua conta.", cid)
 				npcHandler.topic[cid] = topicList.NONE
 			end
 			return true
@@ -143,7 +143,7 @@ local function creatureSayCallback(cid, type, msg)
 			npcHandler:say("Are you sure you wish to withdraw " .. count[cid] .. " gold from your bank account?", cid)
 			npcHandler.topic[cid] = topicList.WITHDRAW_GOLD
 		else
-			npcHandler:say("There is not enough gold in your account.", cid)
+			npcHandler:say("Nao ha gold suficiente na sua conta.", cid)
 			npcHandler.topic[cid] = topicList.NONE
 		end
 		return true
@@ -151,12 +151,12 @@ local function creatureSayCallback(cid, type, msg)
 		if msgcontains(msg, "yes") then
 			if player:canCarryMoney(count[cid]) then
 				if not player:withdrawMoney(count[cid]) then
-					npcHandler:say("There is not enough gold in your account.", cid)
+					npcHandler:say("Nao ha gold suficiente na sua conta.", cid)
 				else
 					npcHandler:say("Here you are, " .. count[cid] .. " gold. Please let me know if there is something else I can do for you.", cid)
 				end
 			else
-				npcHandler:say("Whoah, hold on, you have no room in your inventory to carry all those coins. I don't want you to drop it on the floor, maybe come back with a cart!", cid)
+				npcHandler:say("Opa, espera: voce nao tem espaco no inventario para todas essas moedas. Nao quero que caia no chao. Volte com uma carroca!", cid)
 			end
 			npcHandler.topic[cid] = topicList.NONE
 		elseif msgcontains(msg, "no") then
@@ -172,7 +172,7 @@ local function creatureSayCallback(cid, type, msg)
 				-- Immediate topicList.TRANSFER_PLAYER_GOLD simulation
 				count[cid] = getMoneyCount(parts[2])
 				if player:getBankBalance() < count[cid] then
-					npcHandler:say("There is not enough gold in your account.", cid)
+					npcHandler:say("Nao ha gold suficiente na sua conta.", cid)
 					npcHandler.topic[cid] = topicList.NONE
 					return true
 				end
@@ -180,7 +180,7 @@ local function creatureSayCallback(cid, type, msg)
 					npcHandler:say("Who would you like transfer " .. count[cid] .. " gold to?", cid)
 					npcHandler.topic[cid] = topicList.TRANSFER_PLAYER_WHO
 				else
-					npcHandler:say("There is not enough gold in your account.", cid)
+					npcHandler:say("Nao ha gold suficiente na sua conta.", cid)
 					npcHandler.topic[cid] = topicList.NONE
 				end
 			else
@@ -202,7 +202,7 @@ local function creatureSayCallback(cid, type, msg)
 			-- Immediate topicList.TRANSFER_PLAYER_GOLD simulation
 			count[cid] = getMoneyCount(parts[2])
 			if player:getBankBalance() < count[cid] then
-				npcHandler:say("There is not enough gold in your account.", cid)
+				npcHandler:say("Nao ha gold suficiente na sua conta.", cid)
 				npcHandler.topic[cid] = topicList.NONE
 				return true
 			end
@@ -229,14 +229,14 @@ local function creatureSayCallback(cid, type, msg)
 				end
 				-- end topicList.TRANSFER_PLAYER_WHO
 			else
-				npcHandler:say("There is not enough gold in your account.", cid)
+				npcHandler:say("Nao ha gold suficiente na sua conta.", cid)
 				npcHandler.topic[cid] = topicList.NONE
 			end
 		end
 	elseif npcHandler.topic[cid] == topicList.TRANSFER_PLAYER_GOLD then
 		count[cid] = getMoneyCount(msg)
 		if player:getBankBalance() < count[cid] then
-			npcHandler:say("There is not enough gold in your account.", cid)
+			npcHandler:say("Nao ha gold suficiente na sua conta.", cid)
 			npcHandler.topic[cid] = topicList.NONE
 			return true
 		end
@@ -244,7 +244,7 @@ local function creatureSayCallback(cid, type, msg)
 			npcHandler:say("Who would you like transfer " .. count[cid] .. " gold to?", cid)
 			npcHandler.topic[cid] = topicList.TRANSFER_PLAYER_WHO
 		else
-			npcHandler:say("There is not enough gold in your account.", cid)
+			npcHandler:say("Nao ha gold suficiente na sua conta.", cid)
 			npcHandler.topic[cid] = topicList.NONE
 		end
 	elseif npcHandler.topic[cid] == topicList.TRANSFER_PLAYER_WHO then
@@ -307,23 +307,23 @@ local function creatureSayCallback(cid, type, msg)
 		npcHandler.topic[cid] = topicList.CHANGE_CRYSTAL_PLATINUM
 	elseif npcHandler.topic[cid] == topicList.CHANGE_GOLD_PLATINUM then
 		if getMoneyCount(msg) < 1 then
-			npcHandler:say("Sorry, you do not have enough gold coins.", cid)
+			npcHandler:say("Desculpe, voce nao tem gold coins suficientes.", cid)
 			npcHandler.topic[cid] = topicList.NONE
 		else
 			count[cid] = getMoneyCount(msg)
-			npcHandler:say("So you would like me to change " .. count[cid] * 100 .. " of your gold coins into " .. count[cid] .. " platinum coins?", cid)
+			npcHandler:say("Entao voce quer que eu troque " .. count[cid] * 100 .. " of your gold coins into " .. count[cid] .. " platinum coins?", cid)
 			npcHandler.topic[cid] = topicList.CHANGE_GOLD_PLATINUM_CONSENT
 		end
 	elseif npcHandler.topic[cid] == topicList.CHANGE_GOLD_PLATINUM_CONSENT then
 		if msgcontains(msg, "yes") then
 			if player:removeItem(ITEM_GOLD_COIN, count[cid] * 100) then
 				player:addItem(ITEM_PLATINUM_COIN, count[cid])
-				npcHandler:say("Here you are.", cid)
+				npcHandler:say("Aqui esta.", cid)
 			else
-				npcHandler:say("Sorry, you do not have enough gold coins.", cid)
+				npcHandler:say("Desculpe, voce nao tem gold coins suficientes.", cid)
 			end
 		else
-			npcHandler:say("Well, can I help you with something else?", cid)
+			npcHandler:say("Bem, posso ajudar em mais alguma coisa?", cid)
 		end
 		npcHandler.topic[cid] = topicList.NONE
 	elseif npcHandler.topic[cid] == topicList.CHANGE_PLATINUM_GOLD_OR_CRYSTAL then
@@ -334,16 +334,16 @@ local function creatureSayCallback(cid, type, msg)
 			npcHandler:say("How many crystal coins would you like to get?", cid)
 			npcHandler.topic[cid] = topicList.CHANGE_PLATINUM_CRYSTAL
 		else
-			npcHandler:say("Well, can I help you with something else?", cid)
+			npcHandler:say("Bem, posso ajudar em mais alguma coisa?", cid)
 			npcHandler.topic[cid] = topicList.NONE
 		end
 	elseif npcHandler.topic[cid] == topicList.CHANGE_PLATINUM_GOLD then
 		if getMoneyCount(msg) < 1 then
-			npcHandler:say("Sorry, you do not have enough platinum coins.", cid)
+			npcHandler:say("Desculpe, voce nao tem platinum coins suficientes.", cid)
 			npcHandler.topic[cid] = topicList.NONE
 		else
 			count[cid] = getMoneyCount(msg)
-			npcHandler:say("So you would like me to change " .. count[cid] .. " of your platinum coins into " .. count[cid] * 100 .. " gold coins for you?", cid)
+			npcHandler:say("Entao voce quer que eu troque " .. count[cid] .. " of your platinum coins into " .. count[cid] * 100 .. " gold coins for you?", cid)
 			npcHandler.topic[cid] = topicList.CHANGE_PLATINUM_GOLD_CONSENT
 		end
 	elseif npcHandler.topic[cid] == topicList.CHANGE_PLATINUM_GOLD_CONSENT then
@@ -351,45 +351,45 @@ local function creatureSayCallback(cid, type, msg)
 			if player:getFreeCapacity() >= getMoneyWeight(count[cid]) then
 				if player:removeItem(ITEM_PLATINUM_COIN, count[cid]) then
 					player:addItem(ITEM_GOLD_COIN, count[cid] * 100)
-					npcHandler:say("Here you are.", cid)
+					npcHandler:say("Aqui esta.", cid)
 				else
-					npcHandler:say("Sorry, you do not have enough platinum coins.", cid)
+					npcHandler:say("Desculpe, voce nao tem platinum coins suficientes.", cid)
 				end
 			else
-				npcHandler:say("Whoah, hold on, you have no room in your inventory to carry all those coins. I don't want you to drop it on the floor, maybe come back with a cart!", cid)
+				npcHandler:say("Opa, espera: voce nao tem espaco no inventario para todas essas moedas. Nao quero que caia no chao. Volte com uma carroca!", cid)
 			end
 		else
-			npcHandler:say("Well, can I help you with something else?", cid)
+			npcHandler:say("Bem, posso ajudar em mais alguma coisa?", cid)
 		end
 		npcHandler.topic[cid] = topicList.NONE
 	elseif npcHandler.topic[cid] == topicList.CHANGE_PLATINUM_CRYSTAL then
 		if getMoneyCount(msg) < 1 then
-			npcHandler:say("Sorry, you do not have enough platinum coins.", cid)
+			npcHandler:say("Desculpe, voce nao tem platinum coins suficientes.", cid)
 			npcHandler.topic[cid] = topicList.NONE
 		else
 			count[cid] = getMoneyCount(msg)
-			npcHandler:say("So you would like me to change " .. count[cid] * 100 .. " of your platinum coins into " .. count[cid] .. " crystal coins for you?", cid)
+			npcHandler:say("Entao voce quer que eu troque " .. count[cid] * 100 .. " of your platinum coins into " .. count[cid] .. " crystal coins for you?", cid)
 			npcHandler.topic[cid] = topicList.CHANGE_PLATINUM_CRYSTAL_CONSENT
 		end
 	elseif npcHandler.topic[cid] == topicList.CHANGE_PLATINUM_CRYSTAL_CONSENT then
 		if msgcontains(msg, "yes") then
 			if player:removeItem(ITEM_PLATINUM_COIN, count[cid] * 100) then
 				player:addItem(ITEM_CRYSTAL_COIN, count[cid])
-				npcHandler:say("Here you are.", cid)
+				npcHandler:say("Aqui esta.", cid)
 			else
-				npcHandler:say("Sorry, you do not have enough platinum coins.", cid)
+				npcHandler:say("Desculpe, voce nao tem platinum coins suficientes.", cid)
 			end
 		else
-			npcHandler:say("Well, can I help you with something else?", cid)
+			npcHandler:say("Bem, posso ajudar em mais alguma coisa?", cid)
 		end
 		npcHandler.topic[cid] = topicList.NONE
 	elseif npcHandler.topic[cid] == topicList.CHANGE_CRYSTAL_PLATINUM then
 		if getMoneyCount(msg) < 1 then
-			npcHandler:say("Sorry, you do not have enough crystal coins.", cid)
+			npcHandler:say("Desculpe, voce nao tem crystal coins suficientes.", cid)
 			npcHandler.topic[cid] = topicList.NONE
 		else
 			count[cid] = getMoneyCount(msg)
-			npcHandler:say("So you would like me to change " .. count[cid] .. " of your crystal coins into " .. count[cid] * 100 .. " platinum coins for you?", cid)
+			npcHandler:say("Entao voce quer que eu troque " .. count[cid] .. " of your crystal coins into " .. count[cid] * 100 .. " platinum coins for you?", cid)
 			npcHandler.topic[cid] = topicList.CHANGE_CRYSTAL_PLATINUM_CONSENT
 		end
 	elseif npcHandler.topic[cid] == topicList.CHANGE_CRYSTAL_PLATINUM_CONSENT then
@@ -397,15 +397,15 @@ local function creatureSayCallback(cid, type, msg)
 			if player:getFreeCapacity() >= getMoneyWeight(count[cid]) then
 				if player:removeItem(ITEM_CRYSTAL_COIN, count[cid]) then
 					player:addItem(ITEM_PLATINUM_COIN, count[cid] * 100)
-					npcHandler:say("Here you are.", cid)
+					npcHandler:say("Aqui esta.", cid)
 				else
-					npcHandler:say("Sorry, you do not have enough crystal coins.", cid)
+					npcHandler:say("Desculpe, voce nao tem crystal coins suficientes.", cid)
 				end
 			else
-				npcHandler:say("Whoah, hold on, you have no room in your inventory to carry all those coins. I don't want you to drop it on the floor, maybe come back with a cart!", cid)
+				npcHandler:say("Opa, espera: voce nao tem espaco no inventario para todas essas moedas. Nao quero que caia no chao. Volte com uma carroca!", cid)
 			end
 		else
-			npcHandler:say("Well, can I help you with something else?", cid)
+			npcHandler:say("Bem, posso ajudar em mais alguma coisa?", cid)
 		end
 		npcHandler.topic[cid] = topicList.NONE
 	end

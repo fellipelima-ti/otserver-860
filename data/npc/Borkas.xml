@@ -6,9 +6,9 @@
 <voice text="Welcome to the house of fashion, Iron Sparrow!" interval2="100" margin="1" yell="no"/>
 </voices>
 <parameters>
-        <parameter key="message_greet" value="Hey |PLAYERNAME|, what'cha want?"/>
-        <parameter key="message_farewell" value="Thanks and see ya."/>
-		<parameter key="message_walkaway" value="Thanks and see ya." />
-		<parameter key="message_sendtrade" value="Have a look. Most furniture comes in handy kits. Just use them in your house to assemble the furniture." />
+        <parameter key="message_greet" value="Ei, |PLAYERNAME|, o que voce quer?"/>
+        <parameter key="message_farewell" value="Valeu, ate mais."/>
+		<parameter key="message_walkaway" value="Valeu, ate mais." />
+		<parameter key="message_sendtrade" value="De uma olhada. A maioria dos moveis vem em kits: use-os na sua casa para montar o movel." />
     </parameters>
 </npc>

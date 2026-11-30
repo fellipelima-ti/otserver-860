@@ -12,9 +12,9 @@
         <parameter key="keyword_reply1" value="I can offer you bread, cheese, ham, or meat. If you'd like to see my offers, ask me for a {trade}." />
 		<parameter key="keyword_reply2" value="There is nothing like rum." />
 		<parameter key="shop_buyable" value="bread,2689,4;cheese,2696,6;meat,2666,5;ham,2671,8;rum flask of rum,5553,150,27" />
-        <parameter key="message_greet" value="Welcome, my friend. Make yourself comfortable and have some {food} and {rum}."/>
-        <parameter key="message_farewell" value="Good bye and come again."/>
-		<parameter key="message_walkaway" value="Someone must have been in a hurry." />
-		<parameter key="message_sendtrade" value="Of course, just take a look what you'd like to order." />
+        <parameter key="message_greet" value="Bem-vindo, meu amigo. Fique a vontade, coma algo ({food}) e tome um rum ({rum})."/>
+        <parameter key="message_farewell" value="Tchau, e volte sempre."/>
+		<parameter key="message_walkaway" value="Alguem estava com pressa." />
+		<parameter key="message_sendtrade" value="Claro, escolha o que quiser pedir." />
 </parameters>
 </npc>

@@ -6,9 +6,9 @@
 <voice text="Come have a drink in the Hard Rock Racing Track." interval2="120" margin="1" yell="no"/>
 </voices>
 <parameters>
-        <parameter key="message_greet" value="Welcome to the Hard Rock Racing Track, |PLAYERNAME|."/>
-        <parameter key="message_farewell" value="You'll be back."/>
-		<parameter key="message_walkaway" value="You'll be back." />
-		<parameter key="message_sendtrade" value="Sure, take what you want." />
+        <parameter key="message_greet" value="Bem-vindo a pista de corrida da Hard Rock, |PLAYERNAME|."/>
+        <parameter key="message_farewell" value="Voce vai voltar."/>
+		<parameter key="message_walkaway" value="Voce vai voltar." />
+		<parameter key="message_sendtrade" value="Claro, pegue o que quiser." />
 </parameters>
 </npc>

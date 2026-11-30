@@ -4,7 +4,7 @@
 	 	<look type="114" corpse="6040"/>
     <parameters>
         <parameter key="module_travel" value="1"/>
-		<parameter key="message_greet" value="Hello |PLAYERNAME|. If you don't know where to flow, say {travel}."/>
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|. Se nao sabe para onde ir, diga {travel}."/>
         <parameter key="travel_destinations" value="isle of strife,33101,31055,7,0;"/>
     </parameters>
 </npc>

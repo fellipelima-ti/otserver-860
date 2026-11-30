@@ -27,7 +27,7 @@ end
 function creatureSayCallback(cid, type, msg)
    if not npcHandler:isFocused(cid) then return false end
 		if msgcontains(msg, 'no') and Topic[cid] >= 1 then
-			npcHandler:say("Not then.",cid)
+			npcHandler:say("Entao nao.",cid)
 			Topic[cid] = 0
 		end 
    local v = getPlayerStorageValue(cid, storage)
@@ -72,7 +72,7 @@ function creatureSayCallback(cid, type, msg)
 			Topic[cid] = 8
 		end
 		if msgcontains(msg, 'yes') then
-			npcHandler:say("So be it!",cid)
+			npcHandler:say("Que assim seja!",cid)
 			doTeleportThing(cid,newpos)
 			doSendMagicEffect(newpos,10)
 			setPlayerStorageValue(cid, storage, 14)

@@ -22,14 +22,14 @@ keywordHandler:addKeyword({'thais'}, StdModule.say, {npcHandler = npcHandler, on
 keywordHandler:addKeyword({'tibia'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I doubt I will ever see much of it. It's like i am cursed to haunt this site here for the rest of my life."})
 keywordHandler:addKeyword({'carlin'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "A city ruled by women!? Could anything be worse?"})
 keywordHandler:addKeyword({'amazon'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I heard that chicks wear some revealing pieces of armor!"})
-keywordHandler:addKeyword({'new'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Hey, I am a man. Look for some women to share gossip."})
-keywordHandler:addKeyword({'rumor'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Hey, I am a man. Look for some women to share gossip."})
-keywordHandler:addKeyword({'rumour'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Hey, I am a man. Look for some women to share gossip."})
+keywordHandler:addKeyword({'new'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Ei, eu sou homem. Procure umas mulheres para fofocar."})
+keywordHandler:addKeyword({'rumor'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Ei, eu sou homem. Procure umas mulheres para fofocar."})
+keywordHandler:addKeyword({'rumour'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Ei, eu sou homem. Procure umas mulheres para fofocar."})
 keywordHandler:addKeyword({'hugo'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "My boss, an evil slaver of good people like me."})
-keywordHandler:addKeyword({'offer'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I am damned to sell headgear, trousers, and shoes for the rest of my life."})
-keywordHandler:addKeyword({'good'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I am damned to sell headgear, trousers, and shoes for the rest of my life."})
-keywordHandler:addKeyword({'sell'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I am damned to sell headgear, trousers, and shoes for the rest of my life."})
-keywordHandler:addKeyword({'have'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I am damned to sell headgear, trousers, and shoes for the rest of my life."})
+keywordHandler:addKeyword({'offer'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Estou condenado a vender chapeus, calcas e sapatos pelo resto da vida."})
+keywordHandler:addKeyword({'good'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Estou condenado a vender chapeus, calcas e sapatos pelo resto da vida."})
+keywordHandler:addKeyword({'sell'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Estou condenado a vender chapeus, calcas e sapatos pelo resto da vida."})
+keywordHandler:addKeyword({'have'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Estou condenado a vender chapeus, calcas e sapatos pelo resto da vida."})
 keywordHandler:addKeyword({'headgear'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "We have leather helmets and studded helmets."})
 keywordHandler:addKeyword({'shoes'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "<sigh> We sell leather boots and sandals."})
 keywordHandler:addKeyword({'trouser'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "We offer leather legs and studded legs."})
@@ -49,26 +49,26 @@ function creatureSayCallback(cid, type, msg)
 			if(doPlayerRemoveMoney(cid, 10000)) then
 				local item = getPlayerItemById(cid, true, 6530)
 				doTransformItem(item.uid, 6132)
-				selfSay('Here you are.', cid)
+				selfSay('Aqui esta.', cid)
 			else
-				selfSay('Sorry, you don\'t have enough gold.', cid)
+				selfSay('Desculpe, voce nao tem gold suficiente.', cid)
 			end
 		elseif(getPlayerItemCount(cid, 10021) >= 1) then
 			if(doPlayerRemoveMoney(cid, 10000)) then
 				local item = getPlayerItemById(cid, true, 10021)
 				doTransformItem(item.uid, 6132)
-				selfSay('Here you are.', cid)
+				selfSay('Aqui esta.', cid)
 			else
-				selfSay('Sorry, you don\'t have enough gold.', cid)
+				selfSay('Desculpe, voce nao tem gold suficiente.', cid)
 			end
 			elseif(getPlayerItemCount(cid, 6132) >= 1) then
 			if(doPlayerRemoveMoney(cid, 10000)) then
 				local item = getPlayerItemById(cid, true, 6132)
 				doPlayerRemoveItem(cid,6132, 1)
 				doPlayerAddItem(cid, 6132, 1)
-				selfSay('Here you are.', cid)
+				selfSay('Aqui esta.', cid)
 			else
-				selfSay('Sorry, you don\'t have enough gold.', cid)
+				selfSay('Desculpe, voce nao tem gold suficiente.', cid)
 			end
 		else
 			selfSay('Sorry, you don\'t have the item.', cid)
@@ -76,7 +76,7 @@ function creatureSayCallback(cid, type, msg)
 		talkState[talkUser] = 0
 	elseif(msgcontains(msg, 'no') and isInArray({1}, talkState[talkUser])) then
 		talkState[talkUser] = 0
-		selfSay('Ok then.', cid)
+		selfSay('Tudo bem, entao.', cid)
 	end
 
 	return true

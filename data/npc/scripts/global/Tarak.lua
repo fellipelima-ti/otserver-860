@@ -15,7 +15,7 @@ local keywordHandler = KeywordHandler:new()
         -- Don't forget npcHandler = npcHandler in the parameters. It is required for all StdModule functions!
         local travelNode = keywordHandler:addKeyword({'monument tower'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'I can row you to the monument tower for 50 gold. Return trip included! You can only dive down with a helmet of the deep, though. Wanna go?'})
         	travelNode:addChildKeyword({'yes'}, StdModule.travel, {npcHandler = npcHandler, premium = true, level = 0, cost = 50, destination = {x=32941, y=31182, z=7} })
-        	travelNode:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, reset = true, text = 'Come back anytime.'})
+        	travelNode:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, reset = true, text = 'Volte quando quiser.'})
       
 
         npcHandler:addModule(FocusModule:new())

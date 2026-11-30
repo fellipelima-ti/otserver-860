@@ -6,11 +6,11 @@
 <voice text="Ask me for a passage..." interval2="100" margin="1" yell="no"/>
 </voices>
 <parameters>
-<parameter key="message_farewell" value="Good bye." />
-<parameter key="message_walkaway" value="Good bye then." />
+<parameter key="message_farewell" value="Tchau." />
+<parameter key="message_walkaway" value="Tchau, entao." />
  <parameter key="module_keywords" value="1" />
   <parameter key="keywords" value="passage;" />
  <parameter key="keyword_reply1" value="Do you want me take you to {Cormaya} or {Farmine}?" />
- <parameter key="message_greet" value="Welcome, |PLAYERNAME|! May earth protect you on the rocky grounds. If you need a {passage}, I can help you."/>
+ <parameter key="message_greet" value="Bem-vindo, |PLAYERNAME|! Que a terra te proteja no chao de pedra. Se precisar de uma passagem ({passage}), eu ajudo."/>
 </parameters>
 </npc>

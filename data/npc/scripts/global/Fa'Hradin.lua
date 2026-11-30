@@ -51,5 +51,5 @@ end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setMessage(MESSAGE_FAREWELL, "Farewell, human.")
-npcHandler:setMessage(MESSAGE_WALKAWAY, "How rude!")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Que grosseria!")
 npcHandler:addModule(FocusModule:new())  

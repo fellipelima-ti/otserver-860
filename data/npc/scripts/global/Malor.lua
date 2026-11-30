@@ -20,10 +20,10 @@ local p = getCreatureName(cid)
    local v = getPlayerStorageValue(cid, storage)
    if npcHandler:isFocused(cid) then
 	if msgcontains(msg, 'no') and Topic[cid] == 2 then
-		npcHandler:say("Dont disturb me then.",cid)
+		npcHandler:say("Entao nao me incomode.",cid)
 		Topic[cid] = 1
 	elseif msgcontains(msg, 'no') and Topic[cid] == 4 then
-		npcHandler:say("Dont disturb me then.",cid)
+		npcHandler:say("Entao nao me incomode.",cid)
 		Topic[cid] = 3
 		end
 	end
@@ -78,7 +78,7 @@ local p = getCreatureName(cid)
 			setPlayerStorageValue(cid,100159, 6)
 			AddStageExp(cid,100000)
 		else
-		    npcHandler:say("You better don't return here until you've finished your {mission}.", cid) 
+		    npcHandler:say("Melhor nao voltar aqui ate terminar a sua missao ({mission}).", cid) 
         end
         Topic[cid] = 0
 		end

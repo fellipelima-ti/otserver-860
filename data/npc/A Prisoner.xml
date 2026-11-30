@@ -3,8 +3,8 @@
 <health now="100" max="100"/>
 <look type="130" head="81" body="40" legs="55" feet="94" addons="0"/>
 	<parameters>
-<parameter key="message_greet" value="Huh? What? I can see! Wow! A non-mino. Did they capture you as well?"/>
-<parameter key="message_walkaway" value="Next time we should talk about my surreal numbers."/>
-<parameter key="message_farewell" value="Next time we should talk about my surreal numbers."/>
+<parameter key="message_greet" value="Hein? O que? Estou enxergando! Uau! Um nao-minotauro. Te capturaram tambem?"/>
+<parameter key="message_walkaway" value="Da proxima vez a gente conversa sobre os meus numeros surreais."/>
+<parameter key="message_farewell" value="Da proxima vez a gente conversa sobre os meus numeros surreais."/>
 	</parameters>
 </npc>

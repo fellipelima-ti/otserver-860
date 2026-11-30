@@ -69,7 +69,7 @@ function playerBuyAddonNPC(cid, message, keywords, parameters, node)
             doPlayerAddOutfit(cid, addoninfo.outfit_male, addoninfo.addon)
             doPlayerAddOutfit(cid, addoninfo.outfit_female, addoninfo.addon)
             setPlayerStorageValue(cid,addoninfo.storageID,1)
-            npcHandler:say('Here you are.', cid)
+            npcHandler:say('Aqui esta.', cid)
         else
             npcHandler:say('You do not have needed items or cash!', cid)
         end

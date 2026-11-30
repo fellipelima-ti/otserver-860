@@ -9,9 +9,9 @@ function onThink()						npcHandler:onThink()						end
 
 keywordHandler:addKeyword({'name'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Not that I like to talk to you, but I am Elathriel Shadowslayer."})
 keywordHandler:addKeyword({'job'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I am the leader of the Kuridai and the Az'irel of Ab'dendriel. Humans would call it sheriff, executioner, or avenger."})
-keywordHandler:addKeyword({'sheriff'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Sometimes people get imprisoned for some time. True criminals will be cast out and for comitting the worst crimes offenders are thrown into the hellgate."})
-keywordHandler:addKeyword({'executioner'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Sometimes people get imprisoned for some time. True criminals will be cast out and for comitting the worst crimes offenders are thrown into the hellgate."})
-keywordHandler:addKeyword({'avenger'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Sometimes people get imprisoned for some time. True criminals will be cast out and for comitting the worst crimes offenders are thrown into the hellgate."})
+keywordHandler:addKeyword({'sheriff'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "As vezes as pessoas ficam presas por um tempo. Criminosos de verdade sao expulsos, e quem comete os piores crimes e jogado no portao do inferno."})
+keywordHandler:addKeyword({'executioner'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "As vezes as pessoas ficam presas por um tempo. Criminosos de verdade sao expulsos, e quem comete os piores crimes e jogado no portao do inferno."})
+keywordHandler:addKeyword({'avenger'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "As vezes as pessoas ficam presas por um tempo. Criminosos de verdade sao expulsos, e quem comete os piores crimes e jogado no portao do inferno."})
 keywordHandler:addKeyword({'hellgate'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "It was here among other structures, like the depot tower, before our people came here. It's secured by a sealed door."})
 keywordHandler:addKeyword({'door'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "For safety we keep the door to the hellgate locked all times. I have the keys to open it when needed."})
 keywordHandler:addKeyword({'sealed'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "For safety we keep the door to the hellgate locked all times. I have the keys to open it when needed."})
@@ -56,7 +56,7 @@ function key(cid, message, keywords, parameters, node)
 	
          if player_money >= 5000 then
         if doPlayerRemoveMoney(cid,5000) then
-            npcHandler:say('Here it is.', cid)
+            npcHandler:say('Aqui esta.', cid)
             local playerID = getPlayerGUID(cid)
                  local item = doPlayerAddItem(cid, 2089, 1)
              doSetItemActionId(item, 3012)

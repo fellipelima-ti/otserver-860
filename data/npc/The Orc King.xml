@@ -3,9 +3,9 @@
     <health now="100" max="100"/>
     <look type="238"/>
     <parameters>
-	  <parameter key="message_farewell" value="LEAVE!"/>
-	  <parameter key="message_walkaway" value="YES, LEAVE!"/>
-	  <parameter key="message_idletimeout" value="LEAVE!"/>
+	  <parameter key="message_farewell" value="FORA!"/>
+	  <parameter key="message_walkaway" value="SIM, VA EMBORA!"/>
+	  <parameter key="message_idletimeout" value="FORA!"/>
 
         <parameter key="module_keywords" value="1" />
         <parameter key="keywords" value="job;name;orc fortress;fortress;orc;offer;human;mission;quest" />

@@ -9,7 +9,7 @@
         <parameter key="message_greet" value="Bem-vindo a Casa das Runas de Venore! Runas, pocoes, wands e rods para voce, |PLAYERNAME|. Diga {trade} ou {loja}." />
         <parameter key="message_farewell" value="Que sua mana nunca acabe, |PLAYERNAME|!" />
 		<parameter key="message_walkaway" value="Que sua mana nunca acabe, |PLAYERNAME|!" />
-		<parameter key="message_sendtrade" value="Heeeeeeeeeeeeeere. Or loooook only at {wands} or {runes}?" />
+		<parameter key="message_sendtrade" value="Aquiiiiii. Ou quer ver so as wands ({wands}) ou as runas ({runes})?" />
         <parameter key="module_keywords" value="1" />
         <parameter key="keywords" value="job;frans;name;runes;wands;offer;" />
         <parameter key="keyword_reply1" value="I am selliiiing ruuuunes, wands, roooods and spellbooooooks." />

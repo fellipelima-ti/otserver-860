@@ -3,6 +3,6 @@
 <health now="100" max="100"/>
 <look type="131" head="76" body="38" legs="38" feet="76" addons="0"/>
 <parameters>
-        <parameter key="message_greet" value="Address me with my title, commoner |PLAYERNAME|!"/>
+        <parameter key="message_greet" value="Fale comigo pelo meu titulo, plebeu |PLAYERNAME|!"/>
     </parameters>
 </npc>

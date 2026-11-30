@@ -4,9 +4,9 @@
 <look type="68" head="0" body="0" legs="0" feet="0" addons="0"/>
 
 <parameters>
-        <parameter key="message_greet" value="I am Vladruc Urghain and welcome you, |PLAYERNAME|, to my house."/>
-        <parameter key="message_farewell" value="Go safely |PLAYERNAME|, and leave something of the happiness you bring!"/>
-		<parameter key="message_walkaway" value="Go safely, and leave something of the happiness you bring!" />
+        <parameter key="message_greet" value="Eu sou Vladruc Urghain e te dou as boas-vindas a minha casa, |PLAYERNAME|."/>
+        <parameter key="message_farewell" value="Va em paz, |PLAYERNAME|, e deixe um pouco da alegria que voce traz!"/>
+		<parameter key="message_walkaway" value="Va em paz, e deixe um pouco da alegria que voce traz!" />
         <parameter key="module_keywords" value="1" />
         <parameter key="keywords" value="job;" />
         <parameter key="keyword_reply1" value="I am a humble merchant of little importance to the beautiful Venore." />

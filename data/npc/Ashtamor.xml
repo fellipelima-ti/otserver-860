@@ -8,9 +8,9 @@
 <parameters>
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="amphora,2023,4,0;vase,2008,3,0" />
-        <parameter key="message_greet" value="Welcome, |PLAYERNAME|, wanderer between the worlds."/>
-        <parameter key="message_farewell" value="See you again, |PLAYERNAME| ... sooner or later, more or less alive."/>
-		<parameter key="message_walkaway" value="See you again, |PLAYERNAME| ... sooner or later, more or less alive." />
-		<parameter key="message_sendtrade" value="Yes, it's a wise idea not to leave the choice of your future vessel to chance. Have a look." />
+        <parameter key="message_greet" value="Bem-vindo, |PLAYERNAME|, andarilho entre os mundos."/>
+        <parameter key="message_farewell" value="Ate a proxima, |PLAYERNAME|... cedo ou tarde, mais ou menos vivo."/>
+		<parameter key="message_walkaway" value="Ate a proxima, |PLAYERNAME|... cedo ou tarde, mais ou menos vivo." />
+		<parameter key="message_sendtrade" value="Sim, e sabio nao deixar a escolha do seu proximo recipiente ao acaso. De uma olhada." />
     </parameters>
 </npc>

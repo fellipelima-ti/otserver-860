@@ -6,11 +6,11 @@
 	<parameters>
 		<parameter key="message_greet" value="Saudacoes, |PLAYERNAME|! Tenho itens magicos e equipamentos de cacada. Diga {trade}." />
 		<parameter key="message_farewell" value="Ate a proxima negociacao, |PLAYERNAME|." />		
-		<parameter key="message_buy" value="Do you want to purchase |ITEMCOUNT| |ITEMNAME| for |TOTALCOST| gold?" />
-		<parameter key="message_sell" value="Do you want to sell |ITEMCOUNT| |ITEMNAME| for |TOTALCOST| gold?" />
-		<parameter key="message_decline" value="Well, obviously not." />		
-		<parameter key="message_onbuy" value="It'll serve you well!" />
-		<parameter key="message_onsell" value="Thank you, human." />
+		<parameter key="message_buy" value="Quer comprar |ITEMCOUNT| |ITEMNAME| por |TOTALCOST| gold?" />
+		<parameter key="message_sell" value="Quer vender |ITEMCOUNT| |ITEMNAME| por |TOTALCOST| gold?" />
+		<parameter key="message_decline" value="Bom, pelo visto nao." />		
+		<parameter key="message_onbuy" value="Vai te servir bem!" />
+		<parameter key="message_onsell" value="Obrigado, humano." />
 		<parameter key="message_walkaway" value="Ate a proxima negociacao, |PLAYERNAME|." />
 		
 		<parameter key="module_keywords" value="1" />

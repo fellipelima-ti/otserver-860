@@ -27,10 +27,10 @@ keywordHandler:addKeyword({"Uth'Amon"}, StdModule.say, {npcHandler = npcHandler,
 keywordHandler:addKeyword({"Uth'Maer"}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Heartiron from heart of big old mountain, found very deep. Lil' lil ones fiercely defend. Not wanting to have it used for stuff but holy stuff."})
 keywordHandler:addKeyword({"Uth'Doon"}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "It's high steel called. Only lil' lil' ones know how make."})
 keywordHandler:addKeyword({'Zatragil'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Most ancients use dream silver for different stuff. Now ancients most gone. Most not know about."})
-keywordHandler:addKeyword({'Teshial'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Is one of elven family or such thing. Me not understand lil' ones and their busisness."})
-keywordHandler:addKeyword({'Deraisim'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Is one of elven family or such thing. Me not understand lil' ones and their busisness."})
-keywordHandler:addKeyword({'Cenath'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Is one of elven family or such thing. Me not understand lil' ones and their busisness."})
-keywordHandler:addKeyword({'Kuridai'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Is one of elven family or such thing. Me not understand lil' ones and their busisness."})
+keywordHandler:addKeyword({'Teshial'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "E parente dos elfos ou coisa assim. Eu nao entender pequenos e seus negocios."})
+keywordHandler:addKeyword({'Deraisim'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "E parente dos elfos ou coisa assim. Eu nao entender pequenos e seus negocios."})
+keywordHandler:addKeyword({'Cenath'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "E parente dos elfos ou coisa assim. Eu nao entender pequenos e seus negocios."})
+keywordHandler:addKeyword({'Kuridai'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "E parente dos elfos ou coisa assim. Eu nao entender pequenos e seus negocios."})
 keywordHandler:addKeyword({'cyclops'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Me people not live here much. Most are far away."})
 keywordHandler:addKeyword({'excalibug'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Me wish I could make weapon like it."})
 
@@ -42,11 +42,11 @@ function amulet(cid, message, keywords, parameters, node)
     end
         if getPlayerItemCount(cid,8262) >= 1 and getPlayerItemCount(cid,8263) >= 1 and getPlayerItemCount(cid,8264) >= 1 and  getPlayerItemCount(cid,8265) >= 1 then
         if doPlayerRemoveItem(cid,8262,1) and doPlayerRemoveItem(cid,8263,1) and doPlayerRemoveItem(cid,8264,1) and  doPlayerRemoveItem(cid,8265,1) then
-            npcHandler:say('Here is your item!', cid)
+            npcHandler:say('Aqui esta o seu item!', cid)
             doPlayerAddItem(cid,8266,1)
         end
         else
-            npcHandler:say('You don\'t have these items!', cid)
+            npcHandler:say('Voce nao tem esses itens!', cid)
     end
 end
 
@@ -56,11 +56,11 @@ function obsidian(cid, message, keywords, parameters, node)
     end
         if getPlayerItemCount(cid,2516) >= 1 and getPlayerItemCount(cid,2425) >= 1 then
         if doPlayerRemoveItem(cid,2516,1) and doPlayerRemoveItem(cid,2425,1) then
-            npcHandler:say('Here is your item!', cid)
+            npcHandler:say('Aqui esta o seu item!', cid)
             doPlayerAddItem(cid,5908,1)
         end
         else
-            npcHandler:say('You don\'t have these items!', cid)
+            npcHandler:say('Voce nao tem esses itens!', cid)
     end
 end	
 
@@ -70,11 +70,11 @@ function crude(cid, message, keywords, parameters, node)
     end
         if getPlayerItemCount(cid,2393) >= 1 then
         if doPlayerRemoveItem(cid,2393,1) then
-            npcHandler:say('Here is your item!', cid)
+            npcHandler:say('Aqui esta o seu item!', cid)
             doPlayerAddItem(cid,5892,1)
         end
         else
-            npcHandler:say('You don\'t have these items!', cid)
+            npcHandler:say('Voce nao tem esses itens!', cid)
     end
 end
 
@@ -84,11 +84,11 @@ function draconian(cid, message, keywords, parameters, node)
     end
         if getPlayerItemCount(cid,2516) >= 1 then
         if doPlayerRemoveItem(cid,2516,1) then
-            npcHandler:say('Here is your item!', cid)
+            npcHandler:say('Aqui esta o seu item!', cid)
             doPlayerAddItem(cid,5889,1)
         end
         else
-            npcHandler:say('You don\'t have these items!', cid)
+            npcHandler:say('Voce nao tem esses itens!', cid)
    end   
 end
 
@@ -98,18 +98,18 @@ keywordHandler:addKeyword({'help'}, StdModule.say, {npcHandler = npcHandler, onl
 
 local node1 = keywordHandler:addKeyword({'amulet'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Hum Humm! Welcume lil. Me can do unbroken but Big Ben want gold 5000 and Big Ben need a lil time to make it unbroken. Yes or no??'})
     node1:addChildKeyword({'yes'}, amulet, {npcHandler = npcHandler, onlyFocus = true, reset = true})
-    node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got the neccessary items.', reset = true})
+    node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver os itens necessarios.', reset = true})
 
 local node2 = keywordHandler:addKeyword({'obsidian'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Do you want to trade a Dragon Shield and an Obsidian Lance for a Obsidian Knife?'})
     node2:addChildKeyword({'yes'}, obsidian, {npcHandler = npcHandler, onlyFocus = true, reset = true})
-    node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got the neccessary items.', reset = true})
+    node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver os itens necessarios.', reset = true})
 
 local node3 = keywordHandler:addKeyword({'crude'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Do you want to trade a Giant Sword for a Huge Chunk of Crude Iron?'})
     node3:addChildKeyword({'yes'}, crude, {npcHandler = npcHandler, onlyFocus = true, reset = true})
-    node3:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got the neccessary items.', reset = true})
+    node3:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver os itens necessarios.', reset = true})
 	
 local node4 = keywordHandler:addKeyword({'draconian'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Do you want to trade a Dragon Shield for a Piece of Draconian Steel?'})
     node4:addChildKeyword({'yes'}, draconian, {npcHandler = npcHandler, onlyFocus = true, reset = true})
-    node4:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got the neccessary items.', reset = true})
+    node4:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver os itens necessarios.', reset = true})
 
 npcHandler:addModule(FocusModule:new())

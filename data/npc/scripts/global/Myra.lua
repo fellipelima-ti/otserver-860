@@ -52,11 +52,11 @@ end
 
 node1 = keywordHandler:addKeyword({'tiara'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'To get mage tiara you need give me 70 bat wings, 20 red pieces of cloth, 40 ape fur, 35 holy orchid, 10 spools of spider silk yarn, 60 lizard scales, 40 red dragon scales, 15 magic sulphurs and 30 vampire dusts. Do you have them with you?'})
 node1:addChildKeyword({'yes'}, SummonerSecond, {})
-node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got all neccessary items.', reset = true})
+node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver todos os itens necessarios.', reset = true})
 
 node2 = keywordHandler:addKeyword({'cloak'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'To get summoner cloak you need give me 70 bat wings, 20 red pieces of cloth, 40 ape fur, 35 holy orchid, 10 spools of spider silk yarn, 60 lizard scales, 40 red dragon scales, 15 magic sulphurs and 30 vampire dusts. Do you have them with you?'})
 node2:addChildKeyword({'yes'}, SummonerSecond, {})
-node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got all neccessary items.', reset = true})
+node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver todos os itens necessarios.', reset = true})
 
 
 

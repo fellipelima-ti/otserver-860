@@ -7,9 +7,9 @@
 <voice text="If you need alchemical fluids like slime and blood, get them here." interval2="120" margin="1" yell="no"/>
 </voices>
 <parameters>
-        <parameter key="message_greet" value="Hello |PLAYERNAME|, welcome to the fluid and potion shop of Edron."/>
-        <parameter key="message_farewell" value="Good bye, |PLAYERNAME|, please come back soon."/>
-		<parameter key="message_walkaway" value="Good bye, |PLAYERNAME|, please come back soon." />
-		<parameter key="message_sendtrade" value="Of course, just browse through my wares. By the way, if you'd like to join our bonus system for depositing flasks and vial, you have to tell me about that {deposit}." />
+        <parameter key="message_greet" value="Ola, |PLAYERNAME|. Bem-vindo a loja de pocoes de Edron."/>
+        <parameter key="message_farewell" value="Tchau, |PLAYERNAME|. Volte logo, por favor."/>
+		<parameter key="message_walkaway" value="Tchau, |PLAYERNAME|. Volte logo, por favor." />
+		<parameter key="message_sendtrade" value="Claro, fique a vontade para ver minhas mercadorias. Se quiser entrar no nosso bonus por devolver frascos, me fale sobre o deposito ({deposit})." />
 </parameters>
 </npc>

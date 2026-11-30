@@ -8,7 +8,7 @@
 <parameters>
 		<parameter key="module_shop" value="1" />
 		 <parameter key="message_farewell" value="Volte sempre a fazenda, |PLAYERNAME|!" />
-		<parameter key="message_sendtrade" value="Of course, just browse through my offers." />
+		<parameter key="message_sendtrade" value="Claro, fique a vontade para ver minhas ofertas." />
 		<parameter key="message_walkaway" value="Volte sempre a fazenda, |PLAYERNAME|!" />
 		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Bem-vindo a Fazenda Folga. Precisando de comida fresca, diga {trade}." />
 		<parameter key="shop_buyable" value="cherry,2679,5;melon,2682,8;pumpkin,2683,10;cheese,2696,5" />

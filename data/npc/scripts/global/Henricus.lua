@@ -148,7 +148,7 @@ function creatureSayCallback(cid, type, msg)
 				npcHandler:say("I don't think so. This failure will be noted down. However, continue your investigations and return to me after you're done.", cid)
 			end
 		else
-			npcHandler:say("This lax behaviour is very suspicious. You better don't return here until you've finished your mission.", cid)
+			npcHandler:say("Esse desleixo e muito suspeito. Melhor nao voltar aqui ate terminar a sua missao.", cid)
 		end
         	Topic[cid] = 0
 		elseif Topic[cid] == 3 then -- Finish mission 2 - The Eclipse
@@ -159,10 +159,10 @@ function creatureSayCallback(cid, type, msg)
 				setPlayerStorageValue(cid,100078,7)
 				setPlayerStorageValue(cid, 100161, 3)
 			else
-				npcHandler:say("I don't think so. This failure will be noted down. However, continue your mission and return to me when you're done.", cid)
+				npcHandler:say("Acho que nao. Esta falha vai ser anotada. Mesmo assim, continue a sua missao e volte quando terminar.", cid)
 			end
 		else
-			npcHandler:say("This lax behaviour is very suspicious. You better don't return here until you've finished your mission.", cid)
+			npcHandler:say("Esse desleixo e muito suspeito. Melhor nao voltar aqui ate terminar a sua missao.", cid)
 		end
        	 	Topic[cid] = 0
 		elseif Topic[cid] == 5 then -- Finish mission 3 - Vampire Hunt
@@ -173,10 +173,10 @@ function creatureSayCallback(cid, type, msg)
 				setPlayerStorageValue(cid,100078,13)
 				setPlayerStorageValue(cid, 100161, 4)
 			else
-				npcHandler:say("I don't think so. This failure will be noted down. However, continue your mission and return to me when you're done.", cid)
+				npcHandler:say("Acho que nao. Esta falha vai ser anotada. Mesmo assim, continue a sua missao e volte quando terminar.", cid)
 			end
 		else
-			npcHandler:say("This lax behaviour is very suspicious. You better don't return here until you've finished your mission.", cid)
+			npcHandler:say("Esse desleixo e muito suspeito. Melhor nao voltar aqui ate terminar a sua missao.", cid)
 		end
         	Topic[cid] = 0
 		elseif Topic[cid] == 6 then -- Finish mission 4 - Libert Bay
@@ -187,10 +187,10 @@ function creatureSayCallback(cid, type, msg)
 				setPlayerStorageValue(cid,100078,16)
 				setPlayerStorageValue(cid, 100161, 5)
 			else
-				npcHandler:say("I don't think so. This failure will be noted down. However, continue your mission and return to me when you're done.", cid)
+				npcHandler:say("Acho que nao. Esta falha vai ser anotada. Mesmo assim, continue a sua missao e volte quando terminar.", cid)
 			end
 		else
-			npcHandler:say("This lax behaviour is very suspicious. You better don't return here until you've finished your mission.", cid)
+			npcHandler:say("Esse desleixo e muito suspeito. Melhor nao voltar aqui ate terminar a sua missao.", cid)
 		end  
         	Topic[cid] = 0
 		elseif Topic[cid] == 7 then -- Finish mission 5 - outfit
@@ -217,10 +217,10 @@ function creatureSayCallback(cid, type, msg)
 				setPlayerStorageValue(cid, storage, 14)
 				setPlayerStorageValue(cid, 100161, 7)
 			else
-				npcHandler:say("I don't think so. This failure will be noted down. However, continue your mission and return to me when you're done.", cid)
+				npcHandler:say("Acho que nao. Esta falha vai ser anotada. Mesmo assim, continue a sua missao e volte quando terminar.", cid)
 			end
 		else
-			npcHandler:say("This lax behaviour is very suspicious. You better don't return here until you've finished your mission.", cid)
+			npcHandler:say("Esse desleixo e muito suspeito. Melhor nao voltar aqui ate terminar a sua missao.", cid)
 		end 
 		Topic[cid] = 0
   		elseif v == 14 then
@@ -239,8 +239,8 @@ function creatureSayCallback(cid, type, msg)
 		elseif Topic[cid] == 9 then -- Finish mission 7 - Destroy Shadow Nexus
 		if msgcontains(msg, 'yes') then 
 			if getPlayerStorageValue(cid, 100080) == 3 then
-				npcHandler:say("Incredible! You're a true defender of faith! I grant you the title of a High Inquisitor for your noble deeds. From now on you can obtain the blessing of the inquisition which makes the pilgrimage of ashes obsolete. ...", cid)
-				npcHandler:say("The blessing of the inquisition will bestow upon you all available blessings for the price of 60000 gold. Also, don't forget to ask me about your {outfit} to receive the final addon as demon hunter.", cid, 4000)
+				npcHandler:say("Incrivel! Voce e um verdadeiro defensor da fe! Te concedo o titulo de Alto Inquisidor pelos seus feitos. De agora em diante voce pode receber a bencao da inquisicao, que dispensa a peregrinacao das cinzas. ...", cid)
+				npcHandler:say("A bencao da inquisicao te da todas as bencaos pelo preco de 60000 gold. E nao esqueca de me perguntar sobre a sua roupa ({outfit}) para receber o ultimo addon de cacador de demonios.", cid, 4000)
 				setPlayerStorageValue(cid, storage, 17)
 				setPlayerStorageValue(cid,100080, 4)
 				setPlayerStorageValue(cid, 100161, 8)
@@ -262,12 +262,12 @@ function creatureSayCallback(cid, type, msg)
 		end
 end
 	elseif msgcontains(msg, 'blessing') and v >= 17 then
-		npcHandler:say('Do you want to receive the blessing of the inquisition - which means all five available blessings - for '..getCost(cid)..' gold?', cid)
+		npcHandler:say('Quer receber a bencao da inquisicao - ou seja, as cinco bencaos - por '..getCost(cid)..' gold?', cid)
 		Topic[cid] = 10 
     elseif Topic[cid] == 10 then -- Blessing
 		if msgcontains(msg, 'yes') and v >= 17 then  
 		if(getPlayerBlessing(cid, 1) and getPlayerBlessing(cid, 2) and getPlayerBlessing(cid, 3) and getPlayerBlessing(cid, 4) and getPlayerBlessing(cid, 5)) then
-		npcHandler:say("Gods have already blessed you with this blessing!", cid)
+		npcHandler:say("Os deuses ja te deram essa bencao!", cid)
 		Topic[cid] = 0
 		else
 		if doPlayerRemoveMoney(cid, getCost(cid)) then
@@ -276,10 +276,10 @@ end
 		doPlayerAddBlessing(cid, 3)
 		doPlayerAddBlessing(cid, 4)
 		doPlayerAddBlessing(cid, 5)
-		npcHandler:say("So be it!", cid)
+		npcHandler:say("Que assim seja!", cid)
 		Topic[cid] = 0
 		else
-		npcHandler:say('You don\'t have enough money for all 5 blessings.', cid)
+		npcHandler:say('Voce nao tem dinheiro para as 5 bencaos.', cid)
 		Topic[cid] = 0
 		end
 		end
@@ -316,7 +316,7 @@ end
 		npcHandler:say('Nowadays, the order of Banor sanctions new orders and offers spiritual guidance to the fighters of good.', cid, 4000)
 		Topic[cid] = 0
 	elseif msgcontains(msg, 'fardos') then
-		npcHandler:say('The priests of Fardos are often mystics who have secluded themselves from worldly matters. Others provide guidance and healing to people in need in the temples.', cid)
+		npcHandler:say('Os sacerdotes de Fardos costumam ser misticos que se afastaram do mundo. Outros guiam e curam os necessitados nos templos.', cid)
 		Topic[cid] = 0
 	elseif msgcontains(msg, 'uman') then
 		npcHandler:say('The church of Uman oversees the education of the masses as well as the doings of the sorcerer and druid guilds. It decides which lines of research are in accordance with the will of Uman and which are not. ...', cid)

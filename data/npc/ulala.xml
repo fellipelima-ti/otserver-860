@@ -2,7 +2,7 @@
 <npc name="Ulala" script="global/Ulala.lua" walkinterval="2000" floorchange="0">
 	<look type="128" head="17" body="54" legs="114" feet="0" addons="2"/>
 	<parameters>
-		<parameter key="message_greet" value="Spirits welcome you."/>
-		<parameter key="message_farewell" value="Spirits protect you."/>
+		<parameter key="message_greet" value="Os espiritos te dao as boas-vindas."/>
+		<parameter key="message_farewell" value="Que os espiritos te protejam."/>
 	</parameters>
 </npc>

@@ -6,9 +6,9 @@
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="arrow,2544,3;bolt,2543,4;bow,2456,400;crossbow,2455,500;spear,2389,10" />
 		<parameter key="shop_sellable" value="spear,2389,3" />
-        <parameter key="message_greet" value="Oh, please come in, |PLAYERNAME|. What do you need? Distance weapons? I sell lots of them."/>
-        <parameter key="message_farewell" value="Good bye."/>
-		<parameter key="message_walkaway" value="Good bye." />
-		<parameter key="message_sendtrade" value="Here you go." />
+        <parameter key="message_greet" value="Oh, entre, |PLAYERNAME|. Do que precisa? Armas de distancia? Tenho muitas."/>
+        <parameter key="message_farewell" value="Tchau."/>
+		<parameter key="message_walkaway" value="Tchau." />
+		<parameter key="message_sendtrade" value="Aqui esta." />
     </parameters>
 </npc>

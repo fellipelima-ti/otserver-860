@@ -6,7 +6,7 @@
  <parameter key="module_keywords" value="1" />
         <parameter key="keywords" value="pass;" />
         <parameter key="keyword_reply1" value="I can take you to {Zoo Quarter} or {Alchemist Quarter}, where you do want to go |PLAYERNAME|?" />
-        <parameter key="message_farewell" value="Good Bye, |PLAYERNAME|."/>
-		<parameter key="message_walkaway" value="Good Bye, |PLAYERNAME|." />
+        <parameter key="message_farewell" value="Tchau, |PLAYERNAME|."/>
+		<parameter key="message_walkaway" value="Tchau, |PLAYERNAME|." />
 		</parameters>
 </npc>

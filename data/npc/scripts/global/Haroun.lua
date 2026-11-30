@@ -7,16 +7,16 @@ function onCreatureDisappear(cid)                       npcHandler:onCreatureDis
 function onCreatureSay(cid, type, msg)                  npcHandler:onCreatureSay(cid, type, msg)                end
 function onThink()                                      npcHandler:onThink()                                    end
 
-keywordHandler:addKeyword({'weapon'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I'm afraid I do not trade with weapons or armour. Nah'bob only deals with magical equipment."})
-keywordHandler:addKeyword({'armor'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I'm afraid I do not trade with weapons or armour. Nah'bob only deals with magical equipment."})
-keywordHandler:addKeyword({'legs'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I'm afraid I do not trade with weapons or armour. Nah'bob only deals with magical equipment."})
-keywordHandler:addKeyword({'wares'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I only deal with magical equipment. Our range of goods include amulets, rings, wands and some special items."})
-keywordHandler:addKeyword({'offer'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I only deal with magical equipment. Our range of goods include amulets, rings, wands and some special items."})
-keywordHandler:addKeyword({'good'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I only deal with magical equipment. Our range of goods include amulets, rings, wands and some special items."})
-keywordHandler:addKeyword({'equipment'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I only deal with magical equipment. Our range of goods include amulets, rings, wands and some special items."})
-keywordHandler:addKeyword({'magical'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I only deal with magical equipment. Our range of goods include amulets, rings, wands and some special items."})
-keywordHandler:addKeyword({'sell'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I only deal with magical equipment. Our range of goods include amulets, rings, wands and some special items."})
-keywordHandler:addKeyword({'have'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I only deal with magical equipment. Our range of goods include amulets, rings, wands and some special items."})
+keywordHandler:addKeyword({'weapon'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Infelizmente nao negocio armas nem armaduras. Nah'bob so trabalha com equipamento magico."})
+keywordHandler:addKeyword({'armor'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Infelizmente nao negocio armas nem armaduras. Nah'bob so trabalha com equipamento magico."})
+keywordHandler:addKeyword({'legs'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Infelizmente nao negocio armas nem armaduras. Nah'bob so trabalha com equipamento magico."})
+keywordHandler:addKeyword({'wares'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "So trabalho com equipamento magico: amuletos, aneis, wands e alguns itens especiais."})
+keywordHandler:addKeyword({'offer'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "So trabalho com equipamento magico: amuletos, aneis, wands e alguns itens especiais."})
+keywordHandler:addKeyword({'good'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "So trabalho com equipamento magico: amuletos, aneis, wands e alguns itens especiais."})
+keywordHandler:addKeyword({'equipment'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "So trabalho com equipamento magico: amuletos, aneis, wands e alguns itens especiais."})
+keywordHandler:addKeyword({'magical'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "So trabalho com equipamento magico: amuletos, aneis, wands e alguns itens especiais."})
+keywordHandler:addKeyword({'sell'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "So trabalho com equipamento magico: amuletos, aneis, wands e alguns itens especiais."})
+keywordHandler:addKeyword({'have'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "So trabalho com equipamento magico: amuletos, aneis, wands e alguns itens especiais."})
 keywordHandler:addKeyword({'amulet'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I'm selling and buying bronze amulets, stone skin amulets, elven amulets and garlic necklaces."})
 keywordHandler:addKeyword({'ring'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I'm selling and buying stealth rings, power rings, sword rings, axe rings, and club rings."})
 keywordHandler:addKeyword({'wand'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I'm buying wands of vortex, wands of dragonbreath, wands of plague, wands of cosmic energy and wands of inferno as well as magic light wands."})
@@ -91,7 +91,7 @@ if getPlayerStorageValue(cid, donestorage) == 8 then
                 doPlayerAddItem(cid,5884,2)
             end
         else
-            npcHandler:say('Sorry but you don\'t have the item', cid)
+            npcHandler:say('Desculpe, mas voce nao tem o item', cid)
         end
  
     elseif msgcontains(msg,'yes') and talk_state == 4 then
@@ -101,7 +101,7 @@ if getPlayerStorageValue(cid, donestorage) == 8 then
                 doPlayerAddItem(cid,5904,1)
             end
         else
-            npcHandler:say('Sorry but you don\'t have the item', cid)
+            npcHandler:say('Desculpe, mas voce nao tem o item', cid)
         end
  
     elseif msgcontains(msg,'yes') and talk_state == 5 then
@@ -111,7 +111,7 @@ if getPlayerStorageValue(cid, donestorage) == 8 then
                 doPlayerAddItem(cid,5957,1)
             end
         else
-            npcHandler:say('Sorry but you don\'t have the item', cid, cid)
+            npcHandler:say('Desculpe, mas voce nao tem o item', cid, cid)
         end
  
         elseif msgcontains(msg,'no') and (talk_state >= 1 and talk_state <= 5) then
@@ -123,4 +123,4 @@ end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new())  
-npcHandler:setMessage(MESSAGE_WALKAWAY, "How rude!")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Que grosseria!")

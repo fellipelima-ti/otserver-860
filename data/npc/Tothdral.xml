@@ -5,9 +5,9 @@
 <parameters>
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_sellable" value="i,10561,190;i,11231,180;i,10562,120;i,10554,280;i,10555,150;i,11214,48;i,10551,45;i,11227,480;i,10568,60" />
-        <parameter key="message_greet" value="Welcome |PLAYERNAME|!"/>
-        <parameter key="message_farewell" value="Good bye, |PLAYERNAME|."/>
-		<parameter key="message_walkaway" value="Good bye, |PLAYERNAME|." />
-		<parameter key="message_sendtrade" value="I'm currently interested in these materials." />
+        <parameter key="message_greet" value="Bem-vindo, |PLAYERNAME|!"/>
+        <parameter key="message_farewell" value="Tchau, |PLAYERNAME|."/>
+		<parameter key="message_walkaway" value="Tchau, |PLAYERNAME|." />
+		<parameter key="message_sendtrade" value="No momento eu compro estes materiais." />
     </parameters>
 </npc>

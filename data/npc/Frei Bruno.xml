@@ -6,6 +6,6 @@
 <parameter key="message_greet" value="Paz, |PLAYERNAME|. Sou o Frei Bruno, da capela de Port Hope. Diga {bless} para receber as bencaos ou {heal} se estiver ferido." />
 <parameter key="message_walkaway" value="Que a luz de Port Hope te acompanhe." />
 <parameter key="message_farewell" value="Que a luz de Port Hope te acompanhe." />
-<parameter key="message_idletimeout" value="May the gods be with you, |PLAYERNAME|!"/>
+<parameter key="message_idletimeout" value="Que os deuses estejam com voce, |PLAYERNAME|!"/>
 	</parameters>
 </npc>

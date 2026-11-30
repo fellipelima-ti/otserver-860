@@ -26,13 +26,13 @@ if msgcontains(msg, 'scarab cheese') then
 	Topic[cid] = 1
 elseif Topic[cid] == 1 then
 if msgcontains(msg, 'yes') and doPlayerRemoveMoney(cid,100) then	
-	npcHandler:say("Here it is.",cid)
+	npcHandler:say("Aqui esta.",cid)
 	doPlayerAddItem(cid,8368,1)
 	if getPlayerStorageValue(cid,100158) == 7 then
 	   setPlayerStorageValue(cid,100158, 8)
     end
 else
-	npcHandler:say("You dont have enough of money to buy it.",cid)
+	npcHandler:say("Voce nao tem dinheiro para comprar isso.",cid)
     	end
 	Topic[cid] = 0
 	end
@@ -84,11 +84,11 @@ end
 
 node1 = keywordHandler:addKeyword({'turban'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'To get oriental turban you need give me 100 ape furs, 100 fish fins, 2 enchanted chicken wings and 100 blue pieces of cloth. Do you have them with you?'})
 node1:addChildKeyword({'yes'}, OrientalSecond, {})
-node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got all neccessary items.', reset = true})
+node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver todos os itens necessarios.', reset = true})
 
 node2 = keywordHandler:addKeyword({'addon'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'To get oriental veil you need give me 100 ape furs, 100 fish fins, 2 enchanted chicken wings and 100 blue pieces of cloth. Do you have them with you?'})
 node2:addChildKeyword({'yes'}, OrientalSecond, {})
-node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got all neccessary items.', reset = true})
+node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver todos os itens necessarios.', reset = true})
 
 
 

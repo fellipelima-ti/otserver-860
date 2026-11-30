@@ -5,9 +5,9 @@
 <parameters>
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="assassin star,7368,100" />
-        <parameter key="message_greet" value="Oh, please come in, |PLAYERNAME|. What do you need? Distance weapons? I sell lots of them."/>
-        <parameter key="message_farewell" value="Good bye."/>
-		<parameter key="message_walkaway" value="Good bye." />
-		<parameter key="message_sendtrade" value="There you go !" />
+        <parameter key="message_greet" value="Oh, entre, |PLAYERNAME|. Do que precisa? Armas de distancia? Tenho muitas."/>
+        <parameter key="message_farewell" value="Tchau."/>
+		<parameter key="message_walkaway" value="Tchau." />
+		<parameter key="message_sendtrade" value="Aqui esta!" />
     </parameters>
 </npc>

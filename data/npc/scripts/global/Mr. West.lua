@@ -34,7 +34,7 @@ if (msgcontains(msg, "hi") or msgcontains(msg, "Hello")) and (not npcHandler:isF
 		return false
 	end
 	if msgcontains(msg, 'no') then
-		npcHandler:say("Not then.",cid)
+		npcHandler:say("Entao nao.",cid)
 		Topic[cid] = 0
 	end
 	if msgcontains(msg, "bye") or msgcontains(msg, "farewell") then

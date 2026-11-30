@@ -3,6 +3,6 @@
 <health now="100" max="100"/>
 <look type="309" head="0" body="0" legs="0" feet="0" addons="0"/>
 <parameters>
-<parameter key="message_greet" value="Greetings."/>
+<parameter key="message_greet" value="Saudacoes."/>
 </parameters>
 </npc>

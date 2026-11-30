@@ -2,13 +2,13 @@
 <npc name="Rashid" script="global/default.lua" walkinterval="3000" floorchange="0">
 	<look type="146" head="119" body="118" legs="119" feet="132" addons="3" />
 	<parameters>
-		<parameter key="message_greet" value="Ah, a customer! Be greeted, |PLAYERNAME|!" />
-		<parameter key="message_sendtrade" value="Take all the time you need to decide what you want!" />
-		<parameter key="message_needmoremoney" value="You dont have not enough of gold." />
-		<parameter key="message_decline" value="|TOTALCOST| is a very good price |PLAYERNAME|." />
-		<parameter key="message_farewell" value="Farewell, |PLAYERNAME|, may the winds guide your way." />
-		<parameter key="message_walkaway" value="Come back soon!" />
-		<parameter key="message_idletimeout" value="Good bye, |PLAYERNAME|!" />
+		<parameter key="message_greet" value="Ah, um cliente! Seja bem-vindo, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Leve o tempo que precisar para decidir!" />
+		<parameter key="message_needmoremoney" value="Voce nao tem gold suficiente." />
+		<parameter key="message_decline" value="|TOTALCOST| e um otimo preco, |PLAYERNAME|." />
+		<parameter key="message_farewell" value="Adeus, |PLAYERNAME|. Que os ventos guiem o seu caminho." />
+		<parameter key="message_walkaway" value="Volte logo!" />
+		<parameter key="message_idletimeout" value="Tchau, |PLAYERNAME|!" />
  
 		<parameter key="module_keywords" value="1" />
 		<parameter key="keywords" value="job;name;offers;ab\'dendriel;desert;karmia;cormaya;darashia;premy island;bibula;greenshore;moria;blood bay;northport;port hope;senja;svargrond;thalia;vega;venore;time;king" />

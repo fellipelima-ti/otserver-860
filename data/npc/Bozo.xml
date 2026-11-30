@@ -8,8 +8,8 @@
 <voice text="Welcome, welcome, step closer!" interval2="90" margin="1" yell="no"/>
 </voices>
 <parameters>
-        <parameter key="message_greet" value="Hi there, how's it hanging, |PLAYERNAME|!"/>
-        <parameter key="message_farewell" value="A joke a day keeps the ghouls away!"/>
-		<parameter key="message_walkaway" value="A joke a day keeps the ghouls away!" />
+        <parameter key="message_greet" value="Ola, tudo certo, |PLAYERNAME|?"/>
+        <parameter key="message_farewell" value="Uma piada por dia mantem os ghouls longe!"/>
+		<parameter key="message_walkaway" value="Uma piada por dia mantem os ghouls longe!" />
     </parameters>
 </npc>

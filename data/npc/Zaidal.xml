@@ -12,9 +12,9 @@
         <parameter key="keyword_reply1" value="If you'd like to see my offers in furniture, ask me for a {trade}." />
 		<parameter key="shop_buyable" value="ivory chair kit,3906,25;trunk chair kit,7960,20;tusk chair kit,3905,25;bamboo table kit,3919,25;stone table kit,3913,30;trunk table kit,6372,20;tusk table kit,3914,25" />
 		<parameter key="shop_sellable" value="tusk,8614,100" />
-        <parameter key="message_greet" value="Hello Trunkillo and welcome to my {furniture} store."/>
-        <parameter key="message_farewell" value="Good bye |PLAYERNAME|."/>
-		<parameter key="message_walkaway" value="Good bye |PLAYERNAME|." />
-		<parameter key="message_sendtrade" value="Of course, just browse through my wares." />
+        <parameter key="message_greet" value="Ola, Trunkillo, e bem-vindo a minha loja de moveis ({furniture})."/>
+        <parameter key="message_farewell" value="Tchau, |PLAYERNAME|."/>
+		<parameter key="message_walkaway" value="Tchau, |PLAYERNAME|." />
+		<parameter key="message_sendtrade" value="Claro, fique a vontade para ver minhas mercadorias." />
 </parameters>
 </npc>

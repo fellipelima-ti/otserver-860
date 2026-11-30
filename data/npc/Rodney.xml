@@ -6,10 +6,10 @@
 <voice text="Apples, cherries, grapes and pears! All fresh, all tasty!" interval2="100" margin="1" yell="no"/>
 </voices>
  <parameters>
-        <parameter key="message_greet" value="Greetings, |PLAYERNAME|. If you're looking for {fruits}, you've come to the right place."/>
-		<parameter key="message_sendtrade" value="Of course, just browse through my wares." />
-		<parameter key="message_walkaway" value="Good bye." />
-        <parameter key="message_farewell" value="Good bye, |PLAYERNAME|."/>
+        <parameter key="message_greet" value="Saudacoes, |PLAYERNAME|. Se procura frutas ({fruits}), veio ao lugar certo."/>
+		<parameter key="message_sendtrade" value="Claro, fique a vontade para ver minhas mercadorias." />
+		<parameter key="message_walkaway" value="Tchau." />
+        <parameter key="message_farewell" value="Tchau, |PLAYERNAME|."/>
         <parameter key="module_keywords" value="1" />
         <parameter key="keywords" value="fruits;job;name;" />
         <parameter key="keyword_reply1" value="I have apples, cherries, grapes, plums, raspberries and pears. Ask me for a {trade} if you're interested." />

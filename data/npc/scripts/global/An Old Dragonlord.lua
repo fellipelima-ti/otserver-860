@@ -32,6 +32,6 @@ keywordHandler:addKeyword({'white mushroom'}, StdModule.say, {npcHandler = npcHa
 
 local node1 = keywordHandler:addKeyword({'trade'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Do you want give me a White Mushroom for a Dragonfetish?'})
     node1:addChildKeyword({'yes'}, lifecrystalTrade, {npcHandler = npcHandler, onlyFocus = true, reset = true})
-    node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Ok then.', reset = true})
+    node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem, entao.', reset = true})
 
 npcHandler:addModule(FocusModule:new())  

@@ -42,18 +42,18 @@ function key(cid, message, keywords, parameters, node)
 	
          if player_money >= 50 then
         if doPlayerRemoveMoney(cid,50) then
-            npcHandler:say('Here it is.', cid)
+            npcHandler:say('Aqui esta.', cid)
             local playerID = getPlayerGUID(cid)
                  local item = doPlayerAddItem(cid, 2088, 1)
              doSetItemActionId(item, 3033)
         end
         else
-            npcHandler:say('You do not have enough gold.', cid)
+            npcHandler:say('Voce nao tem gold suficiente.', cid)
     end
 end	
 
 node1 = keywordHandler:addKeyword({'key'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'I would sell you a key for 50 gold, ok?'})
 node1:addChildKeyword({'yes'}, key, {})
-node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Ok, then not.', reset = true})
+node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem, entao nao.', reset = true})
 
 npcHandler:addModule(FocusModule:new())

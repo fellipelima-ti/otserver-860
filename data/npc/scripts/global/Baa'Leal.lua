@@ -24,7 +24,7 @@ local p = getCreatureName(cid)
    local v = getPlayerStorageValue(cid, storage)
    if npcHandler:isFocused(cid) then
 	if msgcontains(msg, 'no') and Topic[cid] >= 1 then
-		npcHandler:say("Dont disturb me then.",cid)
+		npcHandler:say("Entao nao me incomode.",cid)
 		Topic[cid] = 1
 		end
 	if msgcontains(msg, 'hail malor') then

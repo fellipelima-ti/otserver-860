@@ -51,13 +51,13 @@ end
 
 
 
-node1 = keywordHandler:addKeyword({'scimitar'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'To get oriental scimitar you need give me a mermaid comb. Do you have it with you?'})
+node1 = keywordHandler:addKeyword({'scimitar'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Para a cimitarra oriental, me de um pente de sereia. Voce tem?'})
 node1:addChildKeyword({'yes'}, OrientalFirst, {})
-node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got all neccessary items.', reset = true})
+node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver todos os itens necessarios.', reset = true})
 
-node2 = keywordHandler:addKeyword({'addon'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'To get oriental scimitar you need give me a mermaid comb. Do you have it with you?'})
+node2 = keywordHandler:addKeyword({'addon'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Para a cimitarra oriental, me de um pente de sereia. Voce tem?'})
 node2:addChildKeyword({'yes'}, OrientalFirst, {})
-node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got all neccessary items.', reset = true})
+node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver todos os itens necessarios.', reset = true})
 
 
 npcHandler:addModule(FocusModule:new())

@@ -5,9 +5,9 @@
 <parameters>
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_sellable" value="minotaur leather,5896,100;minotaur leather,5897,70;minotaur leather,2129,100" />
-        <parameter key="message_greet" value="Welcome to my house, |PLAYERNAME|!"/>
-        <parameter key="message_farewell" value="Good bye, |PLAYERNAME|."/>
-		<parameter key="message_walkaway" value="Good bye, |PLAYERNAME|." />
-		<parameter key="message_sendtrade" value="I'm currently interested in these materials." />
+        <parameter key="message_greet" value="Bem-vindo a minha casa, |PLAYERNAME|!"/>
+        <parameter key="message_farewell" value="Tchau, |PLAYERNAME|."/>
+		<parameter key="message_walkaway" value="Tchau, |PLAYERNAME|." />
+		<parameter key="message_sendtrade" value="No momento eu compro estes materiais." />
     </parameters>
 </npc>

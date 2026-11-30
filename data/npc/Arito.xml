@@ -6,9 +6,9 @@
 <voice text="Come have a drink in the Hard Rock Racing Track." interval2="120" margin="1" yell="no"/>
 </voices>
 <parameters>
-        <parameter key="message_greet" value="Be mourned, pilgrim in flesh. Be mourned in my tavern."/>
-        <parameter key="message_farewell" value="Do visit us again."/>
-		<parameter key="message_walkaway" value="Do visit us again." />
-		<parameter key="message_sendtrade" value="Sure, browse through my offers." />
+        <parameter key="message_greet" value="Seja lamentado, peregrino de carne. Seja lamentado na minha taverna."/>
+        <parameter key="message_farewell" value="Volte a nos visitar."/>
+		<parameter key="message_walkaway" value="Volte a nos visitar." />
+		<parameter key="message_sendtrade" value="Claro, veja as minhas ofertas." />
 </parameters>
 </npc>

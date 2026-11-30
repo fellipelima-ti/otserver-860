@@ -8,6 +8,6 @@
         <parameter key="message_greet" value="Chhchh?"/>
         <parameter key="message_farewell" value="Chh..."/>
 		<parameter key="message_walkaway" value="Chh..." />
-		<parameter key="message_sendtrade" value="Chchch. Chh! you're not sure, but it seems that squirrel wants to trade your valuable acorns for useless stones that it found and considered uneatable" />
+		<parameter key="message_sendtrade" value="Chchch. Chh! Voce nao tem certeza, mas parece que o esquilo quer trocar suas bolotas valiosas por pedras inuteis que ele achou e nao conseguiu comer." />
     </parameters>
 </npc>

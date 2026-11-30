@@ -4,9 +4,9 @@
 <look type="63" head="0" body="0" legs="0" feet="0" addons="0"/>
 <parameter key="message_greet" value="Paz, |PLAYERNAME|. Sou Maelia, sacerdotisa das arvores de Ab'Dendriel. Diga {bless} para receber as bencaos ou {heal} se estiver ferido." />
 	<parameters>
-<parameter key="message_greet" value="Welcome, adventurer |PLAYERNAME|. If you are new in Tibia, ask me for help. If you need {healing} or {blessings} I can help you with that."/>
+<parameter key="message_greet" value="Bem-vindo, aventureiro |PLAYERNAME|. Se e novo por aqui, peca ajuda ({help}). Se precisar de cura ({healing}) ou bencaos ({blessings}), eu posso ajudar."/>
 <parameter key="message_walkaway" value="Que a luz de Ab'Dendriel te acompanhe." />
 <parameter key="message_farewell" value="Que a luz de Ab'Dendriel te acompanhe." />
-<parameter key="message_idletimeout" value="May the gods be with you, |PLAYERNAME|!"/>
+<parameter key="message_idletimeout" value="Que os deuses estejam com voce, |PLAYERNAME|!"/>
 	</parameters>
 </npc>

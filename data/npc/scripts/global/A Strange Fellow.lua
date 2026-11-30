@@ -20,7 +20,7 @@ end
 function creatureSayCallback(cid, type, msg)
    	if (not npcHandler:isFocused(cid)) then return false end
 	if (msgcontains(msg, 'no') and Topic[cid] >= 1) then
-		npcHandler:say("Not then.",cid)
+		npcHandler:say("Entao nao.",cid)
 		Topic[cid] = 0
 	end 
 
@@ -77,7 +77,7 @@ function creatureSayCallback(cid, type, msg)
 end
  
 npcHandler:setMessage(MESSAGE_GREET, "Greetings |PLAYERNAME|, what brings you here?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Take care, |PLAYERNAME|.") 
+npcHandler:setMessage(MESSAGE_FAREWELL, "Se cuide, |PLAYERNAME|.") 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new())

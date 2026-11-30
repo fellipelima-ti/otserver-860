@@ -6,26 +6,26 @@ function onCreatureAppear(cid)                          npcHandler:onCreatureApp
 function onCreatureDisappear(cid)                       npcHandler:onCreatureDisappear(cid)                     end
 function onCreatureSay(cid, type, msg)                  npcHandler:onCreatureSay(cid, type, msg)                end
 function onThink()                                      npcHandler:onThink()                                    end
-keywordHandler:addKeyword({'job'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I am a humble preacher of the true revelation in the temple of the mourned flesh. I heal and teach magic spells to those who are spiritual enough."})
+keywordHandler:addKeyword({'job'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Sou um humilde pregador da verdadeira revelacao no templo da carne lamentada. Curo e ensino magias aos que sao espirituais o bastante."})
 keywordHandler:addKeyword({'name'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I am the mourned Rahkem."})
 keywordHandler:addKeyword({'time'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Time is a tool in the hands of the false gods, but it also serves to free us from our mortal prisons."})
 keywordHandler:addKeyword({'temple'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Here we mourn our mortal existence. Our flesh is our weakness and our curse, the bait for all the trials and tribulations the false gods let loose on the world."})
-keywordHandler:addKeyword({'pharaoh'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Our immortal ruler, may he be blessed, is the keeper of our enlightenment and our saviour."})
+keywordHandler:addKeyword({'pharaoh'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Nosso soberano imortal, que ele seja abencoado, e o guardiao da nossa iluminacao e o nosso salvador."})
 keywordHandler:addKeyword({'scarab'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The eternal burrowers are the keepers of all the secrets their kind has unearthed in countless aeons."})
 keywordHandler:addKeyword({'ashmunrah'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The foolish old pharaoh withheld knowledge and power from his son, knowing that he would surpass him in every aspect. But in his infinite mercy his son granted him the chance to ascend."})
 keywordHandler:addKeyword({'uman'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The beings Uman and Zathroth merged forever in the blaze that followed when the last of the true gods perished."})
 keywordHandler:addKeyword({'zathroth'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The beings Uman and Zathroth merged forever in the blaze that followed when the last of the true gods perished."})
 keywordHandler:addKeyword({'banor'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Banor was the most devout minion of the false gods. Their lickspittle lapdog. Seeing they needed additional strength they granted him some of their powers, and he became a lesser false god himself."})
 keywordHandler:addKeyword({'tibia'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "It is likely that our world is a part of one of the dead true gods or one of his manifestations that somehow escaped destruction. We must assume this is all that is left of the original universe."})
-keywordHandler:addKeyword({'carlin'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The cities that bow to the false gods will be afflicted with plague and fear until they embrace the wisdom of the pharaoh."})
-keywordHandler:addKeyword({'thais'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The cities that bow to the false gods will be afflicted with plague and fear until they embrace the wisdom of the pharaoh."})
-keywordHandler:addKeyword({'edron'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The cities that bow to the false gods will be afflicted with plague and fear until they embrace the wisdom of the pharaoh."})
-keywordHandler:addKeyword({'venore'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The cities that bow to the false gods will be afflicted with plague and fear until they embrace the wisdom of the pharaoh."})
+keywordHandler:addKeyword({'carlin'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "As cidades que se curvam aos falsos deuses vao sofrer com praga e medo ate abracarem a sabedoria do farao."})
+keywordHandler:addKeyword({'thais'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "As cidades que se curvam aos falsos deuses vao sofrer com praga e medo ate abracarem a sabedoria do farao."})
+keywordHandler:addKeyword({'edron'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "As cidades que se curvam aos falsos deuses vao sofrer com praga e medo ate abracarem a sabedoria do farao."})
+keywordHandler:addKeyword({'venore'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "As cidades que se curvam aos falsos deuses vao sofrer com praga e medo ate abracarem a sabedoria do farao."})
 keywordHandler:addKeyword({'kazordoon'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The dwarves suffered, but they have drawn wrong conclusions. If they do not listen to the revelations of our immortal pharaoh, pain and grief will prove to be better teachers this time."})
 keywordHandler:addKeyword({'dwar'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The dwarves suffered, but they have drawn wrong conclusions. If they do not listen to the revelations of our immortal pharaoh, pain and grief will prove to be better teachers this time."})
-keywordHandler:addKeyword({"ab'dendriel"}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The foolish elves hold on to life too hard to see the way to salvation. However, if we teach them to remove the shackles of flesh through pain and suffering, they might begin to see their mistake."})
-keywordHandler:addKeyword({'elf'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The foolish elves hold on to life too hard to see the way to salvation. However, if we teach them to remove the shackles of flesh through pain and suffering, they might begin to see their mistake."})
-keywordHandler:addKeyword({'elves'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The foolish elves hold on to life too hard to see the way to salvation. However, if we teach them to remove the shackles of flesh through pain and suffering, they might begin to see their mistake."})
+keywordHandler:addKeyword({"ab'dendriel"}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Os elfos tolos se agarram demais a vida para ver o caminho da salvacao. Mas, se aprenderem a tirar as correntes da carne pela dor e pelo sofrimento, talvez vejam o erro."})
+keywordHandler:addKeyword({'elf'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Os elfos tolos se agarram demais a vida para ver o caminho da salvacao. Mas, se aprenderem a tirar as correntes da carne pela dor e pelo sofrimento, talvez vejam o erro."})
+keywordHandler:addKeyword({'elves'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Os elfos tolos se agarram demais a vida para ver o caminho da salvacao. Mas, se aprenderem a tirar as correntes da carne pela dor e pelo sofrimento, talvez vejam o erro."})
 keywordHandler:addKeyword({'daraman'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "We call Daraman the one-eyed prophet, for he clearly saw that ascension is possible, but he was blind to the fact that mortality itself and not mere temptation is the first obstacle that must be overcome."})
 keywordHandler:addKeyword({'darama'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The continent was named after Daraman, the prophet during the reign of Ashmunrah. The new pharaoh acknowledged the power that is in names and did not change the name when he acceded to the throne."})
 keywordHandler:addKeyword({'darashia'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The followers of Daraman suffer the curse of the flesh. They can't reach ascension because they never really take the all-important initial step - they only pretend to do so."})
@@ -47,7 +47,7 @@ keywordHandler:addKeyword({'uthun'}, StdModule.say, {npcHandler = npcHandler, on
 keywordHandler:addKeyword({'mourn'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "We mortals are all to be mourned for our prison of flesh. Only through loyal servitude to the pharaoh, praised be his existence, may we escape this prison and find our true destiny."})
 keywordHandler:addKeyword({'arena'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The arena is a fitting place to test your mortal shell and to feed the power of the Rah and the Uthun."})
 keywordHandler:addKeyword({'palace'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The residence of our immortal king is a temple in its own right because it is the home of a true god."})
-keywordHandler:addKeyword({'bles'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The lifeforce of this world is waning. There are no more blessings avaliable on this world."})
+keywordHandler:addKeyword({'bles'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "A forca vital deste mundo esta se esgotando. Nao ha mais bencaos disponiveis neste mundo."})
 keywordHandler:addKeyword({'donat'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Well, I can offer "premium light" and "remove vial".. but only for premium players!'})
 function creatureSayCallback(cid, type, msg)
         if(not npcHandler:isFocused(cid)) then
@@ -60,7 +60,7 @@ local endstorage = 9901
 
 if msgcontains(msg, 'wooden stake') then
 	if getPlayerStorageValue(cid, endstorage) == 7 then
-		npcHandler:say("Yes, I was informed what to do. Are you prepared to receive my line of the prayer?", cid)
+		npcHandler:say("Sim, me disseram o que fazer. Esta pronto para receber a minha parte da oracao?", cid)
 		setPlayerStorageValue(cid, talkstorage, 1)
 end
 elseif msgcontains(msg, 'yes') then	

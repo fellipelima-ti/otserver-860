@@ -79,22 +79,22 @@ function creatureSayCallback(cid, type, msg)
 					npcHandler:say("Okay, listen closely: First of all, you need to gather 20 enchanted rubies in order to go to the fire sphere. Deep under the academy, one floor below the elemental shrines, there is a machine. Put the gems in there and activate it. ...",cid)
                     npcHandler:say("Once you got there, find a way to gather elemental fire in any form. You will face fire elementals, that's for sure, but I don't know how the fire is stored. ...", cid, 6000)
                     npcHandler:say("Anyway, there should be a way to use that elemental fire and strengthen one of the elementals. If my calculations are right, you will create a Fire Overlord who hopefully will consist of some sort of 'concentrated' fire or something similar. ...", cid, 12000)
-                    npcHandler:say("THAT'S what we need!! Are you in on it?", cid, 18000)
+                    npcHandler:say("E DISSO que a gente precisa!! Voce topa?", cid, 18000)
 				elseif isDruid(cid) then
 				    npcHandler:say("Okay, listen closely: First of all, you need to gather 20 enchanted emeralds in order to go to the earth sphere. Deep under the academy, one floor below the elemental shrines, there is a machine. Put the gems in there and activate it. ...",cid)
                     npcHandler:say("Once you got there, find a way to gather elemental earth in any form. You will face earth elementals, that's for sure, but I don't know how the earth is stored. ...", cid, 6000)
                     npcHandler:say("Anyway, there should be a way to use that elemental earth and strengthen one of the elementals. If my calculations are right, you will create a Earth Overlord who hopefully will consist of some sort of 'concentrated' fire or something similar. ...", cid, 12000)
-                    npcHandler:say("THAT'S what we need!! Are you in on it?", cid, 18000)
+                    npcHandler:say("E DISSO que a gente precisa!! Voce topa?", cid, 18000)
 				elseif isPaladin(cid) then
 				    npcHandler:say("Okay, listen closely: First of all, you need to gather 20 enchanted sapphires in order to go to the ice sphere. Deep under the academy, one floor below the elemental shrines, there is a machine. Put the gems in there and activate it. ...",cid)
                     npcHandler:say("Once you got there, find a way to gather elemental ice in any form. You will face ice elementals, that's for sure, but I don't know how the ice is stored. ...", cid, 6000)
                     npcHandler:say("Anyway, there should be a way to use that elemental ice and strengthen one of the elementals. If my calculations are right, you will create a Ice Overlord who hopefully will consist of some sort of 'concentrated' ice or something similar. ...", cid, 12000)
-                    npcHandler:say("THAT'S what we need!! Are you in on it?", cid, 18000)
+                    npcHandler:say("E DISSO que a gente precisa!! Voce topa?", cid, 18000)
 				elseif isKnight(cid) then
 				    npcHandler:say("Okay, listen closely: First of all, you need to gather 20 enchanted amethysts in order to go to the energy sphere. Deep under the academy, one floor below the elemental shrines, there is a machine. Put the gems in there and activate it. ...",cid)
                     npcHandler:say("Once you got there, find a way to gather elemental energy in any form. You will face energy elementals, that's for sure, but I don't know how the energy is stored. ...", cid, 6000)
                     npcHandler:say("Anyway, there should be a way to use that elemental energy and strengthen one of the elementals. If my calculations are right, you will create a Energy Overlord who hopefully will consist of some sort of 'concentrated' energy or something similar. ...", cid, 12000)
-                    npcHandler:say("THAT'S what we need!! Are you in on it?", cid, 18000)
+                    npcHandler:say("E DISSO que a gente precisa!! Voce topa?", cid, 18000)
 				end
 			else
 				npcHandler:say("I'm sorry this task is highly dangerous and I need experienced people for it.", cid)
@@ -107,20 +107,20 @@ function creatureSayCallback(cid, type, msg)
 				setPlayerStorageValue(cid, storageMain, 2)
 			elseif isSorcerer(cid) then
 				npcHandler:say("Impressive!! Let me take a look.......Ahh, an ETERNAL FLAME! Now you need to find a knight, a druid, and a paladin who also completed this first task. ...", cid)
-                npcHandler:say("Go down in the cellar again. I prepared a room under the academy where it should be safe. Your task is to charge the machines with the elemental substances and summon the LORD OF THE ELEMENTS. ...", cid, 6000)
-                npcHandler:say("When you use an obsidian knife on it's corpse you hopefully get some of the precious neutral matter. It's the only way to revive my dear friend Alverus!!", cid, 12000)
+                npcHandler:say("Desca de novo ao porao. Preparei uma sala embaixo da academia que deve ser segura. Sua tarefa e carregar as maquinas com as substancias elementais e invocar o SENHOR DOS ELEMENTOS. ...", cid, 6000)
+                npcHandler:say("Usando uma faca de obsidiana no corpo dele voce talvez consiga um pouco da preciosa materia neutra. E o unico jeito de reviver meu querido amigo Alverus!!", cid, 12000)
             elseif isDruid(cid) then    
                 npcHandler:say("Impressive!! Let me take a look.......Ahh, an MOTHER SOIL! Now you need to find a knight, a paladin, and a sorcerer who also completed this first task. ...", cid)
-                npcHandler:say("Go down in the cellar again. I prepared a room under the academy where it should be safe. Your task is to charge the machines with the elemental substances and summon the LORD OF THE ELEMENTS. ...", cid, 6000)
-                npcHandler:say("When you use an obsidian knife on it's corpse you hopefully get some of the precious neutral matter. It's the only way to revive my dear friend Alverus!!", cid, 12000)
+                npcHandler:say("Desca de novo ao porao. Preparei uma sala embaixo da academia que deve ser segura. Sua tarefa e carregar as maquinas com as substancias elementais e invocar o SENHOR DOS ELEMENTOS. ...", cid, 6000)
+                npcHandler:say("Usando uma faca de obsidiana no corpo dele voce talvez consiga um pouco da preciosa materia neutra. E o unico jeito de reviver meu querido amigo Alverus!!", cid, 12000)
             elseif isPaladin(cid) then
                 npcHandler:say("Impressive!! Let me take a look.......Ahh, an FLAWLESS ICE CRYSTAL! Now you need to find a knight, a druid, and a sorcerer who also completed this first task. ...", cid) 
-                npcHandler:say("Go down in the cellar again. I prepared a room under the academy where it should be safe. Your task is to charge the machines with the elemental substances and summon the LORD OF THE ELEMENTS. ...", cid, 6000)
-                npcHandler:say("When you use an obsidian knife on it's corpse you hopefully get some of the precious neutral matter. It's the only way to revive my dear friend Alverus!!", cid, 12000)
+                npcHandler:say("Desca de novo ao porao. Preparei uma sala embaixo da academia que deve ser segura. Sua tarefa e carregar as maquinas com as substancias elementais e invocar o SENHOR DOS ELEMENTOS. ...", cid, 6000)
+                npcHandler:say("Usando uma faca de obsidiana no corpo dele voce talvez consiga um pouco da preciosa materia neutra. E o unico jeito de reviver meu querido amigo Alverus!!", cid, 12000)
             elseif isKnight(cid) then
                 npcHandler:say("Impressive!! Let me take a look.......Ahh, an PURE ENERGY! Now you need to find a druid, a paladin, and a sorcerer who also completed this first task. ...", cid) 
-                npcHandler:say("Go down in the cellar again. I prepared a room under the academy where it should be safe. Your task is to charge the machines with the elemental substances and summon the LORD OF THE ELEMENTS. ...", cid, 6000)
-                npcHandler:say("When you use an obsidian knife on it's corpse you hopefully get some of the precious neutral matter. It's the only way to revive my dear friend Alverus!!", cid, 12000)
+                npcHandler:say("Desca de novo ao porao. Preparei uma sala embaixo da academia que deve ser segura. Sua tarefa e carregar as maquinas com as substancias elementais e invocar o SENHOR DOS ELEMENTOS. ...", cid, 6000)
+                npcHandler:say("Usando uma faca de obsidiana no corpo dele voce talvez consiga um pouco da preciosa materia neutra. E o unico jeito de reviver meu querido amigo Alverus!!", cid, 12000)
 			else
 				npcHandler:say("You need some kind of pure elemental soil from the " .. (isSorcerer(cid) and "Fire" or isDruid(cid) and "Earth" or isPaladin(cid) and "Ice" or isKnight(cid) and "Energy") .. " Overlord. Come back when you've got it.", cid)
 			end

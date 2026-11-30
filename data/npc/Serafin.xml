@@ -5,9 +5,9 @@
 <parameters>
 <parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="cherry,2679,1;carrot,2684,3;banana,2676,5;blueberry,2677,1;mango,2686,3;mango,2681,3;mango,8841,3;mango,5097,10;melon,2682,10;orange,2675,10;pumpkin,2683,10;strawberry,2680,2;juice squeezer,5865,100;potato,8838,4;strawberry,2787,10" />
-        <parameter key="message_greet" value="Hi there |PLAYERNAME|."/>
-        <parameter key="message_farewell" value="Good bye."/>
-		<parameter key="message_walkaway" value="Good bye." />
-		<parameter key="message_sendtrade" value="Of course, take a look at my tasty offers." />
+        <parameter key="message_greet" value="Ola, |PLAYERNAME|."/>
+        <parameter key="message_farewell" value="Tchau."/>
+		<parameter key="message_walkaway" value="Tchau." />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada nas minhas delicias." />
 </parameters>
 </npc>

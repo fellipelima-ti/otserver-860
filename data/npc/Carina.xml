@@ -9,9 +9,9 @@
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_sellable" value="weeding ring,2121,100" />
 		<parameter key="shop_buyable" value="weeding ring,2121,990;ruby necklace,2133,3560;golden amulet,2130,6600" />
-        <parameter key="message_greet" value="Welcome, |PLAYERNAME|. I'm looking forward to {trade} with you."/>
-        <parameter key="message_farewell" value="Good bye."/>
-		<parameter key="message_walkaway" value="Good bye." />
-		<parameter key="message_sendtrade" value="Of course." />
+        <parameter key="message_greet" value="Bem-vindo, |PLAYERNAME|. Vamos negociar ({trade})?"/>
+        <parameter key="message_farewell" value="Tchau."/>
+		<parameter key="message_walkaway" value="Tchau." />
+		<parameter key="message_sendtrade" value="Claro." />
     </parameters>
 </npc>

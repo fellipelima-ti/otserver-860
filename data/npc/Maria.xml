@@ -8,9 +8,9 @@
 <parameters>
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="bread,2689,4;cheese,2696,6;cookie,2687,5;egg,2695,2;ham,2671,8;meat,2666,5;tomato,2685,5;valentine's cake,6393,100;mug of beer,2012,5,3" />
-        <parameter key="message_greet" value="The Hard Rock Tavern greets you, |PLAYERNAME|. Sit down, have some {food} and a {drink}!"/>
-        <parameter key="message_farewell" value="Good bye, |PLAYERNAME|. Tell your friends about us and visit us again."/>
-		<parameter key="message_walkaway" value="Good bye, |PLAYERNAME|. Tell your friends about us and visit us again." />
-		<parameter key="message_sendtrade" value="Sure, browse through my offers." />
+        <parameter key="message_greet" value="A Hard Rock Tavern te recebe, |PLAYERNAME|. Sente-se, coma algo ({food}) e tome uma bebida ({drink})!"/>
+        <parameter key="message_farewell" value="Tchau, |PLAYERNAME|. Fale de nos para os seus amigos e volte sempre."/>
+		<parameter key="message_walkaway" value="Tchau, |PLAYERNAME|. Fale de nos para os seus amigos e volte sempre." />
+		<parameter key="message_sendtrade" value="Claro, veja as minhas ofertas." />
     </parameters>
 </npc>

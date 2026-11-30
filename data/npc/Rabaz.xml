@@ -8,9 +8,9 @@
 <parameters>
         <parameter key="keywords" value="magic;" />
         <parameter key="keyword_reply1" value="I'm selling spirit, health and mana potions, runes, wands, rods and spellbooks. If you'd like to see my offers, ask me for a {trade}." />
-        <parameter key="message_greet" value="Hi there and welcome to my little {magic} shop."/>
-        <parameter key="message_farewell" value="Yeah, bye."/>
-		<parameter key="message_walkaway" value="However." />
-		<parameter key="message_sendtrade" value="Of course, just browse through my wares. Or do you want to look only at {potions}, {wands} or {runes}?" />
+        <parameter key="message_greet" value="Ola, e bem-vindo a minha lojinha de magia ({magic})."/>
+        <parameter key="message_farewell" value="E, tchau."/>
+		<parameter key="message_walkaway" value="Enfim." />
+		<parameter key="message_sendtrade" value="Claro, fique a vontade para ver minhas mercadorias. Ou quer ver so pocoes ({potions}), wands ({wands}) ou runas ({runes})?" />
 </parameters>
 </npc>

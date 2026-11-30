@@ -3,7 +3,7 @@
 <health now="100" max="100"/>
 <look type="80" head="0" body="0" legs="0" feet="0" addons="0"/>
 <parameters>
-<parameter key="message_greet" value="Welcome, human |PLAYERNAME|, to our humble abode."/>
-<parameter key="message_farewell" value="Farewell, stranger. May Uman open your minds and your hearts to Daraman's wisdom!"/>
+<parameter key="message_greet" value="Bem-vindo, humano |PLAYERNAME|, a nossa humilde morada."/>
+<parameter key="message_farewell" value="Adeus, forasteiro. Que Uman abra sua mente e seu coracao para a sabedoria de Daraman!"/>
 </parameters>
 </npc>

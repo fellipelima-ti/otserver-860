@@ -46,7 +46,7 @@ function creatureSayCallback(cid, type, msg)
 	end
         
 	if (msgcontains(msg, 'no') and Topic[cid] >= 1) then
-		npcHandler:say("Not then.",cid)
+		npcHandler:say("Entao nao.",cid)
 		Topic[cid] = 0
 	end 
 

@@ -15,6 +15,6 @@
         <parameter key="message_greet" value="Bem-vindo! Quer enfrentar o Capitao Mare Negra? Vai precisar disto. Armas e armaduras para todo aventureiro, |PLAYERNAME|. Diga {trade} ou {loja}." />
         <parameter key="message_farewell" value="Volte com mais ouro, |PLAYERNAME|!" />
 		<parameter key="message_walkaway" value="Volte com mais ouro, |PLAYERNAME|!" />
-		<parameter key="message_sendtrade" value="Of course, just browse through my wares. If you're only interested in {distance} equipment, let me know." />
+		<parameter key="message_sendtrade" value="Claro, fique a vontade para ver minhas mercadorias. Se quiser so equipamento de distancia ({distance}), me avise." />
 </parameters>
 </npc>

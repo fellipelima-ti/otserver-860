@@ -6,10 +6,10 @@
 <voice text="Hey, need some furniture for your house? Come to the Plank and Treasurechest Market!" interval2="100" margin="1" yell="no"/>
 </voices>
  <parameters>
-        <parameter key="message_greet" value="Welcome to the Plank and Treasurechest Market, |PLAYERNAME|! Best {trades} in town!"/>
-        <parameter key="message_farewell" value="Good bye, |PLAYERNAME|."/>
-		<parameter key="message_walkaway" value="Good Bye." />
-		<parameter key="message_sendtrade" value="Have a look. Most furniture comes in handy kits. Just use them in your house to assemble the furniture." />
+        <parameter key="message_greet" value="Bem-vindo ao Mercado Tabua e Bau, |PLAYERNAME|! Os melhores negocios ({trades}) da cidade!"/>
+        <parameter key="message_farewell" value="Tchau, |PLAYERNAME|."/>
+		<parameter key="message_walkaway" value="Tchau." />
+		<parameter key="message_sendtrade" value="De uma olhada. A maioria dos moveis vem em kits: use-os na sua casa para montar o movel." />
         <parameter key="module_keywords" value="1" />
         <parameter key="keywords" value="job;venore;" />
         <parameter key="keyword_reply1" value="I run this market and sell furniture." />

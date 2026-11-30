@@ -12,7 +12,7 @@ function onThink() 						npcHandler:onThink() end
 
 local travelNode = keywordHandler:addKeyword({'farmine'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Do you seek a ride to Farmine for 210 gold coins?'})
 travelNode:addChildKeyword({'yes'}, StdModule.travel, {npcHandler = npcHandler, premium = true, level = 0, cost =210, destination = {x=33025, y=31553, z=10} })
-travelNode:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, reset = true, text = 'You shouldn\'t miss the experience.'})
+travelNode:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, reset = true, text = 'Voce nao devia perder a experiencia.'})
  
 function greetCallback(cid)
 	Topic[cid] = 0
@@ -24,7 +24,7 @@ local cormaya_cost = 160
 function creatureSayCallback(cid, type, msg)
         if (not npcHandler:isFocused(cid)) then return false end
 	if (msgcontains(msg, 'no') and Topic[cid] >= 1) then
-		npcHandler:say("You shouldn\'t miss the experience.",cid)
+		npcHandler:say("Voce nao devia perder a experiencia.",cid)
 		Topic[cid] = 0
 	end 						
         	
@@ -38,7 +38,7 @@ function creatureSayCallback(cid, type, msg)
 		setPlayerStorageValue(cid,storage, 4)
 		setPlayerStorageValue(cid,100171,6)
 	else
-		npcHandler:say("You dont have enough of gold.",cid)
+		npcHandler:say("Voce nao tem gold suficiente.",cid)
 		end
 	end
 	if (msgcontains(msg, "cormaya")) and (getPlayerStorageValue(cid,storage) == -1 or getPlayerStorageValue(cid,storage) >= 4) then
@@ -49,7 +49,7 @@ function creatureSayCallback(cid, type, msg)
 		doTeleportThing(cid,{x=33311, y=31989, z=15})
 		doSendMagicEffect({x=33311, y=31989, z=15},CONST_ME_TELEPORT)
 	else
-		npcHandler:say("You dont have enough of gold.",cid)
+		npcHandler:say("Voce nao tem gold suficiente.",cid)
 		end
 	end	
 	return true	

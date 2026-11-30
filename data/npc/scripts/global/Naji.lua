@@ -300,7 +300,7 @@ function creatureSayCallback(cid, type, msg)
 				npcHandler:say('Aqui esta.', cid)
 				doPlayerAddItem(cid, 2152, count[cid] * 100)
 			else
-				npcHandler:say('Sorry, you do not have enough crystal coins.', cid)
+				npcHandler:say('Desculpe, voce nao tem crystal coins suficientes.', cid)
 			end
 		else
 			npcHandler:say('Bem, posso ajudar em mais alguma coisa?', cid)

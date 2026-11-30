@@ -6,10 +6,10 @@ function onCreatureDisappear(cid)                       npcHandler:onCreatureDis
 function onCreatureSay(cid, type, msg)                  npcHandler:onCreatureSay(cid, type, msg)                end
 function onThink()                                      npcHandler:onThink()                                    end
 
-keywordHandler:addKeyword({'job'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I am a mystic."})
+keywordHandler:addKeyword({'job'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Sou um mistico."})
 keywordHandler:addKeyword({'name'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I am known as Maealil."})
 keywordHandler:addKeyword({'time'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I don't own one of those little machines."})
-keywordHandler:addKeyword({'mystic'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I am a philosopher and healer."})
+keywordHandler:addKeyword({'mystic'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Sou filosofo e curandeiro."})
 keywordHandler:addKeyword({'elves'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "We are an ancient race, abandoned by the gods and doomed to find our way alone."})
 keywordHandler:addKeyword({'dwarf'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "They cultivate earth but don't understand it."})
 keywordHandler:addKeyword({'human'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "They are somewhat orcish in their nature."})
@@ -24,11 +24,11 @@ keywordHandler:addKeyword({'ferumbras'}, StdModule.say, {npcHandler = npcHandler
 keywordHandler:addKeyword({'priyla'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "The daughter of the stars gives us knowledge and teaches us magic."})
 keywordHandler:addKeyword({'excalibug'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Is that a new kind of bug the Deraisim found?"})
 keywordHandler:addKeyword({'new'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I don't know anything of importance."})
-keywordHandler:addKeyword({'druid'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Druids are great healers."})
+keywordHandler:addKeyword({'druid'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Druidas sao grandes curandeiros."})
 keywordHandler:addKeyword({'sorcerer'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "They understand so few..."})
 keywordHandler:addKeyword({'spellbook'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I have none here."})
-keywordHandler:addKeyword({'spell'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I teach the spells 'Light Healing', 'Antidote', 'Antidote Rune', 'Intense Healing', 'Intense Healing Rune, 'Ultimate Healing', and 'Ultimate Healing Rune'."})
-keywordHandler:addKeyword({'magic'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "I can heal you or even teach you some spells of healing."})
+keywordHandler:addKeyword({'spell'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Eu ensino as magias 'Light Healing', 'Antidote', 'Antidote Rune', 'Intense Healing', 'Intense Healing Rune', 'Ultimate Healing' e 'Ultimate Healing Rune'."})
+keywordHandler:addKeyword({'magic'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "Posso te curar ou ate ensinar algumas magias de cura."})
 
 
 local Topic = {}
@@ -63,7 +63,7 @@ local endstorage = 9901
 
 if msgcontains(msg, 'wooden stake') then
 	if getPlayerStorageValue(cid, endstorage) == 2 then
-		npcHandler:say("Yes, I was informed what to do. Are you prepared to receive my line of the prayer?", cid)
+		npcHandler:say("Sim, me disseram o que fazer. Esta pronto para receber a minha parte da oracao?", cid)
 		setPlayerStorageValue(cid, talkstorage, 1)
 end
 elseif msgcontains(msg, 'yes') then	
@@ -76,7 +76,7 @@ elseif msgcontains(msg, 'yes') then
 end
 
 if msgcontains(msg, 'heal') then
-		npcHandler:say('Do you want to heal your wounds?', cid)
+		npcHandler:say('Quer curar as suas feridas?', cid)
 		Topic[cid] = 1
     elseif Topic[cid] == 1 then
         if msgcontains(msg, 'yes') then
@@ -85,7 +85,7 @@ if msgcontains(msg, 'heal') then
 		doSendMagicEffect(getPlayerPosition(cid), 12)
                 Topic[cid] = 0
                 else
-                npcHandler:say("You aren't looking that bad, "..getCreatureName(cid)..". Sorry, I can't help you.", cid)
+                npcHandler:say("Voce nao esta tao mal, "..getCreatureName(cid)..". Desculpe, nao posso te ajudar.", cid)
 		Topic[cid] = 0
             end
 end
@@ -98,117 +98,117 @@ end
 			amount = amount +1
 		end
 	end
-	npcHandler:say("There are five different blessings available in five sacred places. These blessings are: the {spiritual shielding}, the {spark of the phoenix}, the {embrace of tibia}, the {fire of the suns} and the {wisdom of solitude}. You have "..amount.." out of 5 blessings. I can also provide you with all blessings at once.",cid)
+	npcHandler:say("Existem cinco bencaos em cinco lugares sagrados: {spiritual shielding}, {spark of the phoenix}, {embrace of tibia}, {fire of the suns} e {wisdom of solitude}. Voce tem "..amount.." de 5 bencaos. Tambem posso te dar todas as bencaos de uma vez.",cid)
 end
 
 	if (msgcontains(msg, 'spiritual shielding')) then
-		npcHandler:say("For "..getCost(cid).." gold I will bless you with the Spiritual Shielding. Is that okay?",cid)
+		npcHandler:say("Por "..getCost(cid).." gold eu te dou a bencao O Escudo Espiritual. Pode ser?",cid)
 		Topic[cid] = 2
 	elseif Topic[cid] == 2 then
 	if (msgcontains(msg, 'yes')) then
 	if doPlayerRemoveMoney(cid, getCost(cid)) then
 	if(getPlayerBlessing(cid, 1)) then
-		npcHandler:say("Gods have already blessed you with this blessing!", cid)
+		npcHandler:say("Os deuses ja te deram essa bencao!", cid)
 		Topic[cid] = 0
 	else
 		doPlayerAddBlessing(cid, 1)
 		doSendMagicEffect(getPlayerPosition(cid), 49)
-		npcHandler:say('You have been blessed with the Spiritual Shielding.', cid)
+		npcHandler:say('Voce recebeu a bencao O Escudo Espiritual.', cid)
 		Topic[cid] = 0
 	end
 	else
-		npcHandler:say('You don\'t have enough gold', cid)
+		npcHandler:say('Voce nao tem gold suficiente', cid)
 	end
 end
 	elseif (msgcontains(msg, 'spark of the phoenix')) then
-		npcHandler:say("For "..getCost(cid).." gold I will bless you with the Spark of the Phoenix. Is that okay?",cid)
+		npcHandler:say("Por "..getCost(cid).." gold eu te dou a bencao A Centelha da Fenix. Pode ser?",cid)
 		Topic[cid] = 3
 	elseif Topic[cid] == 3 then
 	if (msgcontains(msg, 'yes')) then
 	if doPlayerRemoveMoney(cid, getCost(cid)) then
 	if(getPlayerBlessing(cid, 2)) then
-		npcHandler:say("Gods have already blessed you with this blessing!", cid)
+		npcHandler:say("Os deuses ja te deram essa bencao!", cid)
 		Topic[cid] = 0
 	else
 		doPlayerAddBlessing(cid, 2)
 		doSendMagicEffect(getPlayerPosition(cid), 49)
-		npcHandler:say('You have been blessed with the Spark of the Phoenix.', cid)
+		npcHandler:say('Voce recebeu a bencao A Centelha da Fenix.', cid)
 		Topic[cid] = 0
 	end
 	else
-		npcHandler:say('You don\'t have enough gold', cid)
+		npcHandler:say('Voce nao tem gold suficiente', cid)
 		Topic[cid] = 0
 	end
 end
 	elseif (msgcontains(msg, 'embrace of tibia')) then
-		npcHandler:say("For "..getCost(cid).." gold I will bless you with the Embrace of Tibia. Is that okay?",cid)
+		npcHandler:say("Por "..getCost(cid).." gold eu te dou a bencao O Abraco de Tibia. Pode ser?",cid)
 		Topic[cid] = 4
 	elseif Topic[cid] == 4 then
 	if (msgcontains(msg, 'yes')) then
 	if doPlayerRemoveMoney(cid, getCost(cid)) then
 	if(getPlayerBlessing(cid, 3)) then
-		npcHandler:say("Gods have already blessed you with this blessing!", cid)
+		npcHandler:say("Os deuses ja te deram essa bencao!", cid)
 		Topic[cid] = 0
 	else
 		doPlayerAddBlessing(cid, 3)
 		doSendMagicEffect(getPlayerPosition(cid), 49)
-		npcHandler:say('You have been blessed with the Embrace of Tibia.', cid)
+		npcHandler:say('Voce recebeu a bencao O Abraco de Tibia.', cid)
 		Topic[cid] = 0
 	end
 	else
-		npcHandler:say('You don\'t have enough gold', cid)
+		npcHandler:say('Voce nao tem gold suficiente', cid)
 		Topic[cid] = 0
 	end
 end
 	elseif (msgcontains(msg, 'fire of the suns')) then
-		npcHandler:say("For "..getCost(cid).." gold I will bless you with the Fire of the Suns. Is that okay?",cid)
+		npcHandler:say("Por "..getCost(cid).." gold eu te dou a bencao O Fogo dos Sois. Pode ser?",cid)
 		Topic[cid] = 5
 	elseif Topic[cid] == 5 then
 	if (msgcontains(msg, 'yes')) then
 	if doPlayerRemoveMoney(cid, getCost(cid)) then
 	if(getPlayerBlessing(cid, 4)) then
-		npcHandler:say("Gods have already blessed you with this blessing!", cid)
+		npcHandler:say("Os deuses ja te deram essa bencao!", cid)
 		Topic[cid] = 0
 	else
 		doPlayerAddBlessing(cid, 4)
 		doSendMagicEffect(getPlayerPosition(cid), 49)
-		npcHandler:say('You have been blessed with the Fire of the Suns.', cid)
+		npcHandler:say('Voce recebeu a bencao O Fogo dos Sois.', cid)
 		Topic[cid] = 0
 	end
 	else
-		npcHandler:say('You don\'t have enough gold', cid)
+		npcHandler:say('Voce nao tem gold suficiente', cid)
 		Topic[cid] = 0
 	end
 end
 	elseif (msgcontains(msg, 'wisdom of solitude')) then
-		npcHandler:say("For "..getCost(cid).." gold I will bless you with the Wisdom of Solitude. Is that okay?",cid)
+		npcHandler:say("Por "..getCost(cid).." gold eu te dou a bencao A Sabedoria da Solidao. Pode ser?",cid)
 		Topic[cid] = 6
 	elseif Topic[cid] == 6 then
 	if (msgcontains(msg, 'yes')) then
 	if doPlayerRemoveMoney(cid, getCost(cid)) then
 	if(getPlayerBlessing(cid, 5)) then
-		npcHandler:say("Gods have already blessed you with this blessing!", cid)
+		npcHandler:say("Os deuses ja te deram essa bencao!", cid)
 		Topic[cid] = 0
 	else
 		doPlayerAddBlessing(cid, 5)
 		doSendMagicEffect(getPlayerPosition(cid), 49)
-		npcHandler:say('You have been blessed with the Wisdom of Solitude.', cid)
+		npcHandler:say('Voce recebeu a bencao A Sabedoria da Solidao.', cid)
 		Topic[cid] = 0
 	end
 	else
-		npcHandler:say('You don\'t have enough gold', cid)
+		npcHandler:say('Voce nao tem gold suficiente', cid)
 		Topic[cid] = 0
 		end
 	end
 end
 
 	if (msgcontains(msg, 'all')) then
-		npcHandler:say(""..getCost(cid).." gold, I will bless you with all the blessings you don't already have. Is that okay?",cid)
+		npcHandler:say(""..getCost(cid).." gold eu te dou todas as bencaos que voce ainda nao tem. Pode ser?",cid)
 		Topic[cid] = 7
 	elseif Topic[cid] == 7 then
 	if (msgcontains(msg, 'yes')) then
 	if(getPlayerBlessing(cid, 1) and getPlayerBlessing(cid, 2) and getPlayerBlessing(cid, 3) and getPlayerBlessing(cid, 4) and getPlayerBlessing(cid, 5)) then
-		npcHandler:say("Gods have already blessed you with these blessings!", cid)
+		npcHandler:say("Os deuses ja te deram essas bencaos!", cid)
 		Topic[cid] = 0
 	else
 	if doPlayerRemoveMoney(cid, getCost(cid)) then
@@ -218,10 +218,10 @@ end
 		doPlayerAddBlessing(cid, 4)
 		doPlayerAddBlessing(cid, 5)
 		doSendMagicEffect(getPlayerPosition(cid), 49)
-		npcHandler:say('All the five gods has blessed you.', cid)
+		npcHandler:say('Os cinco deuses te abencoaram.', cid)
 		Topic[cid] = 0
 	else
-		npcHandler:say('You don\'t have enough money for all 5 blessings.', cid)
+		npcHandler:say('Voce nao tem dinheiro para as 5 bencaos.', cid)
 		Topic[cid] = 0
 		end
 		end

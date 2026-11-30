@@ -6,7 +6,7 @@
 <parameter key="message_greet" value="Paz, |PLAYERNAME|. Sou a Irma Amanda, do templo de Edron, a cidade VIP dos cavaleiros. Diga {bless} para receber as bencaos ou {heal} se estiver ferido." />
 <parameter key="message_walkaway" value="Que a luz de Edron te acompanhe." />
 <parameter key="message_farewell" value="Que a luz de Edron te acompanhe." />
-<parameter key="message_idletimeout" value="May the gods be with you, |PLAYERNAME|!"/>
+<parameter key="message_idletimeout" value="Que os deuses estejam com voce, |PLAYERNAME|!"/>
 	</parameters>
 </npc>
 

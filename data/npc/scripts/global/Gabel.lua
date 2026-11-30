@@ -48,7 +48,7 @@ if msgcontains(msg, "Mission") or msgcontains(msg, "mission") and getPlayerStora
 end
 elseif msgcontains(msg, "yes") or msgcontains(msg, "Yes") and getPlayerStorageValue(cid, donestorage) == 7 then
     if getPlayerStorageValue(cid, donestorage) == 7 then 
-       npcHandler:say("Daraman shall bless you and all humans! You have done us all a huge service! Soon, this awful war will be over! ...",cid)
+       npcHandler:say("Que Daraman abencoe voce e todos os humanos! Voce nos prestou um enorme servico! Logo esta guerra terrivel vai acabar! ...",cid)
        npcHandler:say("Know, that from now on you are considered one of us and are welcome to trade with Haroun and Nah'bob whenever you want to!",cid, 6000)
        setPlayerStorageValue(cid, donestorage, 8)
        setPlayerStorageValue(cid, 100061, 1)
@@ -62,4 +62,4 @@ end
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new())  
-npcHandler:setMessage(MESSAGE_WALKAWAY, "How rude!")
+npcHandler:setMessage(MESSAGE_WALKAWAY, "Que grosseria!")

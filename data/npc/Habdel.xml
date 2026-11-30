@@ -9,9 +9,9 @@
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="axe,2386,20;hand axe,2380,8;battle hammer,2417,350;mace,2398,90;dagger,2379,5;machete,2420,35;rapier,2384,15;sabre,2385,35;sword,2376,85;spear,2389,10;throwing knife,2410,25" />
 		<parameter key="shop_sellable" value="axe,2386,7;battle axe,2378,80;halberd,2381,400;hand axe,2380,4;battle hammer,2417,120;mace,2398,30;morning star,2394,90;dagger,2379,2;rapier,2384,5;short sword,2406,10;sabre,2385,12;sword,2376,25;two handed sword,2377,450;spear,2389,3" />
-        <parameter key="message_greet" value="I welcome thee, |PLAYERNAME|! I suppose you are looking for a trade in fine weapons!"/>
-        <parameter key="message_farewell" value="Goodbye and please bring more gold next time. I mean, it would be nice to see you again."/>
-		<parameter key="message_walkaway" value="Goodbye and please bring more gold next time. I mean, it would be nice to see you again." />
-		<parameter key="message_sendtrade" value="Of course, just browse through my wares." />
+        <parameter key="message_greet" value="Seja bem-vindo, |PLAYERNAME|! Imagino que procura armas finas!"/>
+        <parameter key="message_farewell" value="Tchau, e traga mais ouro da proxima vez. Quer dizer, seria bom te ver de novo."/>
+		<parameter key="message_walkaway" value="Tchau, e traga mais ouro da proxima vez. Quer dizer, seria bom te ver de novo." />
+		<parameter key="message_sendtrade" value="Claro, fique a vontade para ver minhas mercadorias." />
 </parameters>
 </npc>

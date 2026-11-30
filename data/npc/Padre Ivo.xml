@@ -6,6 +6,6 @@
 <parameter key="message_greet" value="Paz, |PLAYERNAME|. Sou o Padre Ivo, guardiao do templo de Venore, a cidade dos mercadores. Diga {bless} para receber as bencaos ou {heal} se estiver ferido." />
 <parameter key="message_walkaway" value="Que a luz de Venore te acompanhe." />
 <parameter key="message_farewell" value="Que a luz de Venore te acompanhe." />
-<parameter key="message_idletimeout" value="May the gods be with you, |PLAYERNAME|!"/>
+<parameter key="message_idletimeout" value="Que os deuses estejam com voce, |PLAYERNAME|!"/>
 	</parameters>
 </npc>

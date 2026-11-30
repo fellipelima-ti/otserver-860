@@ -11,9 +11,9 @@
  <parameter key="keywords" value="instruments;" />
  <parameter key="keyword_reply1" value="You can buy a lyre, lute, drum, and simple fanfare. I also sell pianos and harps. If you'd like to see my offers, ask me for a {trade}." />
 		<parameter key="shop_buyable" value="drum,2073,140;harp kit,3917,50;lute,2072,195;lyre,2071,120;piano kit,3926,200;simple fanfare,2075,150" />
-        <parameter key="message_greet" value="Be greeted, |PLAYERNAME|! May I help you? With some {instruments}, perhaps?"/>
-        <parameter key="message_farewell" value="Good bye."/>
-		<parameter key="message_walkaway" value="Good bye." />
-		<parameter key="message_sendtrade" value="Of course, just take a look at my instruments." />
+        <parameter key="message_greet" value="Saudacoes, |PLAYERNAME|! Posso ajudar? Com alguns instrumentos ({instruments}), talvez?"/>
+        <parameter key="message_farewell" value="Tchau."/>
+		<parameter key="message_walkaway" value="Tchau." />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada nos meus instrumentos." />
 </parameters>
 </npc>

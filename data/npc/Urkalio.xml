@@ -8,9 +8,9 @@
 <parameters>
 		<parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="bread,2689,4;cheese,2696,6;cookie,2687,5;ham,2671,8;meat,2666,5;mug of beer,2012,5,3" />
-        <parameter key="message_greet" value="Welcome to the pits of the Hard Rock Tavern, Trunkillo. Want a {drink} or some {food}?"/>
-        <parameter key="message_farewell" value="Have a good fight, |PLAYERNAME|."/>
-		<parameter key="message_walkaway" value="Have a good fight, |PLAYERNAME|." />
-		<parameter key="message_sendtrade" value="Have any food or drinks you like." />
+        <parameter key="message_greet" value="Bem-vindo ao fosso da Hard Rock Tavern, Trunkillo. Quer uma bebida ({drink}) ou comida ({food})?"/>
+        <parameter key="message_farewell" value="Boa luta, |PLAYERNAME|."/>
+		<parameter key="message_walkaway" value="Boa luta, |PLAYERNAME|." />
+		<parameter key="message_sendtrade" value="Escolha a comida ou bebida que quiser." />
     </parameters>
 </npc>

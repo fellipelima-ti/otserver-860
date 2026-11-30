@@ -3,8 +3,8 @@
 <health now="100" max="100"/>
 <look type="133" head="57" body="113" legs="95" feet="113" addons="0"/>
 <parameters>
-        <parameter key="message_greet" value="Greetings, what can I do for you?"/>
-        <parameter key="message_farewell" value="Good bye, |PLAYERNAME|."/>
-		<parameter key="message_walkaway" value="Good bye." />
+        <parameter key="message_greet" value="Saudacoes, o que posso fazer por voce?"/>
+        <parameter key="message_farewell" value="Tchau, |PLAYERNAME|."/>
+		<parameter key="message_walkaway" value="Tchau." />
 </parameters>
 </npc>

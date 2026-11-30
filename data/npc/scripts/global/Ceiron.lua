@@ -52,13 +52,13 @@ end
 
 
 
-node1 = keywordHandler:addKeyword({'addon'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'To get druid bear fur you need give me Griffinclaw flower sample, 100 demon dusts, a blessed wooden stake and Ceirons wolf tooth chain. Do you have them with you?'})
+node1 = keywordHandler:addKeyword({'addon'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Para a pele de urso de druida, me de uma amostra da flor Griffinclaw, 100 demon dusts, uma estaca abencoada e o colar de dente de lobo do Ceiron. Voce tem tudo?'})
 node1:addChildKeyword({'yes'}, DruidSecond, {})
-node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got all neccessary items.', reset = true})
+node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver todos os itens necessarios.', reset = true})
 
-node2 = keywordHandler:addKeyword({'fur'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'To get druid wolf fur you need give me Griffinclaw flower sample, 100 demon dusts, a blessed wooden stake and Ceirons wolf tooth chain. Do you have them with you?'})
+node2 = keywordHandler:addKeyword({'fur'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Para a pele de lobo de druida, me de uma amostra da flor Griffinclaw, 100 demon dusts, uma estaca abencoada e o colar de dente de lobo do Ceiron. Voce tem tudo?'})
 node2:addChildKeyword({'yes'}, DruidSecond, {})
-node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got all neccessary items.', reset = true})
+node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver todos os itens necessarios.', reset = true})
 
 
 

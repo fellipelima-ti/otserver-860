@@ -12,8 +12,8 @@
 		<parameter key="shop_buyable" value="fish,2667,5"/>
         <parameter key="keyword_reply1" value="My boat is ready to bring you to Edron."/>
 		<parameter key="keyword_reply2" value="My fish is of the finest quality you could find. Ask me for a trade to check for yourself."/>
-        <parameter key="message_greet" value="Greetings. Looking for a {passage} or some {fish}, |PLAYERNAME|?"/>
-        <parameter key="message_farewell" value="Good bye, |PLAYERNAME|. You are welcome."/>
-		<parameter key="message_walkaway" value="Good bye, |PLAYERNAME|. You are welcome." />
+        <parameter key="message_greet" value="Saudacoes. Procura uma passagem ({passage}) ou peixe ({fish}), |PLAYERNAME|?"/>
+        <parameter key="message_farewell" value="Tchau, |PLAYERNAME|. Disponha."/>
+		<parameter key="message_walkaway" value="Tchau, |PLAYERNAME|. Disponha." />
 </parameters>
 </npc>

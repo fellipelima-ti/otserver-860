@@ -8,9 +8,9 @@
         <parameter key="keyword_reply1" value="Well erm, currently we are a little short on weapons and the like, but I still have pirate tapestries for sale.cough, Ask me for a {trade} if you're interested." />
 <parameter key="module_shop" value="1" />
 		<parameter key="shop_buyable" value="pirate tapestry,5616,40" />
-        <parameter key="message_greet" value="Hi |PLAYERNAME|, come closer. Have a look at my {wares} and such."/>
-        <parameter key="message_farewell" value="Good bye."/>
-		<parameter key="message_walkaway" value="Bye!" />
-		<parameter key="message_sendtrade" value="Here you go. Those would fit nicely into your house, showing that you're a fan and supporter and all that." />
+        <parameter key="message_greet" value="Ola, |PLAYERNAME|, chegue mais perto. De uma olhada nas minhas mercadorias ({wares})."/>
+        <parameter key="message_farewell" value="Tchau."/>
+		<parameter key="message_walkaway" value="Tchau!" />
+		<parameter key="message_sendtrade" value="Aqui esta. Isso vai ficar otimo na sua casa e mostrar que voce e um grande fa." />
 </parameters>
 </npc>

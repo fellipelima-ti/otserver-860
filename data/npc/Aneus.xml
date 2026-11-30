@@ -3,10 +3,10 @@
 <health now="100" max="100"/>
 <look type="129" head="0" body="50" legs="58" feet="116" addons="0"/>
 	<parameters>
-<parameter key="message_greet" value="Greetings adventurer |PLAYERNAME|. What leads you to me?"/>
-<parameter key="message_placedinqueue" value="One moment please, |PLAYERNAME|."/>
-<parameter key="message_walkaway" value="Good bye and take care!"/>
-<parameter key="message_farewell" value="Good bye and take care of you!"/>
-<parameter key="message_idletimeout" value="Good bye and take care of you!"/>
+<parameter key="message_greet" value="Saudacoes, aventureiro |PLAYERNAME|. O que te traz ate mim?"/>
+<parameter key="message_placedinqueue" value="Um momento, por favor, |PLAYERNAME|."/>
+<parameter key="message_walkaway" value="Tchau, e se cuide!"/>
+<parameter key="message_farewell" value="Tchau, e se cuide!"/>
+<parameter key="message_idletimeout" value="Tchau, e se cuide!"/>
 	</parameters>
 </npc>

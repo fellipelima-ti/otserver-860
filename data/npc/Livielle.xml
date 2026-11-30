@@ -6,10 +6,10 @@
 <voice text="Ah, salut! Come 'ere and 'ave some of my delicious fruits!" interval2="100" margin="1" yell="no"/>
 </voices>
 <parameters>
-        <parameter key="message_greet" value="Ah, 'ello, |PLAYERNAME|! I can see you're longing for my delicious {fruits}, cheri."/>
-        <parameter key="message_farewell" value="Bon appetit, and come back soon for your daily dose of vitamins!"/>
-		<parameter key="message_walkaway" value="Aww, I don't even deserve a farewell?" />
-		<parameter key="message_sendtrade" value="Alors 'ere, take a good look!" />
+        <parameter key="message_greet" value="Ah, ola, |PLAYERNAME|! Vejo que voce quer minhas deliciosas {fruits}, querido."/>
+        <parameter key="message_farewell" value="Bom apetite, e volte logo para a sua dose diaria de vitaminas!"/>
+		<parameter key="message_walkaway" value="Nem uma despedida eu mereco?" />
+		<parameter key="message_sendtrade" value="Pois bem, de uma boa olhada!" />
         <parameter key="module_keywords" value="1" />
         <parameter key="keywords" value="fruits;job;" />
         <parameter key="keyword_reply1" value="What's your favorite flavour today? I offer all sorts of exotic fruits as well as juice squeezers to create tasty fruit juice. Just ask for a {trade}!" />

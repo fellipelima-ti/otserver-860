@@ -77,14 +77,14 @@ function creatureSayCallback(cid, type, msg)
 			setPlayerStorageValue(cid,100171,7)
 			Topic[cid] = 8
 		else
-			npcHandler:say("Come back when you have finished your {mission}.",cid)
+			npcHandler:say("Volte quando terminar a sua missao ({mission}).",cid)
 		end
 	elseif v == 2 then
 		if (getPlayerStorageValue(cid,storage2) == 6) then
 		npcHandler:say("Excellent, you got it fixed! This will teach this mailbox a lesson indeed! Are you interested in another assignment?",cid)
 		Topic[cid] = 9
 	else
-		npcHandler:say("Come back when you have finished your {mission}.",cid)
+		npcHandler:say("Volte quando terminar a sua missao ({mission}).",cid)
 	end
 	elseif v == 3 then
 	if (getPlayerStorageValue(cid,storage2) == 8) then
@@ -92,7 +92,7 @@ function creatureSayCallback(cid, type, msg)
 		setPlayerStorageValue(cid,100171,13)
 		Topic[cid] = 11
 	else
-		npcHandler:say("Come back when you have finished your {mission}.",cid)
+		npcHandler:say("Volte quando terminar a sua missao ({mission}).",cid)
 	end
 	elseif v == 4 then
 	if (getPlayerStorageValue(cid,storage2) == 9) then
@@ -114,7 +114,7 @@ function creatureSayCallback(cid, type, msg)
 		setPlayerStorageValue(cid,100171,18)
 		Topic[cid] = 15
 	else
-		npcHandler:say("Come back when you have finished your {mission}.",cid)
+		npcHandler:say("Volte quando terminar a sua missao ({mission}).",cid)
 	end
 	elseif v == 12 then
 	if (getPlayerStorageValue(cid,storage2) == 23) then
@@ -122,7 +122,7 @@ function creatureSayCallback(cid, type, msg)
 		setPlayerStorageValue(cid,storage,13)
 		Topic[cid] = 17
 	else
-		npcHandler:say("Come back when you have finished your {mission}.",cid)	
+		npcHandler:say("Volte quando terminar a sua missao ({mission}).",cid)	
 	end
 	elseif v == 13 then
 	if (getPlayerStorageValue(cid,storage2) == 23) then
@@ -137,14 +137,14 @@ function creatureSayCallback(cid, type, msg)
 		setPlayerStorageValue(cid,100171,30)
 		Topic[cid] = 19
 	else
-		npcHandler:say("Come back when you have finished your {mission}.",cid)
+		npcHandler:say("Volte quando terminar a sua missao ({mission}).",cid)
 	end
 	elseif v == 15 then
 	if (getPlayerStorageValue(cid,storage) == 15) then
 		npcHandler:say("So Waldo is dead? This is grave news indeed. Did you recover his posthorn?", cid)
 		Topic[cid] = 21
 	else
-		npcHandler:say("Come back when you have finished your {mission}.",cid)
+		npcHandler:say("Volte quando terminar a sua missao ({mission}).",cid)
 	end
 	elseif v == 16 then
 	if (getPlayerStorageValue(cid,storage2) == 35) then
@@ -157,7 +157,7 @@ function creatureSayCallback(cid, type, msg)
 		setPlayerStorageValue(cid,100171,35)
 		Topic[cid] = 26
 	else
-		npcHandler:say("Come back when you have finished your {mission}.",cid)
+		npcHandler:say("Volte quando terminar a sua missao ({mission}).",cid)
 	end
 	elseif v == 18 then
 	if (getPlayerStorageValue(cid,storage2) == 39) then
@@ -165,7 +165,7 @@ function creatureSayCallback(cid, type, msg)
 		setPlayerStorageValue(cid,100171,38)
 		Topic[cid] = 27
 	else
-		npcHandler:say("Come back when you have finished your {mission}.",cid)
+		npcHandler:say("Volte quando terminar a sua missao ({mission}).",cid)
 	end
 	elseif v == 19 then
 	if (getPlayerStorageValue(cid,storage2) == 40) then
@@ -180,7 +180,7 @@ function creatureSayCallback(cid, type, msg)
 		setPlayerStorageValue(cid,storage2,16)
 		setPlayerStorageValue(cid,100171,21)
 	else
-		npcHandler:say("Come back when you have finished your {mission}.",cid)
+		npcHandler:say("Volte quando terminar a sua missao ({mission}).",cid)
 	end
 	elseif (v == 9) and (msgcontains(msg, 'new dress') or msgcontains(msg, 'dress') or msgcontains(msg, 'pattern') or msgcontains(msg, 'dress pattern')) then
 	if (getPlayerStorageValue(cid,storage2) == 17) then
@@ -189,14 +189,14 @@ function creatureSayCallback(cid, type, msg)
 		setPlayerStorageValue(cid,storage2,18)
 		setPlayerStorageValue(cid,100171,23)
 	else
-		npcHandler:say("Come back when you have finished your {mission}.",cid)
+		npcHandler:say("Volte quando terminar a sua missao ({mission}).",cid)
 	end
 	elseif (v == 10) and (msgcontains(msg, 'new dress') or msgcontains(msg, 'dress') or msgcontains(msg, 'pattern') or msgcontains(msg, 'dress pattern')) then
 	if (getPlayerStorageValue(cid,storage2) == 19) then
 		npcHandler:say("The queen has sent me the samples we needed. The next part is tricky. We need theuniforms to emanate some odor that dogs hate.The dog with the best {taste} in that field is Noodles,the dog of King Tibianus. Do you understand so far?", cid)
 		Topic[cid] = 16
 	else
-		npcHandler:say("Come back when you have finished your {mission}.",cid)
+		npcHandler:say("Volte quando terminar a sua missao ({mission}).",cid)
 	end
 	elseif (v == 11) and (msgcontains(msg, 'new dress') or msgcontains(msg, 'dress') or msgcontains(msg, 'pattern') or msgcontains(msg, 'dress pattern')) then
 	if (getPlayerStorageValue(cid,storage2) == 21) then
@@ -205,7 +205,7 @@ function creatureSayCallback(cid, type, msg)
 		setPlayerStorageValue(cid,storage2,22)
 		setPlayerStorageValue(cid,100171,27)
 	else
-		npcHandler:say("Come back when you have finished your {mission}.",cid)	
+		npcHandler:say("Volte quando terminar a sua missao ({mission}).",cid)	
 	end
 	---------------------Agree-----------------------
 		elseif Topic[cid] == 8 then
@@ -275,7 +275,7 @@ function creatureSayCallback(cid, type, msg)
 		end
 		elseif Topic[cid] == 17 then
 		if (msgcontains(msg, 'advancement') and Topic[cid] == 17) then
-			npcHandler:say("You are worthy indeed. Do you want to advance in our guild?", cid)
+			npcHandler:say("Voce e digno. Quer subir de posto na nossa guilda?", cid)
 			Topic[cid] = 18
 		end
 		elseif Topic[cid] == 18 then
@@ -311,7 +311,7 @@ function creatureSayCallback(cid, type, msg)
 		end
 		elseif Topic[cid] == 23 then
 		if (msgcontains(msg, 'advancement') and Topic[cid] == 23) then
-			npcHandler:say("You are worthy indeed. Do you want to advance in our guild?", cid)
+			npcHandler:say("Voce e digno. Quer subir de posto na nossa guilda?", cid)
 			Topic[cid] = 24
 		end
 		elseif Topic[cid] == 24 then
@@ -341,7 +341,7 @@ function creatureSayCallback(cid, type, msg)
 		end
 		elseif Topic[cid] == 27 then
 		if (msgcontains(msg, 'advancement') and Topic[cid] == 27) then
-			npcHandler:say("You are worthy indeed. Do you want to advance in our guild?", cid)
+			npcHandler:say("Voce e digno. Quer subir de posto na nossa guilda?", cid)
 			Topic[cid] = 28
 		end
 		elseif Topic[cid] == 28 then
@@ -357,7 +357,7 @@ function creatureSayCallback(cid, type, msg)
 end
 
 npcHandler:setMessage(MESSAGE_GREET, "Greetings |PLAYERNAME|, what brings you here?")
-npcHandler:setMessage(MESSAGE_FAREWELL, "Take care, |PLAYERNAME|.") 
+npcHandler:setMessage(MESSAGE_FAREWELL, "Se cuide, |PLAYERNAME|.") 
 npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new())

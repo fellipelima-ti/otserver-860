@@ -110,9 +110,9 @@ end
 		if(rank < 1) then
 			npcHandler:say('You are not member of our order.',cid)
 		elseif(rank == 1) then
-			npcHandler:say('You are '.. basic_rank ..' of our order.',cid)
+			npcHandler:say('Voce e '.. basic_rank ..' of our order.',cid)
 		else
-			npcHandler:say('You are '.. ranks[1][rank-1][2] ..' of our order',cid)
+			npcHandler:say('Voce e '.. ranks[1][rank-1][2] ..' of our order',cid)
 		end
 
 	elseif (msgcontains(msg, 'no') and talkState[talkUser] > 0)  then

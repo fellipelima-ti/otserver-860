@@ -5,9 +5,9 @@
 <parameters>
 <parameter key="module_shop" value="1" />
 <parameter key="shop_sellable" value="shard,7290,2000" />
-        <parameter key="message_greet" value="Welcome, |PLAYERNAME|! What do you need?"/>
-        <parameter key="message_farewell" value="Good bye, |PLAYERNAME|."/>
-		<parameter key="message_walkaway" value="Good bye." />
-		<parameter key="message_sendtrade" value="Here is my offer." />
+        <parameter key="message_greet" value="Bem-vindo, |PLAYERNAME|! Do que precisa?"/>
+        <parameter key="message_farewell" value="Tchau, |PLAYERNAME|."/>
+		<parameter key="message_walkaway" value="Tchau." />
+		<parameter key="message_sendtrade" value="Aqui esta a minha oferta." />
     </parameters>
 </npc>

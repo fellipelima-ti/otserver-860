@@ -19,7 +19,7 @@ function creatureSayCallback(cid, type, msg)
    local v = getPlayerStorageValue(cid, storage)
    if not npcHandler:isFocused(cid) then return false end
 	if msgcontains(msg, 'no') and Topic[cid] == 1 or Topic[cid] == 2 or Topic[cid] >= 5 then
-		npcHandler:say("Not then.",cid)
+		npcHandler:say("Entao nao.",cid)
 		Topic[cid] = 0
 	end
 	if msgcontains(msg, 'mission') and getPlayerStorageValue(cid, storage) == -1 then
@@ -69,7 +69,7 @@ function creatureSayCallback(cid, type, msg)
            npcHandler:say("However, if you cannot even serve us as a bully, we might have to rethink if you are the right person for us. That was a bad job and we don't tolerate many of them.",cid, 5000)
 	       setPlayerStorageValue(cid, storage, 6)
         else
-           npcHandler:say("You better don't return here until you've finished your {mission}.", cid) 
+           npcHandler:say("Melhor nao voltar aqui ate terminar a sua missao ({mission}).", cid) 
         end
 		elseif v == 5 then
 		if getPlayerStorageValue(cid, 100016) == 2 then
@@ -80,7 +80,7 @@ function creatureSayCallback(cid, type, msg)
 		setPlayerStorageValue(cid, 100086, 12)
 		setPlayerStorageValue(cid, 100163, 6)
         else
-           npcHandler:say("You better don't return here until you've finished your {mission}.", cid) 
+           npcHandler:say("Melhor nao voltar aqui ate terminar a sua missao ({mission}).", cid) 
         end
 		elseif v == 6 then
 	       npcHandler:say("As you probably noticed, once our city had a park and a zoo around a grand arena. It was a favourite pastime of our citizens to visit this quarter in their spare time. ...",cid)
@@ -97,7 +97,7 @@ function creatureSayCallback(cid, type, msg)
 	       setPlayerStorageValue(cid, storage, 8)
 		setPlayerStorageValue(cid, 100086, 17)
         else
-           npcHandler:say("You better don't return here until you've finished your {mission}.", cid)  
+           npcHandler:say("Melhor nao voltar aqui ate terminar a sua missao ({mission}).", cid)  
         end
 		elseif v == 7 then
 		if getPlayerStorageValue(cid, 100018) == 1 then
@@ -108,7 +108,7 @@ function creatureSayCallback(cid, type, msg)
 		setPlayerStorageValue(cid, 100163, 7)
 		setPlayerStorageValue(cid, 100086, 17)
         else
-           npcHandler:say("You better don't return here until you've finished your {mission}.", cid) 
+           npcHandler:say("Melhor nao voltar aqui ate terminar a sua missao ({mission}).", cid) 
         end
 		elseif v == 8 then
 	       npcHandler:say("The old cemetery of the city has been abandoned decades ago when the activity of the various undead there became unbearable. The reason for their appearance was never found out or researched. ...",cid)
@@ -128,7 +128,7 @@ function creatureSayCallback(cid, type, msg)
 		setPlayerStorageValue(cid, 100086, 20)
 		setPlayerStorageValue(cid, 100163, 8)
         else
-           npcHandler:say("You better don't return here until you've finished your {mission}.", cid)
+           npcHandler:say("Melhor nao voltar aqui ate terminar a sua missao ({mission}).", cid)
         end
         else
            npcHandler:say("There is no charm with you! You better don't return here until you've returned the charm.", cid) 
@@ -140,7 +140,7 @@ function creatureSayCallback(cid, type, msg)
            npcHandler:say("You will have to work twice as hard on your next {missions} to restore the trust you have lost.",cid, 5500)
 	       setPlayerStorageValue(cid, storage, 10)
         else
-           npcHandler:say("You better don't return here until you've finished your {mission}.", cid) 
+           npcHandler:say("Melhor nao voltar aqui ate terminar a sua missao ({mission}).", cid) 
         end
 		elseif v == 10 then
 	       npcHandler:say("Recently, our fishermen have been attacked by a maritime race called the quara. They live in the sunken quarter and are a significant threat to our people. I ask you to enter the sunken quarter and slay all their leaders. ...",cid)
@@ -155,7 +155,7 @@ function creatureSayCallback(cid, type, msg)
 	       setPlayerStorageValue(cid, 100022, 2)
 	       setPlayerStorageValue(cid, 100050, 1)
         else
-           npcHandler:say("You better don't return here until you've finished your {mission}.", cid)
+           npcHandler:say("Melhor nao voltar aqui ate terminar a sua missao ({mission}).", cid)
         end
 		elseif v == 11 and getPlayerStorageValue(cid, 100022) == 2 then
 	       npcHandler:say("In the past, we had many magical factories providing the citizens with everything they needed. Now that most of these factories are shut down, we have trouble getting enough supplies. ...",cid)
@@ -169,7 +169,7 @@ function creatureSayCallback(cid, type, msg)
 	       setPlayerStorageValue(cid, storage, 13)
 		setPlayerStorageValue(cid, 100086, 27)
         else
-           npcHandler:say("You better don't return here until you've finished your {mission}.", cid) 
+           npcHandler:say("Melhor nao voltar aqui ate terminar a sua missao ({mission}).", cid) 
         end
         elseif v == 12 then
 		if getPlayerStorageValue(cid, 100024) == 1 then
@@ -178,7 +178,7 @@ function creatureSayCallback(cid, type, msg)
 		setPlayerStorageValue(cid, 100086, 27)
 		setPlayerStorageValue(cid, 100163, 9)
         else
-           npcHandler:say("You better don't return here until you've finished your {mission}.", cid) 
+           npcHandler:say("Melhor nao voltar aqui ate terminar a sua missao ({mission}).", cid) 
         end
 		elseif v == 13 then
 	       npcHandler:say("I'm quite aware of your connection to this manipulative Palimuth. Still, I see your potential. So I ask you to rethink your loyalties. Come back if you have decided to which side you want to belong.",cid)
@@ -204,7 +204,7 @@ function creatureSayCallback(cid, type, msg)
 		setPlayerStorageValue(cid, 100163, 11)
 	   AddStageExp(cid,250000)
         else
-           npcHandler:say("You better don't return here until you've finished your {mission}.", cid)
+           npcHandler:say("Melhor nao voltar aqui ate terminar a sua missao ({mission}).", cid)
         end
         elseif v == 17 then
            npcHandler:say("I'm quite busy getting accustomed to my new duties, so please excuse me.",cid)
@@ -218,10 +218,10 @@ function creatureSayCallback(cid, type, msg)
 				setPlayerStorageValue(cid, 100086, 9)
 				setPlayerStorageValue(cid, 100163, 5)
 			else
-				npcHandler:say("You better don't return here until you've finished your {mission}.", cid)
+				npcHandler:say("Melhor nao voltar aqui ate terminar a sua missao ({mission}).", cid)
 			end
 		else
-			npcHandler:say("You better don't return here until you've finished your {mission}.", cid)
+			npcHandler:say("Melhor nao voltar aqui ate terminar a sua missao ({mission}).", cid)
 		end
 	elseif Topic[cid] == 3 then -- Finish mission 1 - The interrogation
 		if msgcontains(msg, 'no') then
@@ -232,10 +232,10 @@ function creatureSayCallback(cid, type, msg)
                 setPlayerStorageValue(cid, 100086, 9)
 		setPlayerStorageValue(cid, 100163, 5)
 			else
-				npcHandler:say("You better don't return here until you've finished your {mission}.", cid)
+				npcHandler:say("Melhor nao voltar aqui ate terminar a sua missao ({mission}).", cid)
 			end
 		else
-			npcHandler:say("You better don't return here until you've finished your {mission}.", cid)
+			npcHandler:say("Melhor nao voltar aqui ate terminar a sua missao ({mission}).", cid)
 		end
 		Topic[cid] = 0
 		end

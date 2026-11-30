@@ -8,8 +8,8 @@
 <voice text="Welcome to the post office!" interval2="90" margin="1" yell="no"/>
 </voices>
     <parameters>
-        <parameter key="message_greet" value="Oh, please come in, |PLAYERNAME|. If you need magical equipment such as runes or wands, just ask me for a {trade}."/>
-        <parameter key="message_farewell" value="Good bye and come again."/>
+        <parameter key="message_greet" value="Oh, entre, |PLAYERNAME|. Se precisa de equipamento magico, como runas ou wands, peca um {trade}."/>
+        <parameter key="message_farewell" value="Tchau, e volte sempre."/>
         <parameter key="module_keywords" value="1" />
         <parameter key="keywords" value="job;" />
         <parameter key="keyword_reply1" value="I'm sorcerer and trade with all kinds of magic items." />

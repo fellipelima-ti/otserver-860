@@ -4,9 +4,9 @@
 <look type="133" head="57" body="113" legs="95" feet="113" addons="0"/>
 <parameter key="message_greet" value="Paz, |PLAYERNAME|. Sou o Padre Tiago, do templo de Liberty Bay, a cidade VIP do mar. Diga {bless} para receber as bencaos ou {heal} se estiver ferido." />
 	<parameters>
-<parameter key="message_greet" value="Welcome, adventurer |PLAYERNAME|. If you are new in Tibia, ask me for help. If you need {healing} or {blessings} I can help you with that."/>
+<parameter key="message_greet" value="Bem-vindo, aventureiro |PLAYERNAME|. Se e novo por aqui, peca ajuda ({help}). Se precisar de cura ({healing}) ou bencaos ({blessings}), eu posso ajudar."/>
 <parameter key="message_walkaway" value="Que a luz de Liberty Bay te acompanhe." />
 <parameter key="message_farewell" value="Que a luz de Liberty Bay te acompanhe." />
-<parameter key="message_idletimeout" value="May the gods be with you, |PLAYERNAME|!"/>
+<parameter key="message_idletimeout" value="Que os deuses estejam com voce, |PLAYERNAME|!"/>
 	</parameters>
 </npc>

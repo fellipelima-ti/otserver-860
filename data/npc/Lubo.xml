@@ -8,10 +8,10 @@
 <parameters>
 <parameter key="module_shop" value="1" />
 <parameter key="shop_buyable" value="backpack,1988,25;crowbar,2416,260;fishing rod,2580,175;red apple,2674,3;rope,2120,60;torch,2050,3;waterskin of water,2031,10,1;worm,3976,1" />
-        <parameter key="message_greet" value="Welcome to my adventurer shop, |PLAYERNAME|! What do you need?"/>
-        <parameter key="message_farewell" value="Good bye, |PLAYERNAME|."/>
-		<parameter key="message_walkaway" value="Good bye." />
-		<parameter key="message_sendtrade" value="Of course, just browse through my offers." />
+        <parameter key="message_greet" value="Bem-vindo a minha loja de aventura, |PLAYERNAME|! Do que precisa?"/>
+        <parameter key="message_farewell" value="Tchau, |PLAYERNAME|."/>
+		<parameter key="message_walkaway" value="Tchau." />
+		<parameter key="message_sendtrade" value="Claro, fique a vontade para ver minhas ofertas." />
         <parameter key="module_keywords" value="1" />
         <parameter key="keywords" value="job;dog;offer;name;" />
         <parameter key="keyword_reply1" value="I am selling equipment for adventurers. If you need anything, let me know." />

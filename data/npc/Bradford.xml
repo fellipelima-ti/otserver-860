@@ -13,8 +13,8 @@
 <voice text="Okay, now I need some rum to keep my throat wet." interval2="110" margin="1" yell="no"/>
 </voices>
 <parameters>
-        <parameter key="message_greet" value="Greetings, traveller |PLAYERNAME|."/>
-        <parameter key="message_farewell" value="Farewell, |PLAYERNAME|."/>
-		<parameter key="message_walkaway" value="Oh, just when I wanted to tell him about that treasure." />
+        <parameter key="message_greet" value="Saudacoes, viajante |PLAYERNAME|."/>
+        <parameter key="message_farewell" value="Adeus, |PLAYERNAME|."/>
+		<parameter key="message_walkaway" value="Ah, justo quando eu ia falar daquele tesouro." />
 </parameters>
 </npc>

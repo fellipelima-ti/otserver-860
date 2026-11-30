@@ -83,23 +83,23 @@ end
 
 node2 = keywordHandler:addKeyword({'spear'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'To get norseman spear you need give me 5 shards. Do you have them with you?'})
 node2:addChildKeyword({'yes'}, NorsemanFirst, {})
-node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got all neccessary items.', reset = true})
+node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver todos os itens necessarios.', reset = true})
 
 node1 = keywordHandler:addKeyword({'addon'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'To get norseman spear you need give me 5 shards. Do you have them with you?'})
 node1:addChildKeyword({'yes'}, NorsemanFirst, {})
-node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got all neccessary items.', reset = true})
+node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver todos os itens necessarios.', reset = true})
 
-node2 = keywordHandler:addKeyword({'hood'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'To get norseman hood or norseman earmuffs you need give me 10 shards. Do you have them with you?'})
+node2 = keywordHandler:addKeyword({'hood'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Para o capuz ou os protetores de orelha nordicos, me de 10 shards. Voce tem?'})
 node2:addChildKeyword({'yes'}, NorsemanSecond, {})
-node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got all neccessary items.', reset = true})
+node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver todos os itens necessarios.', reset = true})
 
-node3 = keywordHandler:addKeyword({'earmuffs'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'To get norseman hood or norseman earmuffs you need give me 10 shards. Do you have them with you?'})
+node3 = keywordHandler:addKeyword({'earmuffs'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Para o capuz ou os protetores de orelha nordicos, me de 10 shards. Voce tem?'})
 node3:addChildKeyword({'yes'}, NorsemanSecond, {})
-node3:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got all neccessary items.', reset = true})
+node3:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver todos os itens necessarios.', reset = true})
 
-node5 = keywordHandler:addKeyword({'second'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'To get norseman hood or norseman earmuffs you need give me 10 shards. Do you have them with you?'})
+node5 = keywordHandler:addKeyword({'second'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Para o capuz ou os protetores de orelha nordicos, me de 10 shards. Voce tem?'})
 node5:addChildKeyword({'yes'}, NorsemanSecond, {})
-node5:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Alright then. Come back when you got all neccessary items.', reset = true})
+node5:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Tudo bem. Volte quando tiver todos os itens necessarios.', reset = true})
 
 
 
