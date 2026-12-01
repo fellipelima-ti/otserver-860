@@ -58,10 +58,10 @@ HUNTS = [
 		'x0': 1300, 'y0': 1100, 'w': 110, 'h': 110, 'andares': [8, 9, 10, 11], 'semente': 301,
 		# por andar: lista de (monstro, peso)
 		'monstros': {
-			8: [('Flimsy Lost Soul', 7), ('Freakish Lost Soul', 3)],
-			9: [('Flimsy Lost Soul', 5), ('Freakish Lost Soul', 5)],
-			10: [('Flimsy Lost Soul', 3), ('Freakish Lost Soul', 7)],
-			11: [('Flimsy Lost Soul', 2), ('Freakish Lost Soul', 8)],
+			8: [('Flimsy Lost Soul', 6), ('Mean Lost Soul', 3), ('Freakish Lost Soul', 1)],
+			9: [('Flimsy Lost Soul', 4), ('Mean Lost Soul', 4), ('Freakish Lost Soul', 2)],
+			10: [('Flimsy Lost Soul', 2), ('Mean Lost Soul', 4), ('Freakish Lost Soul', 4)],
+			11: [('Flimsy Lost Soul', 1), ('Mean Lost Soul', 3), ('Freakish Lost Soul', 6)],
 		},
 	},
 	{
@@ -83,7 +83,12 @@ HUNTS = [
 		# Roshamuul: pedra cinza, ossadas; cave maior e mais cheia (mais de 250 por andar)
 		'chaos': [4405, 4406, 4405, 4406, 4570], 'decoracao': [3132, 3133, 3611, 3613, 6476, 6476],
 		'espaco': 12, 'grupo': (2, 3, 3),
-		'monstros': {z: [('Guzzlemaw', 1)] for z in (8, 9, 10, 11)},
+		'monstros': {
+			8: [('Frazzlemaw', 5), ('Silencer', 3), ('Guzzlemaw', 2)],
+			9: [('Frazzlemaw', 3), ('Silencer', 3), ('Guzzlemaw', 4)],
+			10: [('Frazzlemaw', 2), ('Silencer', 3), ('Guzzlemaw', 5)],
+			11: [('Frazzlemaw', 1), ('Silencer', 3), ('Guzzlemaw', 6)],
+		},
 	},
 	{
 		'n': 4, 'volta': (278, 416, 7), 'nome': 'Vem pra Melhor', 'level': 400,
@@ -95,7 +100,12 @@ HUNTS = [
 		'chaos': [3264, 3265], 'decoracao': [3132, 3133, 3611, 3613, 6476],
 		'agua': 4691, 'lagos': 30,
 		'espaco': 11, 'grupo': (2, 3, 3),
-		'monstros': {z: [('Retching Horror', 1)] for z in (8, 9, 10, 11)},
+		'monstros': {
+			8: [('Retching Horror', 6), ('Choking Fear', 4)],
+			9: [('Retching Horror', 5), ('Choking Fear', 5)],
+			10: [('Retching Horror', 4), ('Choking Fear', 6)],
+			11: [('Retching Horror', 3), ('Choking Fear', 7)],
+		},
 	},
 	{
 		'n': 5, 'volta': (214, 387, 9), 'nome': 'Sou de Isave', 'level': 450,
@@ -107,10 +117,10 @@ HUNTS = [
 		'chaos': [231], 'decoracao': [1442, 1476, 1477, 3132, 3133, 3611, 3613],
 		'espaco': 10, 'grupo': (2, 3, 3),
 		'monstros': {
-			8: [('Sphinx', 6), ('Feral Sphinx', 4)],
-			9: [('Sphinx', 5), ('Feral Sphinx', 5)],
-			10: [('Sphinx', 4), ('Feral Sphinx', 6)],
-			11: [('Sphinx', 3), ('Feral Sphinx', 7)],
+			8: [('Manticore', 4), ('Sphinx', 4), ('Feral Sphinx', 2)],
+			9: [('Manticore', 3), ('Sphinx', 4), ('Feral Sphinx', 2), ('Lamassu', 1)],
+			10: [('Manticore', 2), ('Sphinx', 3), ('Feral Sphinx', 3), ('Lamassu', 2)],
+			11: [('Manticore', 1), ('Sphinx', 2), ('Feral Sphinx', 4), ('Lamassu', 3)],
 		},
 	},
 	{
@@ -122,7 +132,12 @@ HUNTS = [
 		# Carnivora's Rocks: grama entre as pedras, flores e pedras; muito grande e muito cheia
 		'chaos': [4526, 9043], 'decoracao': [2740, 2742, 3611, 3613, 6476],
 		'espaco': 10, 'grupo': (3, 3, 4),
-		'monstros': {z: [('Lumbering Carnivor', 1)] for z in (8, 9, 10, 11)},
+		'monstros': {
+			8: [('Lumbering Carnivor', 6), ('Spiky Carnivor', 3), ('Menacing Carnivor', 1)],
+			9: [('Lumbering Carnivor', 4), ('Spiky Carnivor', 4), ('Menacing Carnivor', 2)],
+			10: [('Lumbering Carnivor', 3), ('Spiky Carnivor', 4), ('Menacing Carnivor', 3)],
+			11: [('Lumbering Carnivor', 2), ('Spiky Carnivor', 3), ('Menacing Carnivor', 5)],
+		},
 	},
 ]
 

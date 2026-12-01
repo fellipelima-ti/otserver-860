@@ -9,7 +9,39 @@ setmetatable(registerMonsterType,
 	end
 })
 
+-- FolgaOt: aceita tambem o jeito do Canary (monstros de data/scripts/monsters/canary)
+local ATAQUES_CONHECIDOS = {melee = true, combat = true, speed = true, invisible = true, drunk = true, firefield = true,
+	poisonfield = true, energyfield = true, condition = true, strength = true, effect = true, outfit = true}
+
+local function compatCanary(lista)
+	if type(lista) ~= "table" then
+		return
+	end
+	for k, a in pairs(lista) do
+		if type(a) == "table" then
+			if a.speedChange and not a.speed then
+				a.speed = a.speedChange
+			end
+			if a.name == "condition" and a.type and not a.condition then
+				a.condition = {type = a.type, minDamage = a.minDamage, maxDamage = a.maxDamage, startDamage = a.startDamage, interval = a.tick or 4000}
+				a.type, a.minDamage, a.maxDamage = nil, nil, nil
+			end
+			local nome = a.name and a.name:lower()
+			if nome and (not ATAQUES_CONHECIDOS[nome] or (nome == "outfit" and not a.outfit)
+					or (nome == "speed" and not a.speed) or (nome == "combat" and not a.type)) then
+				lista[k] = nil
+			end
+		end
+	end
+end
+
 MonsterType.register = function(self, mask)
+	if type(mask.summon) == "table" then
+		mask.maxSummons = mask.maxSummons or mask.summon.maxSummons
+		mask.summons = mask.summons or mask.summon.summons
+	end
+	compatCanary(mask.attacks)
+	compatCanary(mask.defenses)
 	return registerMonsterType(self, mask)
 end
 

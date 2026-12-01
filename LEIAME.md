@@ -361,12 +361,12 @@ Rhyves (cidade do mapa original, no oeste) é a cidade VIP. Ela não aparece nos
 
 | Portal | Hunt | Level | Monstros | Onde fica o portal |
 |---|---|---|---|---|
-| 1 | Cave das Almas | 300+ | Flimsy Lost Soul e Freakish Lost Soul (mais Freakish nos andares de baixo) | caverna das múmias ao sul de Rhyves (115, 476, 11) |
+| 1 | Cave das Almas | 300+ | Flimsy, Mean e Freakish Lost Soul (mais Freakish nos andares de baixo) | caverna das múmias ao sul de Rhyves (115, 476, 11) |
 | 2 | Cave das Medusas | 200+ | Medusa (com lagos e estátuas de aventureiros petrificados) | alto da montanha dos Cyclops (170, 481, 5) |
-| 3 | Boquinhas da Felicidade | 350+ | Guzzlemaw (cave maior, rocha cinza de Roshamuul, uns 350 por andar) | casinha da ilha dos elfos (302, 449, 7) |
-| 4 | Vem pra Melhor | 400+ | Retching Horror (lama e poças de pântano, uns 420 por andar) | praia de areia branca (279, 416, 7) |
-| 5 | Sou de Isave | 450+ | Sphinx e Feral Sphinx (areia de Kilmaresh, uns 740 por andar) | caverna dos rotworms (213, 387, 9) |
-| 6 | Vem ser Feliz | 200+ | Lumbering Carnivor (grama de Carnivora's Rocks, enorme: uns 1.170 por andar) | casinha na beira do lago (307, 338, 7) |
+| 3 | Boquinhas da Felicidade | 350+ | Frazzlemaw, Silencer e Guzzlemaw (cave maior, rocha cinza de Roshamuul, uns 350 por andar) | casinha da ilha dos elfos (302, 449, 7) |
+| 4 | Vem pra Melhor | 400+ | Retching Horror e Choking Fear (lama e poças de pântano, uns 420 por andar) | praia de areia branca (279, 416, 7) |
+| 5 | Sou de Isave | 450+ | Manticore, Sphinx, Feral Sphinx e Lamassu (areia de Kilmaresh, uns 740 por andar) | caverna dos rotworms (213, 387, 9) |
+| 6 | Vem ser Feliz | 200+ | Lumbering, Spiky e Menacing Carnivor (grama de Carnivora's Rocks, enorme: uns 1.170 por andar) | casinha na beira do lago (307, 338, 7) |
 
 As hunts são geradas pelo `tools/criar_hunts.py`. Cada uma tem o seu tema: piso com manchas, parede de terra ou de rocha de montanha, decoração junto às paredes e espalhada (teias, estalagmites, esqueletos, lápides, estátuas, árvores secas, palmeiras, obeliscos...), luzes espaçadas, lagos e pântanos com margem e uma pracinha iluminada na chegada. Para criar outra, acrescente um bloco na lista `HUNTS`, rode `python3 tools/criar_hunts.py` e comprima o mapa (`xz -T0 -6 -k -f data/world/forgotten.otbm`). O script também grava a chegada da hunt em `helblazer_cavernas.lua` e os spawns entre os marcadores `HUNT n`.
 
@@ -407,6 +407,11 @@ do cliente que faltava: id do servidor = id do cliente + 20000, nome e atributos
 - Pisos cujo chão o nosso cliente não desenha (áreas mais novas que o cliente, no fundo de Issavi e em volta de Roshamuul) ficam de fora.
 - Para trazer outra: `python3 tools/importar_cidade.py <otservbr.otbm> <pasta do canary> --nome X --cidade N
   --canary-cidade M --area x0 y0 x1 y1 --npc "Nome@x,y,z"` (só copia pisos que o nosso mapa não tem).
+- **Monstros do Canary:** `tools/importar_monstros.py` converte os monstros que aparecem nessas cidades (172 novos, em
+  `data/scripts/monsters/canary/`, loot e corpo com ids do nosso servidor) e põe os ~9.000 spawns deles (marcadores
+  `MONSTROS CANARY` no forgotten-spawn.xml). Os bichos das 6 hunts VIP também são os do Canary agora (ataques, loot e
+  aparência originais) e cada hunt ganhou os parceiros de sempre (lista acima). 33 monstros ficaram de fora porque
+  o nosso cliente não tem a aparência deles (Inferniarchs, Carnivostrich, Boar Man, doces...).
 - Os NPCs, quests e action/unique ids do Canary não vêm junto (scripts diferentes); portais que levam para fora da área são tirados.
 
 ## Premium
