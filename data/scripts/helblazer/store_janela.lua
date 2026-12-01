@@ -153,6 +153,20 @@ local function montar()
 			return true
 		end)
 
+	-- Equipamentos do Tibia atual (os dos bosses ficam so nos baus)
+	categoria("Equipamentos", 3, CAT_ITEM)
+	for _, e in ipairs({
+		{"gnome helmet", 25}, {"gnome armor", 35}, {"gnome legs", 30}, {"gnome shield", 25}, {"gnome sword", 30},
+		{"rusty winged helmet", 20}, {"winged boots", 35}, {"embrace of nature", 35}, {"pair of old bracers", 20},
+	}) do
+		local it = ItemType(e[1])
+		if it and it:getId() ~= 0 then
+			local nome = it:getName():gsub("(%a)(%a*)", function(a, b) return a:upper() .. b end)
+			oferta("Equipamentos", CAT_ITEM, nome, it:getId(), e[2], 1,
+				"Equipamento do Tibia atual. Os atributos, o level e a voca\231\227o aparecem ao olhar o item.", darItem(e[1], 1))
+		end
+	end
+
 	-- Pocoes
 	categoria("Poções", 10, CAT_ITEM)
 	for _, p in ipairs({

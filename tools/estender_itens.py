@@ -176,6 +176,30 @@ def gravar_equipar(equipar):
 	open(EQUIPAR, 'w', encoding='latin-1').write('\n'.join(out) + '\n')
 
 
+VARINHAS = 'data/scripts/weapons/folgaot_varinhas_novas.lua'
+
+
+def gravar_varinhas(varinhas):
+	"""varinhas e cajados do Tibia atual: dano, mana, level e vocacao do Canary."""
+	out = ['-- FolgaOt: varinhas e cajados do Tibia atual (gerado por tools/estender_itens.py; nao edite a mao)',
+		'local function varinha(id, level, mana, minimo, maximo, elemento, vocacoes)',
+		'\tlocal w = Weapon(WEAPON_WAND)',
+		'\tw:id(id)',
+		'\tw:level(level)',
+		'\tw:mana(mana)',
+		'\tw:damage(minimo, maximo)',
+		'\tif elemento ~= "" then w:element(elemento) end',
+		'\tfor i, v in ipairs(vocacoes) do w:vocation(v, true, i == #vocacoes) end',
+		'\tw:register()',
+		'end',
+		'']
+	elementos = {'earth', 'ice', 'energy', 'fire', 'death', 'holy'}
+	for sid, level, mana, a, b, el, vocs in varinhas:
+		out.append('varinha(%d, %d, %d, %d, %d, "%s", {%s})' % (sid, level, mana, a, b, el if el in elementos else '',
+			', '.join('"%s"' % v for v in vocs)))
+	open(VARINHAS, 'w', encoding='latin-1').write('\n'.join(out) + '\n')
+
+
 def main():
 	if len(sys.argv) < 3:
 		print(__doc__)
@@ -204,6 +228,7 @@ def main():
 	open(OTB, 'wb').write(d[:fim] + corpo + d[fim:])
 
 	equipar = {}  # (slot, level, vocacoes) -> [ids]
+	varinhas = []  # (id, level, mana, dano min, dano max, elemento, vocacoes)
 	linhas = ['\t<!-- FOLGAOT ITENS NOVOS INICIO (tools/estender_itens.py; id = id do cliente + %d) -->' % DESLOCAMENTO]
 	com_nome = 0
 	for cid in novos:
@@ -227,6 +252,10 @@ def main():
 								nome = parte.split(';')[0].strip()
 								if nome and 'monk' not in nome.lower():
 									vocs.append(nome)
+					if (dentro.get('weapontype') or '').lower() == 'wand' and dentro.get('fromdamage'):
+						varinhas.append((cid + DESLOCAMENTO, int(dentro.get('level') or 0), int(dentro.get('mana') or 0),
+							int(dentro['fromdamage']), int(dentro.get('todamage') or dentro['fromdamage']),
+							(dentro.get('wandtype') or '').lower(), vocs))
 					if dentro.get('slot'):
 						equipar.setdefault((dentro['slot'].lower(), int(dentro.get('level') or 0), tuple(vocs)), []).append(cid + DESLOCAMENTO)
 						attrs.append(ET.Element('attribute', {'key': 'slot', 'value': dentro['slot']}))
@@ -266,6 +295,7 @@ def main():
 	texto = '\n'.join(linhas).encode('latin-1', 'replace').decode('latin-1')
 	open(XML, 'w', encoding='latin-1').write(s[:i].rstrip() + '\n' + texto + '\n' + s[i:])
 	gravar_equipar(equipar)
+	gravar_varinhas(varinhas)
 	print('itens novos: %d (%d com nome do Canary); ids do servidor %d a %d' % (
 		len(novos), com_nome, novos[0] + DESLOCAMENTO, novos[-1] + DESLOCAMENTO))
 
