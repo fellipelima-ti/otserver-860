@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: NPC do Canary (opentibiabr), gerado por tools/importar_npcs.py -->
+<npc name="Rafzan" script="default.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="540" head="0" body="0" legs="0" feet="0" addons="0" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Diga {trade} para ver o que eu tenho." />
+		<parameter key="message_farewell" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada." />
+		<parameter key="shop_buyable" value="advertisement sign,37668,75;backpack,1988,10;bag,1987,4;bottle with rat urine,37671,150;fishing rod,2580,150;guardcatcher,37669,200;perfume gatherer,37670,400;rope,2120,50;scroll,1949,5;scythe,2550,12;shovel,2554,10;torch,2050,2;trunkhammer,37676,150;worm,3976,1" />
+		<parameter key="shop_sellable" value="fishing rod,2580,30;leather harness,37846,750;life preserver,37813,300;ratana,37812,500;rope,2120,8;shovel,2554,2;spike shield,37810,250;spiky club,37859,300" />
+	</parameters>
+</npc>

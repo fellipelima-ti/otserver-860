@@ -38,7 +38,7 @@ CASAS = 'data/world/forgotten-house.xml'
 CASA_OFFSET = 20000
 
 # atributos de item no .otbm: tamanho fixo (ou 'str' = u16 + texto)
-TAM = {4: 2, 5: 2, 6: 'str', 7: 'str', 8: 5, 10: 2, 12: 1, 14: 1, 15: 1, 16: 4, 17: 1, 18: 4, 19: 'str', 20: 4, 21: 4,
+TAM = {1: 'str', 4: 2, 5: 2, 6: 'str', 7: 'str', 8: 5, 10: 2, 12: 1, 14: 1, 15: 1, 16: 4, 17: 1, 18: 4, 19: 'str', 20: 4, 21: 4,
 	22: 2, 23: 4, 24: 'str', 25: 'str', 26: 'str', 27: 4, 28: 4, 29: 4, 30: 4, 31: 4, 32: 4, 33: 4, 34: 1, 35: 1}
 A_AID, A_UID, A_TELE, A_DEPOT, A_HOUSEDOOR, A_COUNT = 4, 5, 8, 10, 14, 15
 
@@ -91,6 +91,8 @@ class Importador:
 			return b''
 		novos = []
 		for at, v in attrs:
+			if at == 1:
+				at = 7  # descricao antiga -> a que o servidor le
 			if at == A_UID:
 				self.st['unique id tirado'] += 1
 				continue
@@ -114,7 +116,11 @@ class Importador:
 		L.p += 2
 		pr = L.props_ate_filho()
 		cid = struct.unpack('<H', pr[:2])[0]
-		attrs = ler_atributos(pr, 2)
+		try:
+			attrs = ler_atributos(pr, 2)
+		except (ValueError, struct.error):
+			attrs = []  # item estranho (ex.: id 1 do Canary): fica de fora logo abaixo
+			cid = 0
 		filhos = []
 		while d[L.p] == START:
 			filhos.append(self.ler_item(L))

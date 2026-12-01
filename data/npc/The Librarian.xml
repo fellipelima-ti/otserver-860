@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: NPC do Canary (opentibiabr), gerado por tools/importar_npcs.py -->
+<npc name="The Librarian" script="default.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="1065" head="0" body="0" legs="0" feet="0" addons="0" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Diga {trade} para ver o que eu tenho." />
+		<parameter key="message_farewell" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada." />
+		<parameter key="shop_buyable" value="atlas,7704,150;black book,1972,20;brown book,1971,20;document,1968,20;greeting card,6387,40;grey small book,1973,20;inkwell,7490,20;parchment,1967,15;parchment,1969,15;scroll,1949,10;valentine's card,6538,40" />
+		<parameter key="shop_sellable" value="Inkwell black,48568,720;blue book,1978,40;book page,48569,640;bunch of reed,50975,25;gemmed book,1976,150;glowing rune,48570,350;green book,1965,30;inkwell,7490,15;orange book,1977,60;parchment,1967,10;quill,48567,1100;silken bookmark,48566,1300" />
+	</parameters>
+</npc>

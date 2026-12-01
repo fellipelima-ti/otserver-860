@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: NPC do Canary (opentibiabr), gerado por tools/importar_npcs.py -->
+<npc name="Maro" script="default.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="25" head="0" body="0" legs="0" feet="0" addons="0" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Diga {trade} para ver o que eu tenho." />
+		<parameter key="message_farewell" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada." />
+		<parameter key="shop_buyable" value="backpack,1988,20;baking tray,2561,20;basket,1989,6;bottle,11397,3;bucket,2005,4;candelabrum,2041,8;candlestick,2047,2;cleaver,2568,15;closed trap,2578,280;crowbar,2416,260;cup,2013,2;fishing rod,2580,150;fork,2564,10;hand auger,51334,25;hoe,2552,15;jug,7244,10;kitchen knife,2566,10;machete,2420,35;mug,2012,4;net,51489,50;pan,2563,20;pick,2553,50;plate,2035,6;present,1990,10;rake,2549,20;rope,2120,50;scythe,2550,50;shovel,2554,50;spoon,2565,10;torch,2050,2;watch,6091,20;watering can,7734,50;wooden spoon,2567,5;worm,3976,1" />
+		<parameter key="shop_sellable" value="closed trap,2578,75;crowbar,2416,50;fishing rod,2580,40;machete,2420,6;pick,2553,15;rope,2120,15;scythe,2550,10;shovel,2554,8;watch,6091,6;wooden hammer,2556,15" />
+	</parameters>
+</npc>

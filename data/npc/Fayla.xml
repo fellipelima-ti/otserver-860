@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: NPC do Canary (opentibiabr), gerado por tools/importar_npcs.py -->
+<npc name="Fayla" script="default.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="140" head="78" body="117" legs="113" feet="2" addons="1" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Diga {trade} para ver o que eu tenho." />
+		<parameter key="message_farewell" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada." />
+		<parameter key="shop_buyable" value="drum,34253,140;harp kit,2084,50;lute,2072,195;lyre,2071,120;piano kit,2080,200;simple fanfare,2075,150" />
+	</parameters>
+</npc>

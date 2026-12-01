@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: NPC do Canary (opentibiabr), gerado por tools/importar_npcs.py -->
+<npc name="Victor" script="default.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="134" head="21" body="78" legs="38" feet="95" addons="3" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Diga {trade} para ver o que eu tenho." />
+		<parameter key="message_farewell" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada." />
+		<parameter key="shop_buyable" value="great health potion,7591,300;health potion,7618,75;strong health potion,7588,150;ultimate health potion,8473,500" />
+	</parameters>
+</npc>

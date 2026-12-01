@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: NPC do Canary (opentibiabr), gerado por tools/importar_npcs.py -->
+<npc name="Augustin" script="default.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="1316" head="57" body="38" legs="21" feet="21" addons="0" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Diga {trade} para ver o que eu tenho." />
+		<parameter key="message_farewell" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada." />
+		<parameter key="shop_buyable" value="black pearl,2144,560;bronze goblet,5807,2000;ruby necklace,2133,3560;silver goblet,5806,3000;small amethyst,2150,400;small diamond,2145,600;small emerald,2149,500;small ruby,2147,500;small sapphire,2146,500;wedding ring,2121,990;white pearl,2143,320" />
+		<parameter key="shop_sellable" value="alptramun's toothbrush,49943,270000;amber,52626,20000;amber with a bug,52624,41000;amber with a dragonfly,52625,56000;ancient coin,44390,350;ancient lich bone,51588,28000;angel figurine,52589,36000;bar of gold,34112,10000;beast's nightmare-cushion,49946,630000;black pearl,2144,280;blue crystal shard,36119,1500;blue crystal splinter,36124,400;blue gem,2158,5000;broken longbow,54161,130;broken ring of ending,32737,4000;broken visor,40184,1900;brown crystal splinter,36123,400;carnisylvan bark,56806,230;carnisylvan finger,56805,250;cobra crest,51678,650;coral brooch,44391,750;crunor idol,50055,30000;cyan crystal fragment,36125,800;damaged armor plates,48822,280;demonic essence,6500,1000;diamond,52770,15000;dragon figurine,50053,45000;skull coin,52583,12000;small amethyst,2150,200;small diamond,2145,300;small emerald,2149,250;small enchanted amethyst,7762,200;small enchanted emerald,7761,250;small enchanted ruby,7760,250;small enchanted sapphire,7759,250;small ruby,2147,250;small sapphire,2146,250;small topaz,9970,200;Soul Orb,5944,25;Talon,2151,320;tiger eye,44961,350;unicorn figurine,50054,50000;violet crystal shard,36120,1500;Violet Gem,2153,10000;Watermelon Tourmaline,53780,230000;Watermelon Tourmaline,53779,30000;white silk flower,54008,9000;wedding ring,2121,100;White Gem,52769,12000;white pearl,2143,160;White Silk Flower,54008,9000;Yellow Gem,2154,1000" />
+	</parameters>
+</npc>

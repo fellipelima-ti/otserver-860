@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: NPC do Canary (opentibiabr), gerado por tools/importar_npcs.py -->
+<npc name="Edmund" script="default.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="472" head="116" body="114" legs="95" feet="78" addons="0" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Diga {trade} para ver o que eu tenho." />
+		<parameter key="message_farewell" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada." />
+		<parameter key="shop_buyable" value="black pearl,2144,560;bronze goblet,5807,2000;golden amulet,2130,6600;golden goblet,5805,5000;ruby necklace,2133,3560;silver goblet,5806,3000;small amethyst,2150,400;small diamond,2145,600;small emerald,2149,500;small ruby,2147,500;small sapphire,2146,500;wedding ring,2121,990;white pearl,2143,320" />
+		<parameter key="shop_sellable" value="amber with a bug,52624,41000;amber with a dragonfly,52625,56000;amber,52626,20000;ancient coin,44390,350;black pearl,2144,280;blue crystal shard,36119,1500;blue crystal splinter,36124,400;brown crystal splinter,36123,400;brown giant shimmering pearl,7633,3000;coral brooch,44391,750;crunor idol,50055,30000;cyan crystal fragment,36125,800;dragon figurine,50053,45000;gemmed figurine,44392,3500;giant amethyst,52622,60000;giant emerald,50060,90000;giant ruby,50059,70000;giant sapphire,50061,50000;giant topaz,52623,80000;gold ingot,9971,5000;gold nugget,2157,850;green crystal fragment,36127,800;green crystal shard,36121,1500;green crystal splinter,36122,400;green giant shimmering pearl,7632,3000;lion figurine,53781,10000;onyx chip,42193,400;opal,42194,500;ornate locket,50056,18000;prismatic quartz,44962,450;red crystal fragment,36126,800;skull coin,52583,12000;small amethyst,2150,200;small diamond,2145,300;small emerald,2149,250;small enchanted amethyst,7762,200;small enchanted emerald,7761,250;small enchanted ruby,7760,250;small enchanted sapphire,7759,250;small ruby,2147,250;small sapphire,2146,250;small topaz,9970,200;tiger eye,44961,350;unicorn figurine,50054,50000;violet crystal shard,36120,1500;white pearl,2143,160;white silk flower,54008,9000" />
+	</parameters>
+</npc>

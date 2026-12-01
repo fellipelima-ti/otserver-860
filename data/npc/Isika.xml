@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: NPC do Canary (opentibiabr), gerado por tools/importar_npcs.py -->
+<npc name="Isika" script="default.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="1537" head="114" body="6" legs="67" feet="49" addons="1" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Diga {trade} para ver o que eu tenho." />
+		<parameter key="message_farewell" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada." />
+		<parameter key="shop_buyable" value="arrow,2544,3;blue quiver,55848,400;bolt,2543,4;bow,2456,400;crossbow,2455,500;crystalline arrow,35793,20;dragon tapestry,43723,80;diamond arrow,55901,130;drill bolt,36142,12;earth arrow,7850,5;envenomed arrow,36143,12;flaming arrow,7840,5;flash arrow,7838,5;onyx arrow,7365,7;piercing bolt,7363,5;power bolt,2547,7;prismatic bolt,36141,20;quiver,55562,400;red quiver,55849,400;royal spear,7378,15;shiver arrow,7839,5;sniper arrow,7364,5;spear,2389,9;spectral bolt,55902,70;tarsal arrow,34251,6;throwing star,2399,42;vortex bolt,34252,6" />
+		<parameter key="shop_sellable" value="bow,2456,100;crossbow,2455,120;skull fetish,42191,250;spear,2389,3" />
+	</parameters>
+</npc>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: NPC do Canary (opentibiabr), gerado por tools/importar_npcs.py -->
+<npc name="Larek" script="default.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="472" head="19" body="50" legs="10" feet="3" addons="0" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Diga {trade} para ver o que eu tenho." />
+		<parameter key="message_farewell" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada." />
+		<parameter key="shop_buyable" value="cookie,8111,7;flour,2692,30;hoe,2552,15;juice squeezer,5865,100;kitchen knife,2566,20;rope,2120,50;shovel,2554,50;vial,11396,20;vial of milk,11396,50,9" />
+		<parameter key="shop_sellable" value="black pearl,2144,280;onyx chip,42193,500;opal,42194,500;small ruby,2147,250;small topaz,9970,200;white pearl,2143,160" />
+	</parameters>
+</npc>

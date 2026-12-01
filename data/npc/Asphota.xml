@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: NPC do Canary (opentibiabr), gerado por tools/importar_npcs.py -->
+<npc name="Asphota" script="default.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="1538" head="19" body="54" legs="0" feet="0" addons="1" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Diga {trade} para ver o que eu tenho." />
+		<parameter key="message_farewell" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada." />
+		<parameter key="shop_buyable" value="basket,1989,6;bottle,11397,3;bucket,2005,4;candelabrum,2041,8;candlestick,2047,2;closed trap,2578,280;crowbar,2416,260;fishing rod,2580,150;hand auger,51334,25;machete,2420,35;pick,2553,50;rope,2120,50;scroll,1949,5;scythe,2550,50;shovel,2554,50;telescope kit,2582,70;torch,2050,2;watch,6091,20;worm,3976,1" />
+		<parameter key="shop_sellable" value="closed trap,2578,75;crowbar,2416,50;fishing rod,2580,40;inkwell,7490,8;machete,2420,6;pick,2553,15;rope,2120,15;scythe,2550,10;shovel,2554,8;watch,6091,6;wooden hammer,2556,15" />
+	</parameters>
+</npc>

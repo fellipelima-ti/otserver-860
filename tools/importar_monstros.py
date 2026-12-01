@@ -72,6 +72,10 @@ def tirar_funcoes(t):
 				i += 1
 			i += 1
 			continue
+		if re.match(r'^[A-Z]\w*\(', ln):
+			# funcao que so existe no Canary (ex.: RegisterPrimalPackBeast)
+			i += 1
+			continue
 		out.append(ln)
 		i += 1
 	return '\n'.join(out)
@@ -165,6 +169,7 @@ def main():
 	ap.add_argument('canary')
 	ap.add_argument('dat')
 	ap.add_argument('--area', type=int, nargs=4, action='append', default=[])
+	ap.add_argument('--fora-de', help='mapa .otbm (o nosso, antes do Canary): spawns em pisos dele ficam de fora')
 	ap.add_argument('--monstro', action='append', default=[], help='converte este monstro do Canary (mesmo que ja exista um nosso)')
 	a = ap.parse_args()
 	if a.monstro:
@@ -195,6 +200,20 @@ def main():
 			if any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in a.area):
 				spawns.append((m.get('name'), x, y, z, int(m.get('spawntime') or 60)))
 
+	if a.fora_de:
+		import importar_cidade as ic
+		from types import SimpleNamespace
+		x0 = min(s[1] for s in spawns); y0 = min(s[2] for s in spawns)
+		x1 = max(s[1] for s in spawns); y1 = max(s[2] for s in spawns)
+		velho = ic.MAPA
+		ic.MAPA = a.fora_de
+		imp = ic.Importador.__new__(ic.Importador)
+		imp.x0, imp.y0, imp.x1, imp.y1 = x0, y0, x1, y1
+		antigos = imp.nossos_pisos()
+		ic.MAPA = velho
+		antes = len(spawns)
+		spawns = [s for s in spawns if (s[1], s[2], s[3]) not in antigos]
+		print('spawns em pisos do nosso mapa antigo (fora): %d' % (antes - len(spawns)))
 	nossos = nossos_monstros()
 	arquivos = achar_arquivos(a.canary)
 	conv = Conversor(a.canary, max_outfit)

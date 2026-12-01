@@ -1,6 +1,6 @@
 #!/bin/bash
 # FolgaOt - traz as cidades do Tibia atual (Canary) para o nosso mapa.
-# Uso (na pasta do servidor):  tools/cidades_canary.sh <otservbr.otbm> <pasta do canary> <Tibia.dat do cliente>
+# Uso (na pasta do servidor):  tools/cidades_canary.sh <otservbr.otbm> <pasta do canary> <Tibia.dat do cliente> [mapa antigo .otbm]
 # Rode sobre o mapa SEM as cidades (ele nunca apaga piso nosso; rodar de novo nao duplica pisos).
 set -e
 M="$1"; C="$2"; DAT="$3"
@@ -20,3 +20,10 @@ cidade --nome "Gray Beach" --cidade 28 --canary-cidade 18 --area 33300 31200 336
 cidade --nome Roshamuul --cidade 27 --canary-cidade 21 --area 33370 32130 33960 32640 \
 	--npc "Marinheiro Folga@33494,32568,7" --npc "Sacerdotisa Celeste@33542,32383,7" --npc "Alquimista Lia@33526,32385,7" \
 	--npc "Banqueiro Rui@33559,32388,7"
+# depois das cidades: o resto do mapa do Canary (so onde o nosso mapa nao tem nada),
+# os monstros e os NPCs de loja de tudo que veio. ANTIGO = o nosso mapa antes do Canary.
+python3 tools/importar_mapa_todo.py "$M" "$C"
+if [ -n "$4" ]; then
+	python3 tools/importar_monstros.py "$C" "$DAT" --area 0 0 65535 65535 --fora-de "$4"
+	python3 tools/importar_npcs.py "$C" "$DAT" --fora-de "$4"
+fi

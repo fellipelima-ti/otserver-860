@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: NPC do Canary (opentibiabr), gerado por tools/importar_npcs.py -->
+<npc name="Christine" script="default.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="140" head="2" body="23" legs="2" feet="115" addons="1" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Diga {trade} para ver o que eu tenho." />
+		<parameter key="message_farewell" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada." />
+		<parameter key="shop_buyable" value="banana,2676,5;bottle of glooth wine,41145,10;bowl of glooth soup,41144,4;bread,2689,4;cake,6278,50;cheese,8112,6;cookie,8111,2;cucumber,8842,3;egg,2328,2;fish,2667,5;glooth sandwich,41143,7;glooth steak,41146,10;ham,2671,8;meat,2666,5;potato,8838,4;red apple,2674,3;roll,2690,2;salmon,2668,10;tomato,2685,5;white mushroom,2787,10" />
+	</parameters>
+</npc>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: NPC do Canary (opentibiabr), gerado por tools/importar_npcs.py -->
+<npc name="Asnarus" script="default.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="104" head="0" body="0" legs="0" feet="0" addons="0" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Diga {trade} para ver o que eu tenho." />
+		<parameter key="message_farewell" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada." />
+		<parameter key="shop_buyable" value="animate dead rune,2316,375;arrow,2544,2;blue quiver,55848,400;bolt,2543,4;bow,2456,400;crossbow,2455,500;crystalline arrow,35793,20;desintegrate rune,2310,26;diamond arrow,55901,130;drill bolt,36142,12;earth arrow,7850,5;energy bomb rune,2262,203;envenomed arrow,36143,12;fireball rune,2302,30;flaming arrow,7840,5;flash arrow,7838,5;great health potion,7591,225;great mana potion,7590,158;great spirit potion,8472,254;health potion,7618,50;holy missile rune,2295,16;icicle rune,2271,30;magic wall rune,2293,116;mana potion,7620,56;onyx arrow,7365,7;paralyze rune,2278,700;piercing bolt,7363,5;poison bomb rune,2286,85;power bolt,2547,7;prismatic bolt,36141,20;quiver,55562,400;red quiver,55849,400;royal spear,7378,15;shiver arrow,7839,5;sniper arrow,7364,5;soulfire rune,2308,46;spear,2389,9;spectral bolt,55902,70;stone shower rune,2288,41;strong health potion,7588,115;strong mana potion,7589,108;supreme health potion,43375,650;tarsal arrow,34251,6;throwing star,2399,42;thunderstorm rune,2315,52;ultimate health potion,8473,379;ultimate mana potion,43373,488;ultimate spirit potion,43374,488;vortex bolt,34252,6;wild growth rune,2269,160" />
+		<parameter key="shop_sellable" value="bow,2456,100;bowl of terror sweat,40204,500;broken visor,40184,1900;crossbow,2455,120;dead weight,40202,450;empty potion flask,7634,5;empty potion flask,7635,5;empty potion flask,7636,5;frazzle skin,40199,400;frazzle tongue,40198,700;goosebump leather,40205,650;hemp rope,40206,350;pool of chitinous glue,40207,430;sight of surrenders eye,40183,3000;silencer claws,40200,390;silencer resonating chamber,40201,600;spear,2389,3;trapped bad dream monster,40203,900;vial,11396,5" />
+	</parameters>
+</npc>

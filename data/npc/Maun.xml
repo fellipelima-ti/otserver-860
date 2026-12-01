@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: NPC do Canary (opentibiabr), gerado por tools/importar_npcs.py -->
+<npc name="Maun" script="default.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="289" head="38" body="19" legs="21" feet="20" addons="0" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Diga {trade} para ver o que eu tenho." />
+		<parameter key="message_farewell" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="Ate mais, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada." />
+		<parameter key="shop_buyable" value="animate dead rune,2316,375;arrow,2544,3;basket,1989,6;blue quiver,55848,400;bolt,2543,4;bottle,11397,3;bow,2456,400;bucket,2005,4;candelabrum,2041,8;candlestick,2047,2;closed trap,2578,280;crossbow,2455,500;crowbar,2416,260;crystalline arrow,35793,20;desintegrate rune,2310,26;diamond arrow,55901,130;drill bolt,36142,12;earth arrow,7850,5;energy bomb rune,2262,203;envenomed arrow,36143,12;fireball rune,2302,30;fishing rod,2580,150;flaming arrow,7840,5;flash arrow,7838,5;great health potion,7591,225;great mana potion,7590,158;great spirit potion,8472,254;hand auger,51334,25;health potion,7618,50;holy missile rune,2295,16;icicle rune,2271,30;machete,2420,35;magic wall rune,2293,116;mana potion,7620,56;net,51489,50;onyx arrow,7365,7;paralyze rune,2278,700;pick,2553,50;piercing bolt,7363,5;poison bomb rune,2286,85;power bolt,2547,7;present,1990,10;prismatic bolt,36141,20;quiver,55562,400;red quiver,55849,400;rope,2120,50;royal spear,7378,15;scythe,2550,50;shiver arrow,7839,5;shovel,2554,50;sniper arrow,7364,5;soulfire rune,2308,46;spear,2389,9;spectral bolt,55902,70;stone shower rune,2288,41;strong health potion,7588,115;strong mana potion,7589,108;supreme health potion,43375,650;tarsal arrow,34251,6;throwing star,2399,42;thunderstorm rune,2315,52;torch,2050,2;ultimate health potion,8473,379;ultimate mana potion,43373,488;ultimate spirit potion,43374,488;vortex bolt,34252,6;watch,6091,20;wild growth rune,2269,160;worm,3976,1" />
+		<parameter key="shop_sellable" value="bow,2456,100;closed trap,2578,75;crossbow,2455,120;crowbar,2416,50;empty potion flask,7634,5;empty potion flask,7635,5;empty potion flask,7636,5;fishing rod,2580,40;machete,2420,6;pick,2553,15;rope,2120,15;scythe,2550,10;shovel,2554,8;spear,2389,3;vial,11396,5;watch,6091,6;wooden hammer,2556,15" />
+	</parameters>
+</npc>

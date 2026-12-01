@@ -409,6 +409,15 @@ do cliente que faltava: id do servidor = id do cliente + 20000, nome e atributos
 - **Roshamuul** (cidade 27, templo 33513,32363,6): 2 casas, Marinheiro (33494,32568,7), sacerdotisa, alquimista, banqueiro.
   A área inclui Feyrist (noroeste).
 - **Gray Beach** (cidade 28, templo 33447,31323,9): 1 casa, Marinheiro ao lado do templo, sacerdotisa.
+- **O resto do mapa do Canary** também veio (`tools/importar_mapa_todo.py`): 6,4 milhões de pisos em todo lugar onde o
+  nosso mapa não tinha nada (áreas e quests novas, ilhas, subsolos). Nada do nosso mapa foi apagado.
+  Cidades novas: **Farmine** (29), **Cobra Bastion** (30), **Bounac** (31), **Feyrist** (32) e **Gnomprona** (33), cada uma
+  com Marinheiro Folga ao lado do templo. Marapur, Candia, Silvertides e Moonfall não vieram (o nosso cliente não desenha o chão delas).
+  Depots e casas do Canary em cidades que já temos (Thais, Venore...) ficam ligados à nossa cidade de mesmo nome.
+- **Monstros e NPCs de loja do mapa todo:** ~500 monstros convertidos e ~37 mil spawns (só nos pisos que vieram do Canary),
+  e 49 NPCs de loja do Canary (diga {trade}) nas áreas novas.
+- **Memória:** com o mapa inteiro o servidor usa uns **5 GB de RAM** e leva uns 8 s para carregar o mapa. No WSL, garanta
+  memória suficiente (arquivo `.wslconfig` do Windows, `memory=8GB` ou mais).
 - Todas entram na lista do Marinheiro Folga (`data/lib/core/helblazer_viagens.lua`).
 - Tudo de uma vez: `tools/cidades_canary.sh <otservbr.otbm> <pasta do canary> <Tibia.dat do cliente>`.
 - Pisos cujo chão o nosso cliente não desenha (áreas mais novas que o cliente, no fundo de Issavi e em volta de Roshamuul) ficam de fora.
