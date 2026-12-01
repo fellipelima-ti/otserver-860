@@ -98850,59 +98850,8 @@
 	<spawn centerx="140" centery="400" centerz="7" radius="1">
 		<npc name="Armeiro Bruno" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
-	<spawn centerx="166" centery="413" centerz="7" radius="1">
-		<npc name="Jai da Boavista" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="135" centery="399" centerz="7" radius="1">
 		<npc name="Guia Marina" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="197" centery="381" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="197" centery="383" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="197" centery="385" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="197" centery="387" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="199" centery="381" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="199" centery="383" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="199" centery="385" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="199" centery="387" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="201" centery="381" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="201" centery="383" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="201" centery="385" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="201" centery="387" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="203" centery="381" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="203" centery="383" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="203" centery="385" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="203" centery="387" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
 	</spawn>
 	<!-- VIP RHYVES FIM -->
 </spawns>

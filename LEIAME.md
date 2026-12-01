@@ -346,11 +346,9 @@ Rhyves (cidade do mapa original, no oeste) é a cidade VIP. Ela não aparece nos
 | Templo | chegada do portal VIP (159, 387, 6) |
 | Depot e banco | os de Rhyves, a oeste |
 | Perto do templo | Sacerdotisa Celeste (bênçãos e cura), Alquimista Lia (poções), Mago Teodoro (runas, wands e rods), Armeiro Bruno (armas e armaduras) e a Guia Marina |
-| Ao sul | Jai da Boavista: conta onde fica o portal de cada hunt (`hunts`) |
-| A leste | 16 bonecos de treino (não atacam e não morrem) |
 | Casas | as 50 casas de Rhyves passam a ser casas VIP (`!buyhouse` olhando para a porta) |
 
-**Portais das hunts e dos bosses:** ficam espalhados em volta de Rhyves, em lugares escolhidos no jogo, e **também exigem VIP** (GM passa sempre). Na volta, o portal da hunt deixa o jogador ao lado do portal dela. A lista das hunts e de onde fica cada portal está em `data/lib/core/helblazer_cavernas.lua` (o Jai lê a mesma lista); as posições estão em `tools/vip_rhyves.py` (portais, NPCs e treino) e em `data/scripts/helblazer/bosses.lua` (bosses).
+**Portais das hunts e dos bosses:** ficam espalhados em volta de Rhyves, em lugares escolhidos no jogo, e **também exigem VIP** (GM passa sempre). Na volta, o portal da hunt deixa o jogador ao lado do portal dela. No look, cada portal diz para qual hunt leva e o level. A lista das hunts está em `data/lib/core/helblazer_cavernas.lua`; as posições estão em `tools/vip_rhyves.py` (portais e NPCs) e em `data/scripts/helblazer/bosses.lua` (bosses).
 
 **Hunts prontas** (cavernas de 4 andares, ligados por buraco para descer e escada para subir, com o portal de volta ao lado da chegada):
 
@@ -365,7 +363,7 @@ Rhyves (cidade do mapa original, no oeste) é a cidade VIP. Ela não aparece nos
 
 As hunts são geradas pelo `tools/criar_hunts.py` (cada uma tem o seu tema: piso, decoração, lagos e monstros por andar). Para criar outra, acrescente um bloco na lista `HUNTS`, rode `python3 tools/criar_hunts.py` e comprima o mapa (`xz -T0 -6 -k -f data/world/forgotten.otbm`). O script também grava a chegada da hunt em `helblazer_cavernas.lua` e os spawns entre os marcadores `HUNT n`.
 
-**Para GMs:** `/pos 159, 387, 6` leva ao templo de Rhyves (`/pos x, y, z` vai para qualquer posição; `/pos` sozinho mostra onde você está). Para mudar portais, NPCs ou treino, edite `tools/vip_rhyves.py`, rode `python3 tools/vip_rhyves.py`, depois `python3 tools/criar_hunts.py` e comprima o mapa.
+**Para GMs:** `/pos 159, 387, 6` leva ao templo de Rhyves (`/pos x, y, z` vai para qualquer posição; `/pos` sozinho mostra onde você está). Para mudar portais ou NPCs, edite `tools/vip_rhyves.py`, rode `python3 tools/vip_rhyves.py`, depois `python3 tools/criar_hunts.py` e comprima o mapa.
 
 ## Bosses com sala e baú de recompensa
 

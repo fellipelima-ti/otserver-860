@@ -5,7 +5,7 @@ FolgaOt - Rhyves como cidade VIP (substitui a Folgaria).
 Uso (na pasta do servidor):  python3 tools/vip_rhyves.py
   - tira a Folgaria do mapa (bloco 1024,1024 andar 7 e a cidade 24), as casas e os spawns dela;
   - poe os portais das 6 hunts nas posicoes escolhidas (pode rodar de novo: nao duplica);
-  - poe os NPCs VIP e os bonecos de treino em Rhyves (spawns entre os marcadores VIP RHYVES).
+  - poe os NPCs VIP em Rhyves (spawns entre os marcadores VIP RHYVES).
 Os portais dos bosses sao criados pelo servidor (data/scripts/helblazer/bosses.lua).
 Depois rode: python3 tools/criar_hunts.py  (portais de volta) e comprima o mapa:
   xz -T0 -6 -k -f data/world/forgotten.otbm
@@ -36,10 +36,9 @@ NPCS = {
 	'Alquimista Lia': (138, 397, 7),
 	'Mago Teodoro': (167, 374, 7),
 	'Armeiro Bruno': (140, 400, 7),
-	'Jai da Boavista': (166, 413, 7),
 	'Guia Marina': (135, 399, 7),
 }
-TREINO = [(x, y, 7) for x in (197, 199, 201, 203) for y in (381, 383, 385, 387)]
+TREINO = []  # sem bonecos de treino
 
 
 def trocar_bloco(caminho, fim_tag, marcador, bloco):

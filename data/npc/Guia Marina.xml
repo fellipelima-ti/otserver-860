@@ -3,7 +3,7 @@
 	<health now="100" max="100" />
 	<look type="140" head="78" body="94" legs="79" feet="114" addons="3" />
 	<parameters>
-		<parameter key="message_greet" value="Bem-vindo a Rhyves, a cidade VIP, |PLAYERNAME|! Depot e banco a oeste, lojas VIP perto do templo e bonecos de treino a leste. As 6 hunts VIP e os 2 bosses ficam espalhados em volta da cidade: pergunte ao Jai da Boavista, ao sul." />
+		<parameter key="message_greet" value="Bem-vindo a Rhyves, a cidade VIP, |PLAYERNAME|! Depot e banco a oeste, lojas VIP perto do templo. As 6 hunts VIP e os 2 bosses ficam espalhados em volta da cidade." />
 		<parameter key="message_farewell" value="Aproveite Rhyves, |PLAYERNAME|!" />
 		<parameter key="message_walkaway" value="Aproveite Rhyves, |PLAYERNAME|!" />
 	</parameters>

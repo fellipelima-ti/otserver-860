@@ -6,7 +6,7 @@
 	Enquanto o destino for nil, o portal avisa "em breve" e devolve o jogador.
 ]]
 
--- a lista das hunts fica em data/lib/core/helblazer_cavernas.lua (o Jai da Boavista tambem le)
+-- a lista das hunts fica em data/lib/core/helblazer_cavernas.lua
 
 local AID = 47900
 
@@ -45,3 +45,18 @@ for i = 1, 6 do
 	portal:aid(AID + i)
 end
 portal:register()
+
+-- ao ligar: a descricao de cada portal diz a hunt e o level (no look)
+local descricao = GlobalEvent("FolgaOtPortaisHunts")
+function descricao.onStartup()
+	for i, pos in pairs(FOLGARIA_PORTAIS_POS) do
+		local tile = Tile(pos)
+		local item = tile and tile:getItemById(1387)
+		local c = FOLGARIA_CAVERNAS[i]
+		if item and c then
+			item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, string.format("Portal VIP para %s (level %d+).", c.nome, c.level))
+		end
+	end
+	return true
+end
+descricao:register()

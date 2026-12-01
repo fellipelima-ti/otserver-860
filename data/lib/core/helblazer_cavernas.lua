@@ -1,7 +1,7 @@
 --[[
-	FolgaOt - as 6 hunts VIP (portais espalhados em volta de Rhyves; o Jai da Boavista conta onde fica cada um)
+	FolgaOt - as 6 hunts VIP (portais espalhados em volta de Rhyves; a descricao de cada portal diz para qual hunt ele leva)
 	Para abrir uma hunt: ponha o destino (Position) e, se quiser, o nome e o level minimo.
-	Enquanto o destino for nil, o portal avisa "em breve". O Jai da Boavista le esta lista.
+	Enquanto o destino for nil, o portal avisa "em breve". 
 	Portais: action id 47901 a 47906 (tools/criar_folgaria.py). Script: data/scripts/helblazer/cavernas.lua
 ]]
 
@@ -14,6 +14,16 @@ FOLGARIA_CAVERNAS = {
 	[6]  = {nome = "Vem ser Feliz", level = 200, destino = Position(2602, 1199, 8)},
 }
 
+-- posicao do portal de cada hunt (tools/vip_rhyves.py)
+FOLGARIA_PORTAIS_POS = {
+	[1] = Position(115, 476, 11),
+	[2] = Position(170, 481, 5),
+	[3] = Position(302, 449, 7),
+	[4] = Position(279, 416, 7),
+	[5] = Position(213, 387, 9),
+	[6] = Position(307, 338, 7),
+}
+
 -- onde fica o portal de cada hunt (tools/vip_rhyves.py, PORTAIS)
 FOLGARIA_PORTAIS_ONDE = {
 	[1] = "na caverna das mumias, ao sul de Rhyves, bem la embaixo",
@@ -24,7 +34,7 @@ FOLGARIA_PORTAIS_ONDE = {
 	[6] = "na casinha de madeira na beira do lago, a nordeste",
 }
 
--- texto com a situacao de cada hunt (usado pelo Jai da Boavista)
+-- texto com a situacao de cada hunt 
 function folgariaHuntsTexto()
 	local abertas, breve = {}, {}
 	for i = 1, #FOLGARIA_CAVERNAS do
