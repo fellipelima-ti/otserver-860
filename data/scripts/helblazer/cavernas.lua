@@ -1,7 +1,7 @@
 --[[
-	FolgaOt - portais das 12 hunts da Folgaria (casa do Jai da Boavista)
+	FolgaOt - portais das 6 hunts da Folgaria (espalhados pela cidade)
 
-	Cada portal tem o action id 47901 a 47912 (criados por tools/criar_folgaria.py).
+	Cada portal tem o action id 47901 a 47906 (criados por tools/criar_folgaria.py).
 	Para abrir uma hunt, edite data/lib/core/helblazer_cavernas.lua.
 	Enquanto o destino for nil, o portal avisa "em breve" e devolve o jogador.
 ]]
@@ -37,7 +37,7 @@ function portal.onStepIn(creature, item, position, fromPosition)
 	player:sendTextMessage(MESSAGE_INFO_DESCR, "[Folgaria] Bem-vindo a " .. c.nome .. ".")
 	return true
 end
-for i = 1, 12 do
+for i = 1, 6 do
 	portal:aid(AID + i)
 end
 portal:register()

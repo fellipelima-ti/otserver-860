@@ -14,10 +14,10 @@ local function creatureSayCallback(cid, type, msg)
 	end
 	local m = msg:lower()
 	if msgcontains(m, "hunt") or msgcontains(m, "portais") or msgcontains(m, "portal") or msgcontains(m, "caverna") then
-		npcHandler:say("Os 12 portais ficam aqui na fileira atras de mim, do 1 (esquerda) ao 12 (direita). " .. folgariaHuntsTexto(), cid)
+		npcHandler:say("Os portais ficam espalhados pela Folgaria, um em cada canto, com dois braseiros do lado. " .. folgariaHuntsTexto(), cid)
 		return true
 	elseif msgcontains(m, "nome") or msgcontains(m, "quem") then
-		npcHandler:say("Sou Jai da Boavista. Ja cacei em todo canto deste mundo, e agora guardo as entradas das hunts da Folgaria.", cid)
+		npcHandler:say("Sou Jai da Boavista. Ja cacei em todo canto deste mundo, e agora conto aos aventureiros onde ficam as hunts da Folgaria.", cid)
 		return true
 	elseif msgcontains(m, "ajuda") or msgcontains(m, "help") then
 		npcHandler:say("Pise num portal para entrar na hunt. Se ela ainda nao estiver aberta, o portal te devolve. Diga {hunts} para ver a lista.", cid)

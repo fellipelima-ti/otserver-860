@@ -187,21 +187,37 @@ for y in (35, 40, 45, 49):
 for x, y in ((4, 32), (20, 32), (4, 50), (20, 50)):
 	item(x, y, BRASEIRO)
 
-# H) Casa do Jai da Boavista: entrada das hunts, 12 portais lado a lado (do 1 a esquerda ao 12 a direita)
+# H) Casa do Jai da Boavista: o guia das hunts (os portais ficam espalhados pela cidade)
 predio(22, 38, 41, 52, MADEIRA, portas=[(31, 38), (32, 38)])
-for y in range(39, 48):
-	esq, dir_ = (1794, 1796) if y == 39 else (1797, 1799)
+for y in range(39, 52):
+	esq, dir_ = (1794, 1796) if y == 39 else ((1800, 1802) if y == 51 else (1797, 1799))
 	item(31, y, esq)
 	item(32, y, dir_)
-CAVERNAS = []
-for n in range(1, 13):
-	x = 25 + n            # 26 .. 37
-	item(x, 49, PORTAL, aid=AID_CAVERNA + n, desc='Portal da hunt %d. Fale com o Jai da Boavista para saber se ela esta aberta.' % n)
-	CAVERNAS.append((x + X0, 49 + Y0, Z))
-for x in (24, 39):
-	item(x, 49, ESTATUA)
 for x, y in ((23, 39), (40, 39), (23, 51), (40, 51), (23, 45), (40, 45)):
 	item(x, y, BRASEIRO)
+for x, y in ((26, 44), (37, 44)):
+	item(x, y, ESTATUA)
+
+# Portais das 6 hunts, um em cada canto da cidade (bem longe um do outro)
+# numero: (x, y relativo, onde fica - o Jai le esta descricao)
+PORTAIS_HUNT = {
+	1: (12, 2, 'no noroeste, atras do depot'),
+	2: (57, 2, 'no nordeste, atras das lojas'),
+	3: (3, 27, 'no fim da avenida, a oeste'),
+	4: (60, 27, 'no fim da avenida, a leste'),
+	5: (53, 53, 'no sudeste, atras das casas'),
+	6: (31, 53, 'no sul, atras da minha casa'),
+}
+CAVERNAS = []
+for n, (x, y, onde) in PORTAIS_HUNT.items():
+	tiles[(x, y)]['itens'] = []
+	item(x, y, PORTAL, aid=AID_CAVERNA + n, desc='Portal da hunt %d. O Jai da Boavista sabe para onde ele leva.' % n)
+	for dx in (-1, 1):
+		t = tile(x + dx, y)
+		t['itens'] = [i for i in t['itens'] if i[0] in ARVORES]
+		if not t['itens']:
+			item(x + dx, y, BRASEIRO)
+	CAVERNAS.append((x + X0, y + Y0, Z))
 
 # I) Casas (6), com porta para a rua (x 43) ou para o beco (x 52)
 CASAS_DEF = []
@@ -388,8 +404,8 @@ FALAS = {
 	'Alquimista Lia': ('Ola, |PLAYERNAME|! Pocoes fresquinhas para a sua cacada. Diga {trade} ou {loja}.', 'Boa cacada, |PLAYERNAME|!'),
 	'Mago Teodoro': ('Saudacoes, |PLAYERNAME|. Runas, wands e rods da melhor qualidade. Diga {trade} ou {loja}.', 'Que sua mana nunca acabe, |PLAYERNAME|!'),
 	'Armeiro Bruno': ('Bem-vindo, |PLAYERNAME|! Compro e vendo armas e armaduras. Diga {trade} ou {loja}.', 'Volte com mais loot, |PLAYERNAME|!'),
-	'Jai da Boavista': ('Ola, |PLAYERNAME|! Eu sou Jai da Boavista e cuido dos 12 portais das hunts da Folgaria. Diga {hunts} para saber quais estao abertas.', 'Boa cacada, |PLAYERNAME|! Volte inteiro.'),
-	'Guia Marina': ('Bem-vinda a Folgaria, a cidade VIP, |PLAYERNAME|! Templo ao norte, depot e banco a oeste, lojas a leste, treinadores e arena dos bosses a oeste, casas a leste e, ao sul, a casa do Jai da Boavista com os 12 portais das hunts.', 'Aproveite Folgaria, |PLAYERNAME|!'),
+	'Jai da Boavista': ('Ola, |PLAYERNAME|! Eu sou Jai da Boavista e conheco as 6 hunts da Folgaria. Os portais ficam espalhados pela cidade: diga {hunts} que eu te conto onde fica cada um.', 'Boa cacada, |PLAYERNAME|! Volte inteiro.'),
+	'Guia Marina': ('Bem-vinda a Folgaria, a cidade VIP, |PLAYERNAME|! Templo ao norte, depot e banco a oeste, lojas a leste, treinadores e arena dos bosses a oeste, casas a leste e, ao sul, a casa do Jai da Boavista, que conta onde fica o portal de cada hunt.', 'Aproveite Folgaria, |PLAYERNAME|!'),
 }
 
 

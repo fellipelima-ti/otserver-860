@@ -349,21 +349,22 @@ Cidade criada do zero para o FolgaOt: uma ilha cercada de árvores, só para VIP
 | Lojas (leste) | Alquimista Lia (poções), Mago Teodoro (runas, wands e rods), Armeiro Bruno (compra e vende armas e armaduras) |
 | Arena dos bosses (oeste) | portais do Cavaleiro Caído e do Capitão Maré Negra |
 | Treinadores (sudoeste) | 16 bonecos de treino (não atacam e não morrem) |
-| Casa do Jai da Boavista (sul) | entrada das hunts: 12 portais lado a lado (do 1, à esquerda, ao 12, à direita); o Jai diz quais estão abertas (`hunts`) |
+| Casa do Jai da Boavista (sul) | o Jai conta onde fica o portal de cada hunt (`hunts`) |
+| Portais das 6 hunts | um em cada canto da cidade, com dois braseiros do lado (veja a tabela das hunts) |
 | Casas (sudeste) | 6 casas VIP: compre olhando para a porta com `!buyhouse` |
 
-**Hunts novas:** enquanto uma hunt não existe, o portal dela avisa "em breve". Para abrir uma, coloque o destino (e, se quiser, o nome e o level mínimo) na linha dela em `data/lib/core/helblazer_cavernas.lua`. O Jai da Boavista lê a mesma lista.
+**Portais:** cada hunt tem o seu portal num canto diferente da cidade, longe dos outros. Na volta, o portal da hunt deixa o jogador ao lado do portal dela na cidade. A lista das hunts e de onde fica cada portal está em `data/lib/core/helblazer_cavernas.lua` (o Jai lê a mesma lista); a posição dos portais na cidade está em `PORTAIS_HUNT`, no `tools/criar_folgaria.py`.
 
-**Hunts prontas** (cavernas de 4 andares, ligados por buraco para descer e escada para subir, com o portal de volta para a casa do Jai ao lado da chegada):
+**Hunts prontas** (cavernas de 4 andares, ligados por buraco para descer e escada para subir, com o portal de volta ao lado da chegada):
 
-| Portal | Hunt | Level | Monstros |
-|---|---|---|---|
-| 1 | Cave das Almas | 300+ | Flimsy Lost Soul e Freakish Lost Soul (mais Freakish nos andares de baixo) |
-| 2 | Cave das Medusas | 200+ | Medusa (com lagos e estátuas de aventureiros petrificados) |
-| 3 | Boquinhas da Felicidade | 350+ | Guzzlemaw (cave maior, rocha cinza de Roshamuul, uns 350 por andar) |
-| 4 | Vem pra Melhor | 400+ | Retching Horror (lama e poças de pântano, uns 420 por andar) |
-| 5 | Sou de Isave | 450+ | Sphinx e Feral Sphinx (areia de Kilmaresh, uns 740 por andar) |
-| 6 | Vem ser Feliz | 200+ | Lumbering Carnivor (grama de Carnivora's Rocks, enorme: uns 1.170 por andar) |
+| Portal | Hunt | Level | Monstros | Onde fica o portal |
+|---|---|---|---|---|
+| 1 | Cave das Almas | 300+ | Flimsy Lost Soul e Freakish Lost Soul (mais Freakish nos andares de baixo) | noroeste, atrás do depot |
+| 2 | Cave das Medusas | 200+ | Medusa (com lagos e estátuas de aventureiros petrificados) | nordeste, atrás das lojas |
+| 3 | Boquinhas da Felicidade | 350+ | Guzzlemaw (cave maior, rocha cinza de Roshamuul, uns 350 por andar) | fim da avenida, a oeste |
+| 4 | Vem pra Melhor | 400+ | Retching Horror (lama e poças de pântano, uns 420 por andar) | fim da avenida, a leste |
+| 5 | Sou de Isave | 450+ | Sphinx e Feral Sphinx (areia de Kilmaresh, uns 740 por andar) | sudeste, atrás das casas |
+| 6 | Vem ser Feliz | 200+ | Lumbering Carnivor (grama de Carnivora's Rocks, enorme: uns 1.170 por andar) | sul, atrás da casa do Jai |
 
 As hunts são geradas pelo `tools/criar_hunts.py` (cada uma tem o seu tema: piso, decoração, lagos e monstros por andar). Para criar outra, acrescente um bloco na lista `HUNTS`, rode `python3 tools/criar_hunts.py` e comprima o mapa (`xz -T0 -6 -k -f data/world/forgotten.otbm`). O script também grava a chegada da hunt em `helblazer_cavernas.lua` e os spawns entre os marcadores `HUNT n`.
 

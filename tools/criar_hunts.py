@@ -20,7 +20,7 @@ from otbm_escrita import Area, gravar_mapa  # noqa: E402
 MAPA = 'data/world/forgotten.otbm'
 SPAWN = 'data/world/forgotten-spawn.xml'
 CAVERNAS = 'data/lib/core/helblazer_cavernas.lua'
-VOLTA = (1131, 1146, 7)   # casa do Jai da Boavista (na frente dos portais)
+VOLTA = (1131, 1111, 7)   # templo da Folgaria (se a hunt nao tiver 'volta')
 
 # pecas de caverna (como as cavernas do mapa global)
 ROCHA, AGUA = 9026, 4608
@@ -37,7 +37,7 @@ PAREDE_DIAG = {'nl': 5636, 'sl': 5633, 'no': 5635, 'so': 5634}
 
 HUNTS = [
 	{
-		'n': 1, 'nome': 'Cave das Almas', 'level': 300,
+		'n': 1, 'volta': (1112, 1103, 7), 'nome': 'Cave das Almas', 'level': 300,
 		'x0': 1300, 'y0': 1100, 'w': 110, 'h': 110, 'andares': [8, 9, 10, 11], 'semente': 301,
 		# por andar: lista de (monstro, peso)
 		'monstros': {
@@ -48,14 +48,14 @@ HUNTS = [
 		},
 	},
 	{
-		'n': 2, 'nome': 'Cave das Medusas', 'level': 200,
+		'n': 2, 'volta': (1157, 1103, 7), 'nome': 'Cave das Medusas', 'level': 200,
 		'x0': 1556, 'y0': 1100, 'w': 110, 'h': 110, 'andares': [8, 9, 10, 11], 'semente': 202,
 		# lagos e aventureiros petrificados (estatuas)
 		'chaos': [413, 413, 413, 10492], 'decoracao': [1442, 1443, 1476, 1477, 1478, 3611, 3613, 6476], 'lagos': 14,
 		'monstros': {z: [('Medusa', 1)] for z in (8, 9, 10, 11)},
 	},
 	{
-		'n': 3, 'nome': 'Boquinhas da Felicidade', 'level': 350,
+		'n': 3, 'volta': (1103, 1128, 7), 'nome': 'Boquinhas da Felicidade', 'level': 350,
 		'x0': 1812, 'y0': 1100, 'w': 140, 'h': 140, 'andares': [8, 9, 10, 11], 'semente': 350,
 		# Roshamuul: pedra cinza, ossadas; cave maior e mais cheia (mais de 250 por andar)
 		'chaos': [4405, 4406, 4405, 4406, 4570], 'decoracao': [3132, 3133, 3611, 3613, 6476, 6476],
@@ -63,7 +63,7 @@ HUNTS = [
 		'monstros': {z: [('Guzzlemaw', 1)] for z in (8, 9, 10, 11)},
 	},
 	{
-		'n': 4, 'nome': 'Vem pra Melhor', 'level': 400,
+		'n': 4, 'volta': (1160, 1128, 7), 'nome': 'Vem pra Melhor', 'level': 400,
 		'x0': 2068, 'y0': 1100, 'w': 140, 'h': 140, 'andares': [8, 9, 10, 11], 'semente': 400,
 		# Nightmare Isles: lama, pocas de pantano, ossadas; cave grande e cheia
 		'chaos': [3264, 3265], 'decoracao': [3132, 3133, 3611, 3613, 6476],
@@ -72,7 +72,7 @@ HUNTS = [
 		'monstros': {z: [('Retching Horror', 1)] for z in (8, 9, 10, 11)},
 	},
 	{
-		'n': 5, 'nome': 'Sou de Isave', 'level': 450,
+		'n': 5, 'volta': (1153, 1152, 7), 'nome': 'Sou de Isave', 'level': 450,
 		'x0': 2324, 'y0': 1100, 'w': 170, 'h': 170, 'andares': [8, 9, 10, 11], 'semente': 450,
 		# Kilmaresh: areia, estatuas e ossadas; a maior cave ate agora
 		'chaos': [231], 'decoracao': [1442, 1476, 1477, 3132, 3133, 3611, 3613],
@@ -85,7 +85,7 @@ HUNTS = [
 		},
 	},
 	{
-		'n': 6, 'nome': 'Vem ser Feliz', 'level': 200,
+		'n': 6, 'volta': (1133, 1153, 7), 'nome': 'Vem ser Feliz', 'level': 200,
 		'x0': 2510, 'y0': 1100, 'w': 190, 'h': 190, 'andares': [8, 9, 10, 11], 'semente': 600,
 		# Carnivora's Rocks: grama entre as pedras, flores e pedras; muito grande e muito cheia
 		'chaos': [4526, 9043], 'decoracao': [2740, 2742, 3611, 3613, 6476],
@@ -249,7 +249,7 @@ def gerar_hunt(cfg, area):
 	# portal de volta, ao lado da chegada
 	px, py = chegada[0], chegada[1] - 2
 	area.tile(x0 + px, y0 + py, z1)['itens'] = []
-	area.item(x0 + px, y0 + py, z1, PORTAL, tele=VOLTA, desc='Volta para a casa do Jai da Boavista, na Folgaria.')
+	area.item(x0 + px, y0 + py, z1, PORTAL, tele=cfg.get('volta', VOLTA), desc='Volta para a Folgaria, ao lado do portal desta hunt.')
 
 	# spawns
 	spawns = []
