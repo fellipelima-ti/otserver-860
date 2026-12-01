@@ -84,6 +84,14 @@ HUNTS = [
 			11: [('Sphinx', 3), ('Feral Sphinx', 7)],
 		},
 	},
+	{
+		'n': 6, 'nome': 'Vem ser Feliz', 'level': 200,
+		'x0': 2510, 'y0': 1100, 'w': 190, 'h': 190, 'andares': [8, 9, 10, 11], 'semente': 600,
+		# Carnivora's Rocks: grama entre as pedras, flores e pedras; muito grande e muito cheia
+		'chaos': [4526, 9043], 'decoracao': [2740, 2742, 3611, 3613, 6476],
+		'espaco': 10, 'grupo': (3, 3, 4),
+		'monstros': {z: [('Lumbering Carnivor', 1)] for z in (8, 9, 10, 11)},
+	},
 ]
 
 

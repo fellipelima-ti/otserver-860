@@ -133,6 +133,69 @@ def roupa(s, look, direcao=2):
 	return img
 
 
+def cor_tibia(c):
+	"""Cor da paleta de roupas do Tibia (0-132) em RGB."""
+	if c >= 133:
+		c = 0
+	if c % 19:
+		l1 = c % 19 / 18.0
+		l2, l3 = {0: (.25, 1), 1: (.25, .75), 2: (.5, .75), 3: (.667, .75), 4: (1, 1), 5: (1, .75), 6: (1, .5)}[c // 19]
+	else:
+		l1, l2, l3 = 0, 0, 1 - c / 19 / 7
+	if l3 == 0:
+		return (0, 0, 0)
+	if l2 == 0:
+		v = int(l3 * 255)
+		return (v, v, v)
+	if l1 < 1 / 6:
+		r = l3; b = l3 * (1 - l2); g = b + (l3 - b) * 6 * l1
+	elif l1 < 2 / 6:
+		g = l3; b = l3 * (1 - l2); r = g - (l3 - b) * (6 * l1 - 1)
+	elif l1 < 3 / 6:
+		g = l3; r = l3 * (1 - l2); b = r + (l3 - r) * (6 * l1 - 2)
+	elif l1 < 4 / 6:
+		b = l3; r = l3 * (1 - l2); g = b - (l3 - r) * (6 * l1 - 3)
+	elif l1 < 5 / 6:
+		b = l3; g = l3 * (1 - l2); r = g + (l3 - g) * (6 * l1 - 4)
+	else:
+		r = l3; g = l3 * (1 - l2); b = r - (l3 - g) * (6 * l1 - 5)
+	return (int(r * 255), int(g * 255), int(b * 255))
+
+
+def roupa_colorida(s, look, cores):
+	"""Aparencia pintada como no jogo: cores = (head, body, legs, feet)."""
+	w, h, layers, pxn, pyn, pzn, frames, ids = s.roupas[look]
+	img = Image.new('RGBA', (32 * w, 32 * h), (0, 0, 0, 0))
+	ax = 2 % pxn
+	for yy in range(h):
+		for xx in range(w):
+			def idx(layer):
+				return ((((((0 * pzn) + 0) * pyn + 0) * pxn + ax) * layers + layer) * h + yy) * w + xx
+			base = s.sprite(ids[idx(0)])
+			if layers > 1:
+				bp, mp = base.load(), s.sprite(ids[idx(1)]).load()
+				for y in range(32):
+					for x in range(32):
+						m = mp[x, y]
+						k = {(255, 255, 0): 0, (255, 0, 0): 1, (0, 255, 0): 2, (0, 0, 255): 3}.get(m[:3]) if m[3] else None
+						if k is not None:
+							c, p = cor_tibia(cores[k]), bp[x, y]
+							bp[x, y] = (p[0] * c[0] // 255, p[1] * c[1] // 255, p[2] * c[2] // 255, p[3])
+			img.alpha_composite(base, (32 * (w - 1 - xx), 32 * (h - 1 - yy)))
+	return img
+
+
+def folha_cores(s, opcoes, saida):
+	"""opcoes: lista de (look, (head, body, legs, feet))."""
+	out = Image.new('RGBA', (len(opcoes) * 140, 175), (60, 60, 60, 255))
+	dr = ImageDraw.Draw(out)
+	for n, (lk, cores) in enumerate(opcoes):
+		im = roupa_colorida(s, lk, cores).resize((128, 128), Image.NEAREST)
+		out.alpha_composite(im, (n * 140 + 6, 10))
+		dr.text((n * 140 + 8, 150), '%d %s' % (lk, cores), fill=(255, 255, 0, 255))
+	out.save(saida)
+
+
 def folha_roupas(s, looks, saida, colunas=20):
 	cel = 72
 	linhas = (len(looks) + colunas - 1) // colunas
