@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Mago Teodoro" script="default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100" />
+	<look type="130" head="78" body="94" legs="79" feet="114" addons="3" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Saudacoes, |PLAYERNAME|. Runas, wands e rods da melhor qualidade. Diga {trade} ou {loja}." />
+		<parameter key="message_farewell" value="Que sua mana nunca acabe, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="Que sua mana nunca acabe, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada." />
+		<parameter key="shop_buyable" value="sudden death rune,2268,325;great fireball rune,2304,180;avalanche rune,2274,180;ultimate healing rune,2273,175;intense healing rune,2265,95;heavy magic missile rune,2311,125;explosion rune,2313,190;magic wall rune,2293,350;paralyse rune,2278,700;blank rune,2260,10;wand of inferno,2187,15000;hailstorm rod,2183,15000;wand of starstorm,8920,18000;underworld rod,8910,22000" />
+	</parameters>
+</npc>

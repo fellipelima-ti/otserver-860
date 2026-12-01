@@ -84,7 +84,13 @@ function portal.onStepIn(creature, item, position, fromPosition)
 	end
 	player:teleportTo(c.chegada)
 	c.chegada:sendMagicEffect(CONST_ME_TELEPORT)
-	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("[VIP] Bem-vindo a %s! Para ir a outra cidade VIP pelo portal: !vip destino <cidade>.", c.nome))
+	local ativas = 0
+	for _, cc in ipairs(V.cidades) do
+		if cc.ativa then
+			ativas = ativas + 1
+		end
+	end
+	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("[VIP] Bem-vindo a %s!%s", c.nome, ativas > 1 and " Para ir a outra cidade VIP pelo portal: !vip destino <cidade>." or ""))
 	return true
 end
 portal:position(V.portal)

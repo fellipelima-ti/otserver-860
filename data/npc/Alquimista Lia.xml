@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Alquimista Lia" script="default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100" />
+	<look type="136" head="78" body="94" legs="79" feet="114" addons="3" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Pocoes fresquinhas para a sua cacada. Diga {trade} ou {loja}." />
+		<parameter key="message_farewell" value="Boa cacada, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="Boa cacada, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada." />
+		<parameter key="shop_buyable" value="health potion,7618,45;strong health potion,7588,100;great health potion,7591,190;ultimate health potion,8473,310;mana potion,7620,50;strong mana potion,7589,80;great mana potion,7590,120;great spirit potion,8472,190" />
+		<parameter key="shop_sellable" value="empty potion flask,7634,5" />
+	</parameters>
+</npc>

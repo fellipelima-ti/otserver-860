@@ -1,7 +1,7 @@
 --[[
 	FolgaOt - salas de boss com tempo de espera e bau de recompensa
 
-	Cada cidade VIP tem um portal de boss no templo. O lider do grupo (ou quem estiver sozinho)
+	Os portais dos bosses ficam na arena dos bosses da Folgaria (cidade VIP). O lider do grupo (ou quem estiver sozinho)
 	pisa no portal e leva junto os membros do grupo que estiverem perto. Na sala, o boss aparece em
 	poucos segundos e o grupo tem um tempo limite para matar. Quando o boss morre, aparece um bau:
 	cada participante abre uma vez e recebe a recompensa (FOC, itens e talvez um equipamento Epico
@@ -15,9 +15,9 @@
 HELBLAZER_BOSSES = {
 	{
 		nome = "Cavaleiro Caido",
-		cidade = "Edron",
-		entrada = Position(33221, 31818, 8),  -- portal no templo de Edron
-		saida = Position(33217, 31814, 8),    -- para onde volta ao sair da sala
+		cidade = "Folgaria",
+		entrada = Position(1105, 1118, 7),    -- portal na arena dos bosses da Folgaria
+		saida = Position(1107, 1120, 7),      -- para onde volta ao sair da sala
 		arena = {de = {x = 1000, y = 1000}, ate = {x = 1012, y = 1010}, z = 7},
 		piso = 407, -- black marble floor
 		levelMin = 100,
@@ -41,9 +41,9 @@ HELBLAZER_BOSSES = {
 	},
 	{
 		nome = "Capitao Mare Negra",
-		cidade = "Liberty Bay",
-		entrada = Position(32320, 32829, 7),  -- portal no templo de Liberty Bay
-		saida = Position(32317, 32826, 7),
+		cidade = "Folgaria",
+		entrada = Position(1105, 1122, 7),    -- portal na arena dos bosses da Folgaria
+		saida = Position(1107, 1120, 7),
 		arena = {de = {x = 1030, y = 1000}, ate = {x = 1042, y = 1010}, z = 7},
 		piso = 231, -- sand
 		levelMin = 80,
@@ -483,7 +483,7 @@ function cmd.onSay(player, words, param)
 	for i, b in ipairs(HELBLAZER_BOSSES) do
 		local espera = player:getStorageValue(STORAGE_ESPERA + i) - os.time()
 		linhas[#linhas + 1] = string.format("%s - %s%s", b.nome, b.cidade, b.vip and " (VIP)" or "")
-		linhas[#linhas + 1] = string.format("  Portal no templo. Level %d+, ate %d jogadores, %d min para matar.", b.levelMin, b.maxJogadores, b.tempoLimiteMin)
+		linhas[#linhas + 1] = string.format("  Portal na arena dos bosses. Level %d+, ate %d jogadores, %d min para matar.", b.levelMin, b.maxJogadores, b.tempoLimiteMin)
 		linhas[#linhas + 1] = "  " .. (espera > 0 and ("Voce pode enfrentar de novo em " .. textoTempo(espera) .. ".") or "Voce ja pode enfrentar.")
 		linhas[#linhas + 1] = "  " .. (estado[i] and estado[i].ativa and "Sala ocupada agora." or "Sala livre.")
 		linhas[#linhas + 1] = ""

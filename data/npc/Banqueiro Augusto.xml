@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Banqueiro Augusto" script="global/Naji.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100" />
+	<look type="128" head="78" body="94" legs="79" feet="114" addons="3" />
+	<parameters>
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Agencia VIP do Banco Folga. Diga {depositar}, {sacar}, {saldo}, {transferir} ou {trocar}." />
+		<parameter key="message_farewell" value="O Banco Folga agradece, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="O Banco Folga agradece, |PLAYERNAME|!" />
+	</parameters>
+</npc>

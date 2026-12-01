@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Armeiro Bruno" script="default.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100" />
+	<look type="131" head="78" body="94" legs="79" feet="114" addons="3" />
+	<parameters>
+		<parameter key="module_shop" value="1" />
+		<parameter key="message_greet" value="Bem-vindo, |PLAYERNAME|! Compro e vendo armas e armaduras. Diga {trade} ou {loja}." />
+		<parameter key="message_farewell" value="Volte com mais loot, |PLAYERNAME|!" />
+		<parameter key="message_walkaway" value="Volte com mais loot, |PLAYERNAME|!" />
+		<parameter key="message_sendtrade" value="Claro, de uma olhada." />
+		<parameter key="shop_buyable" value="crown armor,2487,20000;crown legs,2488,15000;crown helmet,2491,5000;crown shield,2519,10000;fire sword,2392,20000;dragon lance,2414,25000;royal crossbow,8851,30000;steel boots,2645,30000" />
+		<parameter key="shop_sellable" value="magic plate armor,2472,90000;golden armor,2466,20000;crown armor,2487,12000;demon helmet,2493,40000;golden legs,2470,30000;crown legs,2488,12000;mastermind shield,2514,50000;demon shield,2520,30000;fire axe,2432,8000;magic sword,2400,90000;giant sword,2393,17000;dragon lance,2414,9000;boots of haste,2195,30000;steel boots,2645,30000;royal helmet,2498,30000;warrior helmet,2475,5000" />
+	</parameters>
+</npc>

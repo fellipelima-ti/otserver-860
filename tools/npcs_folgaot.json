@@ -202,7 +202,7 @@
 	},
 	"Amanda": {
 		"nome": "Irma Amanda",
-		"greet": "Paz, |PLAYERNAME|. Sou a Irma Amanda, do templo de Edron, a cidade VIP dos cavaleiros. Diga {bless} para receber as bencaos ou {heal} se estiver ferido.",
+		"greet": "Paz, |PLAYERNAME|. Sou a Irma Amanda, do templo de Edron, a cidade dos cavaleiros. Diga {bless} para receber as bencaos ou {heal} se estiver ferido.",
 		"farewell": "Que a luz de Edron te acompanhe."
 	},
 	"Alexander": {
@@ -217,7 +217,7 @@
 	},
 	"Guide Jonathan": {
 		"nome": "Guia Joao",
-		"greet": "Bem-vindo a Edron, |PLAYERNAME|! Sou Guia Joao. Edron e uma cidade VIP. Enfrente o Cavaleiro Caido pelo portal do templo (!bosses). Para viajar, procure o Marinheiro Folga no porto.",
+		"greet": "Bem-vindo a Edron, |PLAYERNAME|! Sou Guia Joao. Edron e a cidade dos cavaleiros, com hunts fortes na ilha. Os bosses ficam na arena da Folgaria, a cidade VIP (!bosses). Para viajar, procure o Marinheiro Folga no porto.",
 		"farewell": "Boa aventura por Edron, |PLAYERNAME|!"
 	},
 	"Muzir": {
@@ -292,7 +292,7 @@
 	},
 	"Tyrias": {
 		"nome": "Padre Tiago",
-		"greet": "Paz, |PLAYERNAME|. Sou o Padre Tiago, do templo de Liberty Bay, a cidade VIP do mar. Diga {bless} para receber as bencaos ou {heal} se estiver ferido.",
+		"greet": "Paz, |PLAYERNAME|. Sou o Padre Tiago, do templo de Liberty Bay, a cidade do mar. Diga {bless} para receber as bencaos ou {heal} se estiver ferido.",
 		"farewell": "Que a luz de Liberty Bay te acompanhe."
 	},
 	"Frederik": {
@@ -302,12 +302,12 @@
 	},
 	"Cedrik": {
 		"nome": "Armeiro Cedrico",
-		"greet": "Bem-vindo! Quer enfrentar o Capitao Mare Negra? Vai precisar disto. Armas e armaduras para todo aventureiro, |PLAYERNAME|. Diga {trade} ou {loja}.",
+		"greet": "Bem-vindo! Vai enfrentar os piratas da ilha? Vai precisar disto. Armas e armaduras para todo aventureiro, |PLAYERNAME|. Diga {trade} ou {loja}.",
 		"farewell": "Volte com mais ouro, |PLAYERNAME|!"
 	},
 	"Guide Davina": {
 		"nome": "Guia Daniela",
-		"greet": "Bem-vindo a Liberty Bay, |PLAYERNAME|! Sou Guia Daniela. Liberty Bay e uma cidade VIP. Enfrente o Capitao Mare Negra pelo portal do templo (!bosses). Para viajar, procure o Marinheiro Folga no porto.",
+		"greet": "Bem-vindo a Liberty Bay, |PLAYERNAME|! Sou Guia Daniela. Liberty Bay e a cidade do mar, cercada de ilhas para explorar. Os bosses ficam na arena da Folgaria, a cidade VIP (!bosses). Para viajar, procure o Marinheiro Folga no porto.",
 		"farewell": "Boa aventura por Liberty Bay, |PLAYERNAME|!"
 	},
 	"Kjesse": {

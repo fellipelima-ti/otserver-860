@@ -10,13 +10,13 @@ $title = 'Bosses';
 <div class="fo-cards">
 	<div class="fo-card">
 		<h3>Cavaleiro Caido</h3>
-		<p><b>Onde:</b> portal no templo de Edron (cidade VIP)</p>
+		<p><b>Onde:</b> arena dos bosses da Folgaria (cidade VIP)</p>
 		<p><b>Level:</b> 100+ &middot; <b>Vida:</b> 80.000</p>
 		<p>Cavaleiro sombrio: golpe giratorio, onda de morte e lanca a distancia. Resiste a dano fisico e de morte; fraco contra holy.</p>
 	</div>
 	<div class="fo-card">
 		<h3>Capitao Mare Negra</h3>
-		<p><b>Onde:</b> portal no templo de Liberty Bay (cidade VIP)</p>
+		<p><b>Onde:</b> arena dos bosses da Folgaria (cidade VIP)</p>
 		<p><b>Level:</b> 80+ &middot; <b>Vida:</b> 60.000</p>
 		<p>Pirata do mar negro: ondas de gelo, tiros de canhao e chama contrabandistas. Fraco contra energia.</p>
 	</div>

@@ -316,25 +316,45 @@ O VIP é comprado com FOC e vale para **todos os personagens da conta**.
 | 30 dias | 30 FOC |
 | 90 dias | 80 FOC |
 
-Vantagens: entrada nas **cidades VIP** (Edron e Liberty Bay, com as ilhas e as hunts delas), +10% de experiência de monstros, +10% de chance de item com raridade e viagem de barco grátis.
+Vantagens: entrada na **Folgaria**, a cidade VIP (veja abaixo), +10% de experiência de monstros, +10% de chance de item com raridade e viagem de barco grátis.
 
 - `!vip`: mostra seu VIP, as vantagens e os pacotes.
 - `!vip comprar 30`: compra 30 dias (ou 90). Comprar com o VIP ativo soma os dias. Também dá para comprar pela janela Store do OTClient.
-- `!vip destino liberty bay`: escolhe para qual cidade VIP o portal leva.
 - `/vip Nome, 30`: (GM) dá dias de VIP para um jogador online.
 
-**Como entrar:** só pelo portal do templo de Thais (andar de cima, entre as duas pedras azuis). As cidades VIP não aparecem nos barcos; o Marinheiro Folga de dentro delas serve para sair. Quem não é VIP volta do portal. Quando o VIP acaba, o jogador que estiver numa cidade VIP é levado para Thais (na hora, ou ao logar).
+**Como entrar:** só pelo portal do templo de Thais (andar de cima, entre as duas pedras azuis). Quem não é VIP volta do portal. Quando o VIP acaba, o jogador que estiver na Folgaria é levado para Thais (na hora, ou ao logar).
 
-Preços, vantagens e as áreas de cada cidade ficam em `data/lib/core/helblazer_vip.lua`.
+Preços, vantagens e a área da cidade ficam em `data/lib/core/helblazer_vip.lua`.
+
+## Folgaria, a cidade VIP
+
+Cidade criada do zero para o FolgaOt: uma ilha cercada de árvores, só para VIP. Edron e Liberty Bay são cidades normais, com barco do Marinheiro Folga.
+
+| Lugar | O que tem |
+|---|---|
+| Templo (norte) | Sacerdotisa Celeste (bênçãos e cura) e os 2 portais de volta para Thais |
+| Praça (centro) | fonte, bancos e a Guia Marina |
+| Depot e banco (oeste) | lockers da Folgaria, caixa de correio e o Banqueiro Augusto |
+| Lojas (leste) | Alquimista Lia (poções), Mago Teodoro (runas, wands e rods), Armeiro Bruno (compra e vende armas e armaduras) |
+| Arena dos bosses (oeste) | portais do Cavaleiro Caído e do Capitão Maré Negra |
+| Treinadores (sudoeste) | 16 bonecos de treino (não atacam e não morrem) |
+| Salão das cavernas (sul) | 12 portais para caves novas |
+| Casas (sudeste) | 6 casas VIP: compre olhando para a porta com `!buyhouse` |
+
+**Caves novas:** enquanto uma cave não existe, o portal dela avisa "em breve". Para abrir uma, coloque o destino na linha dela em `data/scripts/helblazer/cavernas.lua`.
+
+**Para GMs:** `/pos 1131, 1111, 7` leva ao templo da Folgaria (`/pos x, y, z` vai para qualquer posição; `/pos` sozinho mostra onde você está).
+
+A cidade é gerada pelo `tools/criar_folgaria.py`, que grava no mapa, nos spawns, nas casas e nos NPCs. Para mudar a planta, edite o script, rode `python3 tools/criar_folgaria.py` e depois `xz -T0 -6 -k -f data/world/forgotten.otbm`. Se um dia os spawns forem gerados de novo pelo `tools/juntar_spawns_casas.py`, rode o `criar_folgaria.py` depois.
 
 ## Bosses com sala e baú de recompensa
 
-Cada cidade VIP tem um boss próprio, com sala exclusiva:
+Os bosses ficam na **arena dos bosses da Folgaria**, cada um com sala exclusiva:
 
 | Boss | Cidade | Level | Portal |
 |---|---|---|---|
-| Cavaleiro Caído | Edron | 100+ | no templo de Edron |
-| Capitão Maré Negra | Liberty Bay | 80+ | no templo de Liberty Bay |
+| Cavaleiro Caído | Folgaria | 100+ | arena dos bosses |
+| Capitão Maré Negra | Folgaria | 80+ | arena dos bosses |
 
 - **Até 5 jogadores juntos:** o líder do grupo pisa no portal e leva os membros que estiverem perto (até 6 pisos). Sozinho também pode. Todos precisam ter o level e o VIP.
 - **Na sala:** o boss aparece em 5 segundos e o grupo tem 15 minutos para matar. O portal no canto da sala serve para fugir. Uma sala atende um grupo por vez; quando todo mundo sai ou morre, ela libera.

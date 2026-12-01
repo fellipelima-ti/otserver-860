@@ -27,10 +27,9 @@ HELBLAZER_VIP = {
 
 	-- cidades VIP: area = retangulo (todos os andares) que conta como "dentro da cidade VIP"
 	cidades = {
-		{nome = "Edron", ativa = true, cidadeId = 16, chegada = Position(33217, 31814, 8),
-			de = {x = 33078, y = 31623}, ate = {x = 33341, y = 31928}},
-		{nome = "Liberty Bay", ativa = true, cidadeId = 12, chegada = Position(32317, 32826, 7),
-			de = {x = 32153, y = 32676}, ate = {x = 32460, y = 32898}},
+		-- Folgaria: cidade VIP criada do zero (tools/criar_folgaria.py)
+		{nome = "Folgaria", ativa = true, cidadeId = 24, chegada = Position(1131, 1111, 7),
+			de = {x = 1100, y = 1100}, ate = {x = 1163, y = 1155}},
 	},
 }
 

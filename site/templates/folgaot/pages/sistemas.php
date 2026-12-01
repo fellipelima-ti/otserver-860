@@ -14,8 +14,8 @@ $title = 'Sistemas do FolgaOt';
 		<p>O ceu fica vermelho, os monstros ficam mais fortes, a experiencia sobe 50%, a chance de raridade triplica e aparece o Senhor da Lua Vermelha.</p></div>
 	<div class="fo-card"><h3>&#10022; Magias exclusivas</h3>
 		<p>Duas magias novas por vocacao, com efeitos visuais proprios: <code>exori lua</code>, <code>utito folga</code>, <code>exevo flecha</code>, <code>exura folga</code>, <code>exevo folga vis</code>, <code>exori folga flam</code>, <code>exevo folga tera</code> e <code>exura gran folga</code>.</p></div>
-	<div class="fo-card"><h3>&#9813; VIP e cidades VIP</h3>
-		<p>Edron e Liberty Bay so para VIP, com bosses proprios. <a href="<?php echo getLink('vip'); ?>">Saiba mais</a></p></div>
+	<div class="fo-card"><h3>&#9813; VIP e Folgaria</h3>
+		<p>Folgaria, a cidade VIP: lojas, treinadores, casas, arena dos bosses e 12 cavernas. <a href="<?php echo getLink('vip'); ?>">Saiba mais</a></p></div>
 	<div class="fo-card"><h3>&#9760; Bosses com bau</h3>
 		<p>Salas exclusivas, ate 5 jogadores e recompensa para cada um. <a href="<?php echo getLink('bosses'); ?>">Ver bosses</a></p></div>
 	<div class="fo-card"><h3>&#128092; LootFOC e autoloot</h3>

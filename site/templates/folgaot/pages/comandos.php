@@ -19,7 +19,6 @@ $grupos = [
 		['!store comprar lootfoc', 'compra a LootFOC (450 FOC)'],
 		['!vip', 'seu VIP, vantagens e pacotes'],
 		['!vip comprar 30', 'compra 30 dias de VIP (ou 90)'],
-		['!vip destino <cidade>', 'escolhe a cidade VIP do portal de Thais'],
 	],
 	'Montarias' => [
 		['!montarias', 'suas montarias'],
