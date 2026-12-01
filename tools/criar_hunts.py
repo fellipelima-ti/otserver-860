@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""
+FolgaOt - gera as hunts dos portais da Folgaria (casa do Jai da Boavista) e grava no mapa.
+
+Uso (na pasta do servidor):  python3 tools/criar_hunts.py
+  - cada hunt e uma caverna natural com varios andares, ligados por buraco (desce) e escada (sobe);
+  - perto da chegada fica o portal de volta para a casa do Jai;
+  - spawns em data/world/forgotten-spawn.xml (entre os marcadores HUNT n);
+  - a chegada de cada hunt e gravada em data/lib/core/helblazer_cavernas.lua.
+Depois, para guardar no repositorio: xz -T0 -6 -k -f data/world/forgotten.otbm
+"""
+import random
+import re
+import sys
+from collections import deque
+
+sys.path.insert(0, __file__.rsplit('/', 1)[0])
+from otbm_escrita import Area, gravar_mapa  # noqa: E402
+
+MAPA = 'data/world/forgotten.otbm'
+SPAWN = 'data/world/forgotten-spawn.xml'
+CAVERNAS = 'data/lib/core/helblazer_cavernas.lua'
+VOLTA = (1131, 1146, 7)   # casa do Jai da Boavista (na frente dos portais)
+
+# pecas de caverna (como as cavernas do mapa global)
+ROCHA, AGUA = 9026, 4608
+CHAOS, CHAO_PAREDE = [9021, 9022, 9023, 9024, 9025], 9021   # dirt floor (o 'earth' 9026 bloqueia: e o preenchimento de rocha)
+BURACO, ESCADA, PORTAL, BRASEIRO = 383, 1386, 1387, 1484
+DECORACAO = [3611, 3613, 6476, 3132, 3133]
+# parede conforme o lado em que fica o chao livre (N, L, S, O) e os cantos
+PAREDE = {
+	'N': 5632, 'S': 5638, 'L': 5637, 'O': 5631, 'NS': 5638, 'LO': 5637,
+	'NO': 5647, 'NL': 5651, 'LS': 5649, 'SO': 5650,
+	'NLS': 5640, 'NSO': 5646, 'NLO': 5648, 'LSO': 5641, 'NLSO': 5643,
+}
+PAREDE_DIAG = {'nl': 5636, 'sl': 5633, 'no': 5635, 'so': 5634}
+
+HUNTS = [
+	{
+		'n': 1, 'nome': 'Cave das Almas', 'level': 300,
+		'x0': 1300, 'y0': 1100, 'w': 110, 'h': 110, 'andares': [8, 9, 10, 11], 'semente': 301,
+		# por andar: lista de (monstro, peso)
+		'monstros': {
+			8: [('Flimsy Lost Soul', 7), ('Freakish Lost Soul', 3)],
+			9: [('Flimsy Lost Soul', 5), ('Freakish Lost Soul', 5)],
+			10: [('Flimsy Lost Soul', 3), ('Freakish Lost Soul', 7)],
+			11: [('Flimsy Lost Soul', 2), ('Freakish Lost Soul', 8)],
+		},
+	},
+	{
+		'n': 2, 'nome': 'Cave das Medusas', 'level': 200,
+		'x0': 1556, 'y0': 1100, 'w': 110, 'h': 110, 'andares': [8, 9, 10, 11], 'semente': 202,
+		# lagos e aventureiros petrificados (estatuas)
+		'chaos': [413, 413, 413, 10492], 'decoracao': [1442, 1443, 1476, 1477, 1478, 3611, 3613, 6476], 'lagos': 14,
+		'monstros': {z: [('Medusa', 1)] for z in (8, 9, 10, 11)},
+	},
+]
+
+
+def regioes(livres):
+	vistos, lista = set(), []
+	for c in livres:
+		if c in vistos:
+			continue
+		reg = {c}
+		fila = deque([c])
+		vistos.add(c)
+		while fila:
+			x, y = fila.popleft()
+			for v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+				if v in livres and v not in vistos:
+					vistos.add(v)
+					reg.add(v)
+					fila.append(v)
+		lista.append(reg)
+	return sorted(lista, key=len, reverse=True)
+
+
+def caverna(rnd, w, h):
+	"""Caverna natural (automato celular) com as grutas ligadas por tuneis: devolve os pisos livres."""
+	parede = [[(x < 3 or y < 3 or x >= w - 3 or y >= h - 3 or rnd.random() < 0.45) for x in range(w)] for y in range(h)]
+	for _ in range(4):
+		novo = [[True] * w for _ in range(h)]
+		for y in range(3, h - 3):
+			for x in range(3, w - 3):
+				novo[y][x] = sum(parede[y + dy][x + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1)) >= 5
+		parede = novo
+	livres = {(x, y) for y in range(h) for x in range(w) if not parede[y][x]}
+	regs = regioes(livres)
+	principal = set(regs[0])
+	for reg in regs[1:]:
+		if len(reg) < 25:
+			continue
+		# tunel de 2 de largura do ponto mais perto da gruta ate a regiao principal
+		amostra = rnd.sample(sorted(reg), min(40, len(reg)))
+		alvo = rnd.sample(sorted(principal), min(400, len(principal)))
+		a, b = min(((p, q) for p in amostra for q in alvo), key=lambda pq: abs(pq[0][0] - pq[1][0]) + abs(pq[0][1] - pq[1][1]))
+		x, y = a
+		while (x, y) != b:
+			if x != b[0] and (y == b[1] or rnd.random() < 0.5):
+				x += 1 if b[0] > x else -1
+			else:
+				y += 1 if b[1] > y else -1
+			for c in ((x, y), (x + 1, y), (x, y + 1)):
+				if 3 <= c[0] < w - 3 and 3 <= c[1] < h - 3:
+					principal.add(c)
+		principal |= reg
+	# tira pontas de 1 piso (ficam feias com parede dos dois lados)
+	for _ in range(2):
+		for (x, y) in list(principal):
+			if sum((v in principal) for v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))) <= 1:
+				principal.discard((x, y))
+	return principal
+
+
+def peca_parede(livre, x, y):
+	lados = ''.join(d for d, (dx, dy) in (('N', (0, -1)), ('L', (1, 0)), ('S', (0, 1)), ('O', (-1, 0))) if (x + dx, y + dy) in livre)
+	if lados:
+		return PAREDE[lados]
+	for d, (dx, dy) in (('nl', (1, -1)), ('sl', (1, 1)), ('so', (-1, 1)), ('no', (-1, -1))):
+		if (x + dx, y + dy) in livre:
+			return PAREDE_DIAG[d]
+	return None
+
+
+def gerar_hunt(cfg, area):
+	rnd = random.Random(cfg['semente'])
+	x0, y0, w, h = cfg['x0'], cfg['y0'], cfg['w'], cfg['h']
+	andares = cfg['andares']
+	livres = {z: caverna(rnd, w, h) for z in andares}
+	chaos = cfg.get('chaos', CHAOS)
+	decoracao = cfg.get('decoracao', DECORACAO)
+
+	# ligacoes entre andares: buraco em cima (x, y), escada embaixo (x, y), piso ao sul livre em cima
+	usados = {z: set() for z in andares}
+	ligacoes = []
+	for z, z2 in zip(andares, andares[1:]):
+		cand = [c for c in livres[z] if c in livres[z2] and (c[0], c[1] + 1) in livres[z]
+				and all((c[0] + dx, c[1] + dy) in livres[z] for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+				and all((c[0] + dx, c[1] + dy) in livres[z2] for dx in (-1, 0, 1) for dy in (-1, 0, 1))]
+		rnd.shuffle(cand)
+		escolhidos = []
+		for c in cand:
+			if all(abs(c[0] - e[0]) + abs(c[1] - e[1]) > 35 for e in escolhidos):
+				escolhidos.append(c)
+			if len(escolhidos) == 3:
+				break
+		for c in escolhidos:
+			ligacoes.append((z, z2, c))
+			for dz in (z, z2):
+				usados[dz] |= {(c[0] + dx, c[1] + dy) for dx in range(-2, 3) for dy in range(-2, 3)}
+
+	# chegada no primeiro andar: piso livre mais perto do centro com espaco em volta
+	z1 = andares[0]
+	cx, cy = w // 2, h // 2
+	cand = sorted((c for c in livres[z1] if all((c[0] + dx, c[1] + dy) in livres[z1] for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2))
+				   and c not in usados[z1]), key=lambda c: abs(c[0] - cx) + abs(c[1] - cy))
+	chegada = cand[0]
+	usados[z1] |= {(chegada[0] + dx, chegada[1] + dy) for dx in range(-8, 9) for dy in range(-8, 9)}
+
+	# lagos (agua): tirados do chao livre, sem fechar passagens (so em areas bem abertas)
+	agua = {z: set() for z in andares}
+	for z in andares:
+		cand = [c for c in livres[z] if c not in usados[z]
+				and all((c[0] + dx, c[1] + dy) in livres[z] for dx in range(-4, 5) for dy in range(-4, 5))]
+		rnd.shuffle(cand)
+		feitos = []
+		for c in cand:
+			if len(feitos) >= cfg.get('lagos', 0):
+				break
+			if any(abs(c[0] - f[0]) + abs(c[1] - f[1]) < 16 for f in feitos):
+				continue
+			feitos.append(c)
+			r = rnd.choice((2, 2, 3))
+			for dx in range(-r, r + 1):
+				for dy in range(-r, r + 1):
+					if dx * dx + dy * dy <= r * r + 1:
+						agua[z].add((c[0] + dx, c[1] + dy))
+		livres[z] -= agua[z]
+
+	# pisos, paredes e decoracao
+	for z in andares:
+		livre = livres[z]
+		aberto = livre | agua[z]
+		for (x, y) in agua[z]:
+			area.chao(x0 + x, y0 + y, z, AGUA)
+		for (x, y) in livre:
+			area.chao(x0 + x, y0 + y, z, rnd.choice(chaos))
+			r = rnd.random()
+			if (x, y) not in usados[z] and r < 0.035:
+				area.item(x0 + x, y0 + y, z, rnd.choice(decoracao))
+			elif (x, y) not in usados[z] and r < 0.039 and all((x + dx, y + dy) in livre for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+				area.item(x0 + x, y0 + y, z, BRASEIRO)   # luz
+		for y in range(h):
+			for x in range(w):
+				if (x, y) in aberto:
+					continue
+				peca = peca_parede(aberto, x, y)
+				if peca:
+					area.chao(x0 + x, y0 + y, z, CHAO_PAREDE)
+					area.item(x0 + x, y0 + y, z, peca)
+				else:
+					area.chao(x0 + x, y0 + y, z, ROCHA)   # rocha macica (nao da para andar)
+
+	for z, z2, (x, y) in ligacoes:
+		area.tile(x0 + x, y0 + y, z)['chao'] = BURACO
+		area.tile(x0 + x, y0 + y, z)['itens'] = []
+		area.tile(x0 + x, y0 + y, z2)['itens'] = []
+		area.item(x0 + x, y0 + y, z2, ESCADA)
+
+	# portal de volta, ao lado da chegada
+	px, py = chegada[0], chegada[1] - 2
+	area.tile(x0 + px, y0 + py, z1)['itens'] = []
+	area.item(x0 + px, y0 + py, z1, PORTAL, tele=VOLTA, desc='Volta para a casa do Jai da Boavista, na Folgaria.')
+
+	# spawns
+	spawns = []
+	for z in andares:
+		pesos = cfg['monstros'][z]
+		total = sum(p for _, p in pesos)
+		pontos = [c for c in livres[z] if c not in usados[z]
+				  and sum(((c[0] + dx, c[1] + dy) in livres[z]) for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2)) >= 18]
+		rnd.shuffle(pontos)
+		escolhidos = []
+		for c in pontos:
+			if all(abs(c[0] - e[0]) + abs(c[1] - e[1]) >= 12 for e in escolhidos):
+				escolhidos.append(c)
+		for (x, y) in escolhidos:
+			bichos = []
+			for _ in range(rnd.choice((2, 2, 3))):
+				r = rnd.random() * total
+				for nome, p in pesos:
+					r -= p
+					if r <= 0:
+						break
+				# posicao do bicho dentro do raio, num piso livre
+				for _ in range(20):
+					dx, dy = rnd.randint(-2, 2), rnd.randint(-2, 2)
+					if (x + dx, y + dy) in livres[z]:
+						bichos.append((nome, dx, dy))
+						break
+			spawns.append((x0 + x, y0 + y, z, bichos))
+	chegada_abs = (x0 + chegada[0], y0 + chegada[1], z1)
+	return chegada_abs, spawns, ligacoes, {z: len(livres[z]) for z in andares}
+
+
+def gravar_spawns(n, spawns):
+	linhas = []
+	for (x, y, z, bichos) in spawns:
+		if not bichos:
+			continue
+		corpo = '\n'.join('\t\t<monster name="%s" x="%d" y="%d" z="%d" spawntime="60" />' % (nome, dx, dy, z) for nome, dx, dy in bichos)
+		linhas.append('\t<spawn centerx="%d" centery="%d" centerz="%d" radius="3">\n%s\n\t</spawn>' % (x, y, z, corpo))
+	s = open(SPAWN, encoding='latin-1').read()
+	ini, fim = '<!-- HUNT %d INICIO -->' % n, '<!-- HUNT %d FIM -->' % n
+	s = re.sub(r'\n?\t' + re.escape(ini) + r'.*?' + re.escape(fim), '', s, flags=re.S)
+	i = s.rfind('</spawns>')
+	s = s[:i].rstrip() + '\n\t' + ini + '\n' + '\n'.join(linhas) + '\n\t' + fim + '\n' + s[i:]
+	open(SPAWN, 'w', encoding='latin-1').write(s)
+
+
+def gravar_caverna_lua(cfg, chegada):
+	s = open(CAVERNAS, encoding='latin-1').read()
+	nova = '\t[%d]%s= {nome = "%s", level = %d, destino = Position(%d, %d, %d)},' % (
+		cfg['n'], ' ' * (3 - len(str(cfg['n']))), cfg['nome'], cfg['level'], chegada[0], chegada[1], chegada[2])
+	s, n = re.subn(r'\t\[%d\]\s*= \{[^\n]*\},' % cfg['n'], nova, s)
+	assert n == 1
+	open(CAVERNAS, 'w', encoding='latin-1').write(s)
+
+
+if __name__ == '__main__':
+	area = Area()
+	resumo = []
+	for cfg in HUNTS:
+		chegada, spawns, ligacoes, pisos = gerar_hunt(cfg, area)
+		gravar_spawns(cfg['n'], spawns)
+		gravar_caverna_lua(cfg, chegada)
+		bichos = sum(len(b) for *_, b in spawns)
+		resumo.append('Hunt %d (%s): chegada %s, pisos por andar %s, %d ligacoes, %d spawns, %d monstros' % (
+			cfg['n'], cfg['nome'], chegada, pisos, len(ligacoes), len(spawns), bichos))
+	tirados = gravar_mapa(MAPA, area)
+	print('mapa gravado (%d tiles; blocos antigos tirados: %d)' % (len(area.tiles), tirados))
+	print('\n'.join(resumo))

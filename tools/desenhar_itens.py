@@ -53,9 +53,10 @@ class Sprites:
 		self.cid = mapa_cliente(otb)
 		self.objs = {}
 		d = open(dat, 'rb').read()
-		_, itens = struct.unpack('<IH', d[:6])
+		_, itens, roupas = struct.unpack('<IHH', d[:8])
 		p = 12
-		for idx in range(100, itens + 1):
+		self.roupas = {}
+		for idx in list(range(100, itens + 1)) + [('o', i) for i in range(1, roupas + 1)]:
 			while True:
 				a = d[p]
 				p += 1
@@ -71,7 +72,10 @@ class Sprites:
 			n = w * h * layers * px * py * pz * frames
 			ids = struct.unpack('<%dI' % n, d[p:p + 4 * n])
 			p += 4 * n
-			self.objs[idx] = (w, h, layers, px, py, pz, frames, ids)
+			if isinstance(idx, tuple):
+				self.roupas[idx[1]] = (w, h, layers, px, py, pz, frames, ids)
+			else:
+				self.objs[idx] = (w, h, layers, px, py, pz, frames, ids)
 
 	def sprite(self, sid):
 		img = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
@@ -113,6 +117,34 @@ class Sprites:
 					spr = self.sprite(ids[i])
 					img.alpha_composite(spr, (32 * (w - 1 - xx), 32 * (h - 1 - yy)))
 		return img
+
+
+def roupa(s, look, direcao=2):
+	"""Desenha uma aparencia de criatura (lookType) olhando para o sul."""
+	if look not in s.roupas:
+		return Image.new('RGBA', (32, 32), (255, 0, 255, 120))
+	w, h, layers, pxn, pyn, pzn, frames, ids = s.roupas[look]
+	img = Image.new('RGBA', (32 * w, 32 * h), (0, 0, 0, 0))
+	ax = direcao % pxn
+	for yy in range(h):
+		for xx in range(w):
+			i = ((((((0 * pzn) + 0) * pyn + 0) * pxn + ax) * layers + 0) * h + yy) * w + xx
+			img.alpha_composite(s.sprite(ids[i]), (32 * (w - 1 - xx), 32 * (h - 1 - yy)))
+	return img
+
+
+def folha_roupas(s, looks, saida, colunas=20):
+	cel = 72
+	linhas = (len(looks) + colunas - 1) // colunas
+	out = Image.new('RGBA', (colunas * cel, linhas * (cel + 12)), (50, 50, 50, 255))
+	dr = ImageDraw.Draw(out)
+	for n, lk in enumerate(looks):
+		im = roupa(s, lk)
+		x0, y0 = (n % colunas) * cel, (n // colunas) * (cel + 12)
+		im = im.crop((max(0, im.width - 64), max(0, im.height - 64), im.width, im.height))
+		out.alpha_composite(im, (x0 + 64 - im.width, y0 + 64 - im.height))
+		dr.text((x0 + 2, y0 + 64), str(lk), fill=(255, 255, 0, 255))
+	out.save(saida)
 
 
 def folha(s, ids, saida, colunas=8, escala=2):

@@ -354,6 +354,15 @@ Cidade criada do zero para o FolgaOt: uma ilha cercada de árvores, só para VIP
 
 **Hunts novas:** enquanto uma hunt não existe, o portal dela avisa "em breve". Para abrir uma, coloque o destino (e, se quiser, o nome e o level mínimo) na linha dela em `data/lib/core/helblazer_cavernas.lua`. O Jai da Boavista lê a mesma lista.
 
+**Hunts prontas** (cavernas de 4 andares, ligados por buraco para descer e escada para subir, com o portal de volta para a casa do Jai ao lado da chegada):
+
+| Portal | Hunt | Level | Monstros |
+|---|---|---|---|
+| 1 | Cave das Almas | 300+ | Flimsy Lost Soul e Freakish Lost Soul (mais Freakish nos andares de baixo) |
+| 2 | Cave das Medusas | 200+ | Medusa (com lagos e estátuas de aventureiros petrificados) |
+
+As hunts são geradas pelo `tools/criar_hunts.py` (cada uma tem o seu tema: piso, decoração, lagos e monstros por andar). Para criar outra, acrescente um bloco na lista `HUNTS`, rode `python3 tools/criar_hunts.py` e comprima o mapa (`xz -T0 -6 -k -f data/world/forgotten.otbm`). O script também grava a chegada da hunt em `helblazer_cavernas.lua` e os spawns entre os marcadores `HUNT n`.
+
 **Para GMs:** `/pos 1131, 1111, 7` leva ao templo da Folgaria (`/pos x, y, z` vai para qualquer posição; `/pos` sozinho mostra onde você está).
 
 A cidade é gerada pelo `tools/criar_folgaria.py`, que grava no mapa, nos spawns, nas casas e nos NPCs. Para mudar a planta, edite o script, rode `python3 tools/criar_folgaria.py` e depois `xz -T0 -6 -k -f data/world/forgotten.otbm`. Se um dia os spawns forem gerados de novo pelo `tools/juntar_spawns_casas.py`, rode o `criar_folgaria.py` depois.
