@@ -14,6 +14,18 @@ LOJA_JANELA = {
 local OPCODE = 201
 local CAT_VIP, CAT_ITEM, CAT_BENCAO, CAT_MONTARIA, CAT_EXTRA = 0, 1, 2, 4, 5
 
+-- precos mudados pelo GM no jogo (/preco), guardados no banco: [chave do nome] = preco
+FOLGAOT_PRECOS = FOLGAOT_PRECOS or {}
+
+function folgaotChavePreco(t)
+	return tostring(t or ""):lower():gsub("[^a-z0-9]", "")
+end
+
+-- preco final de uma oferta: o do GM, se houver, senao o padrao
+function folgaotPreco(nome, padrao)
+	return FOLGAOT_PRECOS[folgaotChavePreco(nome)] or padrao
+end
+
 local categorias = {}   -- lista enviada ao cliente
 local ofertas = {}      -- [categoria] = {oferta, ...}
 local montado = false
@@ -30,7 +42,7 @@ local function oferta(cat, tipo, nome, id, preco, qtd, descricao, entregar)
 		clientId = ItemType(id):getClientId()
 	end
 	table.insert(ofertas[cat], {
-		parent = cat, name = nome, id = clientId, price = preco, count = qtd or 1,
+		parent = cat, name = nome, id = clientId, price = folgaotPreco(nome, preco), padrao = preco, count = qtd or 1,
 		isSecondPrice = false, categoryId = tipo,
 		descricao = descricao, entregar = entregar, serverId = id,
 	})
@@ -64,7 +76,9 @@ local function montar()
 	categoria("VIP", 20, CAT_VIP)
 	local imagens = {[30] = "vip30", [90] = "vip90", [180] = "180_days", [360] = "360_days"}
 	for _, p in ipairs(HELBLAZER_VIP.pacotes) do
-		oferta("VIP", CAT_VIP, string.format("VIP %d dias", p.dias), imagens[p.dias] or "vip30", p.preco, 1,
+		p.precoPadrao = p.precoPadrao or p.preco
+		p.preco = folgaotPreco(string.format("VIP %d dias", p.dias), p.precoPadrao)
+		oferta("VIP", CAT_VIP, string.format("VIP %d dias", p.dias), imagens[p.dias] or "vip30", p.precoPadrao, 1,
 			string.format("%d dias de VIP para todos os personagens da conta.\n\nEntrada na cidade VIP (%s) pelo portal do templo de Thais, +%d%% de experiência, +%d%% de chance de item com raridade e barco grátis.\n\nComprar com o VIP ativo soma os dias.",
 				p.dias, helblazerCidadesVipTexto(), HELBLAZER_VIP.bonusExp, math.floor((HELBLAZER_VIP.bonusRaridade - 1) * 100 + 0.5)),
 			function(player)
@@ -76,7 +90,9 @@ local function montar()
 
 	-- Itens exclusivos
 	categoria("Itens FolgaOt", 9, CAT_ITEM)
-	oferta("Itens FolgaOt", CAT_ITEM, "LootFOC", LOOTFOC.itemId, LOOTFOC.preco, 1,
+	LOOTFOC.precoPadrao = LOOTFOC.precoPadrao or LOOTFOC.preco
+	LOOTFOC.preco = folgaotPreco("LootFOC", LOOTFOC.precoPadrao)
+	oferta("Itens FolgaOt", CAT_ITEM, "LootFOC", LOOTFOC.itemId, LOOTFOC.precoPadrao, 1,
 		"Bolsa mágica que NÃO PESA e tem 255 espaços.\n\nCom ela no inventário, os itens da sua lista do !autoloot vão direto para ela. Para vender o loot, vá a um NPC.",
 		function(player)
 			local bolsa = helblazerCriarLootFoc()
@@ -163,7 +179,7 @@ local function montar()
 		local letra = m.name:sub(1, 1):lower()
 		for _, f in ipairs(faixas) do
 			if letra >= f[2] and letra <= f[3] then
-				oferta(f[1], CAT_MONTARIA, m.name, m.clientId, helblazerPrecoMontaria(m), 1,
+				oferta(f[1], CAT_MONTARIA, m.name, m.clientId, helblazerPrecoMontariaPadrao(m), 1,
 					"Montaria " .. m.name .. ".\n\nMonte com Ctrl+R ou !montar. So aparece no cliente FolgaOt.",
 					function(player)
 						if player:hasMount(m.id) then
@@ -182,6 +198,20 @@ end
 
 -- ============ banco: historico ============
 local function instalar()
+	db.query([[CREATE TABLE IF NOT EXISTS `folgaot_store_precos` (
+		`chave` varchar(120) NOT NULL,
+		`nome` varchar(120) NOT NULL,
+		`preco` int NOT NULL,
+		PRIMARY KEY (`chave`)
+	) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8]])
+	FOLGAOT_PRECOS = {}
+	local r = db.storeQuery("SELECT `chave`, `preco` FROM `folgaot_store_precos`")
+	if r then
+		repeat
+			FOLGAOT_PRECOS[result.getString(r, "chave")] = result.getNumber(r, "preco")
+		until not result.next(r)
+		result.free(r)
+	end
 	db.query([[CREATE TABLE IF NOT EXISTS `folgaot_store_historico` (
 		`id` int NOT NULL AUTO_INCREMENT,
 		`account_id` int NOT NULL,
@@ -402,3 +432,107 @@ exp.onGainExperience = function(player, source, experiencia, rawExp)
 end
 exp:register()
 
+
+-- ============ /preco (GM): muda o preco de uma oferta dentro do jogo ============
+local function remontar()
+	montado = false
+	for k in pairs(ofertas) do
+		ofertas[k] = nil
+	end
+	for i = #categorias, 1, -1 do
+		categorias[i] = nil
+	end
+	montar()
+	for _, p in ipairs(Game.getPlayers()) do
+		if p:isUsingOtClient() then
+			enviarTudo(p)
+		end
+	end
+end
+
+local function procurar(nome)
+	montar()
+	local k = folgaotChavePreco(nome)
+	local achadas = {}
+	for _, lista in pairs(ofertas) do
+		for _, o in ipairs(lista) do
+			local ko = folgaotChavePreco(o.name)
+			if ko == k then
+				return {o}
+			end
+			if k ~= "" and ko:find(k, 1, true) then
+				achadas[#achadas + 1] = o
+			end
+		end
+	end
+	return achadas
+end
+
+local preco = TalkAction("/preco")
+function preco.onSay(player, words, param)
+	if not player:getGroup():getAccess() then
+		return true
+	end
+	montar()
+	param = param:gsub("^%s+", ""):gsub("%s+$", "")
+	if param == "" then
+		local linhas = {"Precos da Store (em FOC). * = mudado por GM", "",
+			"Mudar:   /preco nome, valor     (ex.: /preco VIP 30 dias, 25)",
+			"Voltar:  /preco nome, padrao", ""}
+		local cats = {}
+		for c in pairs(ofertas) do
+			cats[#cats + 1] = c
+		end
+		table.sort(cats)
+		for _, c in ipairs(cats) do
+			if not c:find("Montarias") then
+				linhas[#linhas + 1] = "== " .. c
+				for _, o in ipairs(ofertas[c]) do
+					linhas[#linhas + 1] = string.format("  %s: %d%s", o.name, o.price, o.price ~= o.padrao and (" * (padrao " .. o.padrao .. ")") or "")
+				end
+			end
+		end
+		linhas[#linhas + 1] = ""
+		linhas[#linhas + 1] = "Montarias: /preco nome da montaria, valor (veja os nomes com !montarias loja)"
+		player:showTextDialog(2160, table.concat(linhas, "\n"))
+		return false
+	end
+	local nome, valor = param:match("^(.-)%s*,%s*(%S+)$")
+	if not nome then
+		player:sendCancelMessage("Uso: /preco nome, valor  (ou /preco nome, padrao). /preco sozinho lista tudo.")
+		return false
+	end
+	local achadas = procurar(nome)
+	if #achadas == 0 then
+		player:sendCancelMessage("Nenhuma oferta com esse nome. Use /preco para ver a lista.")
+		return false
+	elseif #achadas > 1 then
+		local n = {}
+		for i = 1, math.min(6, #achadas) do
+			n[#n + 1] = achadas[i].name
+		end
+		player:sendCancelMessage("Mais de uma oferta parecida: " .. table.concat(n, ", ") .. ". Escreva o nome inteiro.")
+		return false
+	end
+	local o = achadas[1]
+	local k = folgaotChavePreco(o.name)
+	if valor:lower() == "padrao" then
+		FOLGAOT_PRECOS[k] = nil
+		db.query("DELETE FROM `folgaot_store_precos` WHERE `chave` = " .. db.escapeString(k))
+		remontar()
+		player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("[Store] %s voltou ao preco padrao: %d FOC.", o.name, o.padrao))
+		return false
+	end
+	local v = tonumber(valor)
+	if not v or v < 1 or v > 1000000 or v ~= math.floor(v) then
+		player:sendCancelMessage("O valor precisa ser um numero inteiro de 1 a 1000000 (ou a palavra padrao).")
+		return false
+	end
+	FOLGAOT_PRECOS[k] = v
+	db.query(string.format("REPLACE INTO `folgaot_store_precos` (`chave`, `nome`, `preco`) VALUES (%s, %s, %d)", db.escapeString(k), db.escapeString(o.name), v))
+	remontar()
+	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("[Store] %s agora custa %d FOC (padrao %d). Ja vale na Store e nos comandos.", o.name, v, o.padrao))
+	return false
+end
+preco:separator(" ")
+preco:register()

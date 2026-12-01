@@ -306,6 +306,13 @@ O God liga e desliga o evento na hora com `/luavermelha`. Chances, bônus, recom
 | Poções | pacotes de 100 (de 4 a 10 FOC) |
 | Montarias | todas as montarias, separadas por letra |
 
+**Mudar preços dentro do jogo (GM):**
+- `/preco`: lista todas as ofertas com o preço atual (as mudadas aparecem com `*` e o preço padrão).
+- `/preco VIP 30 dias, 25`: muda o preço. Vale na hora para todos: na Store e também no `!vip`, no `!store` (LootFOC) e no `!montaria comprar`. Quem está com a Store aberta recebe os preços novos sozinho.
+- `/preco VIP 30 dias, padrao`: volta ao preço padrão.
+- Serve para qualquer oferta: VIP, LootFOC, XP Boost, bênçãos, teleporte, poções e montarias (pelo nome da montaria). Se o nome bater com mais de uma oferta, o servidor pede o nome inteiro.
+- Os preços ficam guardados no banco (tabela `folgaot_store_precos`) e continuam depois de reiniciar o servidor.
+
 O botão **History** mostra as compras da conta e o botão de presente (moeda com bonequinho) dá FOC para outro personagem. As ofertas e os preços ficam em `data/scripts/helblazer/store_janela.lua`.
 
 No cliente original 8.60, `!store` mostra o que se compra com FolgaCoins (FOC).

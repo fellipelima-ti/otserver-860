@@ -19,8 +19,14 @@ local PRECOS = {         -- precos especiais (nome em minusculas)
 }
 local POR_PAGINA = 30
 
-function helblazerPrecoMontaria(m)
+function helblazerPrecoMontariaPadrao(m)
 	return PRECOS[m.name:lower()] or PRECO_PADRAO
+end
+
+-- preco atual: o mudado pelo GM (/preco), se houver
+function helblazerPrecoMontaria(m)
+	local padrao = helblazerPrecoMontariaPadrao(m)
+	return folgaotPreco and folgaotPreco(m.name, padrao) or padrao
 end
 local preco = helblazerPrecoMontaria
 
