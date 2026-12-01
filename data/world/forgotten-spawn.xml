@@ -78000,6 +78000,9 @@
 	<spawn centerx="1129" centery="1123" centerz="7" radius="1">
 		<npc name="Guia Marina" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
+	<spawn centerx="1134" centery="1141" centerz="7" radius="1">
+		<npc name="Jai da Boavista" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
 	<spawn centerx="1106" centery="1135" centerz="7" radius="1">
 		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
 	</spawn>

@@ -349,10 +349,10 @@ Cidade criada do zero para o FolgaOt: uma ilha cercada de árvores, só para VIP
 | Lojas (leste) | Alquimista Lia (poções), Mago Teodoro (runas, wands e rods), Armeiro Bruno (compra e vende armas e armaduras) |
 | Arena dos bosses (oeste) | portais do Cavaleiro Caído e do Capitão Maré Negra |
 | Treinadores (sudoeste) | 16 bonecos de treino (não atacam e não morrem) |
-| Salão das cavernas (sul) | 12 portais para caves novas |
+| Casa do Jai da Boavista (sul) | entrada das hunts: 12 portais lado a lado (do 1, à esquerda, ao 12, à direita); o Jai diz quais estão abertas (`hunts`) |
 | Casas (sudeste) | 6 casas VIP: compre olhando para a porta com `!buyhouse` |
 
-**Caves novas:** enquanto uma cave não existe, o portal dela avisa "em breve". Para abrir uma, coloque o destino na linha dela em `data/scripts/helblazer/cavernas.lua`.
+**Hunts novas:** enquanto uma hunt não existe, o portal dela avisa "em breve". Para abrir uma, coloque o destino (e, se quiser, o nome e o level mínimo) na linha dela em `data/lib/core/helblazer_cavernas.lua`. O Jai da Boavista lê a mesma lista.
 
 **Para GMs:** `/pos 1131, 1111, 7` leva ao templo da Folgaria (`/pos x, y, z` vai para qualquer posição; `/pos` sozinho mostra onde você está).
 

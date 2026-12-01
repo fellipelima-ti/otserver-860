@@ -1,28 +1,14 @@
 --[[
-	FolgaOt - salao das 12 cavernas da Folgaria (cidade VIP)
+	FolgaOt - portais das 12 hunts da Folgaria (casa do Jai da Boavista)
 
-	Cada portal do salao tem o action id 47901 a 47912 (criados por tools/criar_folgaria.py).
-	Para abrir uma caverna, ponha o nome, o level minimo e o destino (Position) na linha dela.
+	Cada portal tem o action id 47901 a 47912 (criados por tools/criar_folgaria.py).
+	Para abrir uma hunt, edite data/lib/core/helblazer_cavernas.lua.
 	Enquanto o destino for nil, o portal avisa "em breve" e devolve o jogador.
 ]]
 
-FOLGARIA_CAVERNAS = {
-	[1]  = {nome = "Caverna 1",  level = 0, destino = nil},
-	[2]  = {nome = "Caverna 2",  level = 0, destino = nil},
-	[3]  = {nome = "Caverna 3",  level = 0, destino = nil},
-	[4]  = {nome = "Caverna 4",  level = 0, destino = nil},
-	[5]  = {nome = "Caverna 5",  level = 0, destino = nil},
-	[6]  = {nome = "Caverna 6",  level = 0, destino = nil},
-	[7]  = {nome = "Caverna 7",  level = 0, destino = nil},
-	[8]  = {nome = "Caverna 8",  level = 0, destino = nil},
-	[9]  = {nome = "Caverna 9",  level = 0, destino = nil},
-	[10] = {nome = "Caverna 10", level = 0, destino = nil},
-	[11] = {nome = "Caverna 11", level = 0, destino = nil},
-	[12] = {nome = "Caverna 12", level = 0, destino = nil},
-}
+-- a lista das hunts fica em data/lib/core/helblazer_cavernas.lua (o Jai da Boavista tambem le)
 
 local AID = 47900
--- piso logo abaixo de cada portal (o salao tem os portais nas linhas 42 e 47; o jogador volta 1 para o sul)
 
 local portal = MoveEvent()
 portal:type("stepin")
@@ -39,7 +25,7 @@ function portal.onStepIn(creature, item, position, fromPosition)
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, texto)
 	end
 	if not c or not c.destino then
-		voltar(string.format("[Folgaria] %s: em breve! Novos monstros estao chegando.", c and c.nome or ("Caverna " .. n)))
+		voltar(string.format("[Folgaria] %s: em breve! Novos monstros estao chegando.", c and c.nome or ("Hunt " .. n)))
 		return true
 	end
 	if player:getLevel() < c.level then

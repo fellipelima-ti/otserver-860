@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Jai da Boavista" script="jai.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100" />
+	<look type="146" head="78" body="94" legs="79" feet="114" addons="3" />
+	<parameters>
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|! Eu sou Jai da Boavista e cuido dos 12 portais das hunts da Folgaria. Diga {hunts} para saber quais estao abertas." />
+		<parameter key="message_farewell" value="Boa cacada, |PLAYERNAME|! Volte inteiro." />
+		<parameter key="message_walkaway" value="Boa cacada, |PLAYERNAME|! Volte inteiro." />
+	</parameters>
+</npc>

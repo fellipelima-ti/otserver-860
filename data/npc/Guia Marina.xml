@@ -3,7 +3,7 @@
 	<health now="100" max="100" />
 	<look type="140" head="78" body="94" legs="79" feet="114" addons="3" />
 	<parameters>
-		<parameter key="message_greet" value="Bem-vinda a Folgaria, a cidade VIP, |PLAYERNAME|! Templo ao norte, depot e banco a oeste, lojas a leste, treinadores e arena dos bosses a oeste, casas a leste e o salao das 12 cavernas ao sul." />
+		<parameter key="message_greet" value="Bem-vinda a Folgaria, a cidade VIP, |PLAYERNAME|! Templo ao norte, depot e banco a oeste, lojas a leste, treinadores e arena dos bosses a oeste, casas a leste e, ao sul, a casa do Jai da Boavista com os 12 portais das hunts." />
 		<parameter key="message_farewell" value="Aproveite Folgaria, |PLAYERNAME|!" />
 		<parameter key="message_walkaway" value="Aproveite Folgaria, |PLAYERNAME|!" />
 	</parameters>
