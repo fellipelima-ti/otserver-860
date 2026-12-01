@@ -31,10 +31,6 @@ HELBLAZER_VIP = {
 			de = {x = 33078, y = 31623}, ate = {x = 33341, y = 31928}},
 		{nome = "Liberty Bay", ativa = true, cidadeId = 12, chegada = Position(32317, 32826, 7),
 			de = {x = 32153, y = 32676}, ate = {x = 32460, y = 32898}},
-		-- Oramond ainda nao esta no mapa (e uma cidade da versao 10). Quando entrar, ponha
-		-- ativa = true, a chegada e a area.
-		{nome = "Oramond", ativa = false, cidadeId = 0, chegada = Position(0, 0, 0),
-			de = {x = 0, y = 0}, ate = {x = 0, y = 0}},
 	},
 }
 

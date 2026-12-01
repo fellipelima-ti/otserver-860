@@ -325,7 +325,7 @@ Vantagens: entrada nas **cidades VIP** (Edron e Liberty Bay, com as ilhas e as h
 
 **Como entrar:** só pelo portal do templo de Thais (andar de cima, entre as duas pedras azuis). As cidades VIP não aparecem nos barcos; o Marinheiro Folga de dentro delas serve para sair. Quem não é VIP volta do portal. Quando o VIP acaba, o jogador que estiver numa cidade VIP é levado para Thais (na hora, ou ao logar).
 
-**Oramond** já tem vaga na configuração, mas ainda não está no mapa: é uma cidade da versão 10 e o mapa global 8.60 não tem ela. Preços, vantagens e as áreas de cada cidade ficam em `data/lib/core/helblazer_vip.lua`.
+Preços, vantagens e as áreas de cada cidade ficam em `data/lib/core/helblazer_vip.lua`.
 
 ## Bosses com sala e baú de recompensa
 

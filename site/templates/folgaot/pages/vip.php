@@ -42,7 +42,7 @@ if ($logged) {
 </div>
 <table class="fo-tabela">
 	<tr><th>Vantagem do VIP</th><th>Como funciona</th></tr>
-	<tr><td>Cidades VIP</td><td>Edron e Liberty Bay (com ilhas e hunts). A entrada e so pelo portal do templo de Thais, no andar de cima. Oramond chega em breve.</td></tr>
+	<tr><td>Cidades VIP</td><td>Edron e Liberty Bay (com ilhas e hunts). A entrada e so pelo portal do templo de Thais, no andar de cima.</td></tr>
 	<tr><td>Bosses VIP</td><td>Cavaleiro Caido (Edron) e Capitao Mare Negra (Liberty Bay), com bau de recompensa. <a href="<?php echo getLink('bosses'); ?>">Ver bosses</a></td></tr>
 	<tr><td>Experiencia</td><td>+10% de experiencia de monstros</td></tr>
 	<tr><td>Raridade</td><td>+10% de chance de item Raro, Epico ou Lendario</td></tr>
