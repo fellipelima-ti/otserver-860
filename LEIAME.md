@@ -396,7 +396,15 @@ os itens delas; o servidor passou a conhecê-los com `tools/estender_itens.py` (
 do cliente que faltava: id do servidor = id do cliente + 20000, nome e atributos do `items.xml` do Canary).
 
 - **Rathleton** (cidade 24, templo 33594,31899,6): 18 casas, depot, Marinheiro Folga no navio (33641,31957,6),
-  sacerdotisa, alquimista, mago, armeiro e banqueiro. Chega-se de barco pelo Marinheiro Folga.
+  sacerdotisa, alquimista, mago, armeiro e banqueiro.
+- **Krailos** (cidade 25, templo 33657,31665,8): Marinheiro no porto (33491,31710,6), sacerdotisa, alquimista, banqueiro, armeiro.
+- **Issavi** (cidade 26, templo 33921,31477,5): 9 casas, Marinheiro (33902,31462,6), sacerdotisa, banqueiro, alquimista, mago, armeiro.
+- **Roshamuul** (cidade 27, templo 33513,32363,6): 2 casas, Marinheiro (33494,32568,7), sacerdotisa, alquimista, banqueiro.
+  A área inclui Feyrist (noroeste).
+- **Gray Beach** (cidade 28, templo 33447,31323,9): 1 casa, Marinheiro ao lado do templo, sacerdotisa.
+- Todas entram na lista do Marinheiro Folga (`data/lib/core/helblazer_viagens.lua`).
+- Tudo de uma vez: `tools/cidades_canary.sh <otservbr.otbm> <pasta do canary> <Tibia.dat do cliente>`.
+- Pisos cujo chão o nosso cliente não desenha (áreas mais novas que o cliente, no fundo de Issavi e em volta de Roshamuul) ficam de fora.
 - Para trazer outra: `python3 tools/importar_cidade.py <otservbr.otbm> <pasta do canary> --nome X --cidade N
   --canary-cidade M --area x0 y0 x1 y1 --npc "Nome@x,y,z"` (só copia pisos que o nosso mapa não tem).
 - Os NPCs, quests e action/unique ids do Canary não vêm junto (scripts diferentes); portais que levam para fora da área são tirados.

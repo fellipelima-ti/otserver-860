@@ -16,6 +16,7 @@ O que faz:
   - troca os ids dos itens (no Canary o id e o do cliente) pelos do nosso servidor;
   - casas: numero + 20000, entram no forgotten-house.xml (entre marcadores com o nome da cidade);
   - depots ganham o numero da cidade nova; portas de casa continuam funcionando;
+  - pisos cujo chao o nosso cliente nao desenha ficam de fora (areas novas demais);
   - tira os action/unique ids das quests do Canary (menos de portas), e portais que levam para fora da area;
   - cria a cidade (templo) e alarga o mapa se precisar.
 Pode rodar de novo: se a cidade ja existe, nada e copiado em dobro (os pisos ja estao no mapa).
@@ -75,6 +76,8 @@ class Importador:
 						self.portas.update(range(int(el.get('fromid')), int(el.get('toid')) + 1))
 		self.st = Counter()
 		self.casas = set()
+		self.aqui = None
+		self.faltando = Counter()  # piso -> itens sem desenho no nosso cliente
 
 	def dentro(self, x, y):
 		return self.x0 <= x <= self.x1 and self.y0 <= y <= self.y1
@@ -83,7 +86,8 @@ class Importador:
 		"""devolve bytes do no do item (ja traduzido) ou b'' se o item nao existe aqui."""
 		sid = self.mapa.get(cid)
 		if sid is None:
-			self.st['item sem id no servidor'] += 1
+			self.st['item sem desenho no nosso cliente (tirado)'] += 1
+			self.faltando[self.aqui] += 1
 			return b''
 		novos = []
 		for at, v in attrs:
@@ -162,6 +166,7 @@ class Importador:
 					if self.dentro(x, y):
 						self.st['piso que ja temos (mantido o nosso)'] += 1
 					continue
+				self.aqui = (x, y, bz)
 				p = 2
 				cab = bytes(pr[:2])
 				if tipo == T_HOUSETILE:
@@ -185,6 +190,10 @@ class Importador:
 					filhos.append(self.ler_item(L))
 				assert d[L.p] == END
 				L.p += 1
+				if filhos and not filhos[0]:
+					# o chao nao existe no nosso cliente: o piso inteiro fica de fora (sem buraco andavel)
+					self.st['piso sem chao no nosso cliente (fora)'] += 1
+					continue
 				self.st['pisos copiados'] += 1
 				areas[(bx, by, bz)].append(bytes([START, tipo]) + escapar(cab + extra) + b''.join(filhos) + bytes([END]))
 			assert d[L.p] == END

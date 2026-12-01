@@ -1156,4 +1156,22 @@
 	<house name="Rathleton Hills Residence" houseid="23658" entryx="33651" entryy="31910" entryz="6" rent="400000" townid="24" size="186" />
 	<house name="Rathleton Hills Estate" houseid="23659" entryx="33662" entryy="31917" entryz="6" rent="1000000" townid="24" size="534" />
 	<!-- CIDADE RATHLETON FIM -->
+	<!-- CIDADE ISSAVI INICIO -->
+	<house name="Marketplace 1" houseid="23634" entryx="33937" entryy="31505" entryz="7" rent="400000" townid="26" size="79" />
+	<house name="Marketplace 2" houseid="23635" entryx="33951" entryy="31501" entryz="7" rent="400000" townid="26" size="92" />
+	<house name="Quay 1" houseid="23636" entryx="33885" entryy="31552" entryz="7" rent="200000" townid="26" size="81" />
+	<house name="Quay 2" houseid="23637" entryx="33896" entryy="31544" entryz="7" rent="200000" townid="26" size="130" />
+	<house name="Halls of Sun and Sea" houseid="23638" entryx="33909" entryy="31535" entryz="7" rent="1000000" townid="26" size="423" />
+	<house name="Palace Vicinity" houseid="23639" entryx="33866" entryy="31516" entryz="7" rent="200000" townid="26" size="132" />
+	<house name="Wave Tower" houseid="23640" entryx="33879" entryy="31525" entryz="7" rent="400000" townid="26" size="212" />
+	<house name="Marketplace 3" houseid="23695" entryx="33953" entryy="31513" entryz="7" rent="400000" townid="26" size="130" />
+	<house name="Hanging Gardens 1" houseid="23696" entryx="33933" entryy="31479" entryz="4" rent="400000" townid="26" size="178" />
+	<!-- CIDADE ISSAVI FIM -->
+	<!-- CIDADE GRAY BEACH INICIO -->
+	<house name="Old Sanctuary of God King Qjell" houseid="23641" entryx="33473" entryy="31310" entryz="9" rent="300000" townid="28" size="699" />
+	<!-- CIDADE GRAY BEACH FIM -->
+	<!-- CIDADE ROSHAMUUL INICIO -->
+	<house name="Market Street 3" houseid="23030" entryx="32950" entryy="32052" entryz="6" rent="600000" townid="27" size="127" />
+	<house name="Vanilla Beach" houseid="23689" entryx="33402" entryy="32166" entryz="7" rent="600000" townid="27" size="129" />
+	<!-- CIDADE ROSHAMUUL FIM -->
 </houses>

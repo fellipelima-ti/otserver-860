@@ -98819,4 +98819,63 @@
 		<npc name="Banqueiro Rui" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
 	<!-- CIDADE RATHLETON FIM -->
+	<!-- CIDADE KRAILOS INICIO -->
+	<spawn centerx="33491" centery="31710" centerz="6" radius="1">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33656" centery="31663" centerz="7" radius="1">
+		<npc name="Sacerdotisa Celeste" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33627" centery="31655" centerz="7" radius="1">
+		<npc name="Alquimista Lia" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33638" centery="31661" centerz="7" radius="1">
+		<npc name="Banqueiro Rui" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33634" centery="31677" centerz="7" radius="1">
+		<npc name="Armeiro Bruno" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<!-- CIDADE KRAILOS FIM -->
+	<!-- CIDADE ISSAVI INICIO -->
+	<spawn centerx="33902" centery="31462" centerz="6" radius="1">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33924" centery="31476" centerz="5" radius="1">
+		<npc name="Sacerdotisa Celeste" x="0" y="0" z="5" spawntime="60" />
+	</spawn>
+	<spawn centerx="33903" centery="31495" centerz="7" radius="1">
+		<npc name="Banqueiro Rui" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33904" centery="31498" centerz="7" radius="1">
+		<npc name="Alquimista Lia" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33916" centery="31506" centerz="7" radius="1">
+		<npc name="Mago Teodoro" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33948" centery="31506" centerz="7" radius="1">
+		<npc name="Armeiro Bruno" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<!-- CIDADE ISSAVI FIM -->
+	<!-- CIDADE GRAY BEACH INICIO -->
+	<spawn centerx="33444" centery="31321" centerz="9" radius="1">
+		<npc name="Marinheiro Folga" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33457" centery="31321" centerz="7" radius="1">
+		<npc name="Sacerdotisa Celeste" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<!-- CIDADE GRAY BEACH FIM -->
+	<!-- CIDADE ROSHAMUUL INICIO -->
+	<spawn centerx="33494" centery="32568" centerz="7" radius="1">
+		<npc name="Marinheiro Folga" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33542" centery="32383" centerz="7" radius="1">
+		<npc name="Sacerdotisa Celeste" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33526" centery="32385" centerz="7" radius="1">
+		<npc name="Alquimista Lia" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33559" centery="32388" centerz="7" radius="1">
+		<npc name="Banqueiro Rui" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<!-- CIDADE ROSHAMUUL FIM -->
 </spawns>
