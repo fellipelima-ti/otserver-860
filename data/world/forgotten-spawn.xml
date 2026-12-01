@@ -80819,4 +80819,2487 @@
 		<monster name="Medusa" x="1" y="1" z="11" spawntime="60" />
 	</spawn>
 	<!-- HUNT 2 FIM -->
+	<!-- HUNT 3 INICIO -->
+	<spawn centerx="1940" centery="1163" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1936" centery="1111" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1915" centery="1181" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1929" centery="1170" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1825" centery="1171" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1852" centery="1137" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1826" centery="1204" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1865" centery="1167" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1848" centery="1115" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1931" centery="1199" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1841" centery="1107" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1929" centery="1145" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1870" centery="1123" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1838" centery="1128" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1921" centery="1222" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1823" centery="1134" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1819" centery="1211" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1925" centery="1127" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1854" centery="1159" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1910" centery="1220" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1854" centery="1185" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1925" centery="1153" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1861" centery="1151" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1910" centery="1131" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1938" centery="1132" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1921" centery="1189" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1944" centery="1200" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1866" centery="1183" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1912" centery="1202" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1832" centery="1150" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1904" centery="1159" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1822" centery="1180" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1897" centery="1214" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1818" centery="1115" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1834" centery="1179" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1879" centery="1228" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1834" centery="1197" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1883" centery="1112" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1863" centery="1110" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1940" centery="1183" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1890" centery="1199" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1906" centery="1185" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1923" centery="1176" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1947" centery="1113" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1864" centery="1232" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1882" centery="1205" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1944" centery="1143" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1847" centery="1205" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1937" centery="1224" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1917" centery="1214" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1820" centery="1146" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1919" centery="1160" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1847" centery="1191" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1872" centery="1158" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1912" centery="1169" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1880" centery="1191" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1852" centery="1220" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1934" centery="1189" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1863" centery="1202" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1838" centery="1209" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1845" centery="1176" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1853" centery="1126" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1846" centery="1165" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1907" centery="1108" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1933" centery="1215" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1893" centery="1142" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1893" centery="1185" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1880" centery="1162" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1908" centery="1146" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1893" centery="1108" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1826" centery="1225" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1874" centery="1219" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1854" centery="1106" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1867" centery="1213" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1888" centery="1149" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1897" centery="1164" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1900" centery="1195" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1881" centery="1144" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1869" centery="1147" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1892" centery="1121" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1912" centery="1118" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1905" centery="1209" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1841" centery="1229" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1898" centery="1229" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1895" centery="1131" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1919" centery="1108" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1826" centery="1191" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1830" centery="1118" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1819" centery="1232" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1925" centery="1207" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1829" centery="1215" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1837" centery="1161" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1824" centery="1157" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1927" centery="1228" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1873" centery="1108" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1868" centery="1133" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1900" centery="1175" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1854" centery="1197" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1889" centery="1232" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1886" centery="1223" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1939" centery="1150" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1905" centery="1123" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1932" centery="1119" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1873" centery="1175" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1943" centery="1234" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1882" centery="1123" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1900" centery="1150" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1916" centery="1229" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1826" centery="1105" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1902" centery="1138" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1869" centery="1194" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1941" centery="1123" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1844" centery="1143" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1830" centery="1139" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1934" centery="1157" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1819" centery="1126" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1846" centery="1153" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1820" centery="1198" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1876" centery="1117" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1914" centery="1139" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1843" centery="1217" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1946" centery="1177" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1859" centery="1120" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1900" centery="1115" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1855" centery="1211" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1946" centery="1221" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1836" centery="1222" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1834" centery="1234" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1856" centery="1170" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1876" centery="1199" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1818" centery="1166" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1841" centery="1184" centerz="8" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="8" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="1867" centery="1177" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1820" centery="1151" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1819" centery="1134" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1896" centery="1114" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1846" centery="1174" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1894" centery="1210" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1873" centery="1119" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1945" centery="1107" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1856" centery="1197" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1908" centery="1173" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1842" centery="1117" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1936" centery="1206" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1893" centery="1178" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1937" centery="1224" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1868" centery="1135" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1944" centery="1185" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1895" centery="1233" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1942" centery="1137" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1923" centery="1174" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1856" centery="1168" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1905" centery="1153" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1887" centery="1165" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1850" centery="1212" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1930" centery="1152" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1943" centery="1118" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1846" centery="1234" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1883" centery="1203" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1880" centery="1223" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1818" centery="1196" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1869" centery="1163" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1911" centery="1160" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1836" centery="1146" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1835" centery="1170" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1873" centery="1188" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1880" centery="1153" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1928" centery="1124" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1843" centery="1192" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1909" centery="1209" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1819" centery="1215" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1920" centery="1220" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1919" centery="1133" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1909" centery="1124" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1913" centery="1145" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1890" centery="1120" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1833" centery="1221" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1929" centery="1181" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1821" centery="1116" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1918" centery="1121" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1878" centery="1168" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1897" centery="1127" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1849" centery="1105" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1835" centery="1134" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1861" centery="1141" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1829" centery="1179" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1897" centery="1219" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1945" centery="1203" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1850" centery="1158" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1915" centery="1186" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1888" centery="1190" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1872" centery="1107" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1894" centery="1198" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1896" centery="1140" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1861" centery="1125" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1821" centery="1163" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1878" centery="1181" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1939" centery="1192" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1872" centery="1200" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1884" centery="1130" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1912" centery="1229" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1933" centery="1131" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1839" centery="1160" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1872" centery="1149" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1904" centery="1136" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1902" centery="1202" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1943" centery="1158" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1926" centery="1114" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1879" centery="1194" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1847" centery="1200" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1933" centery="1232" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1947" centery="1229" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1925" centery="1211" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1824" centery="1202" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1862" centery="1229" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1829" centery="1106" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1942" centery="1216" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1877" centery="1214" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1903" centery="1226" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1825" centery="1226" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1828" centery="1127" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1917" centery="1200" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1925" centery="1145" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1828" centery="1212" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1866" centery="1207" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1928" centery="1195" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1906" centery="1235" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1915" centery="1168" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1857" centery="1218" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1900" centery="1166" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1893" centery="1155" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1860" centery="1108" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1861" centery="1183" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1931" centery="1168" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1852" centery="1146" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1884" centery="1174" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1911" centery="1194" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1830" centery="1233" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1839" centery="1181" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1837" centery="1203" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1884" centery="1232" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1846" centery="1220" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1925" centery="1159" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1937" centery="1147" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1864" centery="1154" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1817" centery="1184" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1864" centery="1192" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1818" centery="1107" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1881" centery="1111" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1844" centery="1150" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1832" centery="1154" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1905" centery="1111" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1834" centery="1121" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1891" centery="1105" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1825" centery="1144" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1844" centery="1130" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1886" centery="1147" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1822" centery="1174" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1869" centery="1218" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1837" centery="1110" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1825" centery="1191" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1831" centery="1197" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1943" centery="1174" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1851" centery="1186" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1851" centery="1227" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1872" centery="1227" centerz="9" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="9" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="1876" centery="1130" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1883" centery="1119" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1896" centery="1194" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1912" centery="1218" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1893" centery="1148" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1913" centery="1182" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1874" centery="1183" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1890" centery="1163" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1832" centery="1173" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1882" centery="1141" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1840" centery="1135" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1854" centery="1203" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1829" centery="1188" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1864" centery="1120" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1818" centery="1127" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1826" centery="1206" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1845" centery="1189" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1882" centery="1170" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1923" centery="1125" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1903" centery="1176" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1867" centery="1111" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1828" centery="1162" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1919" centery="1166" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1871" centery="1197" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1825" centery="1106" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1879" centery="1225" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1941" centery="1180" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1827" centery="1121" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1931" centery="1130" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1837" centery="1205" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1930" centery="1151" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1932" centery="1221" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1917" centery="1135" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1893" centery="1115" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1824" centery="1133" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1866" centery="1148" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1935" centery="1160" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1817" centery="1146" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1914" centery="1207" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1909" centery="1109" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1852" centery="1129" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1876" centery="1157" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1819" centery="1230" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1819" centery="1113" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1941" centery="1228" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1930" centery="1197" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1869" centery="1215" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1853" centery="1155" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1904" centery="1213" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1842" centery="1110" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1898" centery="1126" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1906" centery="1161" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1859" centery="1180" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1867" centery="1163" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1943" centery="1190" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1938" centery="1120" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1922" centery="1227" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1824" centery="1154" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1935" centery="1172" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1902" centery="1233" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1849" centery="1139" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1894" centery="1134" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1942" centery="1152" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1884" centery="1190" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1836" centery="1218" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1893" centery="1208" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1857" centery="1165" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1927" centery="1138" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1884" centery="1152" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1839" centery="1166" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1921" centery="1186" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1820" centery="1166" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1829" centery="1146" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1848" centery="1230" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1849" centery="1178" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1917" centery="1105" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1837" centery="1229" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1946" centery="1214" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1908" centery="1189" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1860" centery="1229" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1835" centery="1195" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1839" centery="1150" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1884" centery="1235" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1934" centery="1210" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1818" centery="1193" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1863" centery="1139" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1832" centery="1113" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1865" centery="1206" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1940" centery="1133" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1925" centery="1205" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1915" centery="1121" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1939" centery="1201" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1909" centery="1143" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1916" centery="1148" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1875" centery="1208" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1853" centery="1221" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1849" centery="1212" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1818" centery="1218" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1891" centery="1218" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1893" centery="1184" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1834" centery="1129" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1928" centery="1111" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1863" centery="1188" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1825" centery="1180" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1854" centery="1108" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1878" centery="1104" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1909" centery="1200" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1865" centery="1173" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1938" centery="1144" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1938" centery="1107" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1890" centery="1229" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1907" centery="1133" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1856" centery="1193" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1904" centery="1120" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1897" centery="1170" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1873" centery="1117" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1923" centery="1216" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1911" centery="1170" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1930" centery="1234" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1880" centery="1200" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1898" centery="1156" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1881" centery="1214" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1917" centery="1196" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1844" centery="1200" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1924" centery="1159" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1899" centery="1223" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1898" centery="1108" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1837" centery="1184" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1945" centery="1126" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1830" centery="1224" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1901" centery="1204" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1901" centery="1139" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1839" centery="1121" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1941" centery="1166" centerz="10" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="10" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="1912" centery="1176" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1819" centery="1142" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1911" centery="1129" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1842" centery="1227" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1917" centery="1140" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1859" centery="1142" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1912" centery="1189" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1899" centery="1122" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1823" centery="1223" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1892" centery="1115" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1927" centery="1153" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1886" centery="1127" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1833" centery="1136" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1846" centery="1134" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1843" centery="1170" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1909" centery="1212" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1935" centery="1228" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1911" centery="1109" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1900" centery="1198" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1879" centery="1119" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1839" centery="1149" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1895" centery="1224" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1851" centery="1210" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1868" centery="1124" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1921" centery="1132" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1910" centery="1224" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1876" centery="1138" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1897" centery="1140" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1858" centery="1225" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1945" centery="1201" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1859" centery="1190" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1876" centery="1160" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1929" centery="1208" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1878" centery="1200" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1885" centery="1185" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1942" centery="1212" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1923" centery="1114" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1822" centery="1158" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1938" centery="1113" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1845" centery="1181" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1856" centery="1177" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1863" centery="1232" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1818" centery="1190" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1848" centery="1155" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1891" centery="1154" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1940" centery="1145" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1928" centery="1125" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1838" centery="1201" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1873" centery="1210" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1923" centery="1197" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1891" centery="1211" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1834" centery="1173" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1880" centery="1173" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1882" centery="1235" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1934" centery="1216" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1860" centery="1109" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1820" centery="1122" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1834" centery="1105" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1938" centery="1183" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1825" centery="1204" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1836" centery="1158" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1890" centery="1170" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1900" centery="1217" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1829" centery="1191" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1887" centery="1106" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1867" centery="1135" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1827" centery="1115" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1850" centery="1198" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1908" centery="1165" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1869" centery="1148" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1883" centery="1217" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1926" centery="1183" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1860" centery="1163" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1942" centery="1128" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1913" centery="1158" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1869" centery="1219" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1848" centery="1234" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1841" centery="1110" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1942" centery="1168" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1946" centery="1159" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1826" centery="1147" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1847" centery="1120" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1902" centery="1187" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1834" centery="1231" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1946" centery="1220" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1922" centery="1229" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1930" centery="1167" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1882" centery="1149" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1901" centery="1148" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1836" centery="1127" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1900" centery="1111" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1908" centery="1119" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1874" centery="1230" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1887" centery="1142" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1870" centery="1194" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1865" centery="1180" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1892" centery="1190" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1920" centery="1214" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1819" centery="1213" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1906" centery="1232" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1918" centery="1123" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1913" centery="1204" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1932" centery="1137" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1895" centery="1177" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1844" centery="1217" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1922" centery="1162" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1820" centery="1169" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1930" centery="1107" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1858" centery="1122" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1917" centery="1169" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1819" centery="1108" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1902" centery="1132" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1890" centery="1231" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1868" centery="1170" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1886" centery="1196" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1946" centery="1109" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1851" centery="1166" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1861" centery="1213" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1874" centery="1184" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1862" centery="1153" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1829" centery="1163" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1841" centery="1189" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1903" centery="1173" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1851" centery="1112" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1929" centery="1235" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="2" y="0" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="2" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1832" centery="1220" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1945" centery="1232" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="1" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1891" centery="1134" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1926" centery="1221" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1916" centery="1235" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-2" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1945" centery="1178" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="-2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-1" y="1" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1932" centery="1194" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="-1" y="-1" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="-2" y="0" z="11" spawntime="60" />
+	</spawn>
+	<spawn centerx="1827" centery="1130" centerz="11" radius="3">
+		<monster name="Guzzlemaw" x="0" y="2" z="11" spawntime="60" />
+		<monster name="Guzzlemaw" x="0" y="0" z="11" spawntime="60" />
+	</spawn>
+	<!-- HUNT 3 FIM -->
 </spawns>

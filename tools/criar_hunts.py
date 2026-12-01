@@ -54,6 +54,14 @@ HUNTS = [
 		'chaos': [413, 413, 413, 10492], 'decoracao': [1442, 1443, 1476, 1477, 1478, 3611, 3613, 6476], 'lagos': 14,
 		'monstros': {z: [('Medusa', 1)] for z in (8, 9, 10, 11)},
 	},
+	{
+		'n': 3, 'nome': 'Boquinhas da Felicidade', 'level': 350,
+		'x0': 1812, 'y0': 1100, 'w': 140, 'h': 140, 'andares': [8, 9, 10, 11], 'semente': 350,
+		# Roshamuul: pedra cinza, ossadas; cave maior e mais cheia (mais de 250 por andar)
+		'chaos': [4405, 4406, 4405, 4406, 4570], 'decoracao': [3132, 3133, 3611, 3613, 6476, 6476],
+		'espaco': 12, 'grupo': (2, 3, 3),
+		'monstros': {z: [('Guzzlemaw', 1)] for z in (8, 9, 10, 11)},
+	},
 ]
 
 
@@ -223,11 +231,11 @@ def gerar_hunt(cfg, area):
 		rnd.shuffle(pontos)
 		escolhidos = []
 		for c in pontos:
-			if all(abs(c[0] - e[0]) + abs(c[1] - e[1]) >= 12 for e in escolhidos):
+			if all(abs(c[0] - e[0]) + abs(c[1] - e[1]) >= cfg.get('espaco', 12) for e in escolhidos):
 				escolhidos.append(c)
 		for (x, y) in escolhidos:
 			bichos = []
-			for _ in range(rnd.choice((2, 2, 3))):
+			for _ in range(rnd.choice(cfg.get('grupo', (2, 2, 3)))):
 				r = rnd.random() * total
 				for nome, p in pesos:
 					r -= p
@@ -276,8 +284,9 @@ if __name__ == '__main__':
 		gravar_spawns(cfg['n'], spawns)
 		gravar_caverna_lua(cfg, chegada)
 		bichos = sum(len(b) for *_, b in spawns)
-		resumo.append('Hunt %d (%s): chegada %s, pisos por andar %s, %d ligacoes, %d spawns, %d monstros' % (
-			cfg['n'], cfg['nome'], chegada, pisos, len(ligacoes), len(spawns), bichos))
+		por_andar = {z: sum(len(b) for (_, _, zz, b) in spawns if zz == z) for z in cfg['andares']}
+		resumo.append('Hunt %d (%s): chegada %s, pisos por andar %s, %d ligacoes, %d spawns, %d monstros %s' % (
+			cfg['n'], cfg['nome'], chegada, pisos, len(ligacoes), len(spawns), bichos, por_andar))
 	tirados = gravar_mapa(MAPA, area)
 	print('mapa gravado (%d tiles; blocos antigos tirados: %d)' % (len(area.tiles), tirados))
 	print('\n'.join(resumo))
