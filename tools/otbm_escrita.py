@@ -114,3 +114,117 @@ def gravar_mapa(caminho, area, remover=()):
 	out += d[L.p:]
 	open(caminho, 'wb').write(out)
 	return tirados
+
+
+# ---------------------------------------------------------------- edicao no lugar (cidades prontas)
+T_TOWNS, T_TOWN, T_HOUSETILE = 12, 13, 14
+
+
+def _props_tile(L):
+	"""Le x, y relativos de um TILE/HOUSETILE a partir do START (sem mover L.p)."""
+	ini = L.p
+	L.p += 2
+	pr = L.ler_props(2)
+	L.p = ini
+	return pr[0], pr[1]
+
+
+def ler_regiao(caminho, x0, y0, x1, y1, zs):
+	"""{(x, y, z): {'casa': bool, 'flags': int, 'itens': [ids], 'chao': id}} de uma regiao."""
+	from consultar_tiles import ler_tiles
+	pos = {(x, y, z) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1) for z in zs}
+	itens = ler_tiles(caminho, pos)
+	casas = set()
+	L = Leitor(caminho)
+	d = L.d
+	L.p += 2
+	L.props_ate_filho()
+	L.p += 2
+	L.props_ate_filho()
+	while d[L.p] == START:
+		if d[L.p + 1] != T_TILEAREA:
+			L.pular_no_cru()
+			continue
+		ini = L.p
+		L.p += 2
+		bx, by, bz = struct.unpack('<HHB', L.ler_props(5))
+		if bz not in zs or bx + 255 < x0 or bx > x1 or by + 255 < y0 or by > y1:
+			L.p = ini
+			L.pular_no_cru()
+			continue
+		L.props_ate_filho()
+		while d[L.p] == START:
+			tipo = d[L.p + 1]
+			if tipo == T_HOUSETILE:
+				tx, ty = _props_tile(L)
+				casas.add((bx + tx, by + ty, bz))
+			L.pular_no_cru()
+		L.p += 1
+	out = {}
+	for p, ids in itens.items():
+		out[p] = {'casa': p in casas, 'chao': ids[0] if ids else None, 'itens': ids[1:]}
+	return out
+
+
+def editar_mapa(caminho, adicionar=None, remover_blocos=(), remover_towns=()):
+	"""Acrescenta itens em pisos que ja existem (adicionar = {(x, y, z): [(iid, at), ...]}),
+	apaga blocos inteiros e cidades (pelo id). Devolve quantos pisos receberam itens."""
+	adicionar = adicionar or {}
+	remover_blocos = set(remover_blocos)
+	por_bloco = defaultdict(dict)
+	for (x, y, z), lista in adicionar.items():
+		por_bloco[(x & 0xFF00, y & 0xFF00, z)][(x & 0xFF, y & 0xFF)] = lista
+	L = Leitor(caminho)
+	d = L.d
+	out = bytearray(d[:4])
+	L.p += 2
+	out += bytes([START, 0]) + escapar(L.props_ate_filho())
+	L.p += 2
+	out += bytes([START, T_MAPDATA]) + escapar(L.props_ate_filho())
+	feitos = 0
+	while d[L.p] == START:
+		tipo = d[L.p + 1]
+		if tipo == T_TILEAREA:
+			ini = L.p
+			L.p += 2
+			base = struct.unpack('<HHB', L.ler_props(5))
+			L.p = ini
+			if base in remover_blocos:
+				L.pular_no_cru()
+				continue
+			if base not in por_bloco:
+				out += L.pular_no_cru()
+				continue
+			alvos = por_bloco[base]
+			L.p += 2
+			out += bytes([START, T_TILEAREA]) + escapar(L.props_ate_filho())
+			while d[L.p] == START:
+				txy = _props_tile(L)
+				cru = L.pular_no_cru()
+				if txy in alvos:
+					extra = b''.join(no_item(iid, at) for iid, at in alvos[txy])
+					cru = cru[:-1] + extra + cru[-1:]
+					feitos += 1
+				out += cru
+			assert d[L.p] == END
+			out += bytes([END])
+			L.p += 1
+		elif tipo == T_TOWNS and remover_towns:
+			L.p += 2
+			L.props_ate_filho()
+			out += bytes([START, T_TOWNS])
+			while d[L.p] == START:
+				ini = L.p
+				L.p += 2
+				tid = struct.unpack('<I', L.ler_props(4))[0]
+				L.p = ini
+				cru = L.pular_no_cru()
+				if tid not in remover_towns:
+					out += cru
+			out += bytes([END])
+			L.p += 1
+		else:
+			out += L.pular_no_cru()
+	out += d[L.p:]
+	open(caminho, 'wb').write(out)
+	return feitos
