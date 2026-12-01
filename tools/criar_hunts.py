@@ -62,6 +62,15 @@ HUNTS = [
 		'espaco': 12, 'grupo': (2, 3, 3),
 		'monstros': {z: [('Guzzlemaw', 1)] for z in (8, 9, 10, 11)},
 	},
+	{
+		'n': 4, 'nome': 'Vem pra Melhor', 'level': 400,
+		'x0': 2068, 'y0': 1100, 'w': 140, 'h': 140, 'andares': [8, 9, 10, 11], 'semente': 400,
+		# Nightmare Isles: lama, pocas de pantano, ossadas; cave grande e cheia
+		'chaos': [3264, 3265], 'decoracao': [3132, 3133, 3611, 3613, 6476],
+		'agua': 4691, 'lagos': 20,
+		'espaco': 11, 'grupo': (2, 3, 3),
+		'monstros': {z: [('Retching Horror', 1)] for z in (8, 9, 10, 11)},
+	},
 ]
 
 
@@ -191,7 +200,7 @@ def gerar_hunt(cfg, area):
 		livre = livres[z]
 		aberto = livre | agua[z]
 		for (x, y) in agua[z]:
-			area.chao(x0 + x, y0 + y, z, AGUA)
+			area.chao(x0 + x, y0 + y, z, cfg.get('agua', AGUA))
 		for (x, y) in livre:
 			area.chao(x0 + x, y0 + y, z, rnd.choice(chaos))
 			r = rnd.random()

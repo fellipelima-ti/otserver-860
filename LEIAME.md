@@ -361,6 +361,7 @@ Cidade criada do zero para o FolgaOt: uma ilha cercada de árvores, só para VIP
 | 1 | Cave das Almas | 300+ | Flimsy Lost Soul e Freakish Lost Soul (mais Freakish nos andares de baixo) |
 | 2 | Cave das Medusas | 200+ | Medusa (com lagos e estátuas de aventureiros petrificados) |
 | 3 | Boquinhas da Felicidade | 350+ | Guzzlemaw (cave maior, rocha cinza de Roshamuul, uns 350 por andar) |
+| 4 | Vem pra Melhor | 400+ | Retching Horror (lama e poças de pântano, uns 420 por andar) |
 
 As hunts são geradas pelo `tools/criar_hunts.py` (cada uma tem o seu tema: piso, decoração, lagos e monstros por andar). Para criar outra, acrescente um bloco na lista `HUNTS`, rode `python3 tools/criar_hunts.py` e comprima o mapa (`xz -T0 -6 -k -f data/world/forgotten.otbm`). O script também grava a chegada da hunt em `helblazer_cavernas.lua` e os spawns entre os marcadores `HUNT n`.
 
