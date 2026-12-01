@@ -368,7 +368,7 @@ Rhyves (cidade do mapa original, no oeste) é a cidade VIP. Ela não aparece nos
 | 5 | Sou de Isave | 450+ | Sphinx e Feral Sphinx (areia de Kilmaresh, uns 740 por andar) | caverna dos rotworms (213, 387, 9) |
 | 6 | Vem ser Feliz | 200+ | Lumbering Carnivor (grama de Carnivora's Rocks, enorme: uns 1.170 por andar) | casinha na beira do lago (307, 338, 7) |
 
-As hunts são geradas pelo `tools/criar_hunts.py` (cada uma tem o seu tema: piso, decoração, lagos e monstros por andar). Para criar outra, acrescente um bloco na lista `HUNTS`, rode `python3 tools/criar_hunts.py` e comprima o mapa (`xz -T0 -6 -k -f data/world/forgotten.otbm`). O script também grava a chegada da hunt em `helblazer_cavernas.lua` e os spawns entre os marcadores `HUNT n`.
+As hunts são geradas pelo `tools/criar_hunts.py`. Cada uma tem o seu tema: piso com manchas, parede de terra ou de rocha de montanha, decoração junto às paredes e espalhada (teias, estalagmites, esqueletos, lápides, estátuas, árvores secas, palmeiras, obeliscos...), luzes espaçadas, lagos e pântanos com margem e uma pracinha iluminada na chegada. Para criar outra, acrescente um bloco na lista `HUNTS`, rode `python3 tools/criar_hunts.py` e comprima o mapa (`xz -T0 -6 -k -f data/world/forgotten.otbm`). O script também grava a chegada da hunt em `helblazer_cavernas.lua` e os spawns entre os marcadores `HUNT n`.
 
 **Para GMs:** `/pos 159, 387, 6` leva ao templo de Rhyves (`/pos x, y, z` vai para qualquer posição; `/pos` sozinho mostra onde você está). Para mudar portais ou NPCs, edite `tools/vip_rhyves.py`, rode `python3 tools/vip_rhyves.py`, depois `python3 tools/criar_hunts.py` e comprima o mapa.
 

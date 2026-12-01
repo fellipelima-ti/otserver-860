@@ -34,10 +34,27 @@ PAREDE = {
 	'NLS': 5640, 'NSO': 5646, 'NLO': 5648, 'LSO': 5641, 'NLSO': 5643,
 }
 PAREDE_DIAG = {'nl': 5636, 'sl': 5633, 'no': 5635, 'so': 5634}
+# rocha cinza de montanha (como nas montanhas do mapa global): lado aberto -> peca; o miolo e 'mountain' 919
+MONTANHA = {'O': 4468, 'N': 4469, 'L': 4472, 'S': 4471, 'NO': 4470, 'NL': 4473, 'SO': 4474, 'LS': 4475,
+			'NS': 4469, 'LO': 4468, 'NLS': 4473, 'NSO': 4470, 'NLO': 4470, 'LSO': 4475, 'NLSO': 4470}
+MONTANHA_DIAG = {'no': 4479, 'nl': 4477, 'sl': 4476, 'so': 4478}
+MONTANHA_MIOLO = 919
+# bordas de margem (na terra, ao lado da agua/pantano): lado onde esta a agua -> peca
+BORDAS = {
+	4608: {'N': 4644, 'L': 4645, 'S': 4646, 'O': 4647, 'NO': 4648, 'NL': 4649, 'SO': 4650, 'LS': 4651,
+		   'no': 4652, 'nl': 4653, 'so': 4654, 'sl': 4655},
+	4691: {'N': 4713, 'L': 4714, 'S': 4715, 'O': 4716, 'NO': 4721, 'NL': 4722, 'SO': 4723, 'LS': 4724,
+		   'no': 4717, 'nl': 4718, 'so': 4719, 'sl': 4720},
+}
+LADOS = (('N', 0, -1), ('L', 1, 0), ('S', 0, 1), ('O', -1, 0))
+DIAGS = (('no', -1, -1), ('nl', 1, -1), ('so', -1, 1), ('sl', 1, 1))
 
 HUNTS = [
 	{
 		'n': 1, 'volta': (114, 476, 11), 'nome': 'Cave das Almas', 'level': 300,
+		'estilo': 'terra', 'praca': 407,
+		'tema': {'parede': [1906, 1907, 1906, 391], 'pequeno': [3112, 3132, 3133, 1406, 1409, 7347, 3611],
+				 'grande': [1407, 1408, 386, 387, 390], 'luz': [1484]},
 		'x0': 1300, 'y0': 1100, 'w': 110, 'h': 110, 'andares': [8, 9, 10, 11], 'semente': 301,
 		# por andar: lista de (monstro, peso)
 		'monstros': {
@@ -49,6 +66,9 @@ HUNTS = [
 	},
 	{
 		'n': 2, 'volta': (171, 481, 5), 'nome': 'Cave das Medusas', 'level': 200,
+		'estilo': 'rocha', 'praca': 424,
+		'tema': {'parede': [891, 893, 4456, 4460], 'pequeno': [3611, 3613, 6476, 3112],
+				 'grande': [1442, 1476, 1477, 1478, 1442, 3745, 3747, 1335], 'luz': [1484]},
 		'x0': 1556, 'y0': 1100, 'w': 110, 'h': 110, 'andares': [8, 9, 10, 11], 'semente': 202,
 		# lagos e aventureiros petrificados (estatuas)
 		'chaos': [413, 413, 413, 10492], 'decoracao': [1442, 1443, 1476, 1477, 1478, 3611, 3613, 6476], 'lagos': 14,
@@ -56,6 +76,9 @@ HUNTS = [
 	},
 	{
 		'n': 3, 'volta': (303, 449, 7), 'nome': 'Boquinhas da Felicidade', 'level': 350,
+		'estilo': 'rocha', 'praca': 424, 'manchas': [4570],
+		'tema': {'parede': [891, 893, 4456, 4460], 'pequeno': [3112, 3132, 3133, 3611, 3613, 6476],
+				 'grande': [1335, 2697, 7020], 'luz': [1484]},
 		'x0': 1812, 'y0': 1100, 'w': 140, 'h': 140, 'andares': [8, 9, 10, 11], 'semente': 350,
 		# Roshamuul: pedra cinza, ossadas; cave maior e mais cheia (mais de 250 por andar)
 		'chaos': [4405, 4406, 4405, 4406, 4570], 'decoracao': [3132, 3133, 3611, 3613, 6476, 6476],
@@ -64,15 +87,21 @@ HUNTS = [
 	},
 	{
 		'n': 4, 'volta': (278, 416, 7), 'nome': 'Vem pra Melhor', 'level': 400,
+		'estilo': 'terra', 'praca': 413,
+		'tema': {'parede': [4223, 4225, 1906], 'pequeno': [4178, 4182, 4223, 4225, 3132, 3133, 3112],
+				 'grande': [2709, 2717, 10872, 2713], 'luz': [4172, 4172, 1484]},
 		'x0': 2068, 'y0': 1100, 'w': 140, 'h': 140, 'andares': [8, 9, 10, 11], 'semente': 400,
 		# Nightmare Isles: lama, pocas de pantano, ossadas; cave grande e cheia
 		'chaos': [3264, 3265], 'decoracao': [3132, 3133, 3611, 3613, 6476],
-		'agua': 4691, 'lagos': 20,
+		'agua': 4691, 'lagos': 30,
 		'espaco': 11, 'grupo': (2, 3, 3),
 		'monstros': {z: [('Retching Horror', 1)] for z in (8, 9, 10, 11)},
 	},
 	{
 		'n': 5, 'volta': (214, 387, 9), 'nome': 'Sou de Isave', 'level': 450,
+		'estilo': 'terra', 'praca': 412, 'manchas': [231],
+		'tema': {'parede': [891, 893, 4456], 'pequeno': [3112, 3132, 3133, 891, 4460],
+				 'grande': [2723, 2729, 2733, 2725, 5096, 1560, 3745, 3747, 1442], 'luz': [1484, 5061]},
 		'x0': 2324, 'y0': 1100, 'w': 170, 'h': 170, 'andares': [8, 9, 10, 11], 'semente': 450,
 		# Kilmaresh: areia, estatuas e ossadas; a maior cave ate agora
 		'chaos': [231], 'decoracao': [1442, 1476, 1477, 3132, 3133, 3611, 3613],
@@ -86,6 +115,9 @@ HUNTS = [
 	},
 	{
 		'n': 6, 'volta': (306, 338, 7), 'nome': 'Vem ser Feliz', 'level': 200,
+		'estilo': 'rocha', 'praca': 424, 'manchas': [9043],
+		'tema': {'parede': [2740, 2742, 891, 4456], 'pequeno': [2740, 2742, 891, 4460],
+				 'grande': [2784, 3986, 3990, 2700, 2703, 2706, 1335], 'luz': [1484]},
 		'x0': 2510, 'y0': 1100, 'w': 190, 'h': 190, 'andares': [8, 9, 10, 11], 'semente': 600,
 		# Carnivora's Rocks: grama entre as pedras, flores e pedras; muito grande e muito cheia
 		'chaos': [4526, 9043], 'decoracao': [2740, 2742, 3611, 3613, 6476],
@@ -209,36 +241,115 @@ def gerar_hunt(cfg, area):
 			if any(abs(c[0] - f[0]) + abs(c[1] - f[1]) < 16 for f in feitos):
 				continue
 			feitos.append(c)
-			r = rnd.choice((2, 2, 3))
-			for dx in range(-r, r + 1):
-				for dy in range(-r, r + 1):
-					if dx * dx + dy * dy <= r * r + 1:
-						agua[z].add((c[0] + dx, c[1] + dy))
+			bx, by = c
+			for _ in range(rnd.choice((2, 3, 3, 4))):
+				r = rnd.choice((1, 2, 2, 3))
+				for dx in range(-r, r + 1):
+					for dy in range(-r, r + 1):
+						if dx * dx + dy * dy <= r * r + 1 and abs(bx + dx - c[0]) <= 4 and abs(by + dy - c[1]) <= 4:
+							agua[z].add((bx + dx, by + dy))
+				bx += rnd.randint(-2, 2)
+				by += rnd.randint(-2, 2)
+		# agua so onde tem espaco (nao fecha passagem) e sem pontas de 1 piso
+		agua[z] &= {c for c in livres[z] if all((c[0] + dx, c[1] + dy) in livres[z] for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2))}
+		for _ in range(2):
+			for c in list(agua[z]):
+				if sum((c[0] + dx, c[1] + dy) in agua[z] for _, dx, dy in LADOS) <= 1:
+					agua[z].discard(c)
 		livres[z] -= agua[z]
 
-	# pisos, paredes e decoracao
+	# pisos, paredes e decoracao (visual por tema)
+	estilo = cfg.get('estilo', 'terra')
+	tema = cfg.get('tema', {'pequeno': decoracao, 'grande': [], 'parede': [], 'luz': [BRASEIRO]})
+	agua_id = cfg.get('agua', AGUA)
+	bordas = BORDAS.get(agua_id, {})
+	praca = {(chegada[0] + dx, chegada[1] + dy) for dx in range(-3, 4) for dy in range(-3, 4)}
 	for z in andares:
 		livre = livres[z]
 		aberto = livre | agua[z]
+		# manchas de piso: ruido suave em celulas de 7x7
+		celula = {}
+		def mancha(x, y):
+			k = (x // 7, y // 7)
+			if k not in celula:
+				celula[k] = rnd.random()
+			return celula[k] < 0.3
+		bloqueio = set()   # pecas grandes ja postas (nao encostar uma na outra)
+		luzes = []
 		for (x, y) in agua[z]:
-			area.chao(x0 + x, y0 + y, z, cfg.get('agua', AGUA))
+			area.chao(x0 + x, y0 + y, z, agua_id)
 		for (x, y) in livre:
-			area.chao(x0 + x, y0 + y, z, rnd.choice(chaos))
+			if z == z1 and (x, y) in praca:
+				area.chao(x0 + x, y0 + y, z, cfg.get('praca', chaos[0]))
+				continue
+			if cfg.get('manchas') and mancha(x, y):
+				area.chao(x0 + x, y0 + y, z, rnd.choice(cfg['manchas']))
+			else:
+				area.chao(x0 + x, y0 + y, z, rnd.choice(chaos))
+			# margem da agua / pantano
+			if bordas:
+				lados = ''.join(d for d, dx, dy in LADOS if (x + dx, y + dy) in agua[z])
+				if lados:
+					if lados in bordas:
+						area.item(x0 + x, y0 + y, z, bordas[lados])
+					else:
+						for d in lados:
+							area.item(x0 + x, y0 + y, z, bordas[d])
+					continue
+				diag = [d for d, dx, dy in DIAGS if (x + dx, y + dy) in agua[z]]
+				if diag:
+					for d in diag:
+						area.item(x0 + x, y0 + y, z, bordas[d])
+					continue
+			if (x, y) in usados[z]:
+				continue
+			perto_parede = any((x + dx, y + dy) not in aberto for _, dx, dy in LADOS)
+			todo_livre = all((x + dx, y + dy) in livre for dx in (-1, 0, 1) for dy in (-1, 0, 1))
 			r = rnd.random()
-			if (x, y) not in usados[z] and r < 0.035:
-				area.item(x0 + x, y0 + y, z, rnd.choice(decoracao))
-			elif (x, y) not in usados[z] and r < 0.039 and all((x + dx, y + dy) in livre for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
-				area.item(x0 + x, y0 + y, z, BRASEIRO)   # luz
+			if todo_livre and r < 0.012 and tema.get('luz') and all(abs(x - a) + abs(y - b) >= 10 for a, b in luzes):
+				area.item(x0 + x, y0 + y, z, rnd.choice(tema['luz']))
+				luzes.append((x, y))
+				bloqueio.add((x, y))
+			elif todo_livre and r < 0.045 and tema.get('grande') and not any((x + dx, y + dy) in bloqueio for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2)):
+				area.item(x0 + x, y0 + y, z, rnd.choice(tema['grande']))
+				bloqueio.add((x, y))
+			elif perto_parede and r < 0.16 and tema.get('parede'):
+				peca = rnd.choice(tema['parede'])
+				if peca in (386, 387, 390, 391) and not todo_livre:
+					peca = rnd.choice([p for p in tema['parede'] if p not in (386, 387, 390, 391)] or [1906])
+				area.item(x0 + x, y0 + y, z, peca)
+			elif r < 0.07 and tema.get('pequeno'):
+				area.item(x0 + x, y0 + y, z, rnd.choice(tema['pequeno']))
+		# paredes
 		for y in range(h):
 			for x in range(w):
 				if (x, y) in aberto:
 					continue
-				peca = peca_parede(aberto, x, y)
-				if peca:
-					area.chao(x0 + x, y0 + y, z, CHAO_PAREDE)
-					area.item(x0 + x, y0 + y, z, peca)
+				if estilo == 'rocha':
+					lados = ''.join(d for d, dx, dy in LADOS if (x + dx, y + dy) in aberto)
+					if lados:
+						peca = MONTANHA[lados]
+					else:
+						diag = [d for d, dx, dy in DIAGS if (x + dx, y + dy) in aberto]
+						peca = MONTANHA_DIAG[diag[0]] if diag else None
+					if peca:
+						area.chao(x0 + x, y0 + y, z, chaos[0])
+						area.item(x0 + x, y0 + y, z, peca)
+					else:
+						area.chao(x0 + x, y0 + y, z, MONTANHA_MIOLO)
 				else:
-					area.chao(x0 + x, y0 + y, z, ROCHA)   # rocha macica (nao da para andar)
+					peca = peca_parede(aberto, x, y)
+					if peca:
+						area.chao(x0 + x, y0 + y, z, CHAO_PAREDE)
+						area.item(x0 + x, y0 + y, z, peca)
+					else:
+						area.chao(x0 + x, y0 + y, z, ROCHA)   # rocha macica (nao da para andar)
+
+	# pracinha da chegada: luz nos 4 cantos
+	for dx, dy in ((-3, -3), (3, -3), (-3, 3), (3, 3)):
+		c = (chegada[0] + dx, chegada[1] + dy)
+		if c in livres[z1]:
+			area.item(x0 + c[0], y0 + c[1], z1, BRASEIRO)
 
 	for z, z2, (x, y) in ligacoes:
 		area.tile(x0 + x, y0 + y, z)['chao'] = BURACO
