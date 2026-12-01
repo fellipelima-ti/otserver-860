@@ -71,6 +71,19 @@ HUNTS = [
 		'espaco': 11, 'grupo': (2, 3, 3),
 		'monstros': {z: [('Retching Horror', 1)] for z in (8, 9, 10, 11)},
 	},
+	{
+		'n': 5, 'nome': 'Sou de Isave', 'level': 450,
+		'x0': 2324, 'y0': 1100, 'w': 170, 'h': 170, 'andares': [8, 9, 10, 11], 'semente': 450,
+		# Kilmaresh: areia, estatuas e ossadas; a maior cave ate agora
+		'chaos': [231], 'decoracao': [1442, 1476, 1477, 3132, 3133, 3611, 3613],
+		'espaco': 10, 'grupo': (2, 3, 3),
+		'monstros': {
+			8: [('Sphinx', 6), ('Feral Sphinx', 4)],
+			9: [('Sphinx', 5), ('Feral Sphinx', 5)],
+			10: [('Sphinx', 4), ('Feral Sphinx', 6)],
+			11: [('Sphinx', 3), ('Feral Sphinx', 7)],
+		},
+	},
 ]
 
 

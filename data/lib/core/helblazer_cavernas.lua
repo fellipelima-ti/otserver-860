@@ -10,7 +10,7 @@ FOLGARIA_CAVERNAS = {
 	[2]  = {nome = "Cave das Medusas", level = 200, destino = Position(1612, 1155, 8)},
 	[3]  = {nome = "Boquinhas da Felicidade", level = 350, destino = Position(1884, 1176, 8)},
 	[4]  = {nome = "Vem pra Melhor", level = 400, destino = Position(2136, 1170, 8)},
-	[5]  = {nome = "Hunt 5",  level = 0, destino = nil},
+	[5]  = {nome = "Sou de Isave", level = 450, destino = Position(2409, 1185, 8)},
 	[6]  = {nome = "Hunt 6",  level = 0, destino = nil},
 	[7]  = {nome = "Hunt 7",  level = 0, destino = nil},
 	[8]  = {nome = "Hunt 8",  level = 0, destino = nil},
