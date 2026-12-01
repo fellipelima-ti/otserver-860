@@ -49,6 +49,12 @@ echo ">> [4/5] Aplicando o visual do FolgaOt..."
 cp -r "$DIR/init.lua" "$DIR/mods" "$DIR/data" "$DIR/modules" "$DEST/"
 sed -i "s/\[\"127\.0\.0\.1\"\] = {/[\"$SERVIDOR_IP\"] = {/" "$DEST/init.lua"
 echo "   cliente apontado para o servidor: $SERVIDOR_IP"
+# sem a vocacao Monk: tira as magias so de monk da lista de magias do cliente e o monk das outras
+MAGIAS="$DEST/modules/gamelib/spells.lua"
+if [ -f "$MAGIAS" ]; then
+	sed -i -E '/vocations = \{ ?9, 10 ?\}/d; s/, ?9 ?, ?10 ?\}/}/' "$MAGIAS"
+	echo "   magias de Monk removidas da lista do cliente"
+fi
 
 echo ">> [5/5] Pacote de sprites estendido (com montarias, ~51 MB)..."
 mkdir -p "$DEST/data/things/860"

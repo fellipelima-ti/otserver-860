@@ -1136,4 +1136,24 @@
 	<house name="Gengia House 19" houseid="12403" entryx="31231" entryy="31133" entryz="6" rent="0" townid="5" size="13" />
 	<house name="Gengia House 20" houseid="12404" entryx="31237" entryy="31133" entryz="6" rent="0" townid="5" size="10" />
 	<house name="Gengia House 21" houseid="12405" entryx="31226" entryy="31148" entryz="6" rent="0" townid="5" size="8" />
+	<!-- CIDADE RATHLETON INICIO -->
+	<house name="Old Heritage Estate" houseid="23642" entryx="33598" entryy="31909" entryz="6" rent="600000" townid="24" size="335" />
+	<house name="Rathleton Plaza 4" houseid="23643" entryx="33604" entryy="31915" entryz="6" rent="400000" townid="24" size="144" />
+	<house name="Rathleton Plaza 3" houseid="23644" entryx="33615" entryy="31913" entryz="6" rent="400000" townid="24" size="157" />
+	<house name="Rathleton Plaza 2" houseid="23645" entryx="33625" entryy="31912" entryz="6" rent="400000" townid="24" size="77" />
+	<house name="Rathleton Plaza 1" houseid="23646" entryx="33637" entryy="31911" entryz="6" rent="300000" townid="24" size="80" />
+	<house name="Antimony Lane 2" houseid="23647" entryx="33637" entryy="31921" entryz="6" rent="400000" townid="24" size="127" />
+	<house name="Antimony Lane 1" houseid="23648" entryx="33656" entryy="31915" entryz="6" rent="400000" townid="24" size="189" />
+	<house name="Wallside Residence" houseid="23649" entryx="33658" entryy="31921" entryz="6" rent="400000" townid="24" size="182" />
+	<house name="Wallside Lane 1" houseid="23650" entryx="33646" entryy="31933" entryz="6" rent="800000" townid="24" size="216" />
+	<house name="Wallside Lane 2" houseid="23651" entryx="33637" entryy="31928" entryz="6" rent="600000" townid="24" size="227" />
+	<house name="Vanward Flats B" houseid="23652" entryx="33614" entryy="31935" entryz="6" rent="400000" townid="24" size="179" />
+	<house name="Vanward Flats A" houseid="23653" entryx="33621" entryy="31935" entryz="6" rent="400000" townid="24" size="189" />
+	<house name="Bronze Brothers Bastion" houseid="23654" entryx="33599" entryy="31933" entryz="6" rent="5000000" townid="24" size="976" />
+	<house name="Cistern Ave" houseid="23655" entryx="33588" entryy="31926" entryz="6" rent="300000" townid="24" size="111" />
+	<house name="Antimony Lane 4" houseid="23656" entryx="33614" entryy="31922" entryz="6" rent="400000" townid="24" size="159" />
+	<house name="Antimony Lane 3" houseid="23657" entryx="33630" entryy="31921" entryz="6" rent="400000" townid="24" size="101" />
+	<house name="Rathleton Hills Residence" houseid="23658" entryx="33651" entryy="31910" entryz="6" rent="400000" townid="24" size="186" />
+	<house name="Rathleton Hills Estate" houseid="23659" entryx="33662" entryy="31917" entryz="6" rent="1000000" townid="24" size="534" />
+	<!-- CIDADE RATHLETON FIM -->
 </houses>

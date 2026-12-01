@@ -24,6 +24,7 @@ HELBLAZER_VIAGENS = {
 	{nome = "Svargrond", chegada = Position(32341, 31108, 6), barqueiro = Position(32340, 31108, 6)},
 	{nome = "Yalahar", chegada = Position(32816, 31272, 6), barqueiro = Position(32805, 31271, 6)},
 	{nome = "Gengia", chegada = Position(31272, 31178, 6), barqueiro = Position(31270, 31180, 6)},
+	{nome = "Rathleton", chegada = Position(33640, 31957, 6), barqueiro = Position(33641, 31957, 6)},
 	{nome = "Oken", chegada = Position(32014, 30340, 6), barqueiro = Position(32013, 30341, 6)},
 	{nome = "Trekolt", chegada = Position(95, 117, 7), barqueiro = Position(94, 117, 7)},
 	{nome = "Varak", chegada = Position(242, 429, 12), barqueiro = Position(241, 429, 12)},

@@ -98799,4 +98799,24 @@
 		<monster name="Lumbering Carnivor" x="0" y="-1" z="11" spawntime="60" />
 	</spawn>
 	<!-- HUNT 6 FIM -->
+	<!-- CIDADE RATHLETON INICIO -->
+	<spawn centerx="33641" centery="31957" centerz="6" radius="1">
+		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33593" centery="31899" centerz="6" radius="1">
+		<npc name="Sacerdotisa Celeste" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33611" centery="31886" centerz="6" radius="1">
+		<npc name="Alquimista Lia" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33622" centery="31883" centerz="6" radius="1">
+		<npc name="Mago Teodoro" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33635" centery="31882" centerz="6" radius="1">
+		<npc name="Armeiro Bruno" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33639" centery="31897" centerz="6" radius="1">
+		<npc name="Banqueiro Rui" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<!-- CIDADE RATHLETON FIM -->
 </spawns>

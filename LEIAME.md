@@ -172,7 +172,7 @@ Os efeitos visuais são novos e vêm do pacote de sprites do cliente FolgaOt. Nu
 
 ## Magias do Tibia atual
 
-Além das magias do 8.60 e das exclusivas do FolgaOt, o servidor tem **78 magias do Tibia atual** (planilha de magias por vocação, sem a vocação Monk). Level, mana, cooldown e vocação seguem a planilha; a força foi ajustada para combinar com as magias do 8.60.
+Além das magias do 8.60 e das exclusivas do FolgaOt, o servidor tem **78 magias do Tibia atual** (planilha de magias por vocação, sem a vocação Monk). Level, mana, cooldown e vocação seguem a planilha; a força foi ajustada para combinar com as magias do 8.60. A lista de magias do OTClient também sai sem as magias de Monk (o `montar-cliente.sh` tira).
 
 - **Ataque:** strikes fracos de level 1 (`exori infir vis`, `exori infir tera`...), strong e ultimate strikes (`exori gran/max flam/vis/frigo/tera`), ondas, bursts de level 300 (`exevo ulus frigo/tera`), magias de knight por arma (`exori ico`, `exori min`, `exori gran ico`, `exori amp kor`), de paladin (`exori gran con`, `exori dir san`, `exevo tempo mas san`) e dano contínuo (`utori pox/flam/vis/mort/kor/san`).
 - **Cura:** `exura infir`, `exura ico`, `exura med ico`, `exura gran ico`, `exura gran san`, `exura max vita`, `exura gran sio "nome"`, `utura`, `utura gran`, `utura sio` e remédios (`exana vis/flam/kor/mort`, `exana vita`).
@@ -388,6 +388,18 @@ Os bosses ficam **em volta de Rhyves** (portais VIP), cada um com sala exclusiva
 - `!bosses`: mostra os bosses, se a sala está livre e quanto falta do seu tempo de espera.
 
 As salas são criadas pelo servidor ao ligar, numa área vazia do mapa, então não foi preciso editar o mapa. Recompensas, levels e tempos ficam em `data/scripts/helblazer/bosses.lua`.
+
+## Cidades do Tibia atual (Canary)
+
+Algumas cidades novas vêm do mapa do [Canary/OTServBR](https://github.com/opentibiabr/canary). O nosso cliente já desenha
+os itens delas; o servidor passou a conhecê-los com `tools/estender_itens.py` (cria no `items.otb`/`items.xml` todo item
+do cliente que faltava: id do servidor = id do cliente + 20000, nome e atributos do `items.xml` do Canary).
+
+- **Rathleton** (cidade 24, templo 33594,31899,6): 18 casas, depot, Marinheiro Folga no navio (33641,31957,6),
+  sacerdotisa, alquimista, mago, armeiro e banqueiro. Chega-se de barco pelo Marinheiro Folga.
+- Para trazer outra: `python3 tools/importar_cidade.py <otservbr.otbm> <pasta do canary> --nome X --cidade N
+  --canary-cidade M --area x0 y0 x1 y1 --npc "Nome@x,y,z"` (só copia pisos que o nosso mapa não tem).
+- Os NPCs, quests e action/unique ids do Canary não vêm junto (scripts diferentes); portais que levam para fora da área são tirados.
 
 ## Premium
 
