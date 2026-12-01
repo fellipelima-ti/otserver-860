@@ -5,7 +5,7 @@ monster.description = "o Capitao Mare Negra"
 monster.experience = 35000
 monster.outfit = {lookType = 151, lookHead = 0, lookBody = 87, lookLegs = 0, lookFeet = 0, lookAddons = 3}
 
-monster.health = 70000
+monster.health = 60000
 monster.maxHealth = monster.health
 monster.race = "blood"
 monster.corpse = 6080
@@ -55,19 +55,19 @@ monster.loot = {
 }
 
 monster.attacks = {
-	{name = "melee", interval = 2000, attack = 200, skill = 120, effect = CONST_ME_DRAWBLOOD},
+	{name = "melee", interval = 2000, attack = 90, skill = 75, effect = CONST_ME_DRAWBLOOD},
 	-- onda do mar em linha
-	{name = "combat", interval = 2000, chance = 15, minDamage = -280, maxDamage = -600, length = 8, spread = 3, type = COMBAT_ICEDAMAGE, effect = CONST_ME_LOSEENERGY},
+	{name = "combat", interval = 2000, chance = 15, minDamage = -180, maxDamage = -380, length = 8, spread = 3, type = COMBAT_ICEDAMAGE, effect = CONST_ME_LOSEENERGY},
 	-- tiro de canhao a distancia
-	{name = "combat", interval = 2000, chance = 14, minDamage = -250, maxDamage = -500, range = 7, radius = 2, target = true, type = COMBAT_PHYSICALDAMAGE, shootEffect = CONST_ANI_LARGEROCK, effect = CONST_ME_EXPLOSIONAREA},
+	{name = "combat", interval = 2000, chance = 14, minDamage = -150, maxDamage = -320, range = 7, radius = 2, target = true, type = COMBAT_PHYSICALDAMAGE, shootEffect = CONST_ANI_LARGEROCK, effect = CONST_ME_EXPLOSIONAREA},
 	-- redemoinho em volta
-	{name = "combat", interval = 3000, chance = 10, minDamage = -150, maxDamage = -400, radius = 4, target = false, type = COMBAT_ICEDAMAGE, effect = CONST_ME_ICETORNADO},
+	{name = "combat", interval = 3000, chance = 10, minDamage = -100, maxDamage = -250, radius = 4, target = false, type = COMBAT_ICEDAMAGE, effect = CONST_ME_ICETORNADO},
 }
 
 monster.defenses = {
 	defense = 60,
 	armor = 60,
-	{name = "combat", interval = 3000, chance = 12, type = COMBAT_HEALING, minDamage = 500, maxDamage = 1100, effect = CONST_ME_MAGIC_BLUE},
+	{name = "combat", interval = 3000, chance = 12, type = COMBAT_HEALING, minDamage = 350, maxDamage = 800, effect = CONST_ME_MAGIC_BLUE},
 	{name = "speed", interval = 3000, chance = 12, speed = 450, effect = CONST_ME_MAGIC_GREEN, duration = 5000},
 }
 

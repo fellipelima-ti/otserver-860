@@ -8,7 +8,7 @@ A coluna **No mapa** é quantas vezes o monstro está no arquivo de spawns (`dat
 
 | Monstro | Vida | Experiência | Onde |
 |---|---:|---:|---|
-| Capitao Mare Negra | 70.000 | 35.000 | Sala de boss em Liberty Bay (VIP) |
+| Capitao Mare Negra | 60.000 | 35.000 | Sala de boss em Liberty Bay (VIP) |
 | Cavaleiro Caido | 80.000 | 40.000 | Sala de boss em Edron (VIP) |
 | Senhor da Lua Vermelha | 60.000 | 30.000 | Noite da Lua Vermelha |
 

@@ -17,7 +17,7 @@ $title = 'Bosses';
 	<div class="fo-card">
 		<h3>Capitao Mare Negra</h3>
 		<p><b>Onde:</b> portal no templo de Liberty Bay (cidade VIP)</p>
-		<p><b>Level:</b> 80+ &middot; <b>Vida:</b> 70.000</p>
+		<p><b>Level:</b> 80+ &middot; <b>Vida:</b> 60.000</p>
 		<p>Pirata do mar negro: ondas de gelo, tiros de canhao e chama contrabandistas. Fraco contra energia.</p>
 	</div>
 	<div class="fo-card fo-card-dourado">

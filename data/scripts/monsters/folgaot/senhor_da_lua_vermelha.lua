@@ -57,17 +57,17 @@ monster.loot = {
 }
 
 monster.attacks = {
-	{name = "melee", interval = 2000, attack = 220, skill = 120, effect = CONST_ME_DRAWBLOOD},
-	{name = "combat", interval = 2000, chance = 15, minDamage = -300, maxDamage = -700, length = 8, spread = 3, type = COMBAT_FIREDAMAGE, effect = CONST_ME_FIREAREA},
-	{name = "combat", interval = 2000, chance = 10, minDamage = -250, maxDamage = -600, radius = 5, target = false, type = COMBAT_DEATHDAMAGE, effect = CONST_ME_MORTAREA},
-	{name = "combat", interval = 2000, chance = 12, minDamage = -200, maxDamage = -450, range = 7, target = true, type = COMBAT_FIREDAMAGE, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_FIREAREA},
-	{name = "combat", interval = 3000, chance = 8, minDamage = -100, maxDamage = -300, radius = 6, target = false, type = COMBAT_LIFEDRAIN, effect = CONST_ME_MAGIC_RED},
+	{name = "melee", interval = 2000, attack = 120, skill = 90, effect = CONST_ME_DRAWBLOOD},
+	{name = "combat", interval = 2000, chance = 15, minDamage = -200, maxDamage = -450, length = 8, spread = 3, type = COMBAT_FIREDAMAGE, effect = CONST_ME_FIREAREA},
+	{name = "combat", interval = 2000, chance = 10, minDamage = -150, maxDamage = -380, radius = 5, target = false, type = COMBAT_DEATHDAMAGE, effect = CONST_ME_MORTAREA},
+	{name = "combat", interval = 2000, chance = 12, minDamage = -150, maxDamage = -320, range = 7, target = true, type = COMBAT_FIREDAMAGE, shootEffect = CONST_ANI_FIRE, effect = CONST_ME_FIREAREA},
+	{name = "combat", interval = 3000, chance = 8, minDamage = -80, maxDamage = -200, radius = 6, target = false, type = COMBAT_LIFEDRAIN, effect = CONST_ME_MAGIC_RED},
 }
 
 monster.defenses = {
 	defense = 60,
 	armor = 60,
-	{name = "combat", interval = 3000, chance = 15, type = COMBAT_HEALING, minDamage = 500, maxDamage = 1200, effect = CONST_ME_MAGIC_RED},
+	{name = "combat", interval = 3000, chance = 15, type = COMBAT_HEALING, minDamage = 400, maxDamage = 900, effect = CONST_ME_MAGIC_RED},
 	{name = "speed", interval = 4000, chance = 10, speed = 400, effect = CONST_ME_MAGIC_RED, duration = 5000},
 }
 

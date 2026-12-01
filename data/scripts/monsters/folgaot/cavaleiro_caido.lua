@@ -50,20 +50,20 @@ monster.loot = {
 }
 
 monster.attacks = {
-	{name = "melee", interval = 2000, attack = 240, skill = 130, effect = CONST_ME_DRAWBLOOD},
+	{name = "melee", interval = 2000, attack = 110, skill = 85, effect = CONST_ME_DRAWBLOOD},
 	-- golpe giratorio em volta
-	{name = "combat", interval = 2000, chance = 15, minDamage = -300, maxDamage = -650, radius = 2, target = false, type = COMBAT_PHYSICALDAMAGE, effect = CONST_ME_GROUNDSHAKER},
+	{name = "combat", interval = 2000, chance = 15, minDamage = -200, maxDamage = -400, radius = 2, target = false, type = COMBAT_PHYSICALDAMAGE, effect = CONST_ME_GROUNDSHAKER},
 	-- onda de morte em linha
-	{name = "combat", interval = 2000, chance = 12, minDamage = -250, maxDamage = -600, length = 7, spread = 3, type = COMBAT_DEATHDAMAGE, effect = CONST_ME_MORTAREA},
+	{name = "combat", interval = 2000, chance = 12, minDamage = -180, maxDamage = -380, length = 7, spread = 3, type = COMBAT_DEATHDAMAGE, effect = CONST_ME_MORTAREA},
 	-- lanca sombria a distancia
-	{name = "combat", interval = 2000, chance = 12, minDamage = -200, maxDamage = -450, range = 7, target = true, type = COMBAT_DEATHDAMAGE, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA},
-	{name = "combat", interval = 3000, chance = 8, minDamage = -100, maxDamage = -300, radius = 5, target = false, type = COMBAT_LIFEDRAIN, effect = CONST_ME_MAGIC_RED},
+	{name = "combat", interval = 2000, chance = 12, minDamage = -150, maxDamage = -300, range = 7, target = true, type = COMBAT_DEATHDAMAGE, shootEffect = CONST_ANI_SUDDENDEATH, effect = CONST_ME_MORTAREA},
+	{name = "combat", interval = 3000, chance = 8, minDamage = -80, maxDamage = -200, radius = 5, target = false, type = COMBAT_LIFEDRAIN, effect = CONST_ME_MAGIC_RED},
 }
 
 monster.defenses = {
 	defense = 70,
 	armor = 70,
-	{name = "combat", interval = 3000, chance = 12, type = COMBAT_HEALING, minDamage = 600, maxDamage = 1300, effect = CONST_ME_MAGIC_BLUE},
+	{name = "combat", interval = 3000, chance = 12, type = COMBAT_HEALING, minDamage = 400, maxDamage = 900, effect = CONST_ME_MAGIC_BLUE},
 	{name = "speed", interval = 4000, chance = 10, speed = 400, effect = CONST_ME_MAGIC_RED, duration = 5000},
 }
 
