@@ -327,59 +327,54 @@ O VIP é comprado com FOC e vale para **todos os personagens da conta**.
 | 30 dias | 30 FOC |
 | 90 dias | 80 FOC |
 
-Vantagens: entrada na **Folgaria**, a cidade VIP (veja abaixo), +10% de experiência de monstros, +10% de chance de item com raridade e viagem de barco grátis.
+Vantagens: entrada em **Rhyves**, a cidade VIP, e nas 6 hunts e 2 bosses VIP em volta dela (veja abaixo), +10% de experiência de monstros, +10% de chance de item com raridade e viagem de barco grátis.
 
 - `!vip`: mostra seu VIP, as vantagens e os pacotes.
 - `!vip comprar 30`: compra 30 dias (ou 90). Comprar com o VIP ativo soma os dias. Também dá para comprar pela janela Store do OTClient.
 - `/vip Nome, 30`: (GM) dá dias de VIP para um jogador online.
 
-**Como entrar:** só pelo portal do templo de Thais (andar de cima, entre as duas pedras azuis). Quem não é VIP volta do portal. Quando o VIP acaba, o jogador que estiver na Folgaria é levado para Thais (na hora, ou ao logar).
+**Como entrar:** só pelo portal do templo de Thais (andar de cima, entre as duas pedras azuis). Quem não é VIP volta do portal. Quando o VIP acaba, o jogador que estiver em Rhyves é levado para Thais (na hora, ou ao logar).
 
 Preços, vantagens e a área da cidade ficam em `data/lib/core/helblazer_vip.lua`.
 
-## Folgaria, a cidade VIP
+## Rhyves, a cidade VIP
 
-Cidade criada do zero para o FolgaOt: uma ilha cercada de árvores, só para VIP. Edron e Liberty Bay são cidades normais, com barco do Marinheiro Folga.
+Rhyves (cidade do mapa original, no oeste) é a cidade VIP. Ela não aparece nos barcos: só se entra pelo portal do templo de Thais. Quem não é VIP e chega a pé é levado para Thais.
 
 | Lugar | O que tem |
 |---|---|
-| Templo (norte) | Sacerdotisa Celeste (bênçãos e cura) e os 2 portais de volta para Thais |
-| Praça (centro) | fonte, bancos e a Guia Marina |
-| Depot e banco (oeste) | lockers da Folgaria, caixa de correio e o Banqueiro Augusto |
-| Lojas (leste) | Alquimista Lia (poções), Mago Teodoro (runas, wands e rods), Armeiro Bruno (compra e vende armas e armaduras) |
-| Arena dos bosses (oeste) | portais do Cavaleiro Caído e do Capitão Maré Negra |
-| Treinadores (sudoeste) | 16 bonecos de treino (não atacam e não morrem) |
-| Casa do Jai da Boavista (sul) | o Jai conta onde fica o portal de cada hunt (`hunts`) |
-| Portais das 6 hunts | um em cada canto da cidade, com dois braseiros do lado (veja a tabela das hunts) |
-| Casas (sudeste) | 6 casas VIP: compre olhando para a porta com `!buyhouse` |
+| Templo | chegada do portal VIP (159, 387, 6) |
+| Depot e banco | os de Rhyves, a oeste |
+| Perto do templo | Sacerdotisa Celeste (bênçãos e cura), Alquimista Lia (poções), Mago Teodoro (runas, wands e rods), Armeiro Bruno (armas e armaduras) e a Guia Marina |
+| Ao sul | Jai da Boavista: conta onde fica o portal de cada hunt (`hunts`) |
+| A leste | 16 bonecos de treino (não atacam e não morrem) |
+| Casas | as 50 casas de Rhyves passam a ser casas VIP (`!buyhouse` olhando para a porta) |
 
-**Portais:** cada hunt tem o seu portal num canto diferente da cidade, longe dos outros. Na volta, o portal da hunt deixa o jogador ao lado do portal dela na cidade. A lista das hunts e de onde fica cada portal está em `data/lib/core/helblazer_cavernas.lua` (o Jai lê a mesma lista); a posição dos portais na cidade está em `PORTAIS_HUNT`, no `tools/criar_folgaria.py`.
+**Portais das hunts e dos bosses:** ficam espalhados em volta de Rhyves, em lugares escolhidos no jogo, e **também exigem VIP** (GM passa sempre). Na volta, o portal da hunt deixa o jogador ao lado do portal dela. A lista das hunts e de onde fica cada portal está em `data/lib/core/helblazer_cavernas.lua` (o Jai lê a mesma lista); as posições estão em `tools/vip_rhyves.py` (portais, NPCs e treino) e em `data/scripts/helblazer/bosses.lua` (bosses).
 
 **Hunts prontas** (cavernas de 4 andares, ligados por buraco para descer e escada para subir, com o portal de volta ao lado da chegada):
 
 | Portal | Hunt | Level | Monstros | Onde fica o portal |
 |---|---|---|---|---|
-| 1 | Cave das Almas | 300+ | Flimsy Lost Soul e Freakish Lost Soul (mais Freakish nos andares de baixo) | noroeste, atrás do depot |
-| 2 | Cave das Medusas | 200+ | Medusa (com lagos e estátuas de aventureiros petrificados) | nordeste, atrás das lojas |
-| 3 | Boquinhas da Felicidade | 350+ | Guzzlemaw (cave maior, rocha cinza de Roshamuul, uns 350 por andar) | fim da avenida, a oeste |
-| 4 | Vem pra Melhor | 400+ | Retching Horror (lama e poças de pântano, uns 420 por andar) | fim da avenida, a leste |
-| 5 | Sou de Isave | 450+ | Sphinx e Feral Sphinx (areia de Kilmaresh, uns 740 por andar) | sudeste, atrás das casas |
-| 6 | Vem ser Feliz | 200+ | Lumbering Carnivor (grama de Carnivora's Rocks, enorme: uns 1.170 por andar) | sul, atrás da casa do Jai |
+| 1 | Cave das Almas | 300+ | Flimsy Lost Soul e Freakish Lost Soul (mais Freakish nos andares de baixo) | caverna das múmias ao sul de Rhyves (115, 476, 11) |
+| 2 | Cave das Medusas | 200+ | Medusa (com lagos e estátuas de aventureiros petrificados) | alto da montanha dos Cyclops (170, 481, 5) |
+| 3 | Boquinhas da Felicidade | 350+ | Guzzlemaw (cave maior, rocha cinza de Roshamuul, uns 350 por andar) | casinha da ilha dos elfos (302, 449, 7) |
+| 4 | Vem pra Melhor | 400+ | Retching Horror (lama e poças de pântano, uns 420 por andar) | praia de areia branca (279, 416, 7) |
+| 5 | Sou de Isave | 450+ | Sphinx e Feral Sphinx (areia de Kilmaresh, uns 740 por andar) | caverna dos rotworms (213, 387, 9) |
+| 6 | Vem ser Feliz | 200+ | Lumbering Carnivor (grama de Carnivora's Rocks, enorme: uns 1.170 por andar) | casinha na beira do lago (307, 338, 7) |
 
 As hunts são geradas pelo `tools/criar_hunts.py` (cada uma tem o seu tema: piso, decoração, lagos e monstros por andar). Para criar outra, acrescente um bloco na lista `HUNTS`, rode `python3 tools/criar_hunts.py` e comprima o mapa (`xz -T0 -6 -k -f data/world/forgotten.otbm`). O script também grava a chegada da hunt em `helblazer_cavernas.lua` e os spawns entre os marcadores `HUNT n`.
 
-**Para GMs:** `/pos 1131, 1111, 7` leva ao templo da Folgaria (`/pos x, y, z` vai para qualquer posição; `/pos` sozinho mostra onde você está).
-
-A cidade é gerada pelo `tools/criar_folgaria.py`, que grava no mapa, nos spawns, nas casas e nos NPCs. Para mudar a planta, edite o script, rode `python3 tools/criar_folgaria.py` e depois `xz -T0 -6 -k -f data/world/forgotten.otbm`. Se um dia os spawns forem gerados de novo pelo `tools/juntar_spawns_casas.py`, rode o `criar_folgaria.py` depois.
+**Para GMs:** `/pos 159, 387, 6` leva ao templo de Rhyves (`/pos x, y, z` vai para qualquer posição; `/pos` sozinho mostra onde você está). Para mudar portais, NPCs ou treino, edite `tools/vip_rhyves.py`, rode `python3 tools/vip_rhyves.py`, depois `python3 tools/criar_hunts.py` e comprima o mapa.
 
 ## Bosses com sala e baú de recompensa
 
-Os bosses ficam na **arena dos bosses da Folgaria**, cada um com sala exclusiva:
+Os bosses ficam **em volta de Rhyves** (portais VIP), cada um com sala exclusiva:
 
 | Boss | Cidade | Level | Portal |
 |---|---|---|---|
-| Cavaleiro Caído | Folgaria | 100+ | arena dos bosses |
-| Capitão Maré Negra | Folgaria | 80+ | arena dos bosses |
+| Cavaleiro Caído | perto de Rhyves | 100+ | caverna ao sul (158, 488, 13) |
+| Capitão Maré Negra | perto de Rhyves | 80+ | pontinha de areia a leste (241, 371, 7) |
 
 - **Até 5 jogadores juntos:** o líder do grupo pisa no portal e leva os membros que estiverem perto (até 6 pisos). Sozinho também pode. Todos precisam ter o level e o VIP.
 - **Na sala:** o boss aparece em 5 segundos e o grupo tem 15 minutos para matar. O portal no canto da sala serve para fugir. Uma sala atende um grupo por vez; quando todo mundo sai ou morre, ela libera.

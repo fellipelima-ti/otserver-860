@@ -43,8 +43,9 @@ if ($logged) {
 </div>
 <table class="fo-tabela">
 	<tr><th>Vantagem do VIP</th><th>Como funciona</th></tr>
-	<tr><td>Folgaria, a cidade VIP</td><td>Cidade so para VIP com templo, depot, banco, lojas, treinadores, 6 casas e o salao das 12 cavernas. A entrada e pelo portal do templo de Thais, no andar de cima.</td></tr>
-	<tr><td>Bosses VIP</td><td>Cavaleiro Caido e Capitao Mare Negra, na arena da Folgaria, com bau de recompensa. <a href="<?php echo getLink('bosses'); ?>">Ver bosses</a></td></tr>
+	<tr><td>Hunts VIP</td><td>6 cavernas enormes de 4 andares (level 200 a 450+), com portais espalhados em volta de Rhyves.</td></tr>
+	<tr><td>Rhyves, a cidade VIP</td><td>Cidade so para VIP com depot, banco, lojas VIP, treinadores e 50 casas. A entrada e pelo portal do templo de Thais, no andar de cima.</td></tr>
+	<tr><td>Bosses VIP</td><td>Cavaleiro Caido e Capitao Mare Negra, perto de Rhyves, com bau de recompensa. <a href="<?php echo getLink('bosses'); ?>">Ver bosses</a></td></tr>
 	<tr><td>Experiencia</td><td>+10% de experiencia de monstros</td></tr>
 	<tr><td>Raridade</td><td>+10% de chance de item Raro, Epico ou Lendario</td></tr>
 	<tr><td>Barco</td><td>Viagens com o Marinheiro Folga de graca</td></tr>

@@ -27,9 +27,10 @@ HELBLAZER_VIP = {
 
 	-- cidades VIP: area = retangulo (todos os andares) que conta como "dentro da cidade VIP"
 	cidades = {
-		-- Folgaria: cidade VIP criada do zero (tools/criar_folgaria.py)
-		{nome = "Folgaria", ativa = true, cidadeId = 24, chegada = Position(1131, 1111, 7),
-			de = {x = 1100, y = 1100}, ate = {x = 1163, y = 1155}},
+		-- Rhyves: cidade VIP (tools/vip_rhyves.py). A area e a cidade; as hunts e os bosses ficam
+		-- espalhados em volta e os portais deles tambem exigem VIP.
+		{nome = "Rhyves", ativa = true, cidadeId = 2, chegada = Position(159, 387, 6),
+			de = {x = 104, y = 350}, ate = {x = 206, y = 420}},
 	},
 }
 

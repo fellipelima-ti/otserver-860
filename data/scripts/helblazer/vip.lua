@@ -42,7 +42,11 @@ function login.onLogin(player)
 	if helblazerEhVip(player) then
 		player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("[VIP] Voce tem %d dia(s) de VIP.", helblazerVipDiasRestantes(player)))
 	elseif not ehStaff(player) and helblazerCidadeVipEm(player:getPosition()) then
-		expulsar(player, "[VIP] Seu VIP acabou e voce foi levado para Thais. Renove com !vip comprar.")
+		if player:getStorageValue(HELBLAZER_STORAGE_VIP) > 0 then
+			expulsar(player, "[VIP] Seu VIP acabou e voce foi levado para Thais. Renove com !vip comprar.")
+		else
+			expulsar(player, "[VIP] " .. helblazerCidadesVipTexto() .. " e so para VIP. Voce foi levado para Thais. Compre VIP com FolgaCoins: !vip")
+		end
 	end
 	return true
 end

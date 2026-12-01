@@ -3,7 +3,7 @@
 	Em cada porto (e no templo das nossas 5 cidades) fica um Marinheiro Folga que leva a
 	qualquer cidade da lista. As posicoes de "barqueiro" sao onde o NPC fica (o spawn dele esta em
 	tools/spawns_extras.xml); "chegada" e onde o jogador aparece no destino.
-	A cidade VIP (Folgaria) nao fica aqui: so se entra nela pelo portal VIP de Thais.
+	A cidade VIP (Rhyves) nao fica aqui: so se entra nela pelo portal VIP de Thais.
 	vip = true numa linha: so quem tem VIP viaja para la.
 	Para tirar uma cidade da lista, apague a linha. Para cobrar outro valor, mude o preco.
 ]]
@@ -26,7 +26,6 @@ HELBLAZER_VIAGENS = {
 	{nome = "Gengia", chegada = Position(31272, 31178, 6), barqueiro = Position(31270, 31180, 6)},
 	{nome = "Oken", chegada = Position(32014, 30340, 6), barqueiro = Position(32013, 30341, 6)},
 	{nome = "Trekolt", chegada = Position(95, 117, 7), barqueiro = Position(94, 117, 7)},
-	{nome = "Rhyves", chegada = Position(159, 387, 6), barqueiro = Position(158, 387, 6)},
 	{nome = "Varak", chegada = Position(242, 429, 12), barqueiro = Position(241, 429, 12)},
 	{nome = "Jorvik", chegada = Position(496, 172, 7), barqueiro = Position(495, 172, 7)},
 	{nome = "Saund", chegada = Position(240, 566, 7), barqueiro = Position(239, 566, 7)},

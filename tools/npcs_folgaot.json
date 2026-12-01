@@ -217,7 +217,7 @@
 	},
 	"Guide Jonathan": {
 		"nome": "Guia Joao",
-		"greet": "Bem-vindo a Edron, |PLAYERNAME|! Sou Guia Joao. Edron e a cidade dos cavaleiros, com hunts fortes na ilha. Os bosses ficam na arena da Folgaria, a cidade VIP (!bosses). Para viajar, procure o Marinheiro Folga no porto.",
+		"greet": "Bem-vindo a Edron, |PLAYERNAME|! Sou Guia Joao. Edron e a cidade dos cavaleiros, com hunts fortes na ilha. Os bosses ficam perto de Rhyves, a cidade VIP (!bosses). Para viajar, procure o Marinheiro Folga no porto.",
 		"farewell": "Boa aventura por Edron, |PLAYERNAME|!"
 	},
 	"Muzir": {
@@ -307,7 +307,7 @@
 	},
 	"Guide Davina": {
 		"nome": "Guia Daniela",
-		"greet": "Bem-vindo a Liberty Bay, |PLAYERNAME|! Sou Guia Daniela. Liberty Bay e a cidade do mar, cercada de ilhas para explorar. Os bosses ficam na arena da Folgaria, a cidade VIP (!bosses). Para viajar, procure o Marinheiro Folga no porto.",
+		"greet": "Bem-vindo a Liberty Bay, |PLAYERNAME|! Sou Guia Daniela. Liberty Bay e a cidade do mar, cercada de ilhas para explorar. Os bosses ficam perto de Rhyves, a cidade VIP (!bosses). Para viajar, procure o Marinheiro Folga no porto.",
 		"farewell": "Boa aventura por Liberty Bay, |PLAYERNAME|!"
 	},
 	"Kjesse": {

@@ -5,6 +5,6 @@
 	<parameters>
 		<parameter key="message_walkaway" value="Boa aventura por Liberty Bay, |PLAYERNAME|!" />
 		<parameter key="message_farewell" value="Boa aventura por Liberty Bay, |PLAYERNAME|!" />
-		<parameter key="message_greet" value="Bem-vindo a Liberty Bay, |PLAYERNAME|! Sou Guia Daniela. Liberty Bay e a cidade do mar, cercada de ilhas para explorar. Os bosses ficam na arena da Folgaria, a cidade VIP (!bosses). Para viajar, procure o Marinheiro Folga no porto." />
+		<parameter key="message_greet" value="Bem-vindo a Liberty Bay, |PLAYERNAME|! Sou Guia Daniela. Liberty Bay e a cidade do mar, cercada de ilhas para explorar. Os bosses ficam perto de Rhyves, a cidade VIP (!bosses). Para viajar, procure o Marinheiro Folga no porto." />
 	</parameters>
 </npc>

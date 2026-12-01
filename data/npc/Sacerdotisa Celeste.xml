@@ -3,8 +3,8 @@
 	<health now="100" max="100" />
 	<look type="136" head="78" body="94" legs="79" feet="114" addons="3" />
 	<parameters>
-		<parameter key="message_greet" value="Paz, |PLAYERNAME|. Bem-vindo ao templo de Folgaria, a cidade VIP. Diga {bless} para as bencaos ou {heal} se estiver ferido." />
-		<parameter key="message_farewell" value="Que a luz de Folgaria te acompanhe." />
-		<parameter key="message_walkaway" value="Que a luz de Folgaria te acompanhe." />
+		<parameter key="message_greet" value="Paz, |PLAYERNAME|. Bem-vindo a Rhyves, a cidade VIP. Diga {bless} para as bencaos ou {heal} se estiver ferido." />
+		<parameter key="message_farewell" value="Que a luz de Rhyves te acompanhe." />
+		<parameter key="message_walkaway" value="Que a luz de Rhyves te acompanhe." />
 	</parameters>
 </npc>

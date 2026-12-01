@@ -1,5 +1,5 @@
 --[[
-	FolgaOt - portais das 6 hunts da Folgaria (espalhados pela cidade)
+	FolgaOt - portais das 6 hunts VIP (espalhados em volta de Rhyves)
 
 	Cada portal tem o action id 47901 a 47906 (criados por tools/criar_folgaria.py).
 	Para abrir uma hunt, edite data/lib/core/helblazer_cavernas.lua.
@@ -25,16 +25,20 @@ function portal.onStepIn(creature, item, position, fromPosition)
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, texto)
 	end
 	if not c or not c.destino then
-		voltar(string.format("[Folgaria] %s: em breve! Novos monstros estao chegando.", c and c.nome or ("Hunt " .. n)))
+		voltar(string.format("[Hunt] %s: em breve! Novos monstros estao chegando.", c and c.nome or ("Hunt " .. n)))
+		return true
+	end
+	if helblazerEhVip and not helblazerEhVip(player) and not player:getGroup():getAccess() then
+		voltar(string.format("[VIP] %s e uma hunt VIP. Compre VIP com FolgaCoins: !vip", c.nome))
 		return true
 	end
 	if player:getLevel() < c.level and not player:getGroup():getAccess() then
-		voltar(string.format("[Folgaria] %s: precisa de level %d.", c.nome, c.level))
+		voltar(string.format("[Hunt] %s: precisa de level %d.", c.nome, c.level))
 		return true
 	end
 	player:teleportTo(c.destino)
 	c.destino:sendMagicEffect(CONST_ME_TELEPORT)
-	player:sendTextMessage(MESSAGE_INFO_DESCR, "[Folgaria] Bem-vindo a " .. c.nome .. ".")
+	player:sendTextMessage(MESSAGE_INFO_DESCR, "[Hunt] Bem-vindo a " .. c.nome .. ".")
 	return true
 end
 for i = 1, 6 do

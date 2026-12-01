@@ -1136,12 +1136,4 @@
 	<house name="Gengia House 19" houseid="12403" entryx="31231" entryy="31133" entryz="6" rent="0" townid="5" size="13" />
 	<house name="Gengia House 20" houseid="12404" entryx="31237" entryy="31133" entryz="6" rent="0" townid="5" size="10" />
 	<house name="Gengia House 21" houseid="12405" entryx="31226" entryy="31148" entryz="6" rent="0" townid="5" size="8" />
-	<!-- FOLGARIA INICIO -->
-	<house name="Folgaria, Casa VIP 1" houseid="30001" entryx="1143" entryy="1134" entryz="7" rent="100000" townid="24" size="24" />
-	<house name="Folgaria, Casa VIP 2" houseid="30002" entryx="1143" entryy="1141" entryz="7" rent="100000" townid="24" size="24" />
-	<house name="Folgaria, Casa VIP 3" houseid="30003" entryx="1143" entryy="1148" entryz="7" rent="100000" townid="24" size="24" />
-	<house name="Folgaria, Casa VIP 4" houseid="30004" entryx="1152" entryy="1134" entryz="7" rent="100000" townid="24" size="24" />
-	<house name="Folgaria, Casa VIP 5" houseid="30005" entryx="1152" entryy="1141" entryz="7" rent="100000" townid="24" size="24" />
-	<house name="Folgaria, Casa VIP 6" houseid="30006" entryx="1152" entryy="1148" entryz="7" rent="100000" townid="24" size="24" />
-	<!-- FOLGARIA FIM -->
 </houses>

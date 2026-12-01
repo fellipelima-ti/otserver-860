@@ -77981,77 +77981,6 @@
 	<spawn centerx="32366" centery="32240" centerz="7" radius="1">
 		<npc name="The Forgotten King" x="0" y="0" z="7" spawntime="60" direction="2" />
 	</spawn>
-	<!-- FOLGARIA INICIO -->
-	<spawn centerx="1134" centery="1109" centerz="7" radius="1">
-		<npc name="Sacerdotisa Celeste" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="1117" centery="1109" centerz="7" radius="1">
-		<npc name="Banqueiro Augusto" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="1148" centery="1106" centerz="7" radius="1">
-		<npc name="Alquimista Lia" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="1157" centery="1106" centerz="7" radius="1">
-		<npc name="Mago Teodoro" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="1152" centery="1114" centerz="7" radius="1">
-		<npc name="Armeiro Bruno" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="1129" centery="1123" centerz="7" radius="1">
-		<npc name="Guia Marina" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="1134" centery="1141" centerz="7" radius="1">
-		<npc name="Jai da Boavista" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="1106" centery="1135" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="1110" centery="1135" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="1114" centery="1135" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="1118" centery="1135" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="1106" centery="1140" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="1110" centery="1140" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="1114" centery="1140" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="1118" centery="1140" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="1106" centery="1145" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="1110" centery="1145" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="1114" centery="1145" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="1118" centery="1145" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="1106" centery="1149" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="1110" centery="1149" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="1114" centery="1149" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<spawn centerx="1118" centery="1149" centerz="7" radius="1">
-		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
-	</spawn>
-	<!-- FOLGARIA FIM -->
 	<!-- HUNT 1 INICIO -->
 	<spawn centerx="1398" centery="1105" centerz="8" radius="3">
 		<monster name="Flimsy Lost Soul" x="2" y="-1" z="8" spawntime="60" />
@@ -98908,4 +98837,72 @@
 		<monster name="Lumbering Carnivor" x="-2" y="0" z="11" spawntime="60" />
 	</spawn>
 	<!-- HUNT 6 FIM -->
+	<!-- VIP RHYVES INICIO -->
+	<spawn centerx="157" centery="375" centerz="7" radius="1">
+		<npc name="Sacerdotisa Celeste" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="138" centery="397" centerz="7" radius="1">
+		<npc name="Alquimista Lia" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="167" centery="374" centerz="7" radius="1">
+		<npc name="Mago Teodoro" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="140" centery="400" centerz="7" radius="1">
+		<npc name="Armeiro Bruno" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="166" centery="413" centerz="7" radius="1">
+		<npc name="Jai da Boavista" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="135" centery="399" centerz="7" radius="1">
+		<npc name="Guia Marina" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="197" centery="381" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="197" centery="383" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="197" centery="385" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="197" centery="387" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="199" centery="381" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="199" centery="383" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="199" centery="385" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="199" centery="387" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="201" centery="381" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="201" centery="383" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="201" centery="385" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="201" centery="387" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="203" centery="381" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="203" centery="383" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="203" centery="385" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="203" centery="387" centerz="7" radius="1">
+		<monster name="Boneco de Treino" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<!-- VIP RHYVES FIM -->
 </spawns>
