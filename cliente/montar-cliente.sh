@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # FolgaOt - monta o OTClient completo (Windows) numa pasta, a partir do Ubuntu/WSL.
-# Uso:  sudo ./cliente/montar-cliente.sh [PASTA]
+# Uso:  sudo ./cliente/montar-cliente.sh [PASTA] [IP]
 #       PASTA padrao: /mnt/c/FolgaOt  (= C:\FolgaOt no Windows)
+#       IP: IP do servidor que o cliente vai usar (padrao 127.0.0.1 = este PC).
+#           Para um cliente de amigo: sudo ./cliente/montar-cliente.sh /mnt/c/FolgaOt-amigo SEU_IP_PUBLICO
 #
 # Faz tudo:
 #  1) baixa o OTClient Redemption 4.2 para Windows (OpenGL)
@@ -13,6 +15,7 @@ set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 DEST="${1:-/mnt/c/FolgaOt}"
+SERVIDOR_IP="${2:-127.0.0.1}"
 VERSAO="4.2"
 EXE_URL="https://github.com/mehah/otclient/releases/download/$VERSAO/otclient-windows-solution-opengl.zip"
 SRC_URL="https://github.com/mehah/otclient"
@@ -44,6 +47,8 @@ done
 
 echo ">> [4/5] Aplicando o visual do FolgaOt..."
 cp -r "$DIR/init.lua" "$DIR/mods" "$DIR/data" "$DIR/modules" "$DEST/"
+sed -i "s/\[\"127\.0\.0\.1\"\] = {/[\"$SERVIDOR_IP\"] = {/" "$DEST/init.lua"
+echo "   cliente apontado para o servidor: $SERVIDOR_IP"
 
 echo ">> [5/5] Pacote de sprites estendido (com montarias, ~51 MB)..."
 mkdir -p "$DEST/data/things/860"
