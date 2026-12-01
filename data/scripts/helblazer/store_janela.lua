@@ -62,10 +62,10 @@ local function montar()
 
 	-- VIP
 	categoria("VIP", 20, CAT_VIP)
-	local imagens = {[30] = "30_days", [90] = "90_days", [180] = "180_days", [360] = "360_days"}
+	local imagens = {[30] = "vip30", [90] = "vip90", [180] = "180_days", [360] = "360_days"}
 	for _, p in ipairs(HELBLAZER_VIP.pacotes) do
-		oferta("VIP", CAT_VIP, string.format("VIP %d dias", p.dias), imagens[p.dias] or "30_days", p.preco, 1,
-			string.format("%d dias de VIP para todos os personagens da conta.\n\nEntrada na cidade VIP (%s) pelo portal do templo de Thais, +%d%% de experiencia, +%d%% de chance de item com raridade e barco gratis.\n\nComprar com o VIP ativo soma os dias.",
+		oferta("VIP", CAT_VIP, string.format("VIP %d dias", p.dias), imagens[p.dias] or "vip30", p.preco, 1,
+			string.format("%d dias de VIP para todos os personagens da conta.\n\nEntrada na cidade VIP (%s) pelo portal do templo de Thais, +%d%% de experiência, +%d%% de chance de item com raridade e barco grátis.\n\nComprar com o VIP ativo soma os dias.",
 				p.dias, helblazerCidadesVipTexto(), HELBLAZER_VIP.bonusExp, math.floor((HELBLAZER_VIP.bonusRaridade - 1) * 100 + 0.5)),
 			function(player)
 				helblazerVipAdicionar(player:getAccountId(), p.dias)
@@ -77,7 +77,7 @@ local function montar()
 	-- Itens exclusivos
 	categoria("Itens FolgaOt", 9, CAT_ITEM)
 	oferta("Itens FolgaOt", CAT_ITEM, "LootFOC", LOOTFOC.itemId, LOOTFOC.preco, 1,
-		"Bolsa magica que NAO PESA e tem 255 espacos.\n\nCom ela no inventario, os itens da sua lista do !autoloot vao direto para ela. Para vender o loot, va a um NPC.",
+		"Bolsa mágica que NÃO PESA e tem 255 espaços.\n\nCom ela no inventário, os itens da sua lista do !autoloot vão direto para ela. Para vender o loot, vá a um NPC.",
 		function(player)
 			local bolsa = helblazerCriarLootFoc()
 			if not bolsa then
@@ -91,18 +91,18 @@ local function montar()
 		end)
 
 	-- Servicos
-	categoria("Servicos", 17, CAT_EXTRA)
+	categoria("Serviços", 17, CAT_EXTRA)
 	local xb = LOJA_JANELA.xpBoost
-	oferta("Servicos", CAT_EXTRA, "XP Boost", "XP_Boost", 15, 1,
-		string.format("+%d%% de experiencia de monstros por %d minutos. Comprar de novo soma o tempo.", xb.porcento, xb.minutos),
+	oferta("Serviços", CAT_EXTRA, "XP Boost", "XP_Boost", 15, 1,
+		string.format("+%d%% de experiência de monstros por %d minutos. Comprar de novo soma o tempo.", xb.porcento, xb.minutos),
 		function(player)
 			local fim = math.max(player:getStorageValue(xb.storage), os.time()) + xb.minutos * 60
 			player:setStorageValue(xb.storage, fim)
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Store] XP Boost ativo por mais %d minutos.", math.ceil((fim - os.time()) / 60)))
 			return true
 		end)
-	oferta("Servicos", CAT_EXTRA, "Todas as bencaos", "All_regular_Blessings", 15, 1,
-		"As 5 bencaos de uma vez: ao morrer voce perde bem menos experiencia e itens.",
+	oferta("Serviços", CAT_EXTRA, "Todas as bênçãos", "All_regular_Blessings", 15, 1,
+		"As 5 bênçãos de uma vez: ao morrer você perde bem menos experiência e itens.",
 		function(player)
 			local falta = false
 			for b = 1, 5 do
@@ -121,8 +121,8 @@ local function montar()
 			player:getPosition():sendMagicEffect(CONST_ME_HOLYDAMAGE)
 			return true
 		end)
-	oferta("Servicos", CAT_EXTRA, "Teleporte para o templo", "Temple_Teleport", 3, 1,
-		"Leva voce na hora para o templo da sua cidade. Nao funciona com battle.",
+	oferta("Serviços", CAT_EXTRA, "Teleporte para o templo", "Temple_Teleport", 3, 1,
+		"Leva você na hora para o templo da sua cidade. Não funciona com battle.",
 		function(player)
 			if player:isPzLocked() or player:getCondition(CONDITION_INFIGHT, CONDITIONID_DEFAULT) then
 				return false, "Nao da para usar com battle."
@@ -138,7 +138,7 @@ local function montar()
 		end)
 
 	-- Pocoes
-	categoria("Pocoes", 10, CAT_ITEM)
+	categoria("Poções", 10, CAT_ITEM)
 	for _, p in ipairs({
 		{"ultimate health potion", 10}, {"great health potion", 6}, {"great mana potion", 6},
 		{"great spirit potion", 6}, {"strong health potion", 4}, {"strong mana potion", 4},
@@ -146,7 +146,7 @@ local function montar()
 		local it = ItemType(p[1])
 		if it and it:getId() ~= 0 then
 			local nome = it:getName():gsub("(%a)(%a*)", function(a, b) return a:upper() .. b end)
-			oferta("Pocoes", CAT_ITEM, nome, it:getId(), p[2], 100,
+			oferta("Poções", CAT_ITEM, nome, it:getId(), p[2], 100,
 				string.format("100 %s, direto na sua mochila.", it:getPluralName()), darItem(p[1], 100))
 		end
 	end
@@ -243,16 +243,27 @@ local function enviarTudo(player)
 	end
 end
 
+-- compara nomes so pelas letras e numeros basicos: o cliente pode devolver os acentos em
+-- outra codificacao (UTF-8 ou latin-1)
+local function chave(t)
+	return tostring(t or ""):lower():gsub("[^a-z0-9]", "")
+end
+
 local function acharOferta(cat, nome)
-	for _, o in ipairs(ofertas[cat] or {}) do
-		if o.name == nome then
-			return o
+	local kc, kn = chave(cat), chave(nome)
+	for c, lista in pairs(ofertas) do
+		if chave(c) == kc then
+			for _, o in ipairs(lista) do
+				if chave(o.name) == kn then
+					return o
+				end
+			end
 		end
 	end
 	-- busca: o cliente pode mandar a categoria "Search Results"
 	for _, lista in pairs(ofertas) do
 		for _, o in ipairs(lista) do
-			if o.name == nome then
+			if chave(o.name) == kn then
 				return o
 			end
 		end
