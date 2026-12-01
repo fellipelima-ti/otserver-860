@@ -28,7 +28,7 @@ function portal.onStepIn(creature, item, position, fromPosition)
 		voltar(string.format("[Folgaria] %s: em breve! Novos monstros estao chegando.", c and c.nome or ("Hunt " .. n)))
 		return true
 	end
-	if player:getLevel() < c.level then
+	if player:getLevel() < c.level and not player:getGroup():getAccess() then
 		voltar(string.format("[Folgaria] %s: precisa de level %d.", c.nome, c.level))
 		return true
 	end

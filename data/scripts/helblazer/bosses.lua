@@ -238,6 +238,9 @@ local function montarGrupo(player, b)
 end
 
 local function podeEntrar(p, b, i)
+	if p:getGroup():getAccess() then
+		return nil -- GM entra sempre (sem level, VIP ou tempo de espera)
+	end
 	if p:getLevel() < b.levelMin then
 		return string.format("%s precisa de level %d.", p:getName(), b.levelMin)
 	end
