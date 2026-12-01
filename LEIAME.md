@@ -170,6 +170,17 @@ Duas magias por vocação, que só existem aqui. Valem para as três vocações 
 
 Os efeitos visuais são novos e vêm do pacote de sprites do cliente FolgaOt. Num cliente sem o pacote, o servidor troca esses efeitos por um efeito clássico e a magia funciona igual. Valores e fórmulas ficam em `data/scripts/spells/folgaot.lua`.
 
+## Magias do Tibia atual
+
+Além das magias do 8.60 e das exclusivas do FolgaOt, o servidor tem **78 magias do Tibia atual** (planilha de magias por vocação, sem a vocação Monk). Level, mana, cooldown e vocação seguem a planilha; a força foi ajustada para combinar com as magias do 8.60.
+
+- **Ataque:** strikes fracos de level 1 (`exori infir vis`, `exori infir tera`...), strong e ultimate strikes (`exori gran/max flam/vis/frigo/tera`), ondas, bursts de level 300 (`exevo ulus frigo/tera`), magias de knight por arma (`exori ico`, `exori min`, `exori gran ico`, `exori amp kor`), de paladin (`exori gran con`, `exori dir san`, `exevo tempo mas san`) e dano contínuo (`utori pox/flam/vis/mort/kor/san`).
+- **Cura:** `exura infir`, `exura ico`, `exura med ico`, `exura gran ico`, `exura gran san`, `exura max vita`, `exura gran sio "nome"`, `utura`, `utura gran`, `utura sio` e remédios (`exana vis/flam/kor/mort`, `exana vita`).
+- **Suporte:** bônus (`utito dru`, `utori con`, `uteta flam/vis/mort`...), desafios (`exeta amp res`, `exana amp res`), auras que enfraquecem monstros (`exori moe tempo`, `exori kor tempo`), avatares de level 300 (`uteta res dru/eq/sac/ven`: 15 s com 40% menos dano), familiares de level 200 (`utevo gran res dru/eq/sac/ven`: 15 min), `exiva moe res` e conjuração (`adori min vis`, `exevo gran mort`).
+- **Gift of Life** (passiva, level 300+): uma vez a cada 30 minutos, um golpe mortal deixa o jogador com 20% da vida.
+
+Arquivos: `data/scripts/spells/tibia_atual.lua` (magias), `data/scripts/helblazer/magias_efeitos.lua` (avatar, auras e Gift of Life) e `data/scripts/monsters/folgaot/familiares.lua`.
+
 ## Loja de jogador
 
 Qualquer jogador pode montar uma loja na cidade. Um vendedor com a roupa dele, chamado **"Loja de Fulano"**, fica parado vendendo o tempo todo: com o dono online, offline ou caçando. A loja continua no lugar depois de reiniciar o servidor.
