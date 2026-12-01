@@ -16,6 +16,7 @@ if ($logged) {
 }
 ?>
 <div class="fo-hero">
+	<img src="<?php echo $template_path; ?>/images/moeda_foc.png" alt="FolgaCoin" width="96" height="96" />
 	<h1>VIP e Store</h1>
 	<p>Tudo e pago com <b>FolgaCoins (FOC)</b>. No jogo, clique no botao <b>Store</b> do cliente FolgaOt.</p>
 </div>
