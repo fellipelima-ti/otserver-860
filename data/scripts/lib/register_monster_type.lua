@@ -26,6 +26,10 @@ local function compatCanary(lista)
 				a.condition = {type = a.type, minDamage = a.minDamage, maxDamage = a.maxDamage, startDamage = a.startDamage, interval = a.tick or 4000}
 				a.type, a.minDamage, a.maxDamage = nil, nil, nil
 			end
+			if type(a.condition) == "table" and a.condition.totalDamage and not a.condition.minDamage then
+				local dano = -math.max(1, math.floor(math.abs(a.condition.totalDamage) / 10))
+				a.condition.minDamage, a.condition.maxDamage = dano, dano
+			end
 			local nome = a.name and a.name:lower()
 			if nome and (not ATAQUES_CONHECIDOS[nome] or (nome == "outfit" and not a.outfit)
 					or (nome == "speed" and not a.speed) or (nome == "combat" and not a.type)) then

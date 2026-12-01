@@ -23233,9 +23233,11 @@
 	</item>
 	<item id="32542" article="a" name="golden scorpion pendant">
 		<attribute key="weight" value="300" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="32543" article="a" name="golden hyaena pendant">
 		<attribute key="weight" value="350" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="32544" name="white deer antlers" plural="white deer antlers">
 		<attribute key="showcount" value="0" />
@@ -23377,6 +23379,7 @@
 		<attribute key="absorbpercentfire" value="4" />
 		<attribute key="armor" value="3" />
 		<attribute key="weight" value="1000" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="32600" name="coal">
 		<attribute key="weight" value="500" />
@@ -23511,6 +23514,7 @@
 		<attribute key="showattributes" value="1" />
 		<attribute key="transformequipto" value="32670" />
 		<attribute key="weight" value="80" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="32670" article="a" name="star ring">
 		<attribute key="description" value="If you wear it on your ring slot, it will boost your health regeneration when you're not hungry" />
@@ -23519,6 +23523,7 @@
 		<attribute key="duration" value="600" />
 		<attribute key="transformdeequipto" value="32669" />
 		<attribute key="weight" value="80" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="32671" name="sack of herbs">
 		<attribute key="weight" value="1000" />
@@ -23710,6 +23715,7 @@
 	<item id="32737" article="a" name="broken ring of ending">
 		<attribute key="description" value="It seems all its former magical power has left this broken carcass of a ring" />
 		<attribute key="weight" value="60" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="32738" name="RESERVED SPRITE" />
 	<item id="32739" name="unknown item" />
@@ -25519,6 +25525,7 @@
 		<attribute key="absorbpercentlifedrain" value="50" />
 		<attribute key="charges" value="50" />
 		<attribute key="weight" value="509" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="33991" article="a" name="deepling axe">
 		<attribute key="weapontype" value="axe" />
@@ -25535,6 +25542,7 @@
 		<attribute key="skillshield" value="3" />
 		<attribute key="armor" value="16" />
 		<attribute key="weight" value="15600" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="33994" article="a" name="depth lorica">
 		<attribute key="showattributes" value="1" />
@@ -25542,18 +25550,21 @@
 		<attribute key="skilldist" value="3" />
 		<attribute key="armor" value="16" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="33995" article="a" name="depth galea">
 		<attribute key="description" value="Enables underwater exploration" />
 		<attribute key="absorbpercentdrown" value="100" />
 		<attribute key="armor" value="8" />
 		<attribute key="weight" value="4600" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="33996" article="a" name="depth ocrea">
 		<attribute key="showattributes" value="1" />
 		<attribute key="absorbpercentmanadrain" value="15" />
 		<attribute key="armor" value="8" />
 		<attribute key="weight" value="4800" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="33997" article="a" name="depth calcei">
 		<attribute key="showattributes" value="1" />
@@ -25561,6 +25572,7 @@
 		<attribute key="speed" value="-5" />
 		<attribute key="armor" value="3" />
 		<attribute key="weight" value="3700" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="33998" article="a" name="depth scutum">
 		<attribute key="weapontype" value="shield" />
@@ -25573,6 +25585,7 @@
 		<attribute key="absorbpercentphysical" value="5" />
 		<attribute key="armor" value="8" />
 		<attribute key="weight" value="7700" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="34000" article="an" name="ornate shield">
 		<attribute key="weapontype" value="shield" />
@@ -25848,12 +25861,14 @@
 		<attribute key="magiclevelpoints" value="1" />
 		<attribute key="armor" value="12" />
 		<attribute key="weight" value="2000" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="34087" article="a" name="grasshopper legs">
 		<attribute key="showattributes" value="1" />
 		<attribute key="speed" value="10" />
 		<attribute key="armor" value="7" />
 		<attribute key="weight" value="3200" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="34088" article="a" name="carapace shield">
 		<attribute key="weapontype" value="shield" />
@@ -26153,10 +26168,12 @@
 	<item id="34248" article="a" name="deepling backpack">
 		<attribute key="containersize" value="20" />
 		<attribute key="weight" value="1800" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="34249" article="a" name="buggy backpack">
 		<attribute key="containersize" value="20" />
 		<attribute key="weight" value="1800" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="34250" article="a" name="deepling squelcher">
 		<attribute key="weapontype" value="club" />
@@ -26170,6 +26187,7 @@
 		<attribute key="maxhitchance" value="94" />
 		<attribute key="attack" value="33" />
 		<attribute key="weight" value="70" />
+		<attribute key="slottype" value="ammo" />
 	</item>
 	<item id="34252" article="a" name="vortex bolt">
 		<attribute key="weapontype" value="ammunition" />
@@ -26177,6 +26195,7 @@
 		<attribute key="maxhitchance" value="89" />
 		<attribute key="attack" value="36" />
 		<attribute key="weight" value="80" />
+		<attribute key="slottype" value="ammo" />
 	</item>
 	<item id="34253" article="a" name="swarmer drum">
 		<attribute key="description" value="This makeshift drum will not last for long" />
@@ -26626,6 +26645,7 @@
 		<attribute key="description" value="It was awarded during the festivities of Tibia's 15th anniversary" />
 		<attribute key="containersize" value="15" />
 		<attribute key="weight" value="1500" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="34675" article="a" name="tapestry of honour">
 		<attribute key="description" value="It was awarded during the festivities of Tibia's anniversary" />
@@ -26851,6 +26871,7 @@
 	</item>
 	<item id="34769" article="a" name="spellbook of ancient arcana">
 		<attribute key="description" value="It shows your spells and can also shield against attacks when worn" />
+		<attribute key="weapontype" value="shield" />
 		<attribute key="showattributes" value="1" />
 		<attribute key="absorbpercentdeath" value="5" />
 		<attribute key="magiclevelpoints" value="4" />
@@ -28017,6 +28038,7 @@
 		<attribute key="maxhitchance" value="90" />
 		<attribute key="attack" value="36" />
 		<attribute key="weight" value="80" />
+		<attribute key="slottype" value="ammo" />
 	</item>
 	<item id="35793" article="a" name="crystalline arrow">
 		<attribute key="weapontype" value="ammunition" />
@@ -28024,6 +28046,7 @@
 		<attribute key="maxhitchance" value="95" />
 		<attribute key="attack" value="65" />
 		<attribute key="weight" value="75" />
+		<attribute key="slottype" value="ammo" />
 	</item>
 	<item id="35794" article="a" name="fresh mushroom beer">
 		<attribute key="duration" value="20" />
@@ -28650,10 +28673,12 @@
 	<item id="36099" article="a" name="mushroom backpack">
 		<attribute key="containersize" value="20" />
 		<attribute key="weight" value="1800" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="36100" article="a" name="crystal backpack">
 		<attribute key="containersize" value="20" />
 		<attribute key="weight" value="1800" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="36101" article="a" name="muck remover">
 		<attribute key="description" value="The gnomish slime remover works wonders on mucky objects" />
@@ -28672,6 +28697,7 @@
 		<attribute key="magiclevelpoints" value="2" />
 		<attribute key="armor" value="5" />
 		<attribute key="weight" value="900" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="36105" article="a" name="gill coat">
 		<attribute key="absorbpercentpoison" value="10" />
@@ -28679,6 +28705,7 @@
 		<attribute key="magiclevelpoints" value="1" />
 		<attribute key="armor" value="12" />
 		<attribute key="weight" value="1900" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="36106" article="a" name="gill legs">
 		<attribute key="absorbpercentpoison" value="8" />
@@ -28686,9 +28713,11 @@
 		<attribute key="magiclevelpoints" value="1" />
 		<attribute key="armor" value="7" />
 		<attribute key="weight" value="2800" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="36107" article="a" name="spellbook of vigilance">
 		<attribute key="description" value="It shows your spells and can also shield against attacks when worn" />
+		<attribute key="weapontype" value="shield" />
 		<attribute key="showattributes" value="1" />
 		<attribute key="absorbpercentpoison" value="3" />
 		<attribute key="absorbpercentfire" value="-3" />
@@ -28703,24 +28732,28 @@
 		<attribute key="absorbpercentpoison" value="10" />
 		<attribute key="charges" value="750" />
 		<attribute key="weight" value="410" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="36109" article="a" name="prismatic helmet">
 		<attribute key="absorbpercentphysical" value="5" />
 		<attribute key="skillshield" value="1" />
 		<attribute key="armor" value="9" />
 		<attribute key="weight" value="5600" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="36110" article="a" name="prismatic armor">
 		<attribute key="absorbpercentphysical" value="5" />
 		<attribute key="speed" value="15" />
 		<attribute key="armor" value="15" />
 		<attribute key="weight" value="7900" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="36111" name="prismatic legs">
 		<attribute key="absorbpercentphysical" value="3" />
 		<attribute key="skilldist" value="2" />
 		<attribute key="armor" value="8" />
 		<attribute key="weight" value="7100" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="36112" name="prismatic boots">
 		<attribute key="showattributes" value="1" />
@@ -28728,6 +28761,7 @@
 		<attribute key="speed" value="15" />
 		<attribute key="armor" value="3" />
 		<attribute key="weight" value="1800" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="36113" article="a" name="prismatic necklace">
 		<attribute key="showcharges" value="1" />
@@ -28736,6 +28770,7 @@
 		<attribute key="absorbpercentenergy" value="15" />
 		<attribute key="charges" value="750" />
 		<attribute key="weight" value="650" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="36114" article="a" name="prismatic ring">
 		<attribute key="stopduration" value="1" />
@@ -28745,6 +28780,7 @@
 		<attribute key="absorbpercentenergy" value="8" />
 		<attribute key="transformequipto" value="36264" />
 		<attribute key="weight" value="105" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="36115" article="a" name="wand of everblazing">
 		<attribute key="description" value="It contains the everblazing fire" />
@@ -28850,6 +28886,7 @@
 		<attribute key="maxhitchance" value="90" />
 		<attribute key="attack" value="66" />
 		<attribute key="weight" value="85" />
+		<attribute key="slottype" value="ammo" />
 	</item>
 	<item id="36142" article="a" name="drill bolt">
 		<attribute key="weapontype" value="ammunition" />
@@ -28857,6 +28894,7 @@
 		<attribute key="maxhitchance" value="90" />
 		<attribute key="attack" value="56" />
 		<attribute key="weight" value="80" />
+		<attribute key="slottype" value="ammo" />
 	</item>
 	<item id="36143" article="an" name="envenomed arrow">
 		<attribute key="weapontype" value="ammunition" />
@@ -28865,6 +28903,7 @@
 		<attribute key="maxhitchance" value="93" />
 		<attribute key="attack" value="27" />
 		<attribute key="weight" value="70" />
+		<attribute key="slottype" value="ammo" />
 	</item>
 	<item id="36144" article="a" name="dead dragonling">
 		<attribute key="duration" value="300" />
@@ -29223,6 +29262,7 @@
 		<attribute key="duration" value="3600" />
 		<attribute key="transformdeequipto" value="36114" />
 		<attribute key="weight" value="105" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="36265" name="stairs">
 		<attribute key="floorchange" value="down" />
@@ -31556,6 +31596,7 @@
 	<item id="37829" article="a" name="buckle">
 		<attribute key="armor" value="12" />
 		<attribute key="weight" value="7500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="37830" article="a" name="bonecarving knife" plural="bonecarving knives">
 		<attribute key="description" value="The blade of this knife already assumes the colour of the carved bones" />
@@ -31581,6 +31622,7 @@
 	<item id="37846" article="a" name="leather harness">
 		<attribute key="armor" value="9" />
 		<attribute key="weight" value="2900" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="37847" article="a" name="wimp tooth chain" plural="wimp teeth chain">
 		<attribute key="description" value="It contains the teeth of many easy victims" />
@@ -31602,6 +31644,7 @@
 	<item id="37852" article="a" name="helmet of the lost">
 		<attribute key="armor" value="7" />
 		<attribute key="weight" value="3500" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="37853" name="lost bracers" plural="lost bracers">
 		<attribute key="weight" value="290" />
@@ -34283,6 +34326,7 @@
 	<item id="38935" article="a" name="vampire's signet ring">
 		<attribute key="description" value="A ring with a massive, faintly glowing seal, containing the blood of a vampire" />
 		<attribute key="weight" value="10" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="38936" article="the" name="Vampire Count's medal">
 		<attribute key="description" value="The medal belonging to the Vampire Count. It shimmers softly" />
@@ -34978,6 +35022,7 @@
 	<item id="39153" article="a" name="friendship amulet">
 		<attribute key="description" value="Souvenir from Thais Museum" />
 		<attribute key="weight" value="520" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="39154" article="the" name="mexcalibur">
 		<attribute key="description" value="Souvenir from Thais Museum" />
@@ -34999,6 +35044,7 @@
 	<item id="39159" article="a" name="pannier backpack">
 		<attribute key="containersize" value="20" />
 		<attribute key="weight" value="1800" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="39160" name="Omrabas' talking skull">
 		<attribute key="description" value="Omrabas The Black's soul lives inside this skull" />
@@ -35271,16 +35317,19 @@
 		<attribute key="showattributes" value="1" />
 		<attribute key="speed" value="10" />
 		<attribute key="weight" value="550" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="39358" article="an" name="albino plate">
 		<attribute key="showattributes" value="1" />
 		<attribute key="armor" value="11" />
 		<attribute key="weight" value="8400" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="39359" article="a" name="horn">
 		<attribute key="showattributes" value="1" />
 		<attribute key="armor" value="1" />
 		<attribute key="weight" value="120" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="39360" name="RESERVED SPRITE" />
 	<item id="39361" article="a" name="sun mirror">
@@ -35311,6 +35360,7 @@
 		<attribute key="absorbpercentice" value="8" />
 		<attribute key="armor" value="8" />
 		<attribute key="weight" value="1500" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="39367" name="RESERVED SPRITE" />
 	<item id="39368" name="RESERVED SPRITE" />
@@ -35327,6 +35377,7 @@
 		<attribute key="absorbpercentfire" value="-2" />
 		<attribute key="armor" value="12" />
 		<attribute key="weight" value="5800" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="39373" article="a" name="haunted mirror piece">
 		<attribute key="weapontype" value="shield" />
@@ -35336,6 +35387,7 @@
 	</item>
 	<item id="39374" name="vampire silk slippers">
 		<attribute key="weight" value="1150" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="39375" article="a" name="slimy growth" />
 	<item id="39376" article="a" name="slimy growth" />
@@ -35362,6 +35414,7 @@
 		<attribute key="magiclevelpoints" value="2" />
 		<attribute key="armor" value="12" />
 		<attribute key="weight" value="3400" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="39392" article="an" name="aligned opticording sphere">
 		<attribute key="description" value="This strange box holds a dark sphere. The sphere has been adjusted and its key mechanism aligned" />
@@ -36303,6 +36356,7 @@
 		<attribute key="weight" value="12000" />
 	</item>
 	<item id="40088" article="a" name="crude umbral spellbook">
+		<attribute key="weapontype" value="shield" />
 		<attribute key="absorbpercentice" value="2" />
 		<attribute key="absorbpercentpoison" value="2" />
 		<attribute key="absorbpercentfire" value="2" />
@@ -36312,6 +36366,7 @@
 		<attribute key="weight" value="4000" />
 	</item>
 	<item id="40089" article="an" name="umbral spellbook">
+		<attribute key="weapontype" value="shield" />
 		<attribute key="absorbpercentice" value="3" />
 		<attribute key="absorbpercentpoison" value="3" />
 		<attribute key="absorbpercentfire" value="3" />
@@ -36321,6 +36376,7 @@
 		<attribute key="weight" value="3500" />
 	</item>
 	<item id="40090" article="an" name="umbral master spellbook">
+		<attribute key="weapontype" value="shield" />
 		<attribute key="absorbpercentice" value="5" />
 		<attribute key="absorbpercentpoison" value="5" />
 		<attribute key="absorbpercentfire" value="5" />
@@ -36592,6 +36648,7 @@
 	<item id="40182" article="a" name="ring of ending">
 		<attribute key="description" value="This constantly rotating ring is perfectly weightless, yet feels infinitely heavy at the same time" />
 		<attribute key="weight" value="0" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="40183" article="a" name="sight of surrender's eye">
 		<attribute key="weight" value="550" />
@@ -36599,6 +36656,7 @@
 	<item id="40184" article="a" name="broken visor">
 		<attribute key="armor" value="1" />
 		<attribute key="weight" value="1400" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="40185" article="a" name="broken pottery">
 		<attribute key="weight" value="180" />
@@ -36671,6 +36729,7 @@
 	<item id="40209" article="an" name="unstable ring of ending">
 		<attribute key="description" value="Something is happening to this ring" />
 		<attribute key="weight" value="60" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="40210" article="a" name="filled cup">
 		<attribute key="description" value="The blend inside smells as if a dead green fairy had been dropped in it" />
@@ -37001,6 +37060,7 @@
 	<item id="40347" article="a" name="cake backpack">
 		<attribute key="containersize" value="20" />
 		<attribute key="weight" value="1800" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="40348" name="RESERVED SPRITE" />
 	<item id="40349" name="RESERVED SPRITE" />
@@ -38200,6 +38260,7 @@
 		<attribute key="absorbpercentfire" value="-5" />
 		<attribute key="armor" value="9" />
 		<attribute key="weight" value="2900" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="41165" article="a" name="rubber cap">
 		<attribute key="absorbpercentpoison" value="3" />
@@ -38207,28 +38268,34 @@
 		<attribute key="magiclevelpoints" value="1" />
 		<attribute key="armor" value="5" />
 		<attribute key="weight" value="800" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="41166" article="a" name="mooh'tah plate">
 		<attribute key="armor" value="12" />
 		<attribute key="weight" value="12500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="41167" article="a" name="heat core">
 		<attribute key="armor" value="12" />
 		<attribute key="weight" value="5500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="41168" name="alloy legs">
 		<attribute key="speed" value="10" />
 		<attribute key="armor" value="6" />
 		<attribute key="weight" value="4500" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="41169" name="metal spats">
 		<attribute key="absorbpercentphysical" value="1" />
 		<attribute key="armor" value="1" />
 		<attribute key="weight" value="1800" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="41170" article="a" name="gearwheel chain">
 		<attribute key="armor" value="3" />
 		<attribute key="weight" value="1000" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="41171" article="a" name="metal bat">
 		<attribute key="weapontype" value="club" />
@@ -38317,6 +38384,7 @@
 		<attribute key="absorbpercentdeath" value="10" />
 		<attribute key="charges" value="20" />
 		<attribute key="weight" value="220" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="41184" article="a" name="cup of cowcoa">
 		<attribute key="description" value="This substance is extremely acrid, that vessel won't hold it for long" />
@@ -38517,6 +38585,7 @@
 	<item id="41292" article="a" name="feedbag">
 		<attribute key="containersize" value="20" />
 		<attribute key="weight" value="1800" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="41293" article="a" name="note pinned on the wall">
 		<attribute key="description" value="You read: The magistrate is looking for help in an important mission. Contact Ezebeth in the magistrate building for more information." />
@@ -38525,6 +38594,7 @@
 	<item id="41295" article="a" name="glooth backpack">
 		<attribute key="containersize" value="20" />
 		<attribute key="weight" value="1800" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="41296" name="broken opticorder forge">
 		<attribute key="description" value="A strangely shaped hollow rests in the center of this broken workbench." />
@@ -38788,6 +38858,7 @@
 	<item id="41399" article="a" name="dead goblin" />
 	<item id="41400" article="a" name="spellbook of the novice">
 		<attribute key="description" value="It shows your spells and can also shield against attacks when worn" />
+		<attribute key="weapontype" value="shield" />
 		<attribute key="defense" value="8" />
 		<attribute key="weight" value="1400" />
 	</item>
@@ -38810,6 +38881,7 @@
 	<item id="41411" article="a" name="shopping bag">
 		<attribute key="containersize" value="20" />
 		<attribute key="weight" value="1800" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="41412" article="a" name="dead explorer" />
 	<item id="41413" article="an" name="old parchment">
@@ -38883,6 +38955,7 @@
 	<item id="41439" article="the" name="Lion's Heart">
 		<attribute key="description" value="The amulet looks like a golden lion's head. A hermit in Carlin might tell you more about it" />
 		<attribute key="weight" value="200" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="41440" article="a" name="stone tile with a socket">
 		<attribute key="description" value="The socket resembles a scorpion's pincer." />
@@ -38902,6 +38975,7 @@
 		<attribute key="writeable" value="1" />
 		<attribute key="maxtextlen" value="99" />
 		<attribute key="weight" value="1800" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="41446" article="a" name="dead woodling">
 		<attribute key="fluidsource" value="blood" />
@@ -39002,6 +39076,7 @@
 		<attribute key="maxhitchance" value="40" />
 		<attribute key="attack" value="20" />
 		<attribute key="weight" value="60" />
+		<attribute key="slottype" value="ammo" />
 	</item>
 	<item id="41471" article="a" name="dead sacred snake">
 		<attribute key="fluidsource" value="blood" />
@@ -39346,6 +39421,7 @@
 	<item id="41745" article="a" name="Brandon's wedding ring">
 		<attribute key="description" value="It is worn and scratched, with a faint engraving 'To Roswitha, Forever'" />
 		<attribute key="weight" value="100" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="41746" article="a" name="cursed gold">
 		<attribute key="description" value="A heavy coin of ancient gold, tarnished and with an ominous feel to it" />
@@ -39728,6 +39804,7 @@
 		<attribute key="speed" value="5" />
 		<attribute key="armor" value="7" />
 		<attribute key="weight" value="4500" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="41893" article="a" name="dead seacrest serpent">
 		<attribute key="fluidsource" value="blood" />
@@ -39894,6 +39971,7 @@
 	</item>
 	<item id="41955" article="a" name="sweetheart ring">
 		<attribute key="weight" value="90" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="41956" article="a" name="dead deepling tyrant">
 		<attribute key="duration" value="300" />
@@ -39990,6 +40068,7 @@
 		<attribute key="speed" value="15" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="41982" article="a" name="nightmare teddy">
 		<attribute key="weight" value="590" />
@@ -40324,6 +40403,7 @@
 	</item>
 	<item id="42060" article="a" name="werewolf amulet">
 		<attribute key="weight" value="550" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="42061" article="an" name="enchanted werewolf amulet">
 		<attribute key="stopduration" value="1" />
@@ -40331,12 +40411,14 @@
 		<attribute key="showattributes" value="1" />
 		<attribute key="transformequipto" value="42134" />
 		<attribute key="weight" value="550" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="42062" article="a" name="werewolf helmet">
 		<attribute key="showattributes" value="1" />
 		<attribute key="speed" value="15" />
 		<attribute key="armor" value="9" />
 		<attribute key="weight" value="2500" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="42063" article="a" name="purple nightshade">
 		<attribute key="description" value="This rare flower will only bloom in the light of the moon." />
@@ -40415,6 +40497,7 @@
 	<item id="42084" article="a" name="wolf backpack">
 		<attribute key="containersize" value="20" />
 		<attribute key="weight" value="1800" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="42085" article="a" name="fur armor">
 		<attribute key="showattributes" value="1" />
@@ -40422,18 +40505,21 @@
 		<attribute key="absorbpercentpoison" value="5" />
 		<attribute key="armor" value="11" />
 		<attribute key="weight" value="4900" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42086" article="a" name="badger boots">
 		<attribute key="showattributes" value="1" />
 		<attribute key="speed" value="10" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="1200" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="42087" article="a" name="wereboar loincloth">
 		<attribute key="description" value="They offer little protection but will at least provide some comfort and warmth" />
 		<attribute key="showattributes" value="1" />
 		<attribute key="armor" value="6" />
 		<attribute key="weight" value="1300" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="42088" article="an" name="enchanted werewolf helmet">
 		<attribute key="description" value="This helmet can only be worn by knights and amplifies axe fighting." />
@@ -40581,6 +40667,7 @@
 		<attribute key="decayto" value="42062" />
 		<attribute key="armor" value="9" />
 		<attribute key="weight" value="2500" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="42128" article="an" name="enchanted werewolf helmet">
 		<attribute key="showduration" value="1" />
@@ -40591,6 +40678,7 @@
 		<attribute key="decayto" value="42062" />
 		<attribute key="armor" value="9" />
 		<attribute key="weight" value="2500" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="42129" article="an" name="enchanted werewolf helmet">
 		<attribute key="showduration" value="1" />
@@ -40601,6 +40689,7 @@
 		<attribute key="decayto" value="42062" />
 		<attribute key="armor" value="9" />
 		<attribute key="weight" value="2500" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="42130" article="an" name="enchanted werewolf helmet">
 		<attribute key="showattributes" value="1" />
@@ -40610,6 +40699,7 @@
 		<attribute key="decayto" value="42062" />
 		<attribute key="armor" value="9" />
 		<attribute key="weight" value="2500" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="42131" name="remains of owin">
 		<attribute key="duration" value="300" />
@@ -40625,6 +40715,7 @@
 		<attribute key="decayto" value="42062" />
 		<attribute key="armor" value="9" />
 		<attribute key="weight" value="2500" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="42133" name="remains of owin">
 		<attribute key="duration" value="60" />
@@ -40638,6 +40729,7 @@
 		<attribute key="transformdeequipto" value="42061" />
 		<attribute key="armor" value="3" />
 		<attribute key="weight" value="550" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="42135" name="dead elder forest fury">
 		<attribute key="duration" value="10" />
@@ -40756,6 +40848,7 @@
 	<item id="42170" article="a" name="house silversun's signet ring">
 		<attribute key="description" value="It depicts a small silver sun with many rays of light" />
 		<attribute key="weight" value="450" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="42171" article="an" name="ogre klubba">
 		<attribute key="weapontype" value="club" />
@@ -40820,6 +40913,7 @@
 	<item id="42192" article="a" name="shamanic mask">
 		<attribute key="armor" value="4" />
 		<attribute key="weight" value="3100" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="42193" article="an" name="onyx chip" plural="onyx chips">
 		<attribute key="weight" value="120" />
@@ -40831,6 +40925,7 @@
 		<attribute key="absorbpercentdeath" value="2" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="850" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="42196" article="a" name="crystal ball">
 		<attribute key="weight" value="3400" />
@@ -41215,6 +41310,7 @@
 		<attribute key="skillsword" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42519" article="a" name="fireheart hauberk">
 		<attribute key="absorbpercentice" value="-8" />
@@ -41222,6 +41318,7 @@
 		<attribute key="skillaxe" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42520" article="a" name="fireheart platemail">
 		<attribute key="absorbpercentice" value="-8" />
@@ -41229,6 +41326,7 @@
 		<attribute key="skillclub" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42521" article="an" name="earthheart cuirass">
 		<attribute key="absorbpercentpoison" value="8" />
@@ -41236,6 +41334,7 @@
 		<attribute key="skillsword" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42522" article="an" name="earthheart hauberk">
 		<attribute key="absorbpercentpoison" value="8" />
@@ -41243,6 +41342,7 @@
 		<attribute key="skillaxe" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42523" article="an" name="earthheart platemail">
 		<attribute key="absorbpercentpoison" value="8" />
@@ -41250,6 +41350,7 @@
 		<attribute key="skillclub" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42524" article="a" name="thunderheart cuirass">
 		<attribute key="absorbpercentpoison" value="-8" />
@@ -41257,6 +41358,7 @@
 		<attribute key="skillsword" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42525" article="a" name="thunderheart hauberk">
 		<attribute key="absorbpercentpoison" value="-8" />
@@ -41264,6 +41366,7 @@
 		<attribute key="skillaxe" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42526" article="a" name="thunderheart platemail">
 		<attribute key="absorbpercentpoison" value="-8" />
@@ -41271,6 +41374,7 @@
 		<attribute key="skillclub" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42527" article="a" name="frostheart cuirass">
 		<attribute key="absorbpercentice" value="8" />
@@ -41278,6 +41382,7 @@
 		<attribute key="skillsword" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42528" article="a" name="frostheart hauberk">
 		<attribute key="absorbpercentice" value="8" />
@@ -41285,6 +41390,7 @@
 		<attribute key="skillaxe" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42529" article="a" name="frostheart platemail">
 		<attribute key="absorbpercentice" value="8" />
@@ -41292,6 +41398,7 @@
 		<attribute key="skillclub" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42530" article="a" name="firesoul tabard">
 		<attribute key="absorbpercentice" value="-8" />
@@ -41299,6 +41406,7 @@
 		<attribute key="skilldist" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42531" article="an" name="earthsoul tabard">
 		<attribute key="absorbpercentpoison" value="8" />
@@ -41306,6 +41414,7 @@
 		<attribute key="skilldist" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42532" article="a" name="thundersoul tabard">
 		<attribute key="absorbpercentpoison" value="-8" />
@@ -41313,6 +41422,7 @@
 		<attribute key="skilldist" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42533" article="a" name="frostsoul tabard">
 		<attribute key="absorbpercentice" value="8" />
@@ -41320,6 +41430,7 @@
 		<attribute key="skilldist" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="14500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42534" article="a" name="firemind raiment">
 		<attribute key="absorbpercentice" value="-8" />
@@ -41327,6 +41438,7 @@
 		<attribute key="magiclevelpoints" value="4" />
 		<attribute key="armor" value="15" />
 		<attribute key="weight" value="5500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42535" article="an" name="earthmind raiment">
 		<attribute key="absorbpercentpoison" value="8" />
@@ -41334,6 +41446,7 @@
 		<attribute key="magiclevelpoints" value="4" />
 		<attribute key="armor" value="15" />
 		<attribute key="weight" value="5500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42536" article="a" name="thundermind raiment">
 		<attribute key="absorbpercentpoison" value="-8" />
@@ -41341,6 +41454,7 @@
 		<attribute key="magiclevelpoints" value="4" />
 		<attribute key="armor" value="15" />
 		<attribute key="weight" value="5500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42537" article="a" name="frostmind raiment">
 		<attribute key="absorbpercentice" value="8" />
@@ -41348,6 +41462,7 @@
 		<attribute key="magiclevelpoints" value="4" />
 		<attribute key="armor" value="15" />
 		<attribute key="weight" value="5500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="42538" name="stone floor" />
 	<item id="42539" name="stone floor" />
@@ -41761,6 +41876,7 @@
 	</item>
 	<item id="42746" name="ancient amulet">
 		<attribute key="weight" value="840" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="42747" article="a" name="water vortex">
 		<attribute key="type" value="teleport" />
@@ -41779,6 +41895,7 @@
 	<item id="42754" article="a" name="visage of the end days">
 		<attribute key="armor" value="10" />
 		<attribute key="weight" value="3800" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="42755" article="a" name="book of lies">
 		<attribute key="weapontype" value="shield" />
@@ -41789,11 +41906,13 @@
 	<item id="42756" article="a" name="treader of torment">
 		<attribute key="armor" value="4" />
 		<attribute key="weight" value="3600" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="42757" article="a" name="shroud of despair">
 		<attribute key="armor" value="7" />
 		<attribute key="absorbpercentdeath" value="3" />
 		<attribute key="weight" value="3400" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="42758" article="a" name="death gaze">
 		<attribute key="weapontype" value="shield" />
@@ -41860,11 +41979,13 @@
 		<attribute key="description" value="The rare jewel is made of sapphire and ruby and has a golden F-pendant" />
 		<attribute key="armor" value="3" />
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="42768" article="a" name="Ferumbras' amulet">
 		<attribute key="description" value="The rare jewel is made of sapphire and ruby and has a golden F-pendant" />
 		<attribute key="armor" value="3" />
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="42769" article="a" name="Ferumbras' mana keg">
 		<attribute key="description" value="It is made of dark oak and crested with a large golden F" />
@@ -41886,11 +42007,13 @@
 		<attribute key="description" value="They are made of dark red buckskin and the golden clasps look like the letter F" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="1600" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="42774" article="a" name="boots of homecoming">
 		<attribute key="description" value="They are made of dark red buckskin and the golden clasps look like the letter F" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="1600" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="42775" article="a" name="Ferumbras' teddy">
 		<attribute key="weight" value="390" />
@@ -43179,6 +43302,7 @@
 		<attribute key="showduration" value="1" />
 		<attribute key="transformequipto" value="43475" />
 		<attribute key="weight" value="1150" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="43475" article="a" name="tiara of power">
 		<attribute key="description" value="It can only be wielded properly by sorcerers and druids of level 100 or higher." />
@@ -43194,6 +43318,7 @@
 		<attribute key="transformdeequipto" value="43474" />
 		<attribute key="armor" value="7" />
 		<attribute key="weight" value="1150" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="43476" name="void boots">
 		<attribute key="description" value="It can only be wielded properly by players of level 150 or higher." />
@@ -43209,6 +43334,7 @@
 		<attribute key="transformdeequipto" value="43477" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="1500" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="43477" name="void boots">
 		<attribute key="description" value="It can only be wielded properly by players of level 150 or higher." />
@@ -43217,6 +43343,7 @@
 		<attribute key="transformequipto" value="43476" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="1500" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="43478" article="a" name="dead dread intruder">
 		<attribute key="duration" value="10" />
@@ -43389,6 +43516,7 @@
 	<item id="43525" article="an" name="energetic backpack">
 		<attribute key="containersize" value="24" />
 		<attribute key="weight" value="2160" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="43526" article="a" name="collar of blue plasma">
 		<attribute key="showduration" value="1" />
@@ -43398,6 +43526,7 @@
 		<attribute key="duration" value="1800" />
 		<attribute key="transformdeequipto" value="43542" />
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="43527" article="a" name="collar of green plasma">
 		<attribute key="showduration" value="1" />
@@ -43410,6 +43539,7 @@
 		<attribute key="duration" value="1800" />
 		<attribute key="transformdeequipto" value="43543" />
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="43528" article="a" name="collar of red plasma">
 		<attribute key="showduration" value="1" />
@@ -43421,12 +43551,14 @@
 		<attribute key="duration" value="1800" />
 		<attribute key="transformdeequipto" value="43544" />
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="43529" name="ring of blue plasma">
 		<attribute key="stopduration" value="1" />
 		<attribute key="showduration" value="1" />
 		<attribute key="transformequipto" value="43530" />
 		<attribute key="weight" value="90" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="43530" article="a" name="ring of blue plasma">
 		<attribute key="showduration" value="1" />
@@ -43436,12 +43568,14 @@
 		<attribute key="duration" value="1800" />
 		<attribute key="transformdeequipto" value="43529" />
 		<attribute key="weight" value="90" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="43531" name="ring of green plasma">
 		<attribute key="stopduration" value="1" />
 		<attribute key="showduration" value="1" />
 		<attribute key="transformequipto" value="43532" />
 		<attribute key="weight" value="90" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="43532" article="a" name="ring of green plasma">
 		<attribute key="showduration" value="1" />
@@ -43454,12 +43588,14 @@
 		<attribute key="duration" value="1800" />
 		<attribute key="transformdeequipto" value="43531" />
 		<attribute key="weight" value="90" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="43533" name="ring of red plasma">
 		<attribute key="stopduration" value="1" />
 		<attribute key="showduration" value="1" />
 		<attribute key="transformequipto" value="43534" />
 		<attribute key="weight" value="90" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="43534" article="a" name="ring of red plasma">
 		<attribute key="showduration" value="1" />
@@ -43471,6 +43607,7 @@
 		<attribute key="duration" value="1800" />
 		<attribute key="transformdeequipto" value="43533" />
 		<attribute key="weight" value="90" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="43535" article="an" name="energy bar" plural="energy bars">
 		<attribute key="weight" value="750" />
@@ -43497,18 +43634,21 @@
 		<attribute key="showduration" value="1" />
 		<attribute key="transformequipto" value="43526" />
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="43543" name="collar of green plasma">
 		<attribute key="stopduration" value="1" />
 		<attribute key="showduration" value="1" />
 		<attribute key="transformequipto" value="43527" />
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="43544" name="collar of red plasma">
 		<attribute key="stopduration" value="1" />
 		<attribute key="showduration" value="1" />
 		<attribute key="transformequipto" value="43528" />
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="43545" article="an" name="energy drink" plural="energy drinks">
 		<attribute key="weight" value="900" />
@@ -44869,6 +45009,7 @@
 	<item id="44393" article="a" name="pillow backpack">
 		<attribute key="containersize" value="24" />
 		<attribute key="weight" value="1450" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="44394" article="an" name="orclops santa">
 		<attribute key="weight" value="650" />
@@ -44877,6 +45018,7 @@
 		<attribute key="description" value="It was awarded during the festivities of Tibia's 20th anniversary" />
 		<attribute key="containersize" value="20" />
 		<attribute key="weight" value="1500" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="44396" article="a" name="birthday cake">
 		<attribute key="description" value="It was created by Tibia's finest bakers for the celebration of 20 years of Tibia" />
@@ -44886,6 +45028,7 @@
 		<attribute key="description" value="It is a sweet candy replica of the famous Ferumbras' hat" />
 		<attribute key="armor" value="1" />
 		<attribute key="weight" value="850" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="44398" name="plate layered archway" />
 	<item id="44399" name="plate layered archway" />
@@ -44895,17 +45038,20 @@
 		<attribute key="description" value="This is a chocolate replica of the famous dragon scale legs" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="1800" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="44403" name="plate layered wall" />
 	<item id="44404" article="a" name="tatty dragon scale legs">
 		<attribute key="description" value="They clearly have seen better days" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="3800" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="44405" article="a" name="rusty winged helmet">
 		<attribute key="description" value="It's the Helmet of Hermes but it clearly has seen better days" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="1200" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="44406" name="plate layered wall" />
 	<item id="44407" name="plate layered corner" />
@@ -44913,6 +45059,7 @@
 	<item id="44409" name="filthy bunnyslippers">
 		<attribute key="description" value="They clearly have seen better days" />
 		<attribute key="weight" value="600" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="44410" name="plate layered archway" />
 	<item id="44411" name="plate layered archway" />
@@ -45904,6 +46051,7 @@
 		<attribute key="absorbpercentmanadrain" value="10" />
 		<attribute key="armor" value="1" />
 		<attribute key="weight" value="450" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="45089" name="colourful feathers" plural="colourful feathers">
 		<attribute key="showcount" value="0" />
@@ -46296,10 +46444,12 @@
 	<item id="45296" article="a" name="rubbish amulet">
 		<attribute key="description" value="To some it is rubbish, others see it as the most magnificent necklace in the world" />
 		<attribute key="weight" value="509" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="45297" article="a" name="glowing rubbish amulet">
 		<attribute key="description" value="To some it is rubbish, others see it as the most magnificent necklace in the world. This one glows violently" />
 		<attribute key="weight" value="509" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="45298" name="paralysed bully" />
 	<item id="45299" name="paralysed bully" />
@@ -46932,8 +47082,10 @@
 		<attribute key="absorbpercentdeath" value="3" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="120" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="45699" article="a" name="wooden spellbook">
+		<attribute key="weapontype" value="shield" />
 		<attribute key="absorbpercentpoison" value="5" />
 		<attribute key="magiclevelpoints" value="2" />
 		<attribute key="defense" value="16" />
@@ -47091,6 +47243,7 @@
 		<attribute key="duration" value="3600" />
 		<attribute key="attack" value="78" />
 		<attribute key="weight" value="90" />
+		<attribute key="slottype" value="ammo" />
 	</item>
 	<item id="45759" article="a" name="royal star">
 		<attribute key="elementfire" value="2" />
@@ -47157,10 +47310,12 @@
 		<attribute key="speed" value="10" />
 		<attribute key="armor" value="12" />
 		<attribute key="weight" value="400" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="45780" article="a" name="blossom bag">
 		<attribute key="containersize" value="24" />
 		<attribute key="weight" value="800" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="45781" name="RESERVED SPRITE" />
 	<item id="45782" article="a" name="magical music notes">
@@ -47935,16 +48090,19 @@
 		<attribute key="showattributes" value="1" />
 		<attribute key="absorbpercentdeath" value="5" />
 		<attribute key="weight" value="200" />
+		<attribute key="slottype" value="ammo" />
 	</item>
 	<item id="45976" article="a" name="starlight vial">
 		<attribute key="showattributes" value="1" />
 		<attribute key="absorbpercentmanadrain" value="5" />
 		<attribute key="weight" value="200" />
+		<attribute key="slottype" value="ammo" />
 	</item>
 	<item id="45977" article="a" name="sun catcher">
 		<attribute key="showattributes" value="1" />
 		<attribute key="absorbpercentfire" value="5" />
 		<attribute key="weight" value="200" />
+		<attribute key="slottype" value="ammo" />
 	</item>
 	<item id="45978" />
 	<item id="45979" article="a" name="draken doll">
@@ -48782,15 +48940,19 @@
 	</item>
 	<item id="46187" article="a" name="leaf crown">
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="46188" article="an" name="iron crown">
 		<attribute key="weight" value="1000" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="46189" article="a" name="incandescent crown">
 		<attribute key="weight" value="1000" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="46190" article="a" name="reflecting crown">
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="46191" article="a" name="your magical tree">
 		<attribute key="description" value="This certainly is no ordinary tree, yet it looks exactly like one and smells invigoratingly fresh." />
@@ -50359,6 +50521,7 @@
 	<item id="47522" name="blue spectacles">
 		<attribute key="description" value="These spectacles have strange blue lenses which appear completely opaque, yet provide perfectly clear vision" />
 		<attribute key="weight" value="250" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="47523" article="a" name="strange mallet">
 		<attribute key="description" value="This mallet seems almost anxious to hit something" />
@@ -50508,6 +50671,7 @@
 		<attribute key="absorbpercentphysical" value="5" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="47566" name="RESERVED SPRITE" />
 	<item id="47567" name="RESERVED SPRITE" />
@@ -50762,6 +50926,7 @@
 		<attribute key="magiclevelpoints" value="2" />
 		<attribute key="armor" value="8" />
 		<attribute key="weight" value="2400" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="47648" article="a" name="gnome armor">
 		<attribute key="absorbpercentphysical" value="4" />
@@ -50770,6 +50935,7 @@
 		<attribute key="skilldist" value="3" />
 		<attribute key="armor" value="17" />
 		<attribute key="weight" value="12000" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="47649" article="a" name="gnome legs">
 		<attribute key="absorbpercentice" value="-2" />
@@ -50777,6 +50943,7 @@
 		<attribute key="magiclevelpoints" value="2" />
 		<attribute key="armor" value="9" />
 		<attribute key="weight" value="2500" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="47650" article="a" name="gnome shield">
 		<attribute key="weapontype" value="shield" />
@@ -50801,6 +50968,7 @@
 	<item id="47653" article="a" name="suspicious device">
 		<attribute key="description" value="This thing looks like it was carried around by someone for a long time" />
 		<attribute key="weight" value="1000" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="47654" article="a" name="surprise jar">
 		<attribute key="weight" value="1000" />
@@ -51870,7 +52038,9 @@
 	<item id="48472" article="a" name="slab" />
 	<item id="48473" article="a" name="slab with a skull" />
 	<item id="48474" article="a" name="slab with a spiral" />
-	<item id="48475" article="an" name="ornate testtplate" />
+	<item id="48475" article="an" name="ornate testtplate">
+		<attribute key="slottype" value="body" />
+	</item>
 	<item id="48476" article="a" name="lotus key">
 		<attribute key="weight" value="100" />
 	</item>
@@ -51918,6 +52088,7 @@
 		<attribute key="showattributes" value="1" />
 		<attribute key="absorbpercentlifedrain" value="5" />
 		<attribute key="weight" value="3800" />
+		<attribute key="slottype" value="ammo" />
 	</item>
 	<item id="48494" article="a" name="silver chimes">
 		<attribute key="weapontype" value="shield" />
@@ -52110,6 +52281,7 @@
 	<item id="48571" article="a" name="book backpack">
 		<attribute key="containersize" value="22" />
 		<attribute key="weight" value="1800" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="48572" article="an" name="ornate tome">
 		<attribute key="writeable" value="1" />
@@ -52663,6 +52835,7 @@
 		<attribute key="magiclevelpoints" value="2" />
 		<attribute key="armor" value="8" />
 		<attribute key="weight" value="1300" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="48715" article="a" name="falcon coif">
 		<attribute key="absorbpercentphysical" value="3" />
@@ -52671,6 +52844,7 @@
 		<attribute key="skilldist" value="2" />
 		<attribute key="armor" value="10" />
 		<attribute key="weight" value="2800" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="48716" article="a" name="falcon rod">
 		<attribute key="weapontype" value="wand" />
@@ -52704,6 +52878,7 @@
 		<attribute key="skillshield" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="18800" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="48720" name="falcon greaves">
 		<attribute key="absorbpercentphysical" value="7" />
@@ -52714,6 +52889,7 @@
 		<attribute key="skillsword" value="3" />
 		<attribute key="armor" value="10" />
 		<attribute key="weight" value="3600" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="48721" article="a" name="falcon shield">
 		<attribute key="weapontype" value="shield" />
@@ -54076,6 +54252,7 @@
 		<attribute key="magiclevelpoints" value="2" />
 		<attribute key="armor" value="13" />
 		<attribute key="weight" value="4800" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="49419" article="a" name="resizer">
 		<attribute key="slottype" value="two-handed" />
@@ -54118,12 +54295,14 @@
 		<attribute key="magiclevelpoints" value="3" />
 		<attribute key="armor" value="12" />
 		<attribute key="weight" value="2500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="49424" article="a" name="pair of dreamwalkers">
 		<attribute key="absorbpercentpoison" value="8" />
 		<attribute key="magiclevelpoints" value="1" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="800" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="49425" article="an" name="energized limb">
 		<attribute key="weapontype" value="wand" />
@@ -54145,12 +54324,15 @@
 		<attribute key="skilldist" value="2" />
 		<attribute key="armor" value="7" />
 		<attribute key="weight" value="3400" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="49428" article="a" name="sleep shawl">
 		<attribute key="weight" value="430" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="49429" article="a" name="pendulet">
 		<attribute key="weight" value="650" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="49430" article="an" name="ectoplasmic shield">
 		<attribute key="weapontype" value="shield" />
@@ -55526,10 +55708,12 @@
 	</item>
 	<item id="50196" article="a" name="yetislippers">
 		<attribute key="weight" value="740" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="50197" article="a" name="festive backpack">
 		<attribute key="containersize" value="22" />
 		<attribute key="weight" value="1500" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="50198" article="a" name="meringue cake">
 		<attribute key="weight" value="500" />
@@ -55732,9 +55916,11 @@
 	<item id="50274" name="stone" />
 	<item id="50275" article="the" name="crown of the percht queen">
 		<attribute key="weight" value="1900" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="50276" article="the" name="crown of the percht queen">
 		<attribute key="weight" value="1900" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="50277" article="an" name="icicle">
 		<attribute key="duration" value="600" />
@@ -55745,6 +55931,7 @@
 	</item>
 	<item id="50279" article="a" name="frozen claw">
 		<attribute key="weight" value="455" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="50280" article="a" name="percht queen's frozen heart">
 		<attribute key="weight" value="1700" />
@@ -55879,6 +56066,7 @@
 		<attribute key="absorbpercentfire" value="6" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="490" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="50324" article="a" name="bright bell">
 		<attribute key="weight" value="220" />
@@ -55943,6 +56131,7 @@
 		<attribute key="stopduration" value="1" />
 		<attribute key="transformequipto" value="50343" />
 		<attribute key="weight" value="430" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="50343" article="an" name="enchanted sleep shawl">
 		<attribute key="showduration" value="1" />
@@ -55955,12 +56144,14 @@
 		<attribute key="decayto" value="49428" />
 		<attribute key="armor" value="3" />
 		<attribute key="weight" value="430" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="50344" article="an" name="enchanted pendulet">
 		<attribute key="showduration" value="1" />
 		<attribute key="stopduration" value="1" />
 		<attribute key="transformequipto" value="50345" />
 		<attribute key="weight" value="650" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="50345" article="an" name="enchanted pendulet">
 		<attribute key="showduration" value="1" />
@@ -55973,6 +56164,7 @@
 		<attribute key="decayto" value="49429" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="650" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="50346" name="RESERVED SPRITE" />
 	<item id="50347" name="RESERVED SPRITE" />
@@ -56080,6 +56272,7 @@
 		<attribute key="speed" value="10" />
 		<attribute key="armor" value="3" />
 		<attribute key="weight" value="900" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="50395" name="cobra club">
 		<attribute key="elementfire" value="44" />
@@ -56105,6 +56298,7 @@
 		<attribute key="skillsword" value="1" />
 		<attribute key="armor" value="9" />
 		<attribute key="weight" value="2700" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="50398" name="cobra sword">
 		<attribute key="skillsword" value="3" />
@@ -56132,6 +56326,7 @@
 	</item>
 	<item id="50401" name="amulet of theurgy">
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="50402" name="enchanted theurgic amulet">
 		<attribute key="absorbpercentphysical" value="3" />
@@ -56143,12 +56338,14 @@
 		<attribute key="decayto" value="50401" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="50403" name="enchanted theurgic amulet">
 		<attribute key="weight" value="500" />
 		<attribute key="transformequipto" value="50402" />
 		<attribute key="stopduration" value="1" />
 		<attribute key="showduration" value="1" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="50404" name="RESERVED SPRITE" />
 	<item id="50405" name="RESERVED SPRITE" />
@@ -57266,6 +57463,7 @@
 	<item id="51262" article="a" name="ladder" />
 	<item id="51263" article="a" name="Ring of Secret Thoughts">
 		<attribute key="weight" value="90" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="51264" article="a" name="wheel oil">
 		<attribute key="description" value="Ideal to oil large wheels. The can is leaky" />
@@ -57290,6 +57488,7 @@
 		<attribute key="writeable" value="1" />
 		<attribute key="maxtextlen" value="99" />
 		<attribute key="weight" value="400" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="51269" article="a" name="ankh mosaic" />
 	<item id="51270" article="a" name="jade Zaoan queen">
@@ -57390,6 +57589,7 @@
 	<item id="51306" article="a" name="ring of secret thoughts">
 		<attribute key="description" value="It is charged with the memories of the Ambassador of Rathleton" />
 		<attribute key="weight" value="90" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="51307" article="a" name="dead gaffir">
 		<attribute key="fluidsource" value="blood" />
@@ -57531,6 +57731,7 @@
 	<item id="51370" article="a" name="silver mask">
 		<attribute key="description" value="It is slightly tarnished" />
 		<attribute key="weight" value="3200" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="51371" article="an" name="ivory mask">
 		<attribute key="description" value="It is smoothly polished and cool to the touch" />
@@ -57756,11 +57957,13 @@
 	<item id="51430" name="RESERVED SPRITE" />
 	<item id="51431" article="a" name="symbol of sun and sea">
 		<attribute key="weight" value="100" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="51432" article="a" name="basin filled with blood" />
 	<item id="51433" article="a" name="secret instruction">
 		<attribute key="description" value="You can find the gryphon mask high in the mountains. It will open the gryphon-guarded door" />
 		<attribute key="weight" value="20" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="51434" article="a" name="secret instruction">
 		<attribute key="description" value="The ivory mask is under the ankh mosaic in the library. Put the missing emerald in the tile to open the hidden compartment. This mask will open the ivory-adorned doors" />
@@ -57779,6 +57982,7 @@
 	</item>
 	<item id="51438" article="a" name="sphinx tiara">
 		<attribute key="weight" value="350" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="51439" article="a" name="manticore tail">
 		<attribute key="weight" value="750" />
@@ -58108,12 +58312,14 @@
 		<attribute key="absorbpercentfire" value="6" />
 		<attribute key="armor" value="3" />
 		<attribute key="weight" value="570" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="51557" article="a" name="enchanted blister ring">
 		<attribute key="stopduration" value="1" />
 		<attribute key="showduration" value="1" />
 		<attribute key="transformequipto" value="51616" />
 		<attribute key="weight" value="90" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="51558" article="a" name="red goanna scale">
 		<attribute key="weight" value="90" />
@@ -58171,6 +58377,7 @@
 		<attribute key="skillsword" value="2" />
 		<attribute key="armor" value="9" />
 		<attribute key="weight" value="3100" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="51578" article="a" name="bear skin">
 		<attribute key="absorbpercentpoison" value="11" />
@@ -58178,6 +58385,7 @@
 		<attribute key="magiclevelpoints" value="4" />
 		<attribute key="armor" value="16" />
 		<attribute key="weight" value="4400" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="51579" article="an" name="embrace of nature">
 		<attribute key="absorbpercentice" value="11" />
@@ -58185,6 +58393,7 @@
 		<attribute key="skilldist" value="4" />
 		<attribute key="armor" value="16" />
 		<attribute key="weight" value="2400" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="51580" article="a" name="mortal mace">
 		<attribute key="weapontype" value="club" />
@@ -58212,12 +58421,14 @@
 		<attribute key="magiclevelpoints" value="2" />
 		<attribute key="armor" value="7" />
 		<attribute key="weight" value="2300" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="51583" article="a" name="toga mortis">
 		<attribute key="absorbpercentdeath" value="6" />
 		<attribute key="magiclevelpoints" value="4" />
 		<attribute key="armor" value="16" />
 		<attribute key="weight" value="5200" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="51584" name="unknown item" />
 	<item id="51585" name="unknown item" />
@@ -58321,6 +58532,7 @@
 		<attribute key="transformdeequipto" value="51557" />
 		<attribute key="decayto" value="51621" />
 		<attribute key="weight" value="90" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="51617" name="winged boots">
 		<attribute key="showattributes" value="1" />
@@ -58329,6 +58541,7 @@
 		<attribute key="speed" value="15" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="1200" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="51618" name="frayed veldt flowers">
 		<attribute key="description" value="Because of the damaged stalks they will wither very soon" />
@@ -58344,6 +58557,7 @@
 	<item id="51621" article="a" name="blister ring">
 		<attribute key="description" value="This ring is out of magic energy" />
 		<attribute key="weight" value="90" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="51622" name="Urmahlullu's tail">
 		<attribute key="weight" value="76" />
@@ -58357,6 +58571,7 @@
 	<item id="51625" article="a" name="winged backpack">
 		<attribute key="containersize" value="24" />
 		<attribute key="weight" value="1500" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="51626" article="a" name="gryphon nest" />
 	<item id="51627" article="a" name="gryphon nest" />
@@ -58368,6 +58583,7 @@
 		<attribute key="absorbpercentdeath" value="9" />
 		<attribute key="armor" value="4" />
 		<attribute key="weight" value="530" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="51632" article="the" name="missing piece of the cube">
 		<attribute key="description" value="It's black and it's missing" />
@@ -58555,6 +58771,7 @@
 	<item id="51676" article="a" name="note about two souls">
 		<attribute key="description" value="Returning the amulet of the Cobra to its resting place has reversed everything that happened to Scarlett and Galthen after it was taken. For them only, however. You are truly selfless" />
 		<attribute key="weight" value="50" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="51677" name="RESERVED SPRITE" />
 	<item id="51678" name="cobra crest">
@@ -59599,18 +59816,22 @@
 	<item id="52097" article="a" name="lederhosen">
 		<attribute key="description" value="Made from dried and tanned orc skin, these traditional Orcsoberfest leather trousers are sturdy and fit a wide range of orgers" />
 		<attribute key="weight" value="800" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="52098" article="a" name="traditional leather shoes">
 		<attribute key="description" value="Soled with sturdy orc hides, these tranditional Orcsoberfest leather shoes are robust and useful" />
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="52099" article="a" name="traditional shirt">
 		<attribute key="description" value="A traditional white Orcsoberfest shirt. Not worn by many orgres during the actual festivities anymore, however" />
 		<attribute key="weight" value="400" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="52100" article="a" name="traditional gamsbart hat">
 		<attribute key="description" value="This traditional Orcsoberfest gamsbart shows a bit of use but is still in good shape and will clothe any sophisticated ogre just fine" />
 		<attribute key="weight" value="250" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="52101" article="a" name="traditional neckerchief">
 		<attribute key="description" value="A traditional neckerchief which complements every traditional Orcsoberfest look" />
@@ -60897,6 +61118,7 @@
 		<attribute key="showattributes" value="1" />
 		<attribute key="absorbpercentdeath" value="5" />
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="52586" article="a" name="yarn">
 		<attribute key="weight" value="130" />
@@ -61007,28 +61229,33 @@
 		<attribute key="skillsword" value="2" />
 		<attribute key="armor" value="9" />
 		<attribute key="weight" value="5500" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="52618" article="a" name="soulful legs">
 		<attribute key="absorbpercentholy" value="8" />
 		<attribute key="magiclevelpoints" value="1" />
 		<attribute key="armor" value="8" />
 		<attribute key="weight" value="3800" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="52619" name="pair of nightmare boots">
 		<attribute key="absorbpercentenergy" value="6" />
 		<attribute key="magiclevelpoints" value="1" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="1300" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="52620" article="a" name="ghost backpack">
 		<attribute key="containersize" value="26" />
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="backpack" />
 	</item>
 	<item id="52621" article="a" name="enchanted ring of souls">
 		<attribute key="stopduration" value="1" />
 		<attribute key="showduration" value="1" />
 		<attribute key="transformequipto" value="52635" />
 		<attribute key="weight" value="80" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="52622" article="a" name="giant amethyst">
 		<attribute key="showcount" value="1" />
@@ -61053,6 +61280,7 @@
 		<attribute key="skilldist" value="2" />
 		<attribute key="armor" value="17" />
 		<attribute key="weight" value="12300" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="52629" name="spectral scrap of cloth">
 		<attribute key="description" value="Its tattered fringes seem to move by themselves" />
@@ -61061,6 +61289,7 @@
 	<item id="52630" article="a" name="spooky hood">
 		<attribute key="description" value="Every time you look away you have a strange feeling, as if something watches you from its depths" />
 		<attribute key="weight" value="1250" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="52631" article="a" name="ghost claw">
 		<attribute key="description" value="It is glowing in an unhealthy light" />
@@ -61084,10 +61313,12 @@
 		<attribute key="transformdeequipto" value="52621" />
 		<attribute key="decayto" value="52636" />
 		<attribute key="weight" value="80" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="52636" article="a" name="ring of souls">
 		<attribute key="description" value="This ring is out of magic energy" />
 		<attribute key="weight" value="80" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="52637" article="a" name="unknow" />
 	<item id="52638" article="a" name="unknow" />
@@ -61193,6 +61424,7 @@
 	<item id="52705" article="a" name="pair of old bracers">
 		<attribute key="armor" value="1" />
 		<attribute key="weight" value="200" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="52706" article="a" name="unknow">
 		<attribute key="weight" value="4" />
@@ -63536,6 +63768,7 @@
 		<attribute key="description" value="It sparkles slightly" />
 		<attribute key="absorbpercentholy" value="2" />
 		<attribute key="weight" value="500" />
+		<attribute key="slottype" value="ammo" />
 	</item>
 	<item id="54017" article="a" name="lit torch">
 		<attribute key="weight" value="500" />
@@ -63747,6 +63980,7 @@
 	</item>
 	<item id="54080" article="a" name="lion ring">
 		<attribute key="weight" value="40" />
+		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="54081" article="a" name="lion statue" />
 	<item id="54082" article="a" name="soulcutter">
@@ -63866,12 +64100,14 @@
 		<attribute key="magiclevelpoints" value="3" />
 		<attribute key="armor" value="10" />
 		<attribute key="weight" value="3800" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="54093" article="a" name="soulstrider">
 		<attribute key="absorbpercentfire" value="10" />
 		<attribute key="magiclevelpoints" value="3" />
 		<attribute key="armor" value="10" />
 		<attribute key="weight" value="3800" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="54094" article="a" name="soulshell">
 		<attribute key="absorbpercentphysical" value="3" />
@@ -63879,18 +64115,21 @@
 		<attribute key="skilldist" value="4" />
 		<attribute key="armor" value="18" />
 		<attribute key="weight" value="12300" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="54095" article="a" name="soulmantle">
 		<attribute key="absorbpercentphysical" value="4" />
 		<attribute key="magiclevelpoints" value="4" />
 		<attribute key="armor" value="17" />
 		<attribute key="weight" value="2400" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="54096" article="a" name="soulshroud">
 		<attribute key="absorbpercentdeath" value="10" />
 		<attribute key="magiclevelpoints" value="4" />
 		<attribute key="armor" value="17" />
 		<attribute key="weight" value="2400" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="54097" name="pair of soulwalkers">
 		<attribute key="absorbpercentphysical" value="7" />
@@ -63901,6 +64140,7 @@
 		<attribute key="speed" value="15" />
 		<attribute key="armor" value="4" />
 		<attribute key="weight" value="1300" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="54098" name="pair of soulstalkers">
 		<attribute key="absorbpercentphysical" value="5" />
@@ -63908,6 +64148,7 @@
 		<attribute key="speed" value="20" />
 		<attribute key="armor" value="3" />
 		<attribute key="weight" value="1300" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="54099" article="a" name="soulbastion">
 		<attribute key="weapontype" value="shield" />
@@ -64124,6 +64365,7 @@
 		<attribute key="weight" value="2100" />
 	</item>
 	<item id="54153" article="a" name="lion spellbook">
+		<attribute key="weapontype" value="shield" />
 		<attribute key="absorbpercentphysical" value="3" />
 		<attribute key="absorbpercentice" value="7" />
 		<attribute key="magiclevelpoints" value="4" />
@@ -64152,6 +64394,7 @@
 		<attribute key="skilldist" value="2" />
 		<attribute key="armor" value="7" />
 		<attribute key="weight" value="3000" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="54157" article="a" name="lion plate">
 		<attribute key="absorbpercentphysical" value="6" />
@@ -64160,6 +64403,7 @@
 		<attribute key="skillsword" value="3" />
 		<attribute key="armor" value="17" />
 		<attribute key="weight" value="15000" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="54158" article="a" name="lion amulet">
 		<attribute key="description" value="The heraldic animal of the Order of the Lion is emblazoned on this imposing amulet. It is worn with pride by true knights of the lion" />
@@ -64168,6 +64412,7 @@
 		<attribute key="absorbpercentice" value="7" />
 		<attribute key="armor" value="3" />
 		<attribute key="weight" value="520" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="54159" />
 	<item id="54160" article="a" name="lion crest" plural="lion crests">
@@ -66184,12 +66429,14 @@
 		<attribute key="absorbpercentphysical" value="4" />
 		<attribute key="armor" value="8" />
 		<attribute key="weight" value="7200" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="55517" name="bast legs">
 		<attribute key="absorbpercentenergy" value="4" />
 		<attribute key="skilldist" value="2" />
 		<attribute key="armor" value="8" />
 		<attribute key="weight" value="6400" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="55518" article="a" name="jungle bow">
 		<attribute key="weapontype" value="distance" />
@@ -66207,12 +66454,14 @@
 		<attribute key="magiclevelpoints" value="1" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="1450" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="55520" name="make-do boots">
 		<attribute key="absorbpercentice" value="6" />
 		<attribute key="magiclevelpoints" value="1" />
 		<attribute key="armor" value="2" />
 		<attribute key="weight" value="1450" />
+		<attribute key="slottype" value="feet" />
 	</item>
 	<item id="55521" article="a" name="jungle rod">
 		<attribute key="weapontype" value="wand" />
@@ -66235,6 +66484,7 @@
 		<attribute key="absorbpercentphysical" value="4" />
 		<attribute key="absorbpercentpoison" value="5" />
 		<attribute key="weight" value="730" />
+		<attribute key="slottype" value="necklace" />
 	</item>
 	<item id="55524" article="a" name="jungle quiver">
 		<attribute key="slottype" value="right-hand" />
@@ -66928,6 +67178,7 @@
 		<attribute key="maxhitchance" value="100" />
 		<attribute key="attack" value="78" />
 		<attribute key="weight" value="90" />
+		<attribute key="slottype" value="ammo" />
 	</item>
 	<item id="55903" />
 	<item id="55904" />
@@ -68071,6 +68322,7 @@
 		<attribute key="absorbpercentphysical" value="10" />
 		<attribute key="armor" value="16" />
 		<attribute key="weight" value="11000" />
+		<attribute key="slottype" value="body" />
 	</item>
 	<item id="56664" article="a" name="eldritch bow">
 		<attribute key="weapontype" value="distance" />
@@ -68105,6 +68357,7 @@
 		<attribute key="skilldist" value="2" />
 		<attribute key="armor" value="9" />
 		<attribute key="weight" value="6900" />
+		<attribute key="slottype" value="legs" />
 	</item>
 	<item id="56668" article="a" name="eldritch wand">
 		<attribute key="weapontype" value="wand" />
@@ -68126,20 +68379,24 @@
 		<attribute key="armor" value="7" />
 		<attribute key="magiclevelpoints" value="2" />
 		<attribute key="weight" value="2600" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="56671" article="a" name="eldritch hood">
 		<attribute key="absorbpercentpoison" value="7" />
 		<attribute key="armor" value="7" />
 		<attribute key="magiclevelpoints" value="2" />
 		<attribute key="weight" value="2700" />
+		<attribute key="slottype" value="head" />
 	</item>
 	<item id="56672" article="a" name="eldritch folio">
+		<attribute key="weapontype" value="shield" />
 		<attribute key="absorbpercentpoison" value="6" />
 		<attribute key="magiclevelpoints" value="4" />
 		<attribute key="defense" value="21" />
 		<attribute key="weight" value="2800" />
 	</item>
 	<item id="56673" article="a" name="eldritch tome">
+		<attribute key="weapontype" value="shield" />
 		<attribute key="absorbpercentfire" value="6" />
 		<attribute key="magiclevelpoints" value="4" />
 		<attribute key="defense" value="21" />

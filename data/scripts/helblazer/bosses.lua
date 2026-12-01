@@ -1,7 +1,7 @@
 --[[
 	FolgaOt - salas de boss com tempo de espera e bau de recompensa
 
-	Os portais dos bosses ficam espalhados em volta de Rhyves (cidade VIP). O lider do grupo (ou quem estiver sozinho)
+	Os portais dos bosses ficam em volta de Rhyves (cidade VIP) e ao lado do templo das cidades do Tibia atual. O lider do grupo (ou quem estiver sozinho)
 	pisa no portal e leva junto os membros do grupo que estiverem perto. Na sala, o boss aparece em
 	poucos segundos e o grupo tem um tempo limite para matar. Quando o boss morre, aparece um bau:
 	cada participante abre uma vez e recebe a recompensa (FOC, itens e talvez um equipamento Epico
@@ -63,6 +63,144 @@ HELBLAZER_BOSSES = {
 			chanceEquipamento = 35,
 			chanceLendario = 20,
 			equipamentos = {"royal crossbow", "paladin armor", "royal helmet", "spellbook of mind control", "focus cape", "knight legs", "golden legs"},
+		},
+	},
+	{
+		nome = "Glooth Fairy",
+		cidade = "Rathleton",
+		entrada = Position(33597, 31899, 6),   -- ao lado do templo de Rathleton
+		saida = Position(33597, 31900, 6),
+		arena = {de = {x = 1060, y = 1000}, ate = {x = 1072, y = 1010}, z = 7},
+		piso = 407,
+		levelMin = 200,
+		maxJogadores = 5,
+		vip = false,
+		esperaHoras = 20,
+		tempoLimiteMin = 20,
+		recompensa = {
+			foc = 5,
+			itens = {
+				{"crystal coin", 10, 25, 100},
+				{"great health potion", 20, 50, 70},
+				{"great mana potion", 20, 50, 70},
+				{"great spirit potion", 20, 50, 50},
+				{"small diamond", 3, 8, 50},
+			},
+			chanceEquipamento = 40,
+			chanceLendario = 20,
+			-- equipamentos do Tibia atual (vem com raridade Epica ou Lendaria)
+			equipamentos = {"glooth spear", "glooth cape", "glooth whip", "glooth club", "glooth blade", "glooth axe"},
+		},
+	},
+	{
+		nome = "Lisa",
+		cidade = "Krailos",
+		entrada = Position(33660, 31665, 8),   -- ao lado do templo de Krailos
+		saida = Position(33659, 31664, 8),
+		arena = {de = {x = 1090, y = 1000}, ate = {x = 1102, y = 1010}, z = 7},
+		piso = 407,
+		levelMin = 200,
+		maxJogadores = 5,
+		vip = false,
+		esperaHoras = 20,
+		tempoLimiteMin = 20,
+		recompensa = {
+			foc = 5,
+			itens = {
+				{"crystal coin", 10, 25, 100},
+				{"great health potion", 20, 50, 70},
+				{"great mana potion", 20, 50, 70},
+				{"great spirit potion", 20, 50, 50},
+				{"small emerald", 3, 8, 50},
+			},
+			chanceEquipamento = 40,
+			chanceLendario = 20,
+			-- equipamentos do Tibia atual (vem com raridade Epica ou Lendaria)
+			equipamentos = {"mino lance", "mino shield", "depth galea", "depth lorica", "depth ocrea", "depth calcei", "depth scutum"},
+		},
+	},
+	{
+		nome = "Bragrumol",
+		cidade = "Issavi",
+		entrada = Position(33923, 31476, 5),   -- ao lado do templo de Issavi
+		saida = Position(33923, 31478, 5),
+		arena = {de = {x = 1120, y = 1000}, ate = {x = 1132, y = 1010}, z = 7},
+		piso = 231,
+		levelMin = 300,
+		maxJogadores = 5,
+		vip = false,
+		esperaHoras = 20,
+		tempoLimiteMin = 20,
+		recompensa = {
+			foc = 6,
+			itens = {
+				{"crystal coin", 10, 25, 100},
+				{"great health potion", 20, 50, 70},
+				{"great mana potion", 20, 50, 70},
+				{"great spirit potion", 20, 50, 50},
+				{"small ruby", 3, 8, 50},
+				{"gold ingot", 1, 2, 25},
+			},
+			chanceEquipamento = 40,
+			chanceLendario = 20,
+			-- equipamentos do Tibia atual (vem com raridade Epica ou Lendaria)
+			equipamentos = {"cobra crossbow", "cobra boots", "cobra club", "cobra axe", "cobra hood", "cobra sword", "cobra amulet"},
+		},
+	},
+	{
+		nome = "Faceless Bane",
+		cidade = "Roshamuul",
+		entrada = Position(33515, 32362, 6),   -- ao lado do templo de Roshamuul
+		saida = Position(33515, 32364, 6),
+		arena = {de = {x = 1150, y = 1000}, ate = {x = 1162, y = 1010}, z = 7},
+		piso = 407,
+		levelMin = 300,
+		maxJogadores = 5,
+		vip = false,
+		esperaHoras = 20,
+		tempoLimiteMin = 20,
+		recompensa = {
+			foc = 6,
+			itens = {
+				{"crystal coin", 10, 25, 100},
+				{"great health potion", 20, 50, 70},
+				{"great mana potion", 20, 50, 70},
+				{"great spirit potion", 20, 50, 50},
+				{"small amethyst", 3, 8, 50},
+				{"gold ingot", 1, 2, 25},
+			},
+			chanceEquipamento = 40,
+			chanceLendario = 20,
+			-- equipamentos do Tibia atual (vem com raridade Epica ou Lendaria)
+			equipamentos = {"ornate chestplate", "ornate legs", "ornate shield", "ornate mace", "ornate crossbow", "dream shroud", "pair of dreamwalkers"},
+		},
+	},
+	{
+		nome = "Grand Master Oberon",
+		cidade = "Gray Beach",
+		entrada = Position(33447, 31326, 9),   -- ao lado do templo de Gray Beach
+		saida = Position(33446, 31325, 9),
+		arena = {de = {x = 1180, y = 1000}, ate = {x = 1192, y = 1010}, z = 7},
+		piso = 407,
+		levelMin = 350,
+		maxJogadores = 5,
+		vip = false,
+		esperaHoras = 20,
+		tempoLimiteMin = 20,
+		recompensa = {
+			foc = 7,
+			itens = {
+				{"crystal coin", 10, 25, 100},
+				{"great health potion", 20, 50, 70},
+				{"great mana potion", 20, 50, 70},
+				{"great spirit potion", 20, 50, 50},
+				{"small sapphire", 3, 8, 50},
+				{"gold ingot", 1, 3, 30},
+			},
+			chanceEquipamento = 40,
+			chanceLendario = 20,
+			-- equipamentos do Tibia atual (vem com raridade Epica ou Lendaria)
+			equipamentos = {"falcon circlet", "falcon coif", "falcon bow", "falcon plate", "falcon greaves", "falcon shield", "falcon escutcheon", "falcon longsword", "falcon battleaxe", "falcon mace"},
 		},
 	},
 }
@@ -486,7 +624,7 @@ function cmd.onSay(player, words, param)
 	for i, b in ipairs(HELBLAZER_BOSSES) do
 		local espera = player:getStorageValue(STORAGE_ESPERA + i) - os.time()
 		linhas[#linhas + 1] = string.format("%s - %s%s", b.nome, b.cidade, b.vip and " (VIP)" or "")
-		linhas[#linhas + 1] = string.format("  Portal perto de Rhyves (VIP). Level %d+, ate %d jogadores, %d min para matar.", b.levelMin, b.maxJogadores, b.tempoLimiteMin)
+		linhas[#linhas + 1] = string.format("  Portal %s. Level %d+, ate %d jogadores, %d min para matar.", b.vip and ("perto de " .. b.cidade .. " (VIP)") or ("ao lado do templo de " .. b.cidade), b.levelMin, b.maxJogadores, b.tempoLimiteMin)
 		linhas[#linhas + 1] = "  " .. (espera > 0 and ("Voce pode enfrentar de novo em " .. textoTempo(espera) .. ".") or "Voce ja pode enfrentar.")
 		linhas[#linhas + 1] = "  " .. (estado[i] and estado[i].ativa and "Sala ocupada agora." or "Sala livre.")
 		linhas[#linhas + 1] = ""

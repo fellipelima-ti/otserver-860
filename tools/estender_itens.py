@@ -144,6 +144,38 @@ def ler_canary(caminho):
 	return itens
 
 
+EQUIPAR = 'data/scripts/movements/folgaot_itens_novos.lua'
+
+
+def gravar_equipar(equipar):
+	"""equipar/desequipar dos itens novos: aplica os bonus (skill, velocidade...) e pede level/vocacao."""
+	out = ['-- FolgaOt: equipar os itens do Tibia atual (gerado por tools/estender_itens.py; nao edite a mao)',
+		'local function registrar(tipo, slot, level, vocacoes, ids)',
+		'\tlocal ev = MoveEvent()',
+		'\tev:type(tipo)',
+		'\tif tipo == "equip" then',
+		'\t\tfunction ev.onEquip(player, item, s, isCheck) return true end',
+		'\telse',
+		'\t\tfunction ev.onDeEquip(player, item, s, isCheck) return true end',
+		'\tend',
+		'\tev:slot(slot)',
+		'\tif tipo == "equip" and level > 0 then ev:level(level) end',
+		'\tif tipo == "equip" then',
+		'\t\tfor i, v in ipairs(vocacoes) do ev:vocation(v, true, i == #vocacoes) end',
+		'\tend',
+		'\tev:id(unpack(ids))',
+		'\tev:register()',
+		'end',
+		'']
+	for (slot, level, vocs), ids in sorted(equipar.items()):
+		vl = '{%s}' % ', '.join('"%s"' % v for v in vocs)
+		for i in range(0, len(ids), 150):
+			parte = ', '.join(str(x) for x in ids[i:i + 150])
+			for tipo in ('equip', 'deequip'):
+				out.append('registrar("%s", "%s", %d, %s, {%s})' % (tipo, slot, level, vl, parte))
+	open(EQUIPAR, 'w', encoding='latin-1').write('\n'.join(out) + '\n')
+
+
 def main():
 	if len(sys.argv) < 3:
 		print(__doc__)
@@ -171,6 +203,7 @@ def main():
 	corpo = b''.join(no_item(cid, dat[cid]) for cid in novos)
 	open(OTB, 'wb').write(d[:fim] + corpo + d[fim:])
 
+	equipar = {}  # (slot, level, vocacoes) -> [ids]
 	linhas = ['\t<!-- FOLGAOT ITENS NOVOS INICIO (tools/estender_itens.py; id = id do cliente + %d) -->' % DESLOCAMENTO]
 	com_nome = 0
 	for cid in novos:
@@ -182,8 +215,30 @@ def main():
 				if el.get(k):
 					cab += ' %s=%s' % (k, quoteattr(el.get(k)))
 			com_nome += bool(el.get('name'))
+			attrs = list(el.findall('attribute'))
 			for a in el.findall('attribute'):
+				# slot, level e vocacao ficam dentro de <attribute key="script" value="moveevent">
+				if (a.get('key') or '').lower() == 'script' and 'moveevent' in (a.get('value') or ''):
+					dentro = {(b.get('key') or '').lower(): b.get('value') for b in a.findall('attribute')}
+					vocs = []
+					for b in a.findall('attribute'):
+						if (b.get('key') or '').lower() == 'vocation' and b.get('value'):
+							for parte in b.get('value').split(','):
+								nome = parte.split(';')[0].strip()
+								if nome and 'monk' not in nome.lower():
+									vocs.append(nome)
+					if dentro.get('slot'):
+						equipar.setdefault((dentro['slot'].lower(), int(dentro.get('level') or 0), tuple(vocs)), []).append(cid + DESLOCAMENTO)
+						attrs.append(ET.Element('attribute', {'key': 'slot', 'value': dentro['slot']}))
+			for a in attrs:
 				k, v = (a.get('key') or '').lower(), a.get('value')
+				if k == 'slot' and v:
+					# o Canary chama de "slot" (armor = corpo); maos e escudos o servidor ja sabe
+					k, v = 'slottype', {'armor': 'body'}.get(v.lower(), v.lower())
+					if v in ('hand', 'shield', 'right-hand'):
+						continue
+				if k == 'weapontype' and v:
+					v = {'spellbook': 'shield', 'ammo': 'ammunition', 'missile': 'distance'}.get(v.lower(), v.lower())
 				if k not in CHAVES or v is None:
 					continue
 				if k in VALORES and v.lower() not in VALORES[k]:
@@ -210,6 +265,7 @@ def main():
 	i = s.rfind('</items>')
 	texto = '\n'.join(linhas).encode('latin-1', 'replace').decode('latin-1')
 	open(XML, 'w', encoding='latin-1').write(s[:i].rstrip() + '\n' + texto + '\n' + s[i:])
+	gravar_equipar(equipar)
 	print('itens novos: %d (%d com nome do Canary); ids do servidor %d a %d' % (
 		len(novos), com_nome, novos[0] + DESLOCAMENTO, novos[-1] + DESLOCAMENTO))
 

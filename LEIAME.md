@@ -374,12 +374,19 @@ As hunts são geradas pelo `tools/criar_hunts.py`. Cada uma tem o seu tema: piso
 
 ## Bosses com sala e baú de recompensa
 
-Os bosses ficam **em volta de Rhyves** (portais VIP), cada um com sala exclusiva:
+Os bosses ficam **em volta de Rhyves** (portais VIP) e **ao lado do templo das cidades do Tibia atual** (sem VIP), cada um com sala exclusiva:
 
 | Boss | Cidade | Level | Portal |
 |---|---|---|---|
 | Cavaleiro Caído | perto de Rhyves | 100+ | caverna ao sul (158, 488, 13) |
 | Capitão Maré Negra | perto de Rhyves | 80+ | pontinha de areia a leste (241, 371, 7) |
+| Glooth Fairy | Rathleton | 200+ | ao lado do templo (33597, 31899, 6) — equipamentos glooth |
+| Lisa | Krailos | 200+ | ao lado do templo (33660, 31665, 8) — mino e depth |
+| Bragrumol | Issavi | 300+ | ao lado do templo (33923, 31476, 5) — cobra |
+| Faceless Bane | Roshamuul | 300+ | ao lado do templo (33515, 32362, 6) — ornate e dream |
+| Grand Master Oberon | Gray Beach | 350+ | ao lado do templo (33447, 31326, 9) — falcon |
+
+Os 5 bosses do Tibia atual vêm do Canary (ataques e loot originais, menos as mecânicas especiais que só existem lá), têm 20 minutos e o baú pode trazer **equipamentos do Tibia atual** (40% de chance, Épico ou Lendário).
 
 - **Até 5 jogadores juntos:** o líder do grupo pisa no portal e leva os membros que estiverem perto (até 6 pisos). Sozinho também pode. Todos precisam ter o level e o VIP.
 - **Na sala:** o boss aparece em 5 segundos e o grupo tem 15 minutos para matar. O portal no canto da sala serve para fugir. Uma sala atende um grupo por vez; quando todo mundo sai ou morre, ela libera.
@@ -412,6 +419,7 @@ do cliente que faltava: id do servidor = id do cliente + 20000, nome e atributos
   `MONSTROS CANARY` no forgotten-spawn.xml). Os bichos das 6 hunts VIP também são os do Canary agora (ataques, loot e
   aparência originais) e cada hunt ganhou os parceiros de sempre (lista acima). 33 monstros ficaram de fora porque
   o nosso cliente não tem a aparência deles (Inferniarchs, Carnivostrich, Boar Man, doces...).
+- **Equipamentos do Tibia atual:** os itens novos vêm com slot, level e vocação do Canary (ex.: falcon plate = level 300, knight) e os bônus de skill/proteção funcionam ao equipar (`data/scripts/movements/folgaot_itens_novos.lua`, gerado pelo `estender_itens.py`). Varinhas e cajados novos ainda não atacam (precisam de configuração de dano).
 - Os NPCs, quests e action/unique ids do Canary não vêm junto (scripts diferentes); portais que levam para fora da área são tirados.
 
 ## Premium
