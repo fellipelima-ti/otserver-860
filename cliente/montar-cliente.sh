@@ -29,7 +29,9 @@ fi
 
 echo ">> [1/5] Instalando ferramentas (unzip, git, extrator de .rar)..."
 export DEBIAN_FRONTEND=noninteractive
-apt-get install -y -qq unzip git curl libarchive-tools > /dev/null
+apt-get install -y -qq unzip git curl libarchive-tools > /dev/null 2>&1 || {
+	apt-get update -qq > /dev/null && apt-get install -y -qq unzip git curl libarchive-tools > /dev/null
+}
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -70,9 +72,13 @@ else
 	cp "$TMP/860/Tibia.dat" "$TMP/860/Tibia.spr" "$TMP/860/Tibia.otfi" "$DEST/data/things/860/"
 fi
 
+VERSAO_FOLGAOT="$(git -c safe.directory='*' -C "$DIR/.." log -1 --format='%h %cd' --date=format:'%d/%m/%Y %H:%M' 2>/dev/null || echo '?')"
+echo "$VERSAO_FOLGAOT" > "$DEST/folgaot-versao.txt"
+
 echo
 echo "=============================================="
 echo " OTClient do FolgaOt pronto em: $DEST"
+echo " Versao do FolgaOt no cliente: $VERSAO_FOLGAOT (arquivo folgaot-versao.txt)"
 case "$DEST" in
 	/mnt/c/*) echo " No Windows: abra C:$(echo "${DEST#/mnt/c}" | tr '/' '\\')\\otclient_gl_x64.exe" ;;
 esac
