@@ -447,7 +447,11 @@ backup diário do banco em `/opt/backups`):
 curl -fsSL https://raw.githubusercontent.com/fellipelima-ti/otserver-860/claude/jolly-cerf-yen2gz/preparar-vps.sh | bash
 ```
 
-Rodar de novo atualiza o servidor (o banco não é apagado). No fim ele mostra o IP; monte o cliente dos jogadores com
+Rodar de novo atualiza o servidor (o banco não é apagado).
+
+**Domínio do site (https://folgaot.tech):** no painel do domínio crie dois registros DNS tipo **A** — `@` e `www` —
+com o IP da VPS. Depois, na VPS: `cd /opt/helblazer && ./configurar-dominio.sh folgaot.tech seu@email.com`
+(põe o domínio no nginx e ativa o HTTPS com Let's Encrypt, que renova sozinho). No fim ele mostra o IP; monte o cliente dos jogadores com
 `sudo ./cliente/montar-cliente.sh /mnt/c/FolgaOt-online IP_DA_VPS`.
 
 ## Premium
