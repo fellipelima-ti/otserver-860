@@ -4,8 +4,9 @@
 	!store                    mostra o que esta a venda por FOC
 	!store comprar lootfoc    compra a LootFOC (450 FOC)
 
-	LootFOC: uma bolsa (jewelled backpack com action id 47600) que NAO PESA, com o que tiver dentro,
-	e tem 255 espacos. Com ela no inventario, os itens da lista do !autoloot vao direto para ela.
+	LootFOC: uma bolsa (jewelled backpack com action id 47600) que NAO PESA, com o que tiver dentro.
+	O Tibia 8.60 mostra no maximo 255 espacos por bolsa, entao a LootFOC vem com 3 paginas dentro dela
+	(bolsas "LootFOC pagina 2/3/4", tambem sem peso): 252 + 3 x 255 = 1.017 espacos no total. Com ela no inventario, os itens da lista do !autoloot vao direto para ela.
 	Para vender o loot, va a um NPC: a janela de troca enxerga os itens dentro da LootFOC.
 	O peso zero e os 255 espacos sao feitos no servidor (src/container.h, LOOTFOC_ACTIONID).
 ]]
@@ -14,7 +15,68 @@ LOOTFOC = {
 	preco = 450,       -- FOC
 	itemId = 5801,     -- jewelled backpack (aparencia)
 	actionId = 47600,  -- igual ao LOOTFOC_ACTIONID do servidor
+	paginas = 3,       -- bolsas extras dentro da LootFOC (cada uma com 255 espacos)
 }
+
+local function ehPagina(item)
+	return item and item:isContainer() and item:getActionId() == LOOTFOC.actionId
+end
+
+-- Paginas que estao dentro da LootFOC principal
+function helblazerPaginasLootFoc(bolsa)
+	local lista = {}
+	for i = 0, bolsa:getSize() - 1 do
+		local item = bolsa:getItem(i)
+		if ehPagina(item) then
+			lista[#lista + 1] = item
+		end
+	end
+	return lista
+end
+
+local function novaPagina(n)
+	local p = Game.createItem(LOOTFOC.itemId, 1)
+	if not p then
+		return nil
+	end
+	p:setActionId(LOOTFOC.actionId)
+	p:setAttribute(ITEM_ATTRIBUTE_NAME, "LootFOC pagina " .. n)
+	p:setAttribute(ITEM_ATTRIBUTE_ARTICLE, "a")
+	p:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Pagina " .. n .. " da sua LootFOC: nao pesa e recebe o autoloot quando a anterior enche.")
+	return p
+end
+
+-- Completa as paginas de uma LootFOC (as compradas antes das paginas ganham elas aqui)
+function helblazerGarantirPaginasLootFoc(bolsa)
+	local tem = #helblazerPaginasLootFoc(bolsa)
+	for n = tem + 2, LOOTFOC.paginas + 1 do
+		if bolsa:getEmptySlots(false) < 1 then
+			break
+		end
+		local p = novaPagina(n)
+		if not p or bolsa:addItemEx(p) ~= RETURNVALUE_NOERROR then
+			if p then
+				p:remove()
+			end
+			break
+		end
+	end
+end
+
+-- Guarda um item na LootFOC: primeiro na principal, depois nas paginas. Devolve true se coube.
+function helblazerGuardarNaLootFoc(bolsa, item)
+	helblazerGarantirPaginasLootFoc(bolsa)
+	local destinos = {bolsa}
+	for _, p in ipairs(helblazerPaginasLootFoc(bolsa)) do
+		destinos[#destinos + 1] = p
+	end
+	for _, d in ipairs(destinos) do
+		if d:addItemEx(item) == RETURNVALUE_NOERROR then
+			return true
+		end
+	end
+	return false
+end
 
 -- Procura a LootFOC no inventario do jogador (dentro de mochilas tambem)
 function helblazerAcharLootFoc(player)
@@ -59,7 +121,8 @@ function helblazerCriarLootFoc()
 	bolsa:setActionId(LOOTFOC.actionId)
 	bolsa:setAttribute(ITEM_ATTRIBUTE_NAME, "LootFOC")
 	bolsa:setAttribute(ITEM_ATTRIBUTE_ARTICLE, "a")
-	bolsa:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Bolsa magica do FolgaOt: nao pesa e guarda o seu autoloot (255 espacos).")
+	bolsa:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Bolsa magica do FolgaOt: nao pesa e guarda o seu autoloot (1.017 espacos em 4 paginas).")
+	helblazerGarantirPaginasLootFoc(bolsa)
 	return bolsa
 end
 
@@ -96,7 +159,7 @@ function store.onSay(player, words, param)
 		string.format("Voce tem %d FOC.", foc),
 		"",
 		string.format("LootFOC - %d FOC", LOOTFOC.preco),
-		"  Bolsa que nao pesa, com 255 espacos. Recebe os itens do !autoloot.",
+		"  Bolsa que nao pesa, com 1.017 espacos (4 paginas). Recebe os itens do !autoloot.",
 		"  Comprar: !store comprar lootfoc",
 		"",
 		"VIP - 30 dias = 30 FOC, 90 dias = 80 FOC (cidades VIP, +XP, +raridade, barco gratis)",

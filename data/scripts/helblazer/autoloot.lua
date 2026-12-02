@@ -149,7 +149,7 @@ coleta.onDropLoot = function(monster, corpse)
 			elseif quer[id] and not cheio then
 				local copia = item:clone()
 				-- com LootFOC: vai para ela (sem peso); se ela estiver cheia, vai para a mochila
-				local foi = lootfoc and lootfoc:addItemEx(copia) == RETURNVALUE_NOERROR
+				local foi = lootfoc and helblazerGuardarNaLootFoc(lootfoc, copia)
 				if foi or player:addItemEx(copia) == RETURNVALUE_NOERROR then
 					coletados[#coletados + 1] = item:getCount() > 1 and string.format("%d %s", item:getCount(), ItemType(id):getPluralName()) or ItemType(id):getName()
 					item:remove()

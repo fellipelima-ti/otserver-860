@@ -55,7 +55,7 @@ if ($logged) {
 <h2>Store</h2>
 <table class="fo-tabela">
 	<tr><th>Oferta</th><th>Preco</th><th>O que e</th></tr>
-	<tr><td>LootFOC</td><td>450 FOC</td><td>Bolsa que nao pesa, com 255 espacos. Recebe os itens do <code>!autoloot</code>.</td></tr>
+	<tr><td>LootFOC</td><td>450 FOC</td><td>Bolsa que nao pesa, com 1.017 espacos (4 paginas). Recebe os itens do <code>!autoloot</code>.</td></tr>
 	<tr><td>XP Boost</td><td>15 FOC</td><td>+30% de experiencia por 1 hora (comprar de novo soma o tempo).</td></tr>
 	<tr><td>Todas as bencaos</td><td>15 FOC</td><td>As 5 bencaos de uma vez.</td></tr>
 	<tr><td>Teleporte para o templo</td><td>3 FOC</td><td>Volta na hora para o templo da sua cidade (sem battle).</td></tr>

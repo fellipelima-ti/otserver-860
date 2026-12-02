@@ -21,7 +21,7 @@ $title = 'Sistemas do FolgaOt';
 	<div class="fo-card"><h3>&#9760; Bosses com bau</h3>
 		<p>Salas exclusivas, ate 5 jogadores e recompensa para cada um. <a href="<?php echo getLink('bosses'); ?>">Ver bosses</a></p></div>
 	<div class="fo-card"><h3>&#128092; LootFOC e autoloot</h3>
-		<p>Com <code>!autoloot add &lt;item&gt;</code> o loot vai direto para voce. Com a LootFOC ele vai para uma bolsa sem peso de 255 espacos.</p></div>
+		<p>Com <code>!autoloot add &lt;item&gt;</code> o loot vai direto para voce. Com a LootFOC ele vai para uma bolsa sem peso de 1.017 espacos (4 paginas).</p></div>
 	<div class="fo-card"><h3>&#128014; Montarias</h3>
 		<p>Mais de 200 montarias no cliente FolgaOt, compradas com FolgaCoins.</p></div>
 	<div class="fo-card"><h3>&#9875; Viagens de barco</h3>

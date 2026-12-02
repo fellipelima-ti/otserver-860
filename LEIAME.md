@@ -319,7 +319,7 @@ No cliente original 8.60, `!store` mostra o que se compra com FolgaCoins (FOC).
 
 **LootFOC (450 FOC):** `!store comprar lootfoc`. É uma bolsa (jewelled backpack) que:
 - **não pesa nada**, com o que tiver dentro;
-- tem **255 espaços** (empilháveis cabem 100 por espaço);
+- tem **1.017 espaços**: o Tibia 8.60 mostra no máximo 255 por bolsa, então ela vem com 3 páginas dentro ("LootFOC pagina 2/3/4", também sem peso) e o autoloot enche uma por vez; LootFOCs compradas antes ganham as páginas sozinhas (empilháveis cabem 100 por espaço);
 - recebe os itens da lista do `!autoloot` (`!autoloot add <item>`). Quando ela enche, o autoloot volta a mandar para a mochila;
 - abre como uma mochila normal. Para vender o loot, vá a um **NPC**: a janela de troca enxerga os itens dentro dela.
 

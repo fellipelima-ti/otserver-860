@@ -94,7 +94,7 @@ local function montar()
 	LOOTFOC.precoPadrao = LOOTFOC.precoPadrao or LOOTFOC.preco
 	LOOTFOC.preco = folgaotPreco("LootFOC", LOOTFOC.precoPadrao)
 	oferta("Itens FolgaOt", CAT_ITEM, "LootFOC", LOOTFOC.itemId, LOOTFOC.precoPadrao, 1,
-		"Bolsa mágica que NÃO PESA e tem 255 espaços.\n\nCom ela no inventário, os itens da sua lista do !autoloot vão direto para ela. Para vender o loot, vá a um NPC.",
+		"Bolsa mágica que NÃO PESA e tem 1.017 espaços (4 páginas de bolsa: a principal e mais 3 dentro dela).\n\nCom ela no inventário, os itens da sua lista do !autoloot vão direto para ela. Para vender o loot, vá a um NPC.",
 		function(player)
 			local bolsa = helblazerCriarLootFoc()
 			if not bolsa then
