@@ -434,8 +434,17 @@ do cliente que faltava: id do servidor = id do cliente + 20000, nome e atributos
   aparência originais) e cada hunt ganhou os parceiros de sempre (lista acima). 33 monstros ficaram de fora porque
   o nosso cliente não tem a aparência deles (Inferniarchs, Carnivostrich, Boar Man, doces...).
 - **Equipamentos do Tibia atual:** os itens novos vêm com slot, level e vocação do Canary (ex.: falcon plate = level 300, knight) e os bônus de skill/proteção funcionam ao equipar (`data/scripts/movements/folgaot_itens_novos.lua`, gerado pelo `estender_itens.py`). Varinhas e cajados novos atacam com o dano, a mana, o level e a vocação do Canary (`data/scripts/weapons/folgaot_varinhas_novas.lua`, também gerado).
-- **Store:** categoria **Equipamentos** com o set gnome, rusty winged helmet, winged boots, embrace of nature e pair of old bracers (preço muda com `/preco`). Os sets dos bosses só saem nos baús.
+- Os equipamentos do Tibia atual não são vendidos na store: saem nos baús dos bosses e no loot dos monstros.
 - Os NPCs, quests e action/unique ids do Canary não vêm junto (scripts diferentes); portais que levam para fora da área são tirados.
+
+## Preços da store pela planilha
+
+Os preços padrão da store vêm de `docs/store_precos_folgaot.xlsx` (aba Store: coluna "Preço novo" se preenchida,
+senão "Preço atual"). Depois de mudar a planilha: `python3 tools/aplicar_precos.py docs/store_precos_folgaot.xlsx`
+(gera `data/lib/core/helblazer_precos.lua`) e reinicie o servidor. O `/preco` no jogo continua valendo por cima.
+
+**Montarias só com VIP:** quem comprou continua dono da montaria, mas só consegue montar com o VIP ativo
+(a equipe passa). Quando o VIP acaba, o jogador é desmontado sozinho.
 
 ## Comandos de GM rápidos
 

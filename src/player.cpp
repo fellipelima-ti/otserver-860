@@ -4088,6 +4088,15 @@ bool Player::toggleMount(bool mount)
 			return false;
 		}
 
+		// FolgaOt: montaria so para VIP (storage 47050 = fim do VIP, carregado da conta ao logar); a equipe passa
+		if (!group->access) {
+			int32_t vipAte = 0;
+			if (!getStorageValue(47050, vipAte) || vipAte <= static_cast<int32_t>(time(nullptr))) {
+				sendTextMessage(MESSAGE_STATUS_SMALL, "Montarias sao so para VIP. Compre VIP com FolgaCoins: !vip");
+				return false;
+			}
+		}
+
 		Mount* currentMount = g_game.mounts.getMountByID(getCurrentMount());
 		if (!currentMount || !hasMount(currentMount)) {
 			setCurrentMount(0);

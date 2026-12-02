@@ -57,6 +57,11 @@ local guarda = GlobalEvent("FolgaOtVipGuarda")
 function guarda.onThink(interval)
 	for _, player in ipairs(Game.getPlayers()) do
 		if not ehStaff(player) and not helblazerEhVip(player) then
+			-- montaria so para VIP: desmonta quem nao e (ou cujo VIP acabou)
+			if player:isMounted() then
+				player:toggleMount(false)
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[VIP] Montarias sao so para VIP. Renove com !vip comprar.")
+			end
 			local c = helblazerCidadeVipEm(player:getPosition())
 			if c then
 				expulsar(player, string.format("[VIP] %s e uma cidade VIP. Compre VIP com FolgaCoins: !vip", c.nome))
@@ -171,6 +176,7 @@ function cmd.onSay(player, words, param)
 		"",
 		"Vantagens:",
 		"  - Entrada nas cidades VIP: " .. helblazerCidadesVipTexto(),
+		"  - Usar montarias (as compradas so andam com VIP ativo)",
 		"    so pelo portal do templo de Thais (andar de cima)",
 		string.format("  - +%d%% de experiencia de monstros", V.bonusExp),
 		string.format("  - +%d%% de chance de item com raridade", math.floor((V.bonusRaridade - 1) * 100 + 0.5)),

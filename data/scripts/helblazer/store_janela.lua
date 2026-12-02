@@ -21,9 +21,10 @@ function folgaotChavePreco(t)
 	return tostring(t or ""):lower():gsub("[^a-z0-9]", "")
 end
 
--- preco final de uma oferta: o do GM, se houver, senao o padrao
+-- preco final de uma oferta: o do GM (/preco), senao o da planilha (helblazer_precos.lua), senao o do codigo
 function folgaotPreco(nome, padrao)
-	return FOLGAOT_PRECOS[folgaotChavePreco(nome)] or padrao
+	local k = folgaotChavePreco(nome)
+	return FOLGAOT_PRECOS[k] or (FOLGAOT_PRECOS_PADRAO or {})[k] or padrao
 end
 
 local categorias = {}   -- lista enviada ao cliente
@@ -42,7 +43,7 @@ local function oferta(cat, tipo, nome, id, preco, qtd, descricao, entregar)
 		clientId = ItemType(id):getClientId()
 	end
 	table.insert(ofertas[cat], {
-		parent = cat, name = nome, id = clientId, price = folgaotPreco(nome, preco), padrao = preco, count = qtd or 1,
+		parent = cat, name = nome, id = clientId, price = folgaotPreco(nome, preco), padrao = (FOLGAOT_PRECOS_PADRAO or {})[folgaotChavePreco(nome)] or preco, count = qtd or 1,
 		isSecondPrice = false, categoryId = tipo,
 		descricao = descricao, entregar = entregar, serverId = id,
 	})
@@ -152,20 +153,6 @@ local function montar()
 			town:getTemplePosition():sendMagicEffect(CONST_ME_TELEPORT)
 			return true
 		end)
-
-	-- Equipamentos do Tibia atual (os dos bosses ficam so nos baus)
-	categoria("Equipamentos", 3, CAT_ITEM)
-	for _, e in ipairs({
-		{"gnome helmet", 25}, {"gnome armor", 35}, {"gnome legs", 30}, {"gnome shield", 25}, {"gnome sword", 30},
-		{"rusty winged helmet", 20}, {"winged boots", 35}, {"embrace of nature", 35}, {"pair of old bracers", 20},
-	}) do
-		local it = ItemType(e[1])
-		if it and it:getId() ~= 0 then
-			local nome = it:getName():gsub("(%a)(%a*)", function(a, b) return a:upper() .. b end)
-			oferta("Equipamentos", CAT_ITEM, nome, it:getId(), e[2], 1,
-				"Equipamento do Tibia atual. Os atributos, o level e a voca\231\227o aparecem ao olhar o item.", darItem(e[1], 1))
-		end
-	end
 
 	-- Pocoes
 	categoria("Poções", 10, CAT_ITEM)
