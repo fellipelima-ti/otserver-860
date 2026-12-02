@@ -1,0 +1,17 @@
+{
+	"name": "FolgaOt - chave de recuperacao",
+	"description": "Ao confirmar o e-mail, gera uma chave de recuperacao de 32 caracteres para a conta e envia por e-mail.",
+	"version": "1.0",
+	"author": "FolgaOt",
+	"contact": "",
+	"hooks": {
+		"folgaot-chave-recuperacao": {
+			"type": "EMAIL_CONFIRMED",
+			"file": "plugins/folgaot-conta/chave.php"
+		}
+	},
+	"uninstall": [
+		"plugins/folgaot-conta.json",
+		"plugins/folgaot-conta"
+	]
+}

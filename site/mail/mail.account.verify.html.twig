@@ -1,0 +1,14 @@
+Ola!<br/>
+<br/>
+Obrigado por criar sua conta no <b>{{ config.lua.serverName }}</b>!<br/>
+<br/>
+Dados da conta:<br/>
+Conta: <b>{{ account }}</b><br/>
+Senha: ************ (escondida por seguranca)<br/>
+<br/>
+<b>Para confirmar o seu e-mail, clique no link abaixo:</b><br/>
+{{ verify_url|raw }}<br/>
+<br/>
+Ao confirmar, voce recebe a <b>chave de recuperacao</b> da conta (32 letras e numeros), que permite recuperar a conta mesmo sem este e-mail.<br/>
+<br/>
+Se voce nao criou uma conta no {{ config.lua.serverName }}, ignore este e-mail.

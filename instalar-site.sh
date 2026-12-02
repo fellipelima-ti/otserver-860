@@ -65,6 +65,10 @@ if [ -d "$DIR/site/bestiario" ]; then
 	rm -rf "$SITE/folgaot-bestiario"
 	cp -r "$DIR/site/bestiario" "$SITE/folgaot-bestiario"
 fi
+# plugin da chave de recuperacao (32 caracteres, gerada ao confirmar o e-mail) e e-mails em portugues
+cp -r "$DIR/site/plugins/." "$SITE/plugins/"
+cp "$DIR/site/mail/"*.twig "$SITE/system/templates/"
+sed -i "s#success('You have now verified your e-mail, this will increase the security of your account. Thank you for doing this. You can now <a href=' . getLink('account/manage') . '>log in</a>.');#success('E-mail confirmado! Obrigado. Agora voce pode <a href=' . getLink('account/manage') . '>entrar na sua conta</a>.');#" "$SITE/system/pages/account/confirm-email.php" 2> /dev/null || true
 # icone do site (aba do navegador): a moeda do FolgaOt no lugar do "M" do MyAAC
 cp "$DIR/site/icone/favicon.png" "$SITE/images/favicon.png"
 cp "$DIR/site/icone/favicon.png" "$SITE/images/folgaot-icone.png"

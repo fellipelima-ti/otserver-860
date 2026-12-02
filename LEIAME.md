@@ -474,6 +474,12 @@ Rodar de novo atualiza o servidor (o banco não é apagado).
 quantidade e chance), com busca por monstro ou item. Os dados e as imagens ficam em `site/bestiario/`; depois de mudar
 monstros ou loot, gere de novo com `python3 tools/gerar_bestiario.py <Tibia.dat> <Tibia.spr>` e rode o `./instalar-site.sh`.
 
+**Confirmação de e-mail e chave de recuperação:** ao criar a conta, o jogador recebe um e-mail para confirmar o endereço.
+Ao clicar no link, a conta ganha uma **chave de recuperação de 32 caracteres** (letras e números), que aparece na tela e
+chega por e-mail; ela vale na página "Perdi minha conta" mesmo sem o e-mail. Quem ainda não confirmou vê um aviso ao entrar
+no jogo. Para ligar o envio de e-mail na VPS: `./configurar-email.sh` (pergunta o servidor SMTP, o e-mail e a senha de app,
+digitada escondida). Gmail precisa de "senha de app" (Conta Google > Segurança > Verificação em duas etapas > Senhas de app).
+
 **Domínio do site (https://folgaot.tech):** no painel do domínio crie dois registros DNS tipo **A** — `@` e `www` —
 com o IP da VPS. Depois, na VPS: `cd /opt/helblazer && ./configurar-dominio.sh folgaot.tech seu@email.com`
 (põe o domínio no nginx e ativa o HTTPS com Let's Encrypt, que renova sozinho). No fim ele mostra o IP; monte o cliente dos jogadores com
