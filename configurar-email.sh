@@ -67,11 +67,25 @@ INSERT INTO myaac_settings (name, \`key\`, value) VALUES
 ('core', 'smtp_user', '$(esc "$USUARIO")'),
 ('core', 'smtp_pass', '$(esc "$SENHA")'),
 ('core', 'smtp_security', '$SEG'),
-('core', 'account_mail_verify', 'true'),
+('core', 'account_mail_verify', 'false'),
 ('core', 'mail_send_when_generate_reckey', 'true');"
 unset SENHA
 
 find "$SITE/system/cache" -mindepth 1 -type f ! -name index.html ! -name .htaccess -delete 2> /dev/null || true
+
+# so liga a confirmacao de e-mail na criacao de conta se o envio funcionar
+# (com a confirmacao ligada e o envio quebrado, o site nao deixa criar conta)
+echo ">> Mandando um e-mail de teste para $REMETENTE..."
+if echo "Teste de e-mail do FolgaOt: o envio esta funcionando." | \
+	sudo -u www-data php "$SITE/aac" email:send "$REMETENTE" -s "FolgaOt - teste de e-mail" > /dev/null 2>&1; then
+	mysql "$DB" -e "UPDATE myaac_settings SET value = 'true' WHERE name = 'core' AND \`key\` = 'account_mail_verify';"
+	find "$SITE/system/cache" -mindepth 1 -type f ! -name index.html ! -name .htaccess -delete 2> /dev/null || true
+	echo "   Funcionou! Confirmacao de e-mail na criacao de conta LIGADA."
+else
+	echo "   NAO conseguiu enviar. A confirmacao de e-mail ficou DESLIGADA (as contas continuam sendo criadas)."
+	echo "   Veja o motivo com: ./testar-email.sh $REMETENTE"
+	exit 1
+fi
 
 echo
 echo "=============================================="
