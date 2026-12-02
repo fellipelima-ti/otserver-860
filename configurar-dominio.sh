@@ -68,7 +68,7 @@ if [ -n "$EMAIL" ]; then
 else
 	CONTA=(--register-unsafely-without-email)
 fi
-certbot --nginx --non-interactive --agree-tos "${CONTA[@]}" --redirect -d "$DOMINIO" -d "www.$DOMINIO"
+certbot --nginx --non-interactive --agree-tos "${CONTA[@]}" --keep-until-expiring --redirect -d "$DOMINIO" -d "www.$DOMINIO"
 command -v ufw > /dev/null && ufw allow 443/tcp > /dev/null || true
 # o MyAAC guarda o endereco do site (links e redirecionamentos)
 LOCAL="/var/www/folgaot/config.local.php"

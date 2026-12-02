@@ -73,30 +73,35 @@ sed -i 's/^experienceStages = nil$/-- experienceStages = nil  (comentado: o site
 chmod o+x "$DIR"
 
 echo ">> [4/5] Configurando o nginx..."
-cat > /etc/nginx/sites-available/folgaot <<EOF
-server {
-	listen 80 default_server;
-	root $SITE;
-	index index.php;
-	server_name _;
-	client_max_body_size 10M;
+# Se o dominio com HTTPS ja foi configurado (certbot), mantem a configuracao: reescrever apagaria o HTTPS.
+if grep -q "managed by Certbot" /etc/nginx/sites-available/folgaot 2> /dev/null; then
+	echo "   nginx com HTTPS (dominio) ja configurado, mantendo."
+else
+	cat > /etc/nginx/sites-available/folgaot <<EOF
+	server {
+		listen 80 default_server;
+		root $SITE;
+		index index.php;
+		server_name _;
+		client_max_body_size 10M;
 
-	# protege logs, cache e configuracoes do MyAAC
-	location ~ /system { deny all; }
-	location ~ \.(ht|md|json|dist|sql)$ { deny all; }
-	location ~ /\.git { deny all; }
+		# protege logs, cache e configuracoes do MyAAC
+		location ~ /system { deny all; }
+		location ~ \.(ht|md|json|dist|sql)$ { deny all; }
+		location ~ /\.git { deny all; }
 
-	location / {
-		try_files \$uri \$uri/ /index.php?\$query_string;
+		location / {
+			try_files \$uri \$uri/ /index.php?\$query_string;
+		}
+
+		location ~ \.php$ {
+			include snippets/fastcgi-php.conf;
+			fastcgi_read_timeout 240;
+			fastcgi_pass unix:/run/php/php$PHPV-fpm.sock;
+		}
 	}
-
-	location ~ \.php$ {
-		include snippets/fastcgi-php.conf;
-		fastcgi_read_timeout 240;
-		fastcgi_pass unix:/run/php/php$PHPV-fpm.sock;
-	}
-}
 EOF
+fi
 ln -sf /etc/nginx/sites-available/folgaot /etc/nginx/sites-enabled/folgaot
 rm -f /etc/nginx/sites-enabled/default
 nginx -t
