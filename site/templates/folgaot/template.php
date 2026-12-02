@@ -37,10 +37,29 @@ $folgaUri = trim(explode('?', URI)[0] ?? '', '/');
 	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
 	<link rel="stylesheet" href="<?php echo $template_path; ?>/style.css" type="text/css" />
 	<script type="text/javascript" src="tools/basic.js"></script>
+	<script>
+	// abertura animada: so na primeira pagina da visita (e nunca para quem pede menos animacao)
+	try {
+		if (sessionStorage.getItem('foIntroVisto') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+			document.documentElement.classList.add('fo-intro-off');
+		}
+	} catch (e) { document.documentElement.classList.add('fo-intro-off'); }
+	</script>
 	<?php echo template_place_holder('head_end'); ?>
 </head>
 <body>
 <?php echo template_place_holder('body_start'); ?>
+
+<div id="fo-intro" aria-hidden="true">
+	<div class="fo-intro-brilho"></div>
+	<div class="fo-intro-brasas"></div>
+	<div class="fo-intro-centro">
+		<div class="fo-intro-arte" style="background-image:url(<?php echo $template_path; ?>/images/topo.jpg)"></div>
+		<div class="fo-intro-frase">Jogue, evolua e faca parte dessa aventura</div>
+		<div class="fo-intro-barra"><span></span></div>
+		<div class="fo-intro-pular">clique para entrar</div>
+	</div>
+</div>
 
 <header class="fo-topo">
 	<a href="<?php echo getLink('news'); ?>" class="fo-topo-arte" style="background-image:url(<?php echo $template_path; ?>/images/topo.jpg)" aria-label="<?php echo htmlspecialchars($config['lua']['serverName']); ?>"></a>
@@ -153,6 +172,38 @@ $folgaUri = trim(explode('?', URI)[0] ?? '', '/');
 	<p><?php echo template_footer(); ?></p>
 </footer>
 
+<script>
+(function () {
+	var intro = document.getElementById('fo-intro');
+	if (!intro || document.documentElement.classList.contains('fo-intro-off')) {
+		if (intro) intro.remove();
+		return;
+	}
+	document.documentElement.classList.add('fo-intro-ativa');
+	var brasas = intro.querySelector('.fo-intro-brasas');
+	for (var i = 0; i < 40; i++) {
+		var b = document.createElement('span');
+		b.style.left = (Math.random() * 100) + '%';
+		b.style.animationDelay = (Math.random() * 3) + 's';
+		b.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+		var t = 2 + Math.random() * 4;
+		b.style.width = b.style.height = t + 'px';
+		brasas.appendChild(b);
+	}
+	var fechou = false;
+	function fechar() {
+		if (fechou) return;
+		fechou = true;
+		try { sessionStorage.setItem('foIntroVisto', '1'); } catch (e) {}
+		intro.classList.add('fo-intro-saindo');
+		document.documentElement.classList.remove('fo-intro-ativa');
+		setTimeout(function () { intro.remove(); }, 900);
+	}
+	intro.addEventListener('click', fechar);
+	document.addEventListener('keydown', fechar, { once: true });
+	setTimeout(fechar, 3600);
+})();
+</script>
 <?php echo template_place_holder('body_end'); ?>
 </body>
 </html>

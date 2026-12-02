@@ -29,6 +29,71 @@ a:hover { color: #ffd27a; text-decoration: underline; }
 
 h1, h2, h3, .fo-titulo { font-family: 'Cinzel', Georgia, serif; color: var(--dourado); letter-spacing: .5px; }
 
+/* ---------- abertura animada ---------- */
+#fo-intro {
+	position: fixed; inset: 0; z-index: 9999; cursor: pointer; overflow: hidden;
+	background: radial-gradient(ellipse at 50% 55%, #3a0b07 0%, #120403 45%, #050202 100%);
+	display: flex; align-items: center; justify-content: center;
+	transition: opacity .9s ease, visibility .9s ease;
+}
+.fo-intro-off #fo-intro { display: none; }
+html.fo-intro-ativa, html.fo-intro-ativa body { overflow: hidden; }
+#fo-intro.fo-intro-saindo { opacity: 0; visibility: hidden; }
+#fo-intro.fo-intro-saindo .fo-intro-arte { transform: scale(1.08); filter: blur(4px); }
+.fo-intro-brilho {
+	position: absolute; left: 50%; top: 55%; width: 120vmax; height: 120vmax; transform: translate(-50%, -50%);
+	background: radial-gradient(circle, rgba(220, 40, 20, .35) 0%, rgba(220, 40, 20, 0) 55%);
+	animation: fo-pulsar 2.4s ease-in-out infinite;
+}
+.fo-intro-brasas { position: absolute; inset: 0; pointer-events: none; }
+.fo-intro-brasas span {
+	position: absolute; bottom: -10px; border-radius: 50%;
+	background: radial-gradient(circle, #ffd27a 0%, #ff6a1a 45%, rgba(255, 60, 0, 0) 75%);
+	box-shadow: 0 0 6px #ff6a1a; opacity: 0;
+	animation-name: fo-brasa; animation-timing-function: ease-out; animation-iteration-count: infinite;
+}
+.fo-intro-centro { position: relative; width: min(860px, 92vw); text-align: center; }
+.fo-intro-arte {
+	width: 100%; aspect-ratio: 1100 / 447; background-size: cover; background-position: center;
+	border-radius: 8px; box-shadow: 0 0 60px rgba(200, 30, 15, .55), 0 0 0 1px #5a1a12;
+	opacity: 0; transform: scale(.82); filter: blur(10px) brightness(.4);
+	animation: fo-surgir 1.6s cubic-bezier(.2, .8, .2, 1) .2s forwards;
+	transition: transform .9s ease, filter .9s ease;
+	-webkit-mask-image: radial-gradient(ellipse at center, #000 62%, transparent 100%);
+	mask-image: radial-gradient(ellipse at center, #000 62%, transparent 100%);
+}
+.fo-intro-frase {
+	margin-top: 14px; font-family: 'Cinzel', Georgia, serif; font-weight: 800; letter-spacing: 3px;
+	color: var(--dourado); text-transform: uppercase; font-size: clamp(12px, 2.2vw, 18px);
+	text-shadow: 0 0 12px rgba(224, 170, 72, .6); opacity: 0; animation: fo-aparecer .8s ease 1.4s forwards;
+}
+.fo-intro-barra {
+	margin: 18px auto 0; width: min(360px, 70vw); height: 4px; border-radius: 2px;
+	background: rgba(255, 255, 255, .08); overflow: hidden; opacity: 0; animation: fo-aparecer .5s ease .9s forwards;
+}
+.fo-intro-barra span {
+	display: block; height: 100%; width: 0;
+	background: linear-gradient(90deg, var(--vermelho), var(--dourado)); box-shadow: 0 0 10px var(--vermelho);
+	animation: fo-carregar 2.4s ease-in-out 1s forwards;
+}
+.fo-intro-pular {
+	margin-top: 12px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--texto-fraco);
+	opacity: 0; animation: fo-aparecer .6s ease 2s forwards;
+}
+@keyframes fo-surgir {
+	60% { opacity: 1; filter: blur(0) brightness(1.15); }
+	100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); }
+}
+@keyframes fo-aparecer { to { opacity: 1; } }
+@keyframes fo-carregar { to { width: 100%; } }
+@keyframes fo-pulsar { 50% { opacity: .55; transform: translate(-50%, -50%) scale(1.06); } }
+@keyframes fo-brasa {
+	0% { transform: translate(0, 0); opacity: 0; }
+	15% { opacity: 1; }
+	100% { transform: translate(30px, -95vh); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { #fo-intro { display: none; } }
+
 /* ---------- topo ---------- */
 .fo-topo { position: relative; max-width: 1100px; margin: 0 auto; }
 .fo-topo-arte {
