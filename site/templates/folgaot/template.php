@@ -151,9 +151,6 @@ $folgaUri = trim(explode('?', URI)[0] ?? '', '/');
 
 <footer class="fo-rodape">
 	<p><?php echo template_footer(); ?></p>
-	<?php if ($config['template_allow_change']) {
-		echo '<div class="fo-trocar-tema">Tema: ' . template_form() . '</div>';
-	} ?>
 </footer>
 
 <?php echo template_place_holder('body_end'); ?>

@@ -62,6 +62,12 @@ else
 fi
 certbot --nginx --non-interactive --agree-tos "${CONTA[@]}" --redirect -d "$DOMINIO" -d "www.$DOMINIO"
 command -v ufw > /dev/null && ufw allow 443/tcp > /dev/null || true
+# o MyAAC guarda o endereco do site (links e redirecionamentos)
+LOCAL="/var/www/folgaot/config.local.php"
+if [ -f "$LOCAL" ]; then
+	sed -i -E "s|^\\$config\['site_url'\] = .*|\\$config['site_url'] = 'https://$DOMINIO';|" "$LOCAL"
+	rm -rf /var/www/folgaot/system/cache/* 2> /dev/null || true
+fi
 
 echo
 echo "=============================================="

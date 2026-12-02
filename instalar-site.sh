@@ -102,9 +102,23 @@ if command -v ufw > /dev/null 2>&1 && ufw status | grep -q "Status: active"; the
 fi
 
 DB_PASS="$(grep -oP '^mysqlPass = "\K[^"]*' "$DIR/config.lua")"
+
+# So o tema do FolgaOt: fixa o tema e tira a opcao de trocar (depois do assistente do MyAAC ter criado as tabelas)
+DB_NOME="$(grep -oP '^mysqlDatabase = "\K[^"]*' "$DIR/config.lua")"
+rm -rf "$SITE/templates/tibiacom"
+if [ -n "$(mysql -N -e "SHOW TABLES FROM \`$DB_NOME\` LIKE 'myaac_settings';" 2> /dev/null)" ]; then
+	mysql "$DB_NOME" -e "DELETE FROM myaac_settings WHERE name = 'core' AND \`key\` IN ('template', 'template_allow_change');
+INSERT INTO myaac_settings (name, \`key\`, value) VALUES ('core', 'template', 'folgaot'), ('core', 'template_allow_change', 'false');"
+	rm -rf "$SITE/system/cache/"* 2> /dev/null || true
+	echo "   Tema do site: so o FolgaOt (sem escolher tema)."
+	SITE_PRONTO=1
+fi
 echo
 echo "=============================================="
-echo " Site instalado! Agora termine no navegador:"
+if [ "${SITE_PRONTO:-0}" = "1" ]; then
+	echo " Site atualizado!"
+fi
+echo " Site instalado! Se ainda nao terminou, termine no navegador:"
 if [ -n "${SSH_CLIENT:-}" ]; then
 	echo "   http://$(curl -4 -s --max-time 5 https://api.ipify.org || hostname -I | awk '{print $1}')/install"
 else
@@ -115,4 +129,5 @@ echo " No passo de configuracao, use:"
 echo "   Server path:  $DIR"
 echo "   Client:       8.60"
 echo "   (o banco e lido sozinho do config.lua; a senha e: $DB_PASS)"
+echo " Depois do assistente, rode ./instalar-site.sh de novo: ele fixa o tema do FolgaOt."
 echo "=============================================="
