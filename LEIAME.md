@@ -441,6 +441,7 @@ do cliente que faltava: id do servidor = id do cliente + 20000, nome e atributos
 
 | Comando | O que faz |
 |---|---|
+| `./virar-gm.sh "Nome"` (na VPS, com o personagem deslogado) | deixa o personagem e a conta como GM God; sem isso os comandos abaixo não funcionam |
 | `/speed 2000` | velocidade alta (continua ao relogar); `/speed normal` volta ao normal; máximo 3000 |
 | `/vip Nome, 365` | dá dias de VIP para a conta do jogador (online) |
 | `/kit` ou `/kit Nome` | set completo da vocação (equipado), mochila com poções/runas e 10kk no banco |
