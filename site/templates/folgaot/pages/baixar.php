@@ -2,14 +2,43 @@
 defined('MYAAC') or die('Direct access not allowed!');
 $title = 'Baixar cliente';
 $ip = htmlspecialchars($config['lua']['ip'] ?? '127.0.0.1');
+
+// cliente publicado pelo publicar-cliente.sh (fica em /downloads/ dentro do site)
+$zip = BASE . 'downloads/FolgaOt.zip';
+$temZip = is_file($zip);
+if ($temZip) {
+	$tamanho = number_format(filesize($zip) / 1048576, 0, ',', '.') . ' MB';
+	$data = date('d/m/Y', filemtime($zip));
+	$versao = is_file(BASE . 'downloads/versao.txt') ? trim(file_get_contents(BASE . 'downloads/versao.txt')) : '';
+	$host = is_file(BASE . 'downloads/host.txt') ? trim(file_get_contents(BASE . 'downloads/host.txt')) : '';
+	if ($host !== '') {
+		$ip = htmlspecialchars($host);
+	}
+}
 ?>
-<div class="fo-hero"><h1>Baixar cliente</h1><p>Para jogar voce precisa do cliente Tibia 8.60. O recomendado e o OTClient FolgaOt.</p></div>
+<div class="fo-hero"><h1>Baixar cliente</h1><p>Para jogar voce precisa do cliente Tibia 8.60. O recomendado e o OTClient FolgaOt, ja configurado para o servidor.</p></div>
 
 <div class="fo-cards">
 	<div class="fo-card fo-card-dourado">
 		<h3>OTClient FolgaOt (recomendado)</h3>
-		<p>Graficos melhores, montarias, efeitos das magias exclusivas e a janela Store.</p>
-		<p>Peca o pacote do cliente para a equipe, ou monte com o script <code>cliente/montar-cliente.sh</code> do servidor.</p>
+		<p>Graficos melhores, montarias, efeitos das magias exclusivas e a janela Store. Ja vem apontado para o servidor.</p>
+<?php if ($temZip): ?>
+		<p style="text-align:center;margin:18px 0;">
+			<a href="<?php echo BASE_URL; ?>downloads/FolgaOt.zip" download
+			   style="display:inline-block;padding:14px 34px;font-size:18px;font-weight:bold;color:#2b1a00;text-decoration:none;border-radius:8px;background:linear-gradient(#ffe27a,#e0a526);border:1px solid #8a5d10;box-shadow:0 2px 6px rgba(0,0,0,.5);">
+				Baixar FolgaOt (Windows) &mdash; <?php echo $tamanho; ?>
+			</a>
+		</p>
+		<p style="text-align:center;font-size:12px;opacity:.8;">Atualizado em <?php echo $data; ?><?php echo $versao !== '' ? ' &middot; versao ' . htmlspecialchars($versao) : ''; ?></p>
+		<ol>
+			<li>Baixe o arquivo e extraia (botao direito &rarr; <b>Extrair tudo</b>).</li>
+			<li>Abra a pasta <b>FolgaOt</b> e rode <b>otclient_gl_x64.exe</b>.</li>
+			<li>Entre com a conta criada aqui no site.</li>
+		</ol>
+		<p style="font-size:12px;opacity:.8;">Se o Windows mostrar "O Windows protegeu o computador", clique em <b>Mais informacoes</b> &rarr; <b>Executar assim mesmo</b>.</p>
+<?php else: ?>
+		<p>O download ainda nao foi publicado. Fale com a equipe.</p>
+<?php endif; ?>
 	</div>
 	<div class="fo-card">
 		<h3>Tibia 8.60 original</h3>

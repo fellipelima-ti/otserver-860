@@ -8,7 +8,7 @@
 #  1) atualiza o Ubuntu, fuso horario de Sao Paulo e memoria extra (swap) de seguranca
 #  2) baixa o FolgaOt em /opt/helblazer (ou atualiza, se ja existir)
 #  3) roda o install.sh (servidor + banco + servico que liga sozinho) com o IP publico da VPS
-#  4) roda o instalar-site.sh (site MyAAC no nginx)
+#  4) roda o instalar-site.sh (site MyAAC no nginx) e publica o cliente para download no site
 #  5) firewall: so SSH, 7171, 7172, 80 e 443; fail2ban contra tentativas de senha no SSH
 #  6) backup diario do banco em /opt/backups (guarda 7 dias)
 # Pode rodar de novo para atualizar: nada do banco e apagado.
@@ -65,6 +65,9 @@ cd "$DIR"
 echo ">> [4/6] Instalando o site..."
 ./instalar-site.sh
 
+echo "   publicando o cliente para download no site..."
+./publicar-cliente.sh "$IP" || echo "   (nao deu para publicar o cliente agora; rode depois: ./publicar-cliente.sh $IP)"
+
 echo ">> [5/6] Protecao do SSH (fail2ban)..."
 systemctl enable --now fail2ban > /dev/null 2>&1 || true
 
@@ -85,8 +88,7 @@ echo "=============================================="
 echo " FolgaOt no ar na VPS!"
 echo " IP do servidor: $IP (porta 7171)"
 echo " Site: http://$IP  (termine em http://$IP/install)"
-echo " Cliente dos jogadores (no seu PC/WSL):"
-echo "   sudo ./cliente/montar-cliente.sh /mnt/c/FolgaOt-online $IP"
+echo " Cliente para os jogadores: no site, pagina Baixar cliente (/downloads/FolgaOt.zip)"
 echo " Console do servidor: journalctl -u helblazer -f"
 echo " Backups do banco:    /opt/backups"
 echo " Atualizar no futuro: rode este mesmo comando de novo."

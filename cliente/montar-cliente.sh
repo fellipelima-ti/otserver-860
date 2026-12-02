@@ -21,6 +21,7 @@ EXE_URL="https://github.com/mehah/otclient/releases/download/$VERSAO/otclient-wi
 SRC_URL="https://github.com/mehah/otclient"
 SPRITES_URL="https://github.com/Brunowots/OTClient-V8-Realmap/raw/4bc6262c5e5f24b98638a317ad9f85b1d8977cf0/data/things/860.rar"
 # Para usar um 860.rar ja baixado: FOLGAOT_SPRITES=/caminho/860.rar sudo -E ./cliente/montar-cliente.sh
+# ou uma pasta com Tibia.dat/.spr/.otfi: FOLGAOT_SPRITES_DIR=/caminho sudo -E ./cliente/montar-cliente.sh
 
 if [ "$(id -u)" -ne 0 ]; then
 	echo "Rode com sudo: sudo ./cliente/montar-cliente.sh"
@@ -63,12 +64,14 @@ mkdir -p "$DEST/data/things/860"
 if [ -f "$DEST/data/things/860/Tibia.spr" ] && [ "$(stat -c %s "$DEST/data/things/860/Tibia.spr")" -gt 200000000 ]; then
 	echo "   ja instalado, mantendo."
 else
-	if [ -n "${FOLGAOT_SPRITES:-}" ] && [ -f "$FOLGAOT_SPRITES" ]; then
+	if [ -n "${FOLGAOT_SPRITES_DIR:-}" ] && [ -f "$FOLGAOT_SPRITES_DIR/Tibia.spr" ]; then
+		mkdir -p "$TMP/860" && cp "$FOLGAOT_SPRITES_DIR"/Tibia.* "$TMP/860/"
+	elif [ -n "${FOLGAOT_SPRITES:-}" ] && [ -f "$FOLGAOT_SPRITES" ]; then
 		cp "$FOLGAOT_SPRITES" "$TMP/860.rar"
 	else
 		curl -sSfL -o "$TMP/860.rar" "$SPRITES_URL"
 	fi
-	bsdtar -xf "$TMP/860.rar" -C "$TMP"
+	[ -f "$TMP/860.rar" ] && bsdtar -xf "$TMP/860.rar" -C "$TMP"
 	cp "$TMP/860/Tibia.dat" "$TMP/860/Tibia.spr" "$TMP/860/Tibia.otfi" "$DEST/data/things/860/"
 fi
 
