@@ -36,12 +36,16 @@ case "$OP" in
 		read -r -p "Porta [587]: " PORTA; PORTA="${PORTA:-587}"
 		if [ "$PORTA" = "465" ]; then SEG=1; else SEG=2; fi ;;
 esac
-read -r -p "Usuario do SMTP (normalmente o seu e-mail): " USUARIO
+read -r -p "Seu e-mail completo (ex.: fulano@gmail.com): " USUARIO
 read -r -p "E-mail que aparece como remetente [$USUARIO]: " REMETENTE
 REMETENTE="${REMETENTE:-$USUARIO}"
 read -r -s -p "Senha (de app) do e-mail (nao aparece enquanto digita): " SENHA
 echo
 if [ "$HOST" = "gmail" ] || [ "$HOST" = "gmail.com" ]; then HOST="smtp.gmail.com"; fi
+if [[ "$USUARIO" != *@* ]]; then
+	echo "O usuario tem que ser o endereco de e-mail completo (ex.: fulano@gmail.com). Nada foi mudado; rode de novo."
+	exit 1
+fi
 if ! [[ "$PORTA" =~ ^[0-9]+$ ]]; then
 	echo "A porta tem que ser um numero (ex.: 587). Nada foi mudado; rode de novo."
 	exit 1
