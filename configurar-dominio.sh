@@ -8,6 +8,14 @@
 # O certificado renova sozinho (o certbot instala um timer).
 set -euo pipefail
 
+# limpa o cache do MyAAC sem apagar as pastas dele (o site precisa delas)
+limpar_cache_site() {
+	find "$1/system/cache" -mindepth 1 -type f ! -name index.html ! -name .htaccess -delete 2> /dev/null || true
+	mkdir -p "$1/system/cache/twig" "$1/system/cache/signatures" 2> /dev/null || true
+	chown -R www-data:www-data "$1/system/cache" 2> /dev/null || true
+}
+
+
 DOMINIO="${1:-}"
 EMAIL="${2:-}"
 SITE_CONF="/etc/nginx/sites-available/folgaot"
@@ -66,7 +74,7 @@ command -v ufw > /dev/null && ufw allow 443/tcp > /dev/null || true
 LOCAL="/var/www/folgaot/config.local.php"
 if [ -f "$LOCAL" ]; then
 	sed -i -E "s|^\\$config\['site_url'\] = .*|\\$config['site_url'] = 'https://$DOMINIO';|" "$LOCAL"
-	rm -rf /var/www/folgaot/system/cache/* 2> /dev/null || true
+	limpar_cache_site /var/www/folgaot
 fi
 
 echo

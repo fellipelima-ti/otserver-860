@@ -4,6 +4,14 @@
 # Depois abra http://localhost/install no navegador e siga o assistente.
 set -euo pipefail
 
+# limpa o cache do MyAAC sem apagar as pastas dele (o site precisa delas)
+limpar_cache_site() {
+	find "$1/system/cache" -mindepth 1 -type f ! -name index.html ! -name .htaccess -delete 2> /dev/null || true
+	mkdir -p "$1/system/cache/twig" "$1/system/cache/signatures" 2> /dev/null || true
+	chown -R www-data:www-data "$1/system/cache" 2> /dev/null || true
+}
+
+
 DIR="$(cd "$(dirname "$0")" && pwd)"
 SITE="/var/www/folgaot"
 VERSAO="1.9.7"
@@ -113,7 +121,7 @@ INSERT INTO myaac_settings (name, \`key\`, value) VALUES ('core', 'template', 'f
 	# troca as noticias de exemplo do MyAAC (so se ainda forem as de exemplo)
 	mysql "$DB_NOME" -e "UPDATE myaac_news SET title = 'Bem-vindo ao FolgaOt!', body = '<p>O FolgaOt esta no ar! Crie sua conta, baixe o cliente na pagina <b>Baixar cliente</b> e venha jogar.</p><p>Veja os sistemas exclusivos, os bosses e a VIP no menu <b>FolgaOt</b>.</p>' WHERE type = 1 AND body LIKE '%MyAAC is just READY%';
 DELETE FROM myaac_news WHERE type = 2 AND body LIKE '%my-aac.org%';"
-	rm -rf "$SITE/system/cache/"* 2> /dev/null || true
+	limpar_cache_site "$SITE"
 	echo "   Tema do site: so o FolgaOt (sem escolher tema); fuso e local do servidor: Brasil."
 	SITE_PRONTO=1
 fi
