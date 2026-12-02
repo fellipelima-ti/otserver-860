@@ -43,6 +43,9 @@ if [ -d "$SITE/install" ]; then
 		echo "127.0.0.1"
 		echo "::1"
 		ip route 2>/dev/null | awk '/^default/ {print $3}'
+		# numa VPS: o IP de quem esta conectado pelo SSH (o seu PC)
+		[ -n "${SSH_CLIENT:-}" ] && echo "${SSH_CLIENT%% *}"
+		true
 	} | sort -u > "$SITE/install/ip.txt"
 fi
 # Tema do FolgaOt (site/templates/folgaot). Botoes e icones genericos vem do tema kathrine.
@@ -102,7 +105,11 @@ DB_PASS="$(grep -oP '^mysqlPass = "\K[^"]*' "$DIR/config.lua")"
 echo
 echo "=============================================="
 echo " Site instalado! Agora termine no navegador:"
-echo "   http://localhost/install"
+if [ -n "${SSH_CLIENT:-}" ]; then
+	echo "   http://$(curl -4 -s --max-time 5 https://api.ipify.org || hostname -I | awk '{print $1}')/install"
+else
+	echo "   http://localhost/install"
+fi
 echo
 echo " No passo de configuracao, use:"
 echo "   Server path:  $DIR"

@@ -437,6 +437,19 @@ do cliente que faltava: id do servidor = id do cliente + 20000, nome e atributos
 - **Store:** categoria **Equipamentos** com o set gnome, rusty winged helmet, winged boots, embrace of nature e pair of old bracers (preço muda com `/preco`). Os sets dos bosses só saem nos baús.
 - Os NPCs, quests e action/unique ids do Canary não vêm junto (scripts diferentes); portais que levam para fora da área são tirados.
 
+## Hospedagem (VPS)
+
+Recomendado: VPS com Ubuntu 22.04/24.04, **8 GB de RAM**, 2–4 vCPU, 50 GB NVMe, datacenter em São Paulo.
+Na VPS, logado como root (`ssh root@IP_DA_VPS`), um comando instala tudo (servidor, banco, site, firewall, fail2ban,
+backup diário do banco em `/opt/backups`):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/fellipelima-ti/otserver-860/claude/jolly-cerf-yen2gz/preparar-vps.sh | bash
+```
+
+Rodar de novo atualiza o servidor (o banco não é apagado). No fim ele mostra o IP; monte o cliente dos jogadores com
+`sudo ./cliente/montar-cliente.sh /mnt/c/FolgaOt-online IP_DA_VPS`.
+
 ## Premium
 
 `freePremium = true` no `config.lua`: todo mundo tem premium (magias premium, promoção etc.). Se um dia você quiser vender premium, mude para `false`.
