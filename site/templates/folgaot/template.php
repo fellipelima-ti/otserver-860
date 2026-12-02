@@ -33,6 +33,7 @@ $folgaUri = trim(explode('?', URI)[0] ?? '', '/');
 <head>
 	<?php echo template_place_holder('head_start'); ?>
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
 	<link rel="stylesheet" href="<?php echo $template_path; ?>/style.css" type="text/css" />

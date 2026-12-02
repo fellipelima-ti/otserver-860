@@ -60,6 +60,9 @@ fi
 mkdir -p "$SITE/templates/folgaot"
 cp -r --update=none "$SITE/templates/kathrine/images" "$SITE/templates/folgaot/" 2> /dev/null || cp -rn "$SITE/templates/kathrine/images" "$SITE/templates/folgaot/"
 cp -r "$DIR/site/templates/folgaot/." "$SITE/templates/folgaot/"
+# icone do site (aba do navegador): a moeda do FolgaOt no lugar do "M" do MyAAC
+cp "$DIR/site/icone/favicon.png" "$SITE/images/favicon.png"
+cp "$DIR/site/icone/favicon.ico" "$DIR/site/icone/apple-touch-icon.png" "$SITE/"
 chown -R www-data:www-data "$SITE"
 
 echo ">> [3/5] Liberando o site para ler o config.lua do servidor..."
