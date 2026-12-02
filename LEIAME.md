@@ -450,7 +450,8 @@ senão "Preço atual"). Depois de mudar a planilha: `python3 tools/aplicar_preco
 
 | Comando | O que faz |
 |---|---|
-| `./virar-gm.sh "Nome"` (na VPS, com o personagem deslogado) | deixa o personagem e a conta como GM God; sem isso os comandos abaixo não funcionam |
+| `./virar-gm.sh "Nome"` (na VPS) | põe o personagem na equipe: ele vira GM God toda vez que loga (pode estar logado; vale ao relogar). Sem isso os comandos abaixo não funcionam |
+| `/equipe`, `/equipe add Nome`, `/equipe tirar Nome` | (God, no jogo) lista, põe ou tira alguém da equipe |
 | `/speed 2000` | velocidade alta (continua ao relogar); `/speed normal` volta ao normal; máximo 3000 |
 | `/vip Nome, 365` | dá dias de VIP para a conta do jogador (online) |
 | `/kit` ou `/kit Nome` | set completo da vocação (equipado), mochila com poções/runas e 10kk no banco |

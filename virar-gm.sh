@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # FolgaOt - transforma um personagem (e a conta dele) em GM God, com acesso a todos os comandos.
 # Uso (como root, na pasta do servidor):  ./virar-gm.sh "Nome Do Personagem"
-# O personagem precisa estar DESLOGADO (senao, ao sair, o jogo grava por cima).
+# Pode estar logado: o servidor aplica no proximo login (a lista fica na tabela folgaot_equipe).
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -24,13 +24,14 @@ fi
 read -r PID GRUPO TIPO CONTA <<< "$LINHA"
 echo "Antes: personagem grupo $GRUPO, conta '$CONTA' tipo $TIPO (precisa ser 6 e 6)."
 
-if [ -n "$(sql "SELECT player_id FROM players_online WHERE player_id = $PID" 2> /dev/null)" ]; then
-	echo
-	echo "O '$NOME' esta LOGADO. Deslogue (saia do jogo) e rode este comando de novo."
-	echo "Se mudar com ele logado, ao sair o jogo desfaz a mudanca."
-	exit 1
-fi
+# lista da equipe: o servidor deixa o personagem como GM God toda vez que ele loga
+sql "CREATE TABLE IF NOT EXISTS folgaot_equipe (name varchar(255) NOT NULL, PRIMARY KEY (name)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
+sql "INSERT IGNORE INTO folgaot_equipe (name) VALUES ('$NOME_SQL')"
 
-sql "UPDATE players SET group_id = 6 WHERE id = $PID; UPDATE accounts SET type = 6 WHERE name = '$(printf "%s" "$CONTA" | sed "s/'/''/g")'"
-echo "Pronto: '$NOME' agora e GM God (grupo 6) e a conta '$CONTA' e tipo 6."
+if [ -n "$(sql "SELECT player_id FROM players_online WHERE player_id = $PID" 2> /dev/null)" ]; then
+	echo "Pronto: '$NOME' entrou na equipe. Ele esta logado agora: saia e entre de novo para virar GM God."
+else
+	sql "UPDATE players SET group_id = 6 WHERE id = $PID; UPDATE accounts SET type = 6 WHERE name = '$(printf "%s" "$CONTA" | sed "s/'/''/g")'"
+	echo "Pronto: '$NOME' entrou na equipe e ja e GM God (grupo 6, conta '$CONTA' tipo 6)."
+fi
 echo "Entre no jogo e teste: /speed 2000, /kit, /vip $NOME, 30"
