@@ -437,6 +437,16 @@ do cliente que faltava: id do servidor = id do cliente + 20000, nome e atributos
 - **Store:** categoria **Equipamentos** com o set gnome, rusty winged helmet, winged boots, embrace of nature e pair of old bracers (preço muda com `/preco`). Os sets dos bosses só saem nos baús.
 - Os NPCs, quests e action/unique ids do Canary não vêm junto (scripts diferentes); portais que levam para fora da área são tirados.
 
+## Comandos de GM rápidos
+
+| Comando | O que faz |
+|---|---|
+| `/speed 2000` | velocidade alta (continua ao relogar); `/speed normal` volta ao normal; máximo 3000 |
+| `/vip Nome, 365` | dá dias de VIP para a conta do jogador (online) |
+| `/kit` ou `/kit Nome` | set completo da vocação (equipado), mochila com poções/runas e 10kk no banco |
+| `/coins Nome, 1000` | dá FolgaCoins (FOC) |
+| `/i crystal coin, 100` | cria um item (aqui: 100 crystal coins) |
+
 ## Hospedagem (VPS)
 
 Recomendado: VPS com Ubuntu 22.04/24.04, **8 GB de RAM**, 2–4 vCPU, 50 GB NVMe, datacenter em São Paulo.
