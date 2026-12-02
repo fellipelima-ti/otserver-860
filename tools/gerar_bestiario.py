@@ -18,7 +18,64 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
-from desenhar_itens import Sprites, roupa_colorida  # noqa: E402
+from desenhar_itens import Sprites, cor_tibia  # noqa: E402
+from PIL import Image  # noqa: E402
+
+MAX_QUADROS = 8      # quadros da animacao (andar / parado)
+MS_POR_QUADRO = 150
+
+
+def quadro_roupa(s, look, cores, quadro):
+	"""Um quadro da aparencia, olhando para o sul, pintada com as cores do monstro."""
+	w, h, layers, pxn, pyn, pzn, frames, ids = s.roupas[look]
+	img = Image.new('RGBA', (32 * w, 32 * h), (0, 0, 0, 0))
+	ax = 2 % pxn
+	quadro %= frames
+	for yy in range(h):
+		for xx in range(w):
+			def idx(layer):
+				return ((((((quadro * pzn) + 0) * pyn + 0) * pxn + ax) * layers + layer) * h + yy) * w + xx
+			base = s.sprite(ids[idx(0)])
+			if layers > 1:
+				bp, mp = base.load(), s.sprite(ids[idx(1)]).load()
+				for y in range(32):
+					for x in range(32):
+						m = mp[x, y]
+						k = {(255, 255, 0): 0, (255, 0, 0): 1, (0, 255, 0): 2, (0, 0, 255): 3}.get(m[:3]) if m[3] else None
+						if k is not None:
+							c, px = cor_tibia(cores[k]), bp[x, y]
+							bp[x, y] = (px[0] * c[0] // 255, px[1] * c[1] // 255, px[2] * c[2] // 255, px[3])
+			img.alpha_composite(base, (32 * (w - 1 - xx), 32 * (h - 1 - yy)))
+	return img
+
+
+def salvar_animacao(quadros, caminho_sem_ext, maximo=64):
+	"""Grava GIF animado (ou PNG se for um quadro so), recortando igual em todos os quadros."""
+	caixa = None
+	for q in quadros:
+		bb = q.getbbox()
+		if bb:
+			caixa = bb if caixa is None else (min(caixa[0], bb[0]), min(caixa[1], bb[1]), max(caixa[2], bb[2]), max(caixa[3], bb[3]))
+	if caixa:
+		quadros = [q.crop(caixa) for q in quadros]
+	w, h = quadros[0].size
+	if w > maximo or h > maximo:
+		f = min(maximo / w, maximo / h)
+		quadros = [q.resize((max(1, int(w * f)), max(1, int(h * f))), Image.LANCZOS) for q in quadros]
+	if len(quadros) == 1:
+		quadros[0].save(caminho_sem_ext + '.png', optimize=True)
+		return '.png'
+	pal = []
+	for q in quadros:
+		a = q.getchannel('A').point(lambda v: 255 if v >= 128 else 0)
+		p = q.convert('RGB').quantize(255, dither=Image.Dither.NONE)
+		p.paste(255, mask=a.point(lambda v: 255 - v))
+		p.info['transparency'] = 255
+		pal.append(p)
+	pal[0].save(caminho_sem_ext + '.gif', save_all=True, append_images=pal[1:], duration=MS_POR_QUADRO,
+		loop=0, disposal=2, transparency=255, optimize=False)
+	return '.gif'
+
 
 SAIDA = 'site/bestiario'
 
@@ -135,15 +192,22 @@ def main():
 		lk = m['look']
 		slug = re.sub(r'[^a-z0-9]+', '-', chave).strip('-')
 		img = None
+		ext = ''
 		try:
 			if lk.get('t') and lk['t'] in s.roupas:
-				img = roupa_colorida(s, lk['t'], (lk['h'], lk['b'], lk['l'], lk['f']))
+				frames = s.roupas[lk['t']][6]
+				cores = (lk['h'], lk['b'], lk['l'], lk['f'])
+				# 3 quadros (aparencias antigas): parado + 2 passos -> anda alternando os passos
+				seq = [1, 0, 2, 0] if frames == 3 else list(range(min(frames, MAX_QUADROS)))
+				img = [quadro_roupa(s, lk['t'], cores, q) for q in seq]
 			elif lk.get('ex'):
-				img = s.item(lk['ex'])
+				img = [s.item(lk['ex'])]
 		except Exception:
 			img = None
 		if img is not None:
-			recortar(img).save('%s/img/m/%s.png' % (SAIDA, slug), optimize=True)
+			for velho in glob.glob('%s/img/m/%s.*' % (SAIDA, slug)):
+				os.remove(velho)
+			ext = salvar_animacao(img, '%s/img/m/%s' % (SAIDA, slug))
 		else:
 			sem_imagem += 1
 		loot = []
@@ -155,7 +219,7 @@ def main():
 				itens_feitos.add(str(sid))
 			loot.append([por_id[sid], sid, round(ch / 1000, 3), qtd])
 		dados.append({'n': m['nome'], 'v': m['vida'], 'e': m['exp'], 's': spawns[chave],
-			'b': 1 if chave in bosses else 0, 'i': slug if img is not None else '', 'l': loot})
+			'b': 1 if chave in bosses else 0, 'i': (slug + ext) if img is not None else '', 'l': loot})
 
 	with open(SAIDA + '/dados.js', 'w', encoding='utf-8') as f:
 		f.write('window.FOLGA_BESTIARIO = ')

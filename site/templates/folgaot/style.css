@@ -54,7 +54,7 @@ html.fo-intro-ativa, html.fo-intro-ativa body { overflow: hidden; }
 }
 .fo-intro-centro { position: relative; width: min(860px, 92vw); text-align: center; }
 .fo-intro-arte {
-	width: 100%; aspect-ratio: 1100 / 447; background-size: cover; background-position: center;
+	width: 100%; aspect-ratio: 1400 / 630; background-size: cover; background-position: center;
 	border-radius: 8px; box-shadow: 0 0 60px rgba(200, 30, 15, .55), 0 0 0 1px #5a1a12;
 	opacity: 0; transform: scale(.82); filter: blur(10px) brightness(.4);
 	animation: fo-surgir 1.6s cubic-bezier(.2, .8, .2, 1) .2s forwards;
@@ -97,11 +97,11 @@ html.fo-intro-ativa, html.fo-intro-ativa body { overflow: hidden; }
 /* ---------- topo ---------- */
 .fo-topo { position: relative; max-width: 1100px; margin: 0 auto; }
 .fo-topo-arte {
-	display: block; width: 100%; aspect-ratio: 1100 / 447;
+	display: block; width: 100%; aspect-ratio: 1400 / 630;
 	background-size: cover; background-position: center;
 	border-left: 1px solid var(--borda); border-right: 1px solid var(--borda);
 }
-.fo-topo-botoes { position: absolute; right: 18px; bottom: 74px; display: flex; gap: 10px; }
+.fo-topo-botoes { position: absolute; right: 18px; bottom: 16px; display: flex; gap: 10px; }
 
 .fo-botao {
 	display: inline-block; padding: 8px 18px; border-radius: 4px; cursor: pointer;

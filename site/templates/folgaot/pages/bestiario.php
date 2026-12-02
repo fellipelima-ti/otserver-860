@@ -43,7 +43,7 @@ $folgaVersao = is_file($folgaDados) ? filemtime($folgaDados) : 0;
 	function chance(c) { return c >= 1 ? fmt(Math.round(c * 10) / 10) + '%' : (c > 0 ? String(c).replace('.', ',') + '%' : '-'); }
 
 	function cartao(m) {
-		var img = m.i ? '<img loading="lazy" src="' + IMG + 'm/' + m.i + '.png" alt="">' : '';
+		var img = m.i ? '<img loading="lazy" src="' + IMG + 'm/' + (m.i.indexOf('.') < 0 ? m.i + '.png' : m.i) + '" alt="">' : '';
 		var loot = m.l.length ? m.l.map(function (it) {
 			return '<tr><td><img loading="lazy" src="' + IMG + 'i/' + it[1] + '.png" alt=""></td><td>' + esc(it[0]) +
 				'</td><td>' + (it[3] > 1 ? '1-' + it[3] : '1') + '</td><td>' + chance(it[2]) + '</td></tr>';
