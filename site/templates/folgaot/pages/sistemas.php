@@ -16,6 +16,8 @@ $title = 'Sistemas do FolgaOt';
 		<p>Duas magias novas por vocacao, com efeitos visuais proprios: <code>exori lua</code>, <code>utito folga</code>, <code>exevo flecha</code>, <code>exura folga</code>, <code>exevo folga vis</code>, <code>exori folga flam</code>, <code>exevo folga tera</code> e <code>exura gran folga</code>.</p></div>
 	<div class="fo-card"><h3>&#9813; VIP e Rhyves</h3>
 		<p>Rhyves, a cidade VIP: lojas, casas e, em volta, 6 hunts e 2 bosses so para VIP. <a href="<?php echo getLink('vip'); ?>">Saiba mais</a></p></div>
+	<div class="fo-card"><h3>&#9875; Mapa do Tibia atual</h3>
+		<p>Rathleton, Krailos, Issavi, Roshamuul, Gray Beach, Farmine, Cobra Bastion, Bounac, Feyrist e Gnomprona, com os monstros, NPCs de loja e equipamentos novos. Va com o Marinheiro Folga.</p></div>
 	<div class="fo-card"><h3>&#9760; Bosses com bau</h3>
 		<p>Salas exclusivas, ate 5 jogadores e recompensa para cada um. <a href="<?php echo getLink('bosses'); ?>">Ver bosses</a></p></div>
 	<div class="fo-card"><h3>&#128092; LootFOC e autoloot</h3>

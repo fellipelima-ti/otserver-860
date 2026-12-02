@@ -107,10 +107,14 @@ DB_PASS="$(grep -oP '^mysqlPass = "\K[^"]*' "$DIR/config.lua")"
 DB_NOME="$(grep -oP '^mysqlDatabase = "\K[^"]*' "$DIR/config.lua")"
 rm -rf "$SITE/templates/tibiacom"
 if [ -n "$(mysql -N -e "SHOW TABLES FROM \`$DB_NOME\` LIKE 'myaac_settings';" 2> /dev/null)" ]; then
-	mysql "$DB_NOME" -e "DELETE FROM myaac_settings WHERE name = 'core' AND \`key\` IN ('template', 'template_allow_change');
-INSERT INTO myaac_settings (name, \`key\`, value) VALUES ('core', 'template', 'folgaot'), ('core', 'template_allow_change', 'false');"
+	mysql "$DB_NOME" -e "DELETE FROM myaac_settings WHERE name = 'core' AND \`key\` IN ('template', 'template_allow_change', 'date_timezone', 'online_datacenter', 'account_countries_most_popular');
+INSERT INTO myaac_settings (name, \`key\`, value) VALUES ('core', 'template', 'folgaot'), ('core', 'template_allow_change', 'false'),
+('core', 'date_timezone', 'America/Sao_Paulo'), ('core', 'online_datacenter', 'Brasil - Sao Paulo'), ('core', 'account_countries_most_popular', 'br,pt,us');"
+	# troca as noticias de exemplo do MyAAC (so se ainda forem as de exemplo)
+	mysql "$DB_NOME" -e "UPDATE myaac_news SET title = 'Bem-vindo ao FolgaOt!', body = '<p>O FolgaOt esta no ar! Crie sua conta, baixe o cliente na pagina <b>Baixar cliente</b> e venha jogar.</p><p>Veja os sistemas exclusivos, os bosses e a VIP no menu <b>FolgaOt</b>.</p>' WHERE type = 1 AND body LIKE '%MyAAC is just READY%';
+DELETE FROM myaac_news WHERE type = 2 AND body LIKE '%my-aac.org%';"
 	rm -rf "$SITE/system/cache/"* 2> /dev/null || true
-	echo "   Tema do site: so o FolgaOt (sem escolher tema)."
+	echo "   Tema do site: so o FolgaOt (sem escolher tema); fuso e local do servidor: Brasil."
 	SITE_PRONTO=1
 fi
 echo

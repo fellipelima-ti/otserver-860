@@ -132,6 +132,50 @@ h1, h2, h3, .fo-titulo { font-family: 'Cinzel', Georgia, serif; color: var(--dou
 .fo-pagina img { max-width: 100%; }
 .NewsHeadline, .fo-pagina .TableContainer, .fo-pagina .TableContentContainer { color: var(--texto); }
 
+/* tabelas/formularios no estilo tibia.com do MyAAC (criar conta, personagem, guild...) */
+.fo-pagina .TableContent, .fo-pagina .TableContentContainer, .fo-pagina .InnerTableContainer,
+.fo-pagina .TableContentAndRightShadow, .fo-pagina .OptionContainer {
+	background: var(--painel-2) !important; border-color: var(--borda) !important; color: var(--texto) !important;
+}
+.fo-pagina .TableContent td, .fo-pagina .LabelV, .fo-pagina .LabelV150 { color: var(--texto) !important; }
+.fo-pagina .Text, .fo-pagina .CaptionContainer, .fo-pagina .Table1 .Text, .fo-pagina .Table3 .Text {
+	background: var(--vermelho-escuro) !important; color: #fff !important;
+}
+.fo-pagina .TableShadowContainer, .fo-pagina .TableShadowContainerRightTop, .fo-pagina .TableShadowRightTop,
+.fo-pagina .TableBottomShadow, .fo-pagina .TableBottomLeftShadow, .fo-pagina .TableBottomRightShadow { background: none !important; }
+.fo-pagina .FormFieldError { color: #ff7b6b; }
+.fo-pagina input[type=radio], .fo-pagina input[type=checkbox] { accent-color: var(--vermelho); }
+.fo-pagina input[type=submit], .fo-pagina button, .fo-pagina .BigButtonText {
+	cursor: pointer;
+}
+
+/* DataTables (Monstros, Magias): fundo escuro em vez de branco */
+.fo-pagina .dataTables_wrapper, .fo-pagina .dataTables_wrapper label,
+.fo-pagina .dataTables_info, .fo-pagina .dataTables_paginate { color: var(--texto) !important; }
+.fo-pagina table.dataTable, .fo-pagina table.dataTable tbody tr,
+.fo-pagina table.dataTable tbody td { background: transparent !important; color: var(--texto) !important; }
+.fo-pagina table.dataTable tbody tr:nth-child(even) td { background: #1c1512 !important; }
+.fo-pagina table.dataTable tbody tr:hover td { background: #2a1c17 !important; }
+.fo-pagina table.dataTable thead th { background: var(--vermelho-escuro); color: #fff; border-bottom: 1px solid var(--borda) !important; }
+.fo-pagina .dataTables_paginate .paginate_button, .fo-pagina .page-link {
+	color: var(--texto) !important; background: var(--painel-2) !important; border: 1px solid var(--borda) !important;
+}
+.fo-pagina .dataTables_paginate .paginate_button.current, .fo-pagina .page-item.active .page-link {
+	background: var(--vermelho) !important; color: #fff !important;
+}
+
+/* cabecalho das noticias */
+.fo-pagina .NewsHeadline { margin: 0 0 10px; }
+.fo-pagina .NewsHeadlineBackground {
+	background: linear-gradient(90deg, var(--vermelho-escuro), #2a1410) !important;
+	border: 1px solid var(--borda); border-left: 4px solid var(--dourado); border-radius: 4px;
+	padding: 8px 12px 8px 50px; position: relative; min-height: 44px;
+}
+.fo-pagina .NewsHeadlineIcon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); }
+.fo-pagina .NewsHeadlineDate { display: inline; color: #f3d9a4; font-size: 12px; }
+.fo-pagina .NewsHeadlineText { display: inline; font-family: 'Cinzel', Georgia, serif; font-weight: 800; font-size: 16px; color: #fff; }
+.fo-pagina .NewsHeadlineAuthor { font-size: 11px; color: #e8c9a0; margin-top: 2px; }
+
 /* paginas do FolgaOt */
 .fo-hero { text-align: center; padding: 6px 0 14px; }
 .fo-hero h1 { margin: 0 0 6px; font-size: 26px; }
