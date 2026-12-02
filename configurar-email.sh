@@ -41,6 +41,15 @@ read -r -p "E-mail que aparece como remetente [$USUARIO]: " REMETENTE
 REMETENTE="${REMETENTE:-$USUARIO}"
 read -r -s -p "Senha (de app) do e-mail (nao aparece enquanto digita): " SENHA
 echo
+if [ "$HOST" = "gmail" ] || [ "$HOST" = "gmail.com" ]; then HOST="smtp.gmail.com"; fi
+if ! [[ "$PORTA" =~ ^[0-9]+$ ]]; then
+	echo "A porta tem que ser um numero (ex.: 587). Nada foi mudado; rode de novo."
+	exit 1
+fi
+if [[ "$HOST" != *.* ]]; then
+	echo "Servidor SMTP invalido: '$HOST' (ex.: smtp.gmail.com). Nada foi mudado; rode de novo."
+	exit 1
+fi
 if [ -z "$HOST" ] || [ -z "$USUARIO" ] || [ -z "$SENHA" ]; then
 	echo "Faltou servidor, usuario ou senha. Nada foi mudado."
 	exit 1
