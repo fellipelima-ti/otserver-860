@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # FolgaOt - monta o OTClient completo (Windows) numa pasta, a partir do Ubuntu/WSL.
-# Uso:  sudo ./cliente/montar-cliente.sh [PASTA] [IP]
+# Uso:  sudo ./cliente/montar-cliente.sh [PASTA] [IP] [PORTA]
 #       PASTA padrao: /mnt/c/FolgaOt  (= C:\FolgaOt no Windows)
 #       IP: IP do servidor que o cliente vai usar (padrao 127.0.0.1 = este PC).
 #           Para um cliente de amigo: sudo ./cliente/montar-cliente.sh /mnt/c/FolgaOt-amigo SEU_IP_PUBLICO
@@ -18,6 +18,7 @@ DEST="${1:-/mnt/c/FolgaOt}"
 SERVIDOR_IP="${2:-127.0.0.1}"
 # aceita "https://folgaot.tech/" ou "IP " e deixa so o endereco
 SERVIDOR_IP="$(printf '%s' "$SERVIDOR_IP" | sed -E 's#^[a-zA-Z]+://##; s#[/[:space:]].*$##; s#:[0-9]+$##')"
+SERVIDOR_PORTA="${3:-7171}"   # porta de login (loginProtocolPort do config.lua)
 VERSAO="4.2"
 EXE_URL="https://github.com/mehah/otclient/releases/download/$VERSAO/otclient-windows-solution-opengl.zip"
 SRC_URL="https://github.com/mehah/otclient"
@@ -53,7 +54,8 @@ done
 echo ">> [4/5] Aplicando o visual do FolgaOt..."
 cp -r "$DIR/init.lua" "$DIR/mods" "$DIR/data" "$DIR/modules" "$DEST/"
 sed -i "s/\[\"127\.0\.0\.1\"\] = {/[\"$SERVIDOR_IP\"] = {/" "$DEST/init.lua"
-echo "   cliente apontado para o servidor: $SERVIDOR_IP"
+sed -i -E "s/port = [0-9]+,/port = $SERVIDOR_PORTA,/" "$DEST/init.lua"
+echo "   cliente apontado para o servidor: $SERVIDOR_IP (porta $SERVIDOR_PORTA)"
 # sem a vocacao Monk: tira as magias so de monk da lista de magias do cliente e o monk das outras
 MAGIAS="$DEST/modules/gamelib/spells.lua"
 if [ -f "$MAGIAS" ]; then

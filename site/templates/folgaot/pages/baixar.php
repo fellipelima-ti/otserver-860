@@ -2,6 +2,10 @@
 defined('MYAAC') or die('Direct access not allowed!');
 $title = 'Baixar cliente';
 $ip = htmlspecialchars($config['lua']['ip'] ?? '127.0.0.1');
+$porta = (int)($config['lua']['loginProtocolPort'] ?? 7171);
+if (is_file(BASE . 'downloads/porta.txt')) {
+	$porta = (int)trim(file_get_contents(BASE . 'downloads/porta.txt')) ?: $porta;
+}
 
 // cliente publicado pelo publicar-cliente.sh (fica em /downloads/ dentro do site)
 $zip = BASE . 'downloads/FolgaOt.zip';
@@ -50,6 +54,6 @@ if ($temZip) {
 <table class="fo-tabela">
 	<tr><th>Dado</th><th>Valor</th></tr>
 	<tr><td>IP</td><td><code><?php echo $ip; ?></code></td></tr>
-	<tr><td>Porta</td><td><code>7171</code></td></tr>
+	<tr><td>Porta</td><td><code><?php echo $porta; ?></code></td></tr>
 	<tr><td>Versao</td><td><code>8.60</code></td></tr>
 </table>

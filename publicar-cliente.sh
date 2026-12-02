@@ -28,12 +28,14 @@ if [ -z "$HOST" ] || [ "$HOST" = "127.0.0.1" ]; then
 	exit 1
 fi
 
+PORTA="$(grep -oP '^loginProtocolPort = \K[0-9]+' "$DIR/config.lua" 2> /dev/null || echo 7171)"
+
 apt-get install -y -qq zip > /dev/null
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 echo ">> Montando o cliente apontado para $HOST..."
-"$DIR/cliente/montar-cliente.sh" "$TMP/FolgaOt" "$HOST"
+"$DIR/cliente/montar-cliente.sh" "$TMP/FolgaOt" "$HOST" "$PORTA"
 
 echo ">> Compactando..."
 (cd "$TMP" && zip -qr -9 FolgaOt.zip FolgaOt)
@@ -42,6 +44,7 @@ mv -f "$TMP/FolgaOt.zip" "$PASTA/FolgaOt.zip.novo"
 mv -f "$PASTA/FolgaOt.zip.novo" "$PASTA/FolgaOt.zip"
 cp "$TMP/FolgaOt/folgaot-versao.txt" "$PASTA/versao.txt"
 echo "$HOST" > "$PASTA/host.txt"
+echo "$PORTA" > "$PASTA/porta.txt"
 chown -R www-data:www-data "$PASTA"
 
 # a pagina "Baixar cliente" do tema (caso o site tenha sido instalado antes dela mudar)
