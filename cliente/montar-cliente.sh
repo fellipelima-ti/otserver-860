@@ -16,6 +16,8 @@ set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
 DEST="${1:-/mnt/c/FolgaOt}"
 SERVIDOR_IP="${2:-127.0.0.1}"
+# aceita "https://folgaot.tech/" ou "IP " e deixa so o endereco
+SERVIDOR_IP="$(printf '%s' "$SERVIDOR_IP" | sed -E 's#^[a-zA-Z]+://##; s#[/[:space:]].*$##; s#:[0-9]+$##')"
 VERSAO="4.2"
 EXE_URL="https://github.com/mehah/otclient/releases/download/$VERSAO/otclient-windows-solution-opengl.zip"
 SRC_URL="https://github.com/mehah/otclient"
