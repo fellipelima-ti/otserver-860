@@ -1,6 +1,6 @@
 {
 	"name": "FolgaOt - chave de recuperacao",
-	"description": "Ao confirmar o e-mail, gera uma chave de recuperacao de 32 caracteres para a conta e envia por e-mail.",
+	"description": "Chave de recuperacao de 32 caracteres gerada ao confirmar o e-mail; pagina Confirmar conta reenvia o e-mail de confirmacao.",
 	"version": "1.0",
 	"author": "FolgaOt",
 	"contact": "",

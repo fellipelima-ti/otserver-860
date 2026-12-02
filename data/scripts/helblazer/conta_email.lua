@@ -22,7 +22,7 @@ function login.onLogin(player)
 		local email, ok = result.getString(r, "email"), result.getNumber(r, "email_verified")
 		result.free(r)
 		if email ~= "" and ok == 0 then
-			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[Conta] Confirme o seu e-mail pelo link que enviamos (olhe o spam). Ao confirmar voce recebe a chave de recuperacao da conta. Reenviar: site > Conta.")
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[Conta] Sua conta ainda nao foi confirmada. No site, entre na conta e va em Conta > Confirmar conta: voce recebe a chave de recuperacao (32 letras e numeros).")
 		end
 	end
 	return true
