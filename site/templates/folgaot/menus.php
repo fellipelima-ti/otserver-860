@@ -29,7 +29,7 @@ return [
 		'Equipe' => 'team',
 	],
 	MENU_CATEGORY_LIBRARY => [
-		'Monstros' => 'monsters',
+		'Monstros e loot' => 'bestiario',
 		'Magias' => 'spells',
 		'Informacoes do servidor' => 'ots-info',
 		'Estagios de experiencia' => 'exp-stages',

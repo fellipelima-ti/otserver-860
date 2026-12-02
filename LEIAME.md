@@ -449,6 +449,10 @@ curl -fsSL https://raw.githubusercontent.com/fellipelima-ti/otserver-860/claude/
 
 Rodar de novo atualiza o servidor (o banco não é apagado).
 
+**Página Monstros e loot** (menu Biblioteca): todos os monstros do servidor com imagem, vida, experiência e loot (item,
+quantidade e chance), com busca por monstro ou item. Os dados e as imagens ficam em `site/bestiario/`; depois de mudar
+monstros ou loot, gere de novo com `python3 tools/gerar_bestiario.py <Tibia.dat> <Tibia.spr>` e rode o `./instalar-site.sh`.
+
 **Domínio do site (https://folgaot.tech):** no painel do domínio crie dois registros DNS tipo **A** — `@` e `www` —
 com o IP da VPS. Depois, na VPS: `cd /opt/helblazer && ./configurar-dominio.sh folgaot.tech seu@email.com`
 (põe o domínio no nginx e ativa o HTTPS com Let's Encrypt, que renova sozinho). No fim ele mostra o IP; monte o cliente dos jogadores com

@@ -60,6 +60,11 @@ fi
 mkdir -p "$SITE/templates/folgaot"
 cp -r --update=none "$SITE/templates/kathrine/images" "$SITE/templates/folgaot/" 2> /dev/null || cp -rn "$SITE/templates/kathrine/images" "$SITE/templates/folgaot/"
 cp -r "$DIR/site/templates/folgaot/." "$SITE/templates/folgaot/"
+# pagina Monstros e loot: dados e imagens gerados por tools/gerar_bestiario.py
+if [ -d "$DIR/site/bestiario" ]; then
+	rm -rf "$SITE/folgaot-bestiario"
+	cp -r "$DIR/site/bestiario" "$SITE/folgaot-bestiario"
+fi
 # icone do site (aba do navegador): a moeda do FolgaOt no lugar do "M" do MyAAC
 cp "$DIR/site/icone/favicon.png" "$SITE/images/favicon.png"
 cp "$DIR/site/icone/favicon.png" "$SITE/images/folgaot-icone.png"
@@ -128,6 +133,8 @@ if [ -n "$(mysql -N -e "SHOW TABLES FROM \`$DB_NOME\` LIKE 'myaac_settings';" 2>
 INSERT INTO myaac_settings (name, \`key\`, value) VALUES ('core', 'template', 'folgaot'), ('core', 'template_allow_change', 'false'),
 ('core', 'date_timezone', 'America/Sao_Paulo'), ('core', 'online_datacenter', 'Brasil - Sao Paulo'), ('core', 'account_countries_most_popular', 'br,pt,us'),
 ('core', 'meta_favicon', '/images/folgaot-icone.png'), ('core', 'meta_og_image', '/images/folgaot-icone.png');"
+	# menu Biblioteca: "Monstros" do MyAAC vira a nossa pagina Monstros e loot
+	mysql "$DB_NOME" -e "UPDATE myaac_menu SET name = 'Monstros e loot', link = 'bestiario' WHERE template = 'folgaot' AND link = 'monsters';"
 	# troca as noticias de exemplo do MyAAC (so se ainda forem as de exemplo)
 	mysql "$DB_NOME" -e "UPDATE myaac_news SET title = 'Bem-vindo ao FolgaOt!', body = '<p>O FolgaOt esta no ar! Crie sua conta, baixe o cliente na pagina <b>Baixar cliente</b> e venha jogar.</p><p>Veja os sistemas exclusivos, os bosses e a VIP no menu <b>FolgaOt</b>.</p>' WHERE type = 1 AND body LIKE '%MyAAC is just READY%';
 DELETE FROM myaac_news WHERE type = 2 AND body LIKE '%my-aac.org%';"
