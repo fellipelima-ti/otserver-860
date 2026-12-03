@@ -453,6 +453,15 @@ senão "Preço atual"). Depois de mudar a planilha: `python3 tools/aplicar_preco
 **Montarias só com VIP:** quem comprou continua dono da montaria, mas só consegue montar com o VIP ativo
 (a equipe passa). Quando o VIP acaba, o jogador é desmontado sozinho.
 
+## Centro de Treino VIP (treino online)
+
+Portal em **Thais (32353, 32219, 7)**, na frente do Alfaiate Adalberto, **só para VIP** (a equipe passa). Leva a um prédio de
+**4 andares com 480 cabines** (120 por andar): em cada cabine um **Saco de Pancada** (não bate, não anda, não morre, não dá
+experiência nem loot) e o lugar do jogador na frente. Andares ligados por buraco (desce) e escada (sobe); portal de volta
+para Thais em cada andar. Todo o prédio é zona sem PvP, e quem está lá dentro **não é desconectado por ficar parado**.
+Se o VIP acabar, o jogador volta para Thais. Para mudar andares/cabines: `tools/criar_treino.py` (gera o prédio no mapa);
+portal e regras em `data/scripts/helblazer/treino_online.lua`.
+
 ## Treino offline
 
 Seis estátuas no **andar de cima do templo de Thais**, no corredor perto do portal da cidade VIP: espada, machado e clava

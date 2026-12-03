@@ -2444,6 +2444,7 @@ void LuaScriptInterface::registerFunctions()
 	registerMethod("Player", "popupFYI", LuaScriptInterface::luaPlayerPopupFYI);
 
 	registerMethod("Player", "isPzLocked", LuaScriptInterface::luaPlayerIsPzLocked);
+	registerMethod("Player", "resetIdleTime", LuaScriptInterface::luaPlayerResetIdleTime);
 
 	registerMethod("Player", "getClient", LuaScriptInterface::luaPlayerGetClient);
 
@@ -9674,6 +9675,19 @@ int LuaScriptInterface::luaPlayerPopupFYI(lua_State* L)
 	if (player) {
 		const std::string& message = getString(L, 2);
 		player->sendFYIBox(message);
+		pushBoolean(L, true);
+	} else {
+		lua_pushnil(L);
+	}
+	return 1;
+}
+
+int LuaScriptInterface::luaPlayerResetIdleTime(lua_State* L)
+{
+	// FolgaOt: player:resetIdleTime() (Centro de Treino: quem esta treinando nao e expulso por ficar parado)
+	Player* player = getUserdata<Player>(L, 1);
+	if (player) {
+		player->resetIdleTime();
 		pushBoolean(L, true);
 	} else {
 		lua_pushnil(L);

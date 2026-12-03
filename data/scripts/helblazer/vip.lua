@@ -178,6 +178,7 @@ function cmd.onSay(player, words, param)
 		"  - Entrada nas cidades VIP: " .. helblazerCidadesVipTexto(),
 		"  - Usar montarias (as compradas so andam com VIP ativo)",
 		"  - !autoloot: os itens da sua lista caem direto na LootFOC",
+		"  - Centro de Treino VIP (portal em Thais): 480 cabines com saco de pancada",
 		"    so pelo portal do templo de Thais (andar de cima)",
 		string.format("  - +%d%% de experiencia de monstros", V.bonusExp),
 		string.format("  - +%d%% de chance de item com raridade", math.floor((V.bonusRaridade - 1) * 100 + 0.5)),

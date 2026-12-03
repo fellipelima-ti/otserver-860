@@ -976,6 +976,7 @@ class LuaScriptInterface
 		static int luaPlayerPopupFYI(lua_State* L);
 
 		static int luaPlayerIsPzLocked(lua_State* L);
+		static int luaPlayerResetIdleTime(lua_State* L);
 
 		static int luaPlayerGetClient(lua_State* L);
 

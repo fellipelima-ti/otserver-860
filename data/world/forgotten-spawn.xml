@@ -226041,4 +226041,1446 @@
 		<monster name="Turbulent Elemental" x="2" y="-2" z="11" spawntime="60" />
 	</spawn>
 	<!-- HUNT 11 FIM -->
+	<!-- CENTRO DE TREINO INICIO -->
+	<spawn centerx="1034" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1101" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1106" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1108" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1113" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1115" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1120" centerz="7" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="7" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1101" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1106" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1108" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1113" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1115" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1120" centerz="8" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="8" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1101" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1106" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1108" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1113" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1115" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1120" centerz="9" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="9" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1101" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1106" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1108" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1113" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1034" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1036" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1038" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1040" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1042" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1044" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1046" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1048" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1050" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1052" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1054" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1056" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1058" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1060" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1062" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1064" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1066" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1068" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1070" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1115" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<spawn centerx="1072" centery="1120" centerz="10" radius="0">
+		<monster name="Saco de Pancada" x="0" y="0" z="10" spawntime="10" />
+	</spawn>
+	<!-- CENTRO DE TREINO FIM -->
 </spawns>
