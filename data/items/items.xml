@@ -70202,4 +70202,10 @@
 	<item id="57358" article="a" name="folded elemental carpet" />
 	<item id="57359" article="a" name="Morgaroth carpet" />
 	<!-- FOLGAOT ITENS NOVOS FIM -->
+	<item id="57360" article="a" name="LootFOC">
+		<attribute key="description" value="Bolsa do FolgaOt: nao pesa e guarda o seu autoloot." />
+		<attribute key="weight" value="1700" />
+		<attribute key="containerSize" value="22" />
+		<attribute key="slotType" value="backpack" />
+	</item>
 </items>

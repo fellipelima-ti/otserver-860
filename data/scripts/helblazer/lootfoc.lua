@@ -4,7 +4,8 @@
 	!store                    mostra o que esta a venda por FOC
 	!store comprar lootfoc    compra a LootFOC (450 FOC)
 
-	LootFOC: uma bolsa (jewelled backpack com action id 47600) que NAO PESA, com o que tiver dentro.
+	LootFOC: uma bolsa com desenho proprio (item 57360, mochila preta e vermelha com o brasao F do FolgaOt;
+	sprite em cliente/folgaot_sprites, posto no cliente pelo tools/sprite_item_novo.py) com action id 47600, que NAO PESA.
 	O Tibia 8.60 mostra no maximo 255 espacos por bolsa, entao a LootFOC vem com 3 paginas dentro dela
 	(bolsas "LootFOC pagina 2/3/4", tambem sem peso): 252 + 3 x 255 = 1.017 espacos no total. Com ela no inventario, os itens da lista do !autoloot vao direto para ela.
 	Para vender o loot, va a um NPC: a janela de troca enxerga os itens dentro da LootFOC.
@@ -13,7 +14,8 @@
 
 LOOTFOC = {
 	preco = 450,       -- FOC
-	itemId = 5801,     -- jewelled backpack (aparencia)
+	itemId = 57360,    -- mochila LootFOC (desenho proprio do FolgaOt)
+	itemAntigo = 5801, -- jewelled backpack: as LootFOCs antigas viram a mochila nova ao logar
 	actionId = 47600,  -- igual ao LOOTFOC_ACTIONID do servidor
 	paginas = 3,       -- bolsas extras dentro da LootFOC (cada uma com 255 espacos)
 }
@@ -125,6 +127,28 @@ function helblazerCriarLootFoc()
 	helblazerGarantirPaginasLootFoc(bolsa)
 	return bolsa
 end
+
+-- LootFOCs antigas (jewelled backpack) viram a mochila nova, com tudo dentro
+local function trocarAparencia(bolsa)
+	if bolsa:getId() == LOOTFOC.itemAntigo then
+		bolsa:transform(LOOTFOC.itemId)
+	end
+	for _, p in ipairs(helblazerPaginasLootFoc(bolsa)) do
+		if p:getId() == LOOTFOC.itemAntigo then
+			p:transform(LOOTFOC.itemId)
+		end
+	end
+end
+
+local trocar = CreatureEvent("FolgaOtLootFocAparencia")
+function trocar.onLogin(player)
+	local bolsa = helblazerAcharLootFoc(player)
+	if bolsa then
+		trocarAparencia(bolsa)
+	end
+	return true
+end
+trocar:register()
 
 local store = TalkAction("!store")
 

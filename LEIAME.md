@@ -537,6 +537,11 @@ Rodar de novo atualiza o servidor (o banco não é apagado).
 quantidade e chance), com busca por monstro ou item. Os dados e as imagens ficam em `site/bestiario/`; depois de mudar
 monstros ou loot, gere de novo com `python3 tools/gerar_bestiario.py <Tibia.dat> <Tibia.spr>` e rode o `./instalar-site.sh`.
 
+**Mochila da LootFOC:** a LootFOC tem desenho próprio (mochila preta e vermelha com o brasão F do FolgaOt): item 57360 no
+servidor e 37360 no cliente. O desenho fica em `cliente/folgaot_sprites/mochila_lootfoc.png` (e `.rgba`, 32x32), e o
+`montar-cliente.sh` põe o item no Tibia.dat/Tibia.spr com `tools/sprite_item_novo.py`. As LootFOCs antigas (jewelled backpack)
+viram a mochila nova quando o jogador loga, com tudo dentro. Imagem grande para o site: `site/templates/folgaot/images/lootfoc.png`.
+
 **Página Magias** (menu Biblioteca): todas as magias e runas com o ícone do jogo, palavras, level, mana, vocações e uma
 prévia animada (o personagem lança a magia, o projétil voa e o efeito aparece na área real dela). Filtros por vocação e
 tipo, busca e "só as exclusivas". Os dados e as imagens ficam em `site/magias/`; depois de mudar magias, gere de novo com

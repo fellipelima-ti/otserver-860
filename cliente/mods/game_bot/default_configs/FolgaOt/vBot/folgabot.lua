@@ -3,6 +3,8 @@
 -- Cada função tem um botão liga/desliga e os valores ficam salvos (padrões por vocação).
 -- Rotas (Record/Start/Stop) e lista de monstros/loot: abas CaveBot e TargetBot do vBot.
 setDefaultTab("FolgaBot")
+local versao = UI.Label("FolgaBot v2 (paineis do MageBot)")
+versao:setColor("#7fd67f")
 
 storage.folgabot = storage.folgabot or {}
 local cfg = storage.folgabot

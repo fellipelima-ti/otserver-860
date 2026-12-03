@@ -94,6 +94,9 @@ else
 	[ -f "$TMP/860.rar" ] && bsdtar -xf "$TMP/860.rar" -C "$TMP"
 	cp "$TMP/860/Tibia.dat" "$TMP/860/Tibia.spr" "$TMP/860/Tibia.otfi" "$DEST/data/things/860/"
 fi
+# itens com desenho proprio do FolgaOt (o servidor ja conhece esses ids no items.otb)
+# mochila da LootFOC: item 37360 do cliente (57360 no servidor), com as marcacoes da jewelled backpack
+python3 "$DIR/../tools/sprite_item_novo.py" "$DEST/data/things/860" "$DIR/folgaot_sprites/mochila_lootfoc.rgba" 5801 37360
 
 VERSAO_FOLGAOT="$(git -c safe.directory='*' -C "$DIR/.." log -1 --format='%h %cd' --date=format:'%d/%m/%Y %H:%M' 2>/dev/null || echo '?')"
 echo "$VERSAO_FOLGAOT" > "$DEST/folgaot-versao.txt"
