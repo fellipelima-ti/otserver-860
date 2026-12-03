@@ -453,6 +453,16 @@ senão "Preço atual"). Depois de mudar a planilha: `python3 tools/aplicar_preco
 **Montarias só com VIP:** quem comprou continua dono da montaria, mas só consegue montar com o VIP ativo
 (a equipe passa). Quando o VIP acaba, o jogador é desmontado sozinho.
 
+## Mercado (marketplace) no depot
+
+Ao lado de um armário de depot, o jogador abre o **Mercado**: no OTClient FolgaOt pelo botão **Mercado** do painel (ou
+`!mercado`), com as abas **Comprar** (busca entre os itens à venda de todos os jogadores), **Vender** (escolhe um item da
+mochila, quantidade e preço em gold ou coins) e **Minhas ofertas** (retirar). As ofertas são as mesmas da loja de jogador
+(`player_shop_items`): o que vai à venda no Mercado aparece na "Loja de Fulano" e vice-versa, com a mesma taxa (10%) e o
+mesmo limite (20 ofertas). Gold sai da mochila e do banco; o vendedor recebe no banco (ou coins na conta), mesmo offline.
+Em outro cliente: `!mercado buscar <item>` e `!mercado comprar <número> [quantidade]` (vender: `!loja vender <preço>`).
+Servidor: `data/scripts/helblazer/mercado.lua` (opcode 203); janela: `cliente/mods/folgaot_mercado`.
+
 ## Mercador de Loot (em cada cidade)
 
 Ao ligar, o servidor põe um **Mercador de Loot** perto do templo de cada cidade (num piso livre a 2-8 sqm; não precisa

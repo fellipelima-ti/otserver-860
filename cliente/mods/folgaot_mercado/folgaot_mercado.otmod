@@ -1,0 +1,11 @@
+Module
+  name: folgaot_mercado
+  description: FolgaOt - Mercado (marketplace) no depot
+  author: FolgaOt
+  website: https://github.com/fellipelima-ti/otserver-860
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1003
+  scripts: [ folgaot_mercado ]
+  @onLoad: init()
+  @onUnload: terminate()

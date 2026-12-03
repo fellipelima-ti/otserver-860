@@ -17,6 +17,7 @@ $grupos = [
 	'FolgaCoins' => [
 		['!store', 'o que se compra com FOC (no OTClient: botão Store)'],
 		['!store comprar lootfoc', 'compra a LootFOC (450 FOC)'],
+		['!mercado', 'abre o Mercado (no depot): compre e venda itens com outros jogadores'],
 		['!vip', 'seu VIP, as vantagens e os pacotes'],
 		['!vip comprar 30', 'compra 30 dias de VIP (ou 90)'],
 	],
