@@ -1,6 +1,6 @@
 --[[
 	FolgaOt - efeitos das magias novas que precisam de evento (data/scripts/spells/tibia_atual.lua)
-	- Avatar (uteta res ...): recebe 40% menos dano por 15 s
+	- Avatar (uteta res ...), como no Canary: por 15 s recebe 15% menos dano e todo ataque e critico (+15% de dano)
 	- Aura of Exposed Weakness: monstro marcado recebe 15% mais dano dos jogadores
 	- Aura of Sapped Strength: monstro marcado causa 15% menos dano nos jogadores
 	- Gift of Life (passiva, level 300+): uma vez a cada 30 min, um golpe mortal deixa 20% da vida
@@ -18,22 +18,53 @@ function FolgaotMarcarMonstro(monster, tipo, segundos)
 	monster:registerEvent("FolgaotAuraMonstro")
 end
 
-function FolgaotAvatar(player, segundos)
-	avatares[player:getId()] = os.time() + segundos
-end
-
 local function ativo(fim)
 	return fim and fim >= os.time()
+end
+
+local EF_CRITICO = 173 -- efeito de golpe critico (pacote estendido)
+local AVATAR_REDUCAO, AVATAR_CRITICO = 0.85, 1.15
+
+-- o avatar marca os monstros por perto a cada segundo (o critico e aplicado no onHealthChange deles)
+function FolgaotAvatar(player, segundos)
+	local id = player:getId()
+	avatares[id] = os.time() + segundos
+	for i = 0, segundos do
+		addEvent(function()
+			local p = Player(id)
+			if not p or not ativo(avatares[id]) then
+				return
+			end
+			for _, c in ipairs(Game.getSpectators(p:getPosition(), false, false, 8, 8, 6, 6)) do
+				if c:isMonster() then
+					c:registerEvent("FolgaotAuraMonstro")
+				end
+			end
+		end, i * 1000)
+	end
+end
+
+-- atacante em avatar: dano +15% e efeito de critico no alvo
+local function critico(alvo, attacker, primaryDamage, secondaryDamage)
+	if attacker and attacker:isPlayer() and ativo(avatares[attacker:getId()]) then
+		alvo:getPosition():sendMagicEffect(EF_CRITICO)
+		return math.floor(primaryDamage * AVATAR_CRITICO), math.floor(secondaryDamage * AVATAR_CRITICO)
+	end
+	return primaryDamage, secondaryDamage
 end
 
 -- monstro marcado recebendo dano de jogador
 local auraMonstro = CreatureEvent("FolgaotAuraMonstro")
 function auraMonstro.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	if primaryType == COMBAT_HEALING then
+		return primaryDamage, primaryType, secondaryDamage, secondaryType
+	end
 	local m = marcados[creature:getId()]
-	if m and ativo(m.exposto) and attacker and (attacker:isPlayer() or (attacker:getMaster() and attacker:getMaster():isPlayer())) and primaryType ~= COMBAT_HEALING then
+	if m and ativo(m.exposto) and attacker and (attacker:isPlayer() or (attacker:getMaster() and attacker:getMaster():isPlayer())) then
 		primaryDamage = math.floor(primaryDamage * 1.15)
 		secondaryDamage = math.floor(secondaryDamage * 1.15)
 	end
+	primaryDamage, secondaryDamage = critico(creature, attacker, primaryDamage, secondaryDamage)
 	return primaryDamage, primaryType, secondaryDamage, secondaryType
 end
 auraMonstro:register()
@@ -44,9 +75,10 @@ function jogador.onHealthChange(creature, attacker, primaryDamage, primaryType, 
 	if primaryType == COMBAT_HEALING then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end
+	primaryDamage, secondaryDamage = critico(creature, attacker, primaryDamage, secondaryDamage)
 	local fator = 1
 	if ativo(avatares[creature:getId()]) then
-		fator = fator * 0.6
+		fator = fator * AVATAR_REDUCAO
 	end
 	if attacker and attacker:isMonster() then
 		local m = marcados[attacker:getId()]

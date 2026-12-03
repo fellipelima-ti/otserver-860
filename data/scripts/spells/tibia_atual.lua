@@ -140,16 +140,16 @@ local ATAQUES = {
 	{"Forked Glacier", "exevo fur frigo", 90, 190, 12000, COMBAT_ICEDAMAGE, CONST_ME_ICETORNADO, CONST_ANI_SMALLICE, AREA_ALVO2, "ml", {3, 30, 6, 60}, {vocs = vocs("druid"), alcance = 5, alvo = true}},
 	{"Ultimate Terra Strike", "exori max tera", 90, 100, 30000, COMBAT_EARTHDAMAGE, CONST_ME_STONES, CONST_ANI_EARTH, nil, "ml", {4.5, 35, 7.3, 55}, {vocs = vocs("druid"), alcance = 3}},
 	{"Ultimate Ice Strike", "exori max frigo", 100, 100, 30000, COMBAT_ICEDAMAGE, CONST_ME_ICETORNADO, CONST_ANI_SMALLICE, nil, "ml", {4.5, 35, 7.3, 55}, {vocs = vocs("druid"), alcance = 3}},
-	{"Ice Burst", "exevo ulus frigo", 300, 900, 30000, COMBAT_ICEDAMAGE, CONST_ME_ICETORNADO, nil, AREA_CIRCLE5X5, "ml", {6, 80, 12, 160}, {vocs = vocs("druid"), proprio = true}},
-	{"Terra Burst", "exevo ulus tera", 300, 900, 30000, COMBAT_EARTHDAMAGE, CONST_ME_BIGPLANTS, nil, AREA_CIRCLE5X5, "ml", {6, 80, 12, 160}, {vocs = vocs("druid"), proprio = true}},
+	{"Ice Burst", "exevo ulus frigo", 300, 230, 22000, COMBAT_ICEDAMAGE, CONST_ME_ICETORNADO, nil, AREA_CIRCLE5X5, "ml", {6, 80, 12, 160}, {vocs = vocs("druid"), proprio = true}},
+	{"Terra Burst", "exevo ulus tera", 300, 230, 22000, COMBAT_EARTHDAMAGE, CONST_ME_BIGPLANTS, nil, AREA_CIRCLE5X5, "ml", {6, 80, 12, 160}, {vocs = vocs("druid"), proprio = true}},
 	-- Druid e Sorcerer
-	{"Apprentice's Strike", "exori min flam", 6, 6, 2000, COMBAT_FIREDAMAGE, CONST_ME_FIREATTACK, CONST_ANI_FIRE, nil, "ml", {0.6, 5, 1.2, 10}, {vocs = vocs("druid", "sorcerer"), alcance = 3}},
+	{"Apprentice's Strike", "exori min flam", 8, 6, 2000, COMBAT_FIREDAMAGE, CONST_ME_FIREATTACK, CONST_ANI_FIRE, nil, "ml", {0.6, 5, 1.2, 10}, {vocs = vocs("druid", "sorcerer"), alcance = 3}},
 	-- Sorcerer
 	{"Buzz", "exori infir vis", 1, 6, 2000, COMBAT_ENERGYDAMAGE, CONST_ME_ENERGYAREA, CONST_ANI_ENERGY, nil, "ml", {0.4, 3, 0.8, 6}, {vocs = vocs("sorcerer"), alcance = 3}},
 	{"Scorch", "exevo infir flam hur", 1, 8, 4000, COMBAT_FIREDAMAGE, CONST_ME_FIREAREA, nil, AREA_WAVE3, "ml", {0.4, 3, 0.8, 6}, {vocs = vocs("sorcerer"), direcao = true}},
 	{"Great Fire Wave", "exevo gran flam hur", 38, 120, 4000, COMBAT_FIREDAMAGE, CONST_ME_FIREAREA, nil, AREA_SQUAREWAVE5, "ml", {1.2, 10, 2.8, 20}, {vocs = vocs("sorcerer"), direcao = true}},
 	{"Lightning", "exori amp vis", 55, 60, 8000, COMBAT_ENERGYDAMAGE, CONST_ME_PURPLEENERGY, CONST_ANI_ENERGY, AREA_CROSS1X1, "ml", {2.2, 20, 3.8, 40}, {vocs = vocs("sorcerer"), alcance = 4, alvo = true}},
-	{"Great Death Beam", "exevo max mort", 66, 140, 10000, COMBAT_DEATHDAMAGE, CONST_ME_MORTAREA, nil, AREA_BEAM8, "ml", {4, 40, 8, 80}, {vocs = vocs("sorcerer"), direcao = true}},
+	{"Great Death Beam", "exevo max mort", 300, 140, 10000, COMBAT_DEATHDAMAGE, CONST_ME_MORTAREA, nil, AREA_BEAM8, "ml", {4, 40, 8, 80}, {vocs = vocs("sorcerer"), direcao = true}},
 	{"Strong Flame Strike", "exori gran flam", 70, 60, 8000, COMBAT_FIREDAMAGE, CONST_ME_FIREATTACK, CONST_ANI_FIRE, nil, "ml", {2.8, 16, 4.4, 28}, {vocs = vocs("sorcerer"), alcance = 3}},
 	{"Strong Energy Strike", "exori gran vis", 80, 60, 8000, COMBAT_ENERGYDAMAGE, CONST_ME_ENERGYHIT, CONST_ANI_ENERGY, nil, "ml", {2.8, 16, 4.4, 28}, {vocs = vocs("sorcerer"), alcance = 3}},
 	{"Ultimate Flame Strike", "exori max flam", 90, 100, 30000, COMBAT_FIREDAMAGE, CONST_ME_FIREATTACK, CONST_ANI_FIRE, nil, "ml", {4.5, 35, 7.3, 55}, {vocs = vocs("sorcerer"), alcance = 3}},
@@ -164,7 +164,7 @@ local ATAQUES = {
 	{"Annihilation", "exori gran ico", 110, 300, 30000, COMBAT_PHYSICALDAMAGE, CONST_ME_DRAWBLOOD, nil, nil, "arma", {0.09, 20, 0.14, 40}, {vocs = vocs("knight"), alcance = 1, alvo = true, arma = true}},
 	{"Executioner's Throw", "exori amp kor", 300, 225, 18000, COMBAT_PHYSICALDAMAGE, CONST_ME_DRAWBLOOD, CONST_ANI_WHIRLWINDAXE, nil, "arma", {0.08, 20, 0.12, 40}, {vocs = vocs("knight"), alcance = 5, alvo = true, sangra = true}},
 	-- Paladin
-	{"Lesser Ethereal Spear", "exori infir con", 1, 6, 8000, COMBAT_PHYSICALDAMAGE, CONST_ME_DRAWBLOOD, CONST_ANI_ETHEREALSPEAR, nil, "dist", {0.4, 2, 0.7, 5}, {vocs = vocs("paladin"), alcance = 7, alvo = true}},
+	{"Lesser Ethereal Spear", "exori infir con", 1, 6, 2000, COMBAT_PHYSICALDAMAGE, CONST_ME_DRAWBLOOD, CONST_ANI_ETHEREALSPEAR, nil, "dist", {0.4, 2, 0.7, 5}, {vocs = vocs("paladin"), alcance = 7, alvo = true}},
 	{"Ethereal Barrage", "exori dir moe", 60, 135, 4000, COMBAT_PHYSICALDAMAGE, CONST_ME_DRAWBLOOD, CONST_ANI_ETHEREALSPEAR, AREA_BEAM5, "dist", {1.2, 10, 2, 20}, {vocs = vocs("paladin"), direcao = true}},
 	{"Divine Barrage", "exori dir san", 70, 140, 4000, COMBAT_HOLYDAMAGE, CONST_ME_HOLYDAMAGE, nil, AREA_BEAM5, "ml", {3, 20, 5, 40}, {vocs = vocs("paladin"), direcao = true}},
 	{"Strong Ethereal Spear", "exori gran con", 90, 55, 8000, COMBAT_PHYSICALDAMAGE, CONST_ME_DRAWBLOOD, CONST_ANI_ETHEREALSPEAR, nil, "dist", {1.6, 10, 2.4, 20}, {vocs = vocs("paladin"), alcance = 7, alvo = true}},
@@ -220,7 +220,7 @@ local DOTS = {
 	{"Holy Flash", "utori san", 70, 30, 40000, CONDITION_DAZZLED, COMBAT_HOLYDAMAGE, CONST_ME_HOLYDAMAGE, CONST_ANI_SMALLHOLY, vocs("paladin"), 15},
 	{"Ignite", "utori flam", 26, 30, 30000, CONDITION_FIRE, COMBAT_FIREDAMAGE, CONST_ME_HITBYFIRE, CONST_ANI_FIRE, vocs("sorcerer"), 12},
 	{"Electrify", "utori vis", 34, 30, 30000, CONDITION_ENERGY, COMBAT_ENERGYDAMAGE, CONST_ME_ENERGYHIT, CONST_ANI_ENERGY, vocs("sorcerer"), 12},
-	{"Curse", "utori mort", 75, 30, 50000, CONDITION_CURSED, COMBAT_DEATHDAMAGE, CONST_ME_SMALLCLOUDS, CONST_ANI_DEATH, vocs("sorcerer"), 15},
+	{"Curse", "utori mort", 75, 30, 40000, CONDITION_CURSED, COMBAT_DEATHDAMAGE, CONST_ME_SMALLCLOUDS, CONST_ANI_DEATH, vocs("sorcerer"), 15},
 }
 
 for _, d in ipairs(DOTS) do
@@ -292,7 +292,7 @@ do
 		creature:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 		return c:execute(creature, variant)
 	end
-	registrar(s, {"Nature's Embrace", "exura gran sio", 275, 400, 60000, vocs = vocs("druid"), grupo = "healing", agressiva = false, nomeParam = true})
+	registrar(s, {"Nature's Embrace", "exura gran sio", 300, 400, 60000, vocs = vocs("druid"), grupo = "healing", agressiva = false, nomeParam = true})
 end
 
 -- Recuperacao (vida aos poucos)
@@ -355,7 +355,7 @@ for _, r in ipairs({
 		creature:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 		return true
 	end
-	registrar(s, {nome, palavras, level, mana, 6000, vocs = vv, grupo = "healing", agressiva = false, proprio = true})
+	registrar(s, {nome, palavras, level, mana, cond == CONDITION_MANASHIELD and 2000 or 6000, vocs = vv, grupo = "healing", agressiva = false, proprio = true})
 end
 
 -- ============================================================ SUPORTE (bonus temporarios)
@@ -363,7 +363,6 @@ end
 local BONUS = {
 	{"Elemental Synthesis", "utito dru", 20, 60, 30000, 15, {{CONDITION_PARAM_STAT_MAGICPOINTS, 3}}, vocs("druid"), CONST_ME_MAGIC_GREEN},
 	{"Divine Defiance", "utori hur", 20, 80, 30000, 10, {{CONDITION_PARAM_SKILL_SHIELD, 15}}, vocs("paladin"), CONST_ME_HOLYAREA},
-	{"Sharpshooter", "utori con", 20, 450, 30000, 10, {{CONDITION_PARAM_SKILL_DISTANCEPERCENT, 140}}, vocs("paladin"), CONST_ME_MAGIC_GREEN},
 	{"Divine Empowerment", "utevo grav san", 300, 500, 32000, 20, {{CONDITION_PARAM_STAT_MAGICPOINTS, 5}, {CONDITION_PARAM_SKILL_DISTANCEPERCENT, 115}}, vocs("paladin"), CONST_ME_HOLYAREA},
 	{"Master of Decay", "uteta mort", 20, 100, 30000, 12, {{CONDITION_PARAM_STAT_MAGICPOINTS, 2}}, vocs("sorcerer"), CONST_ME_MORTAREA},
 	{"Master of Flames", "uteta flam", 20, 100, 30000, 12, {{CONDITION_PARAM_STAT_MAGICPOINTS, 2}}, vocs("sorcerer"), CONST_ME_FIREAREA},
@@ -438,24 +437,18 @@ for _, a in ipairs({
 	registrar(s, {nome, palavras, 175, 300, 20000, vocs = vocs("sorcerer"), grupo = "support", proprio = true})
 end
 
--- Avatares: transformacao por 15 s (menos dano recebido, mais forca)
+-- Avatares como no Canary (estagio maximo da Wheel): 15 s transformado, 15% menos dano recebido,
+-- todo ataque e critico (+15% de dano), level 300, recarga de 2 horas. Efeitos: data/scripts/helblazer/magias_efeitos.lua
+-- (o cliente nao tem as roupas de avatar do Tibia atual: usa uma roupa parecida de cada vocacao)
 for _, a in ipairs({
-	{"Avatar of Nature", "uteta res dru", vocs("druid"), 301, {{CONDITION_PARAM_STAT_MAGICPOINTS, 8}}},
-	{"Avatar of Steel", "uteta res eq", vocs("knight"), 131, {{CONDITION_PARAM_SKILL_MELEEPERCENT, 130}}},
-	{"Avatar of Light", "uteta res sac", vocs("paladin"), 242, {{CONDITION_PARAM_SKILL_DISTANCEPERCENT, 130}}},
-	{"Avatar of Storm", "uteta res ven", vocs("sorcerer"), 293, {{CONDITION_PARAM_STAT_MAGICPOINTS, 8}}},
+	{"Avatar of Nature", "uteta res dru", vocs("druid"), 301, 2200},
+	{"Avatar of Steel", "uteta res eq", vocs("knight"), 131, 800},
+	{"Avatar of Light", "uteta res sac", vocs("paladin"), 242, 1500},
+	{"Avatar of Storm", "uteta res ven", vocs("sorcerer"), 293, 2200},
 }) do
-	local nome, palavras, vv, look, params = unpack(a)
-	local cond = Condition(CONDITION_ATTRIBUTES)
-	cond:setParameter(CONDITION_PARAM_SUBID, 99)
-	cond:setParameter(CONDITION_PARAM_BUFF_SPELL, true)
-	cond:setParameter(CONDITION_PARAM_TICKS, 15000)
-	for _, p in ipairs(params) do
-		cond:setParameter(p[1], p[2])
-	end
+	local nome, palavras, vv, look, manaAvatar = unpack(a)
 	local s = Spell(SPELL_INSTANT)
 	function s.onCastSpell(creature, variant)
-		creature:addCondition(cond)
 		local roupa = Condition(CONDITION_OUTFIT)
 		roupa:setTicks(15000)
 		local o = creature:getOutfit()
@@ -467,17 +460,17 @@ for _, a in ipairs({
 		creature:say(nome:upper() .. "!", TALKTYPE_MONSTER_SAY)
 		return true
 	end
-	registrar(s, {nome, palavras, 300, 1500, 7200000, vocs = vv, grupo = "support", agressiva = false, proprio = true})
+	registrar(s, {nome, palavras, 300, manaAvatar, 7200000, vocs = vv, grupo = "support", agressiva = false, proprio = true, grupoCd = 2000})
 end
 
 -- Familiares (15 minutos)
 for _, f in ipairs({
-	{"Summon Druid Familiar", "utevo gran res dru", vocs("druid"), "Familiar do Druida"},
-	{"Summon Knight Familiar", "utevo gran res eq", vocs("knight"), "Familiar do Cavaleiro"},
-	{"Summon Paladin Familiar", "utevo gran res sac", vocs("paladin"), "Familiar do Paladino"},
-	{"Summon Sorcerer Familiar", "utevo gran res ven", vocs("sorcerer"), "Familiar do Feiticeiro"},
+	{"Summon Druid Familiar", "utevo gran res dru", vocs("druid"), "Familiar do Druida", 3000},
+	{"Summon Knight Familiar", "utevo gran res eq", vocs("knight"), "Familiar do Cavaleiro", 1000},
+	{"Summon Paladin Familiar", "utevo gran res sac", vocs("paladin"), "Familiar do Paladino", 2000},
+	{"Summon Sorcerer Familiar", "utevo gran res ven", vocs("sorcerer"), "Familiar do Feiticeiro", 3000},
 }) do
-	local nome, palavras, vv, monstro = unpack(f)
+	local nome, palavras, vv, monstro, manaFamiliar = unpack(f)
 	local s = Spell(SPELL_INSTANT)
 	function s.onCastSpell(creature, variant)
 		for _, sm in ipairs(creature:getSummons()) do
@@ -505,7 +498,7 @@ for _, f in ipairs({
 		end, 15 * 60 * 1000)
 		return true
 	end
-	registrar(s, {nome, palavras, 200, 1000, 1800000, vocs = vv, grupo = "support", agressiva = false, proprio = true})
+	registrar(s, {nome, palavras, 200, manaFamiliar, 1800000, vocs = vv, grupo = "support", agressiva = false, proprio = true})
 end
 
 -- Find Fiend: mostra para onde esta o monstro mais forte por perto
@@ -553,5 +546,5 @@ for _, cj in ipairs({
 		end
 		return creature:conjureItem(de, para, qtd)
 	end
-	registrar(s, {nome, palavras, level, mana, 2000, vocs = vv, grupo = "support", agressiva = false, proprio = true})
+	registrar(s, {nome, palavras, level, mana, de == 0 and 1800000 or 2000, vocs = vv, grupo = "support", agressiva = false, proprio = true})
 end
