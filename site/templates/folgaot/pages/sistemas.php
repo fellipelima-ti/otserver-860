@@ -4,30 +4,30 @@ $title = 'Sistemas do FolgaOt';
 ?>
 <div class="fo-hero">
 	<h1>Sistemas do FolgaOt</h1>
-	<p>Tibia 8.60 com sistemas que voce so encontra aqui.</p>
+	<p>Tibia 8.60 com sistemas que você só encontra aqui.</p>
 </div>
 
 <div class="fo-cards">
 	<div class="fo-card"><h3>&#9733; Itens com raridade</h3>
-		<p>Todo equipamento que cai pode vir <b>Raro</b>, <b>Epico</b> ou <b>Lendario</b>, com bonus reais de armadura, ataque, defesa e acerto. Lendario e anunciado para o servidor inteiro.</p></div>
+		<p>Todo equipamento que cai pode vir <b>Raro</b>, <b>Épico</b> ou <b>Lendário</b>, com bônus reais de armadura, ataque, defesa e acerto. Item Lendário é anunciado para o servidor inteiro.</p></div>
 	<div class="fo-card"><h3>&#9790; Noite da Lua Vermelha</h3>
-		<p>O ceu fica vermelho, os monstros ficam mais fortes, a experiencia sobe 50%, a chance de raridade triplica e aparece o Senhor da Lua Vermelha.</p></div>
+		<p>O céu fica vermelho, os monstros ficam mais fortes, a experiência sobe 50%, a chance de raridade triplica e aparece o Senhor da Lua Vermelha.</p></div>
 	<div class="fo-card"><h3>&#10022; Magias exclusivas</h3>
-		<p>Duas magias novas por vocacao, com efeitos visuais proprios: <code>exori lua</code>, <code>utito folga</code>, <code>exevo flecha</code>, <code>exura folga</code>, <code>exevo folga vis</code>, <code>exori folga flam</code>, <code>exevo folga tera</code> e <code>exura gran folga</code>.</p></div>
+		<p>Duas magias novas por vocação, com efeitos visuais próprios: <code>exori lua</code>, <code>utito folga</code>, <code>exevo flecha</code>, <code>exura folga</code>, <code>exevo folga vis</code>, <code>exori folga flam</code>, <code>exevo folga tera</code> e <code>exura gran folga</code>.</p></div>
 	<div class="fo-card"><h3>&#9813; VIP e Rhyves</h3>
-		<p>Rhyves, a cidade VIP: lojas, casas e, em volta, 6 hunts e 2 bosses so para VIP. <a href="<?php echo getLink('vip'); ?>">Saiba mais</a></p></div>
+		<p>Rhyves, a cidade VIP: lojas, casas e, em volta, 6 hunts e 2 bosses só para VIP. <a href="<?php echo getLink('vip'); ?>">Saiba mais</a></p></div>
 	<div class="fo-card"><h3>&#9875; Mapa do Tibia atual</h3>
-		<p>Rathleton, Krailos, Issavi, Roshamuul, Gray Beach, Farmine, Cobra Bastion, Bounac, Feyrist e Gnomprona, com os monstros, NPCs de loja e equipamentos novos. Va com o Marinheiro Folga.</p></div>
-	<div class="fo-card"><h3>&#9760; Bosses com bau</h3>
-		<p>Salas exclusivas, ate 5 jogadores e recompensa para cada um. <a href="<?php echo getLink('bosses'); ?>">Ver bosses</a></p></div>
+		<p>Rathleton, Krailos, Issavi, Roshamuul, Gray Beach, Farmine, Cobra Bastion, Bounac, Feyrist e Gnomprona, com os monstros, NPCs de loja e equipamentos novos. Vá com o Marinheiro Folga.</p></div>
+	<div class="fo-card"><h3>&#9760; Bosses com baú</h3>
+		<p>Salas exclusivas, até 5 jogadores e recompensa para cada um. <a href="<?php echo getLink('bosses'); ?>">Ver bosses</a></p></div>
 	<div class="fo-card"><h3>&#128092; LootFOC e autoloot</h3>
-		<p>Com <code>!autoloot add &lt;item&gt;</code> o loot vai direto para voce. Com a LootFOC ele vai para uma bolsa sem peso de 1.017 espacos (4 paginas).</p></div>
+		<p>Com <code>!autoloot add &lt;item&gt;</code> o loot vai direto para você. Com a LootFOC, ele vai para uma bolsa sem peso de 1.017 espaços (4 páginas).</p></div>
 	<div class="fo-card"><h3>&#128014; Montarias</h3>
-		<p>Mais de 200 montarias no cliente FolgaOt, compradas com FolgaCoins.</p></div>
+		<p>Mais de 200 montarias no cliente FolgaOt, compradas com FolgaCoins. Para montar, é preciso ter VIP ativo.</p></div>
 	<div class="fo-card"><h3>&#9875; Viagens de barco</h3>
-		<p>Thais e a capital. O Marinheiro Folga, em cada porto, leva a qualquer cidade por 100 gold.</p></div>
-	<div class="fo-card"><h3>&#9876; Tasks, diario e criatura do dia</h3>
-		<p>Tasks com recompensa (<code>!task</code>), recompensa diaria com sequencia (<code>!diario</code>) e uma criatura por dia com experiencia e loot extras (<code>!boosted</code>).</p></div>
+		<p>Thais é a capital. O Marinheiro Folga, em cada porto, leva você a qualquer cidade por 100 gold.</p></div>
+	<div class="fo-card"><h3>&#9876; Tasks, diário e criatura do dia</h3>
+		<p>Tasks com recompensa (<code>!task</code>), recompensa diária com sequência (<code>!diario</code>) e uma criatura por dia com experiência e loot extras (<code>!boosted</code>).</p></div>
 	<div class="fo-card"><h3>&#128176; Loja de jogador</h3>
-		<p>Monte sua propria loja com um vendedor NPC, venda por gold ou FOC e receba ate offline.</p></div>
+		<p>Monte sua própria loja com um vendedor NPC, venda por gold ou FOC e receba até offline.</p></div>
 </div>

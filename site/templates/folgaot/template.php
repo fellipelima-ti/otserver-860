@@ -56,7 +56,7 @@ $folgaUri = trim(explode('?', URI)[0] ?? '', '/');
 	<div class="fo-intro-brasas"></div>
 	<div class="fo-intro-centro">
 		<div class="fo-intro-arte" style="background-image:url(<?php echo $template_path; ?>/images/topo.jpg)"></div>
-		<div class="fo-intro-frase">Jogue, evolua e faca parte dessa aventura</div>
+		<div class="fo-intro-frase">Jogue, evolua e faça parte dessa aventura</div>
 		<div class="fo-intro-barra"><span></span></div>
 		<div class="fo-intro-pular">clique para entrar</div>
 	</div>
@@ -117,7 +117,7 @@ $folgaUri = trim(explode('?', URI)[0] ?? '', '/');
 					<input type="password" name="password_login" placeholder="Senha" maxlength="29" />
 					<button type="submit" class="fo-botao fo-botao-vermelho">Entrar</button>
 				</form>
-				<a class="fo-link" href="<?php echo getLink('account/create'); ?>">Criar conta gratis</a>
+				<a class="fo-link" href="<?php echo getLink('account/create'); ?>">Criar conta grátis</a>
 				<a class="fo-link" href="<?php echo getLink('account/lost'); ?>">Esqueci a senha</a>
 			<?php } ?>
 		</section>
@@ -127,11 +127,11 @@ $folgaUri = trim(explode('?', URI)[0] ?? '', '/');
 			<?php if ($status['online']) { ?>
 				<p class="fo-status fo-online">&#9679; Online</p>
 				<p><b><?php echo (int)$status['players']; ?></b> jogadores online</p>
-				<?php if (!empty($status['uptimeReadable'])) { ?><p>Ligado ha <?php echo $status['uptimeReadable']; ?></p><?php } ?>
+				<?php if (!empty($status['uptimeReadable'])) { ?><p>Ligado há <?php echo $status['uptimeReadable']; ?></p><?php } ?>
 			<?php } else { ?>
 				<p class="fo-status fo-offline">&#9679; Offline</p>
 			<?php } ?>
-			<p class="fo-ip">IP: <b><?php echo htmlspecialchars($config['lua']['ip'] ?? '127.0.0.1'); ?></b> &middot; Versao 8.60</p>
+			<p class="fo-ip">IP: <b><?php echo htmlspecialchars($config['lua']['ip'] ?? '127.0.0.1'); ?></b> &middot; Versão 8.60</p>
 		</section>
 	</aside>
 
@@ -146,7 +146,7 @@ $folgaUri = trim(explode('?', URI)[0] ?? '', '/');
 		<section class="fo-caixa">
 			<h3>Top 5 level</h3>
 			<?php if (count($folgaTop) == 0) { ?>
-				<p>Ninguem no ranking ainda.</p>
+				<p>Ninguém no ranking ainda.</p>
 			<?php } else { ?>
 				<ol class="fo-top">
 				<?php foreach ($folgaTop as $i => $p) { ?>
@@ -159,11 +159,11 @@ $folgaUri = trim(explode('?', URI)[0] ?? '', '/');
 		</section>
 
 		<section class="fo-caixa fo-destaque">
-			<h3>So no FolgaOt</h3>
+			<h3>Só no FolgaOt</h3>
 			<a class="fo-link" href="<?php echo getLink('vip'); ?>">&#9813; VIP e Store (FolgaCoins)</a>
-			<a class="fo-link" href="<?php echo getLink('bosses'); ?>">&#9760; Bosses com bau de recompensa</a>
+			<a class="fo-link" href="<?php echo getLink('bosses'); ?>">&#9760; Bosses com baú de recompensa</a>
 			<a class="fo-link" href="<?php echo getLink('sistemas'); ?>">&#9790; Noite da Lua Vermelha</a>
-			<a class="fo-link" href="<?php echo getLink('sistemas'); ?>">&#9733; Itens Raros, Epicos e Lendarios</a>
+			<a class="fo-link" href="<?php echo getLink('sistemas'); ?>">&#9733; Itens Raros, Épicos e Lendários</a>
 			<a class="fo-link" href="<?php echo getLink('comandos'); ?>">&#10148; Todos os comandos</a>
 		</section>
 	</aside>

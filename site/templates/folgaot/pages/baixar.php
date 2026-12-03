@@ -20,12 +20,12 @@ if ($temZip) {
 	}
 }
 ?>
-<div class="fo-hero"><h1>Baixar cliente</h1><p>Para jogar voce precisa do cliente Tibia 8.60. O recomendado e o OTClient FolgaOt, ja configurado para o servidor.</p></div>
+<div class="fo-hero"><h1>Baixar cliente</h1><p>Para jogar, você precisa do cliente Tibia 8.60. O recomendado é o OTClient FolgaOt, já configurado para o servidor.</p></div>
 
 <div class="fo-cards">
 	<div class="fo-card fo-card-dourado">
 		<h3>OTClient FolgaOt (recomendado)</h3>
-		<p>Graficos melhores, montarias, efeitos das magias exclusivas e a janela Store. Ja vem apontado para o servidor.</p>
+		<p>Gráficos melhores, montarias, efeitos das magias exclusivas e a janela Store. Já vem apontado para o servidor.</p>
 <?php if ($temZip): ?>
 		<p style="text-align:center;margin:18px 0;">
 			<a href="<?php echo BASE_URL; ?>downloads/FolgaOt.zip" download
@@ -33,21 +33,21 @@ if ($temZip) {
 				Baixar FolgaOt (Windows) &mdash; <?php echo $tamanho; ?>
 			</a>
 		</p>
-		<p style="text-align:center;font-size:12px;opacity:.8;">Atualizado em <?php echo $data; ?><?php echo $versao !== '' ? ' &middot; versao ' . htmlspecialchars($versao) : ''; ?></p>
+		<p style="text-align:center;font-size:12px;opacity:.8;">Atualizado em <?php echo $data; ?><?php echo $versao !== '' ? ' &middot; versão ' . htmlspecialchars($versao) : ''; ?></p>
 		<ol>
-			<li>Baixe o arquivo e extraia (botao direito &rarr; <b>Extrair tudo</b>).</li>
+			<li>Baixe o arquivo e extraia (botão direito &rarr; <b>Extrair tudo</b>).</li>
 			<li>Abra a pasta <b>FolgaOt</b> e rode <b>otclient_gl_x64.exe</b>.</li>
 			<li>Entre com a conta criada aqui no site.</li>
 		</ol>
-		<p style="font-size:12px;opacity:.8;">Se o Windows mostrar "O Windows protegeu o computador", clique em <b>Mais informacoes</b> &rarr; <b>Executar assim mesmo</b>.</p>
+		<p style="font-size:12px;opacity:.8;">Se o Windows mostrar "O Windows protegeu o computador", clique em <b>Mais informações</b> &rarr; <b>Executar assim mesmo</b>.</p>
 <?php else: ?>
-		<p>O download ainda nao foi publicado. Fale com a equipe.</p>
+		<p>O download ainda não foi publicado. Fale com a equipe.</p>
 <?php endif; ?>
 	</div>
 	<div class="fo-card">
 		<h3>Tibia 8.60 original</h3>
-		<p>Tambem funciona, mas sem montarias, sem os efeitos novos e sem a janela Store (use <code>!store</code>).</p>
-		<p>Use um IP changer com o IP abaixo.</p>
+		<p>Também funciona, mas sem montarias, sem os efeitos novos e sem a janela Store (use <code>!store</code>).</p>
+		<p>Use um IP changer com o IP e a porta abaixo.</p>
 	</div>
 </div>
 
@@ -55,5 +55,5 @@ if ($temZip) {
 	<tr><th>Dado</th><th>Valor</th></tr>
 	<tr><td>IP</td><td><code><?php echo $ip; ?></code></td></tr>
 	<tr><td>Porta</td><td><code><?php echo $porta; ?></code></td></tr>
-	<tr><td>Versao</td><td><code>8.60</code></td></tr>
+	<tr><td>Versão</td><td><code>8.60</code></td></tr>
 </table>

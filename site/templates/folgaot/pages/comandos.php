@@ -2,29 +2,29 @@
 defined('MYAAC') or die('Direct access not allowed!');
 $title = 'Comandos';
 $grupos = [
-	'Basico' => [
-		['!diario', 'pega a recompensa diaria'],
-		['!task', 'tasks de caca com recompensa'],
+	'Básico' => [
+		['!diario', 'pega a recompensa diária'],
+		['!task', 'tasks de caça com recompensa'],
 		['!boosted', 'criatura do dia (+50% exp e loot em dobro)'],
-		['!bosses', 'bosses, salas livres e sua espera'],
+		['!bosses', 'bosses, salas livres e o seu tempo de espera'],
 	],
 	'Loot' => [
-		['!autoloot add <item>', 'poe um item na sua lista de autoloot'],
+		['!autoloot add <item>', 'põe um item na sua lista de autoloot'],
 		['!autoloot remove <item>', 'tira um item da lista'],
 		['!autoloot gold', 'liga/desliga o gold direto para o banco'],
 		['!autoloot', 'mostra a lista'],
 	],
 	'FolgaCoins' => [
-		['!store', 'o que se compra com FOC (no OTClient: botao Store)'],
+		['!store', 'o que se compra com FOC (no OTClient: botão Store)'],
 		['!store comprar lootfoc', 'compra a LootFOC (450 FOC)'],
-		['!vip', 'seu VIP, vantagens e pacotes'],
+		['!vip', 'seu VIP, as vantagens e os pacotes'],
 		['!vip comprar 30', 'compra 30 dias de VIP (ou 90)'],
 	],
 	'Montarias' => [
 		['!montarias', 'suas montarias'],
-		['!montarias loja', 'montarias a venda'],
+		['!montarias loja', 'montarias à venda'],
 		['!montaria comprar <nome>', 'compra uma montaria com FOC'],
-		['!montar', 'monta/desmonta (ou Ctrl+R no OTClient)'],
+		['!montar', 'monta/desmonta (só com VIP; ou Ctrl+R no OTClient)'],
 	],
 ];
 ?>

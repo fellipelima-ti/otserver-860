@@ -18,7 +18,7 @@ for ($i = 0; $i < 32; $i++) {
 	$chave .= $letras[random_int(0, strlen($letras) - 1)];
 }
 $account->setCustomField('key', $chave);
-$account->logAction('Chave de recuperacao gerada ao confirmar o e-mail.');
+$account->logAction('Chave de recuperação gerada ao confirmar o e-mail.');
 
 $enviado = false;
 if (setting('core.mail_enabled')) {
@@ -26,9 +26,9 @@ if (setting('core.mail_enabled')) {
 		'chave' => $chave,
 		'conta' => $account->getName(),
 	]);
-	$enviado = _mail($account->getEMail(), $config['lua']['serverName'] . ' - Sua chave de recuperacao', $corpo);
+	$enviado = _mail($account->getEMail(), $config['lua']['serverName'] . ' - Sua chave de recuperação', $corpo);
 }
 
-success('<b>Sua chave de recuperacao:</b><br/><span style="font-size:20px;letter-spacing:1px;font-family:monospace">' . $chave . '</span><br/>'
-	. 'Guarde em um lugar seguro. Com ela voce recupera a conta na pagina <a href="' . getLink('account/lost') . '">Perdi minha conta</a>, mesmo sem acesso ao e-mail.'
-	. ($enviado ? '<br/><small>Tambem enviamos a chave para <b>' . htmlspecialchars($account->getEMail()) . '</b>.</small>' : ''));
+success('<b>Sua chave de recuperação:</b><br/><span style="font-size:20px;letter-spacing:1px;font-family:monospace">' . $chave . '</span><br/>'
+	. 'Guarde em um lugar seguro. Com ela você recupera a conta na página <a href="' . getLink('account/lost') . '">Perdi minha conta</a>, mesmo sem acesso ao e-mail.'
+	. ($enviado ? '<br/><small>Também enviamos a chave para <b>' . htmlspecialchars($account->getEMail()) . '</b>.</small>' : ''));

@@ -2,9 +2,9 @@
 // Menus padrao do tema (o admin do MyAAC pode mudar depois em Menus)
 return [
 	MENU_CATEGORY_NEWS => [
-		'Noticias' => 'news',
-		'Arquivo de noticias' => 'news/archive',
-		'Mudancas' => 'change-log',
+		'Notícias' => 'news',
+		'Arquivo de notícias' => 'news/archive',
+		'Mudanças' => 'change-log',
 	],
 	7 => [
 		'Sistemas do FolgaOt' => 'sistemas',
@@ -22,9 +22,9 @@ return [
 	],
 	MENU_CATEGORY_COMMUNITY => [
 		'Personagens' => 'characters',
-		'Quem esta online' => 'online',
+		'Quem está online' => 'online',
 		'Ranking' => 'highscores',
-		'Ultimas mortes' => 'last-kills',
+		'Últimas mortes' => 'last-kills',
 		'Casas' => 'houses',
 		'Guilds' => 'guilds',
 		'Equipe' => 'team',
@@ -32,9 +32,9 @@ return [
 	MENU_CATEGORY_LIBRARY => [
 		'Monstros e loot' => 'bestiario',
 		'Magias' => 'spells',
-		'Informacoes do servidor' => 'ots-info',
-		'Estagios de experiencia' => 'exp-stages',
-		'Tabela de experiencia' => 'exp-table',
+		'Informações do servidor' => 'ots-info',
+		'Estágios de experiência' => 'exp-stages',
+		'Tabela de experiência' => 'exp-table',
 		'Perguntas frequentes' => 'faq',
 	],
 ];

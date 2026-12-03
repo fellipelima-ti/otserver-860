@@ -68,7 +68,8 @@ fi
 # plugin da chave de recuperacao (32 caracteres, gerada ao confirmar o e-mail) e e-mails em portugues
 cp -r "$DIR/site/plugins/." "$SITE/plugins/"
 cp "$DIR/site/mail/"*.twig "$SITE/system/templates/"
-sed -i "s#success('You have now verified your e-mail, this will increase the security of your account. Thank you for doing this. You can now <a href=' . getLink('account/manage') . '>log in</a>.');#success('E-mail confirmado! Obrigado. Agora voce pode <a href=' . getLink('account/manage') . '>entrar na sua conta</a>.');#" "$SITE/system/pages/account/confirm-email.php" 2> /dev/null || true
+sed -i "s#success('You have now verified your e-mail, this will increase the security of your account. Thank you for doing this. You can now <a href=' . getLink('account/manage') . '>log in</a>.');#success('E-mail confirmado! Obrigado. Agora você pode <a href=' . getLink('account/manage') . '>entrar na sua conta</a>.');#" "$SITE/system/pages/account/confirm-email.php" 2> /dev/null || true
+sed -i "s#Agora voce pode <a href#Agora você pode <a href#" "$SITE/system/pages/account/confirm-email.php" 2> /dev/null || true
 # icone do site (aba do navegador): a moeda do FolgaOt no lugar do "M" do MyAAC
 cp "$DIR/site/icone/favicon.png" "$SITE/images/favicon.png"
 cp "$DIR/site/icone/favicon.png" "$SITE/images/folgaot-icone.png"
@@ -139,13 +140,19 @@ INSERT INTO myaac_settings (name, \`key\`, value) VALUES ('core', 'template', 'f
 ('core', 'meta_favicon', '/images/folgaot-icone.png'), ('core', 'meta_og_image', '/images/folgaot-icone.png');"
 	# menu Biblioteca: "Monstros" do MyAAC vira a nossa pagina Monstros e loot
 	mysql "$DB_NOME" -e "UPDATE myaac_menu SET name = 'Monstros e loot', link = 'bestiario' WHERE template = 'folgaot' AND link = 'monsters';"
+	# nomes do menu com acento (os menus ficam no banco desde a primeira instalacao)
+	mysql "$DB_NOME" -e "UPDATE myaac_menu SET name = CASE link
+		WHEN 'news' THEN 'Notícias' WHEN 'news/archive' THEN 'Arquivo de notícias' WHEN 'change-log' THEN 'Mudanças'
+		WHEN 'online' THEN 'Quem está online' WHEN 'last-kills' THEN 'Últimas mortes' WHEN 'ots-info' THEN 'Informações do servidor'
+		WHEN 'exp-stages' THEN 'Estágios de experiência' WHEN 'exp-table' THEN 'Tabela de experiência' ELSE name END
+		WHERE template = 'folgaot';"
 	# menu Conta: pagina Confirmar conta (plugin folgaot-conta)
 	if [ -z "$(mysql "$DB_NOME" -N -e "SELECT id FROM myaac_menu WHERE template = 'folgaot' AND link = 'confirmar'")" ]; then
 		mysql "$DB_NOME" -e "INSERT INTO myaac_menu (template, name, link, blank, color, category, ordering, enabled)
 			SELECT 'folgaot', 'Confirmar conta', 'confirmar', 0, '', category, ordering, 1 FROM myaac_menu WHERE template = 'folgaot' AND link = 'account/lost' LIMIT 1;"
 	fi
 	# troca as noticias de exemplo do MyAAC (so se ainda forem as de exemplo)
-	mysql "$DB_NOME" -e "UPDATE myaac_news SET title = 'Bem-vindo ao FolgaOt!', body = '<p>O FolgaOt esta no ar! Crie sua conta, baixe o cliente na pagina <b>Baixar cliente</b> e venha jogar.</p><p>Veja os sistemas exclusivos, os bosses e a VIP no menu <b>FolgaOt</b>.</p>' WHERE type = 1 AND body LIKE '%MyAAC is just READY%';
+	mysql "$DB_NOME" -e "UPDATE myaac_news SET title = 'Bem-vindo ao FolgaOt!', body = '<p>O FolgaOt está no ar! Crie sua conta, baixe o cliente na página <b>Baixar cliente</b> e venha jogar.</p><p>Veja os sistemas exclusivos, os bosses e a VIP no menu <b>FolgaOt</b>.</p>' WHERE type = 1 AND body LIKE '%MyAAC is just READY%';
 DELETE FROM myaac_news WHERE type = 2 AND body LIKE '%my-aac.org%';"
 	limpar_cache_site "$SITE"
 	echo "   Tema do site: so o FolgaOt (sem escolher tema); fuso e local do servidor: Brasil."

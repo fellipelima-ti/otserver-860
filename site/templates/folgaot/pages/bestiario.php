@@ -7,21 +7,21 @@ $folgaVersao = is_file($folgaDados) ? filemtime($folgaDados) : 0;
 ?>
 <div class="fo-hero">
 	<h1>Monstros e loot</h1>
-	<p>Todos os monstros do FolgaOt, com vida, experiencia e os itens que eles dropam. Clique num monstro para ver o loot.</p>
+	<p>Todos os monstros do FolgaOt, com vida, experiência e os itens que eles dropam. Clique em um monstro para ver o loot.</p>
 </div>
 
 <?php if (!$folgaVersao): ?>
-	<div class="fo-aviso">A lista de monstros ainda nao foi publicada. Rode <code>./instalar-site.sh</code> no servidor.</div>
+	<div class="fo-aviso">A lista de monstros ainda não foi publicada. Rode <code>./instalar-site.sh</code> no servidor.</div>
 <?php else: ?>
 <div class="fo-best-filtros">
 	<input type="text" id="fo-best-busca" placeholder="Buscar monstro ou item (ex.: dragon, magic plate armor)..." />
 	<select id="fo-best-ordem">
 		<option value="n">Ordem: nome</option>
-		<option value="e">Ordem: experiencia</option>
+		<option value="e">Ordem: experiência</option>
 		<option value="v">Ordem: vida</option>
 	</select>
-	<label><input type="checkbox" id="fo-best-mapa" checked /> So os que nascem no mapa</label>
-	<label><input type="checkbox" id="fo-best-boss" /> So bosses</label>
+	<label><input type="checkbox" id="fo-best-mapa" checked /> Só os que nascem no mapa</label>
+	<label><input type="checkbox" id="fo-best-boss" /> Só bosses</label>
 </div>
 <p class="fo-best-total" id="fo-best-total"></p>
 <div class="fo-best-lista" id="fo-best-lista"></div>
@@ -47,10 +47,10 @@ $folgaVersao = is_file($folgaDados) ? filemtime($folgaDados) : 0;
 		var loot = m.l.length ? m.l.map(function (it) {
 			return '<tr><td><img loading="lazy" src="' + IMG + 'i/' + it[1] + '.png" alt=""></td><td>' + esc(it[0]) +
 				'</td><td>' + (it[3] > 1 ? '1-' + it[3] : '1') + '</td><td>' + chance(it[2]) + '</td></tr>';
-		}).join('') : '<tr><td colspan="4">Este monstro nao dropa itens.</td></tr>';
+		}).join('') : '<tr><td colspan="4">Este monstro não dropa itens.</td></tr>';
 		return '<details class="fo-best-card"><summary><span class="fo-best-img">' + img + '</span><span class="fo-best-info"><b>' +
 			esc(m.n) + (m.b ? ' <span class="fo-best-tag">BOSS</span>' : '') + '</b><small>Vida ' + fmt(m.v) + ' &middot; Exp ' + fmt(m.e) +
-			(m.s ? ' &middot; no mapa: ' + fmt(m.s) : '') + ' &middot; ' + m.l.length + ' itens</small></span></summary>' +
+			(m.s ? ' &middot; no mapa: ' + fmt(m.s) + 'x' : '') + ' &middot; ' + m.l.length + (m.l.length === 1 ? ' item' : ' itens') + '</small>'</span></summary>' +
 			'<table class="fo-tabela fo-best-loot"><tr><th></th><th>Item</th><th>Qtd</th><th>Chance</th></tr>' + loot + '</table></details>';
 	}
 
@@ -71,7 +71,7 @@ $folgaVersao = is_file($folgaDados) ? filemtime($folgaDados) : 0;
 
 	function desenhar() {
 		lista.innerHTML = filtrados.slice(0, mostrando).map(cartao).join('');
-		total.textContent = filtrados.length + ' monstro(s)';
+		total.textContent = filtrados.length + (filtrados.length === 1 ? ' monstro' : ' monstros');
 		mais.style.display = filtrados.length > mostrando ? '' : 'none';
 		var q = busca.value.trim().toLowerCase();
 		if (q) { // ao buscar um item, ja abre o monstro que dropa
