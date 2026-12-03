@@ -29,6 +29,12 @@ PORTAIS = {
 	4: (279, 416, 7),
 	5: (213, 387, 9),
 	6: (307, 338, 7),
+	# hunts de level alto do Tibia atual (pracas livres de Rhyves)
+	7: (177, 375, 7),
+	8: (181, 381, 7),
+	9: (193, 391, 7),
+	10: (169, 364, 7),
+	11: (166, 413, 7),
 }
 
 NPCS = {
@@ -58,7 +64,7 @@ def main():
 		r = ler_regiao(MAPA, x, y, x, y, {z})
 		if PORTAL in r[(x, y, z)]['itens']:
 			continue
-		adicionar[(x, y, z)] = [(PORTAL, {'aid': AID + n, 'desc': 'Portal da hunt %d (VIP). O Jai da Boavista, em Rhyves, conta mais.' % n})]
+		adicionar[(x, y, z)] = [(PORTAL, {'aid': AID + n, 'desc': 'Portal da hunt %d (VIP).' % n})]
 	feitos = editar_mapa(MAPA, adicionar, remover_blocos={(1024, 1024, 7)}, remover_towns={24})
 	print('portais colocados agora:', feitos)
 

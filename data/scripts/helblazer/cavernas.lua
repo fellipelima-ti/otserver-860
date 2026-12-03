@@ -1,5 +1,5 @@
 --[[
-	FolgaOt - portais das 6 hunts VIP (espalhados em volta de Rhyves)
+	FolgaOt - portais das hunts VIP (espalhados em volta de Rhyves)
 
 	Cada portal tem o action id 47901 a 47906 (criados por tools/criar_folgaria.py).
 	Para abrir uma hunt, edite data/lib/core/helblazer_cavernas.lua.
@@ -41,7 +41,7 @@ function portal.onStepIn(creature, item, position, fromPosition)
 	player:sendTextMessage(MESSAGE_INFO_DESCR, "[Hunt] Bem-vindo a " .. c.nome .. ".")
 	return true
 end
-for i = 1, 6 do
+for i = 1, #FOLGARIA_CAVERNAS do
 	portal:aid(AID + i)
 end
 portal:register()

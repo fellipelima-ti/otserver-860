@@ -139,6 +139,88 @@ HUNTS = [
 			11: [('Lumbering Carnivor', 2), ('Spiky Carnivor', 3), ('Menacing Carnivor', 5)],
 		},
 	},
+	# ---- hunts de level alto do Tibia atual (portais nas pracas de Rhyves) ----
+	{
+		'n': 7, 'volta': (178, 375, 7), 'nome': 'Ninho das Cobras', 'level': 500,
+		'estilo': 'terra', 'praca': 412, 'manchas': [231],
+		'tema': {'parede': [2740, 2742, 891, 4456], 'pequeno': [2740, 2742, 3132, 3133, 3611],
+				 'grande': [2723, 2729, 2733, 1442, 3745, 3747], 'luz': [1484, 5061]},
+		'x0': 1300, 'y0': 1400, 'w': 160, 'h': 160, 'andares': [8, 9, 10, 11], 'semente': 700,
+		# Cobra Bastion: grama, areia e estatuas de cobra
+		'chaos': [4526, 4526, 9043], 'decoracao': [2740, 2742, 3611, 3613, 6476],
+		'espaco': 12, 'grupo': (2, 3, 3),
+		'monstros': {
+			8: [('Cobra Scout', 5), ('Cobra Assassin', 4), ('Cobra Vizier', 1)],
+			9: [('Cobra Scout', 4), ('Cobra Assassin', 4), ('Cobra Vizier', 2)],
+			10: [('Cobra Scout', 3), ('Cobra Assassin', 4), ('Cobra Vizier', 3)],
+			11: [('Cobra Scout', 2), ('Cobra Assassin', 4), ('Cobra Vizier', 4)],
+		},
+	},
+	{
+		'n': 8, 'volta': (182, 381, 7), 'nome': 'Fortaleza dos Falcoes', 'level': 550,
+		'estilo': 'rocha', 'praca': 424, 'manchas': [4570],
+		'tema': {'parede': [891, 893, 4456, 4460], 'pequeno': [3112, 3132, 3133, 3611, 3613],
+				 'grande': [1442, 1476, 1477, 1478, 1335], 'luz': [1484]},
+		'x0': 1520, 'y0': 1400, 'w': 160, 'h': 160, 'andares': [8, 9, 10, 11], 'semente': 750,
+		# Falcon Bastion: pedra cinza e estatuas dos cavaleiros
+		'chaos': [4405, 4406, 4405, 4406], 'decoracao': [1442, 1476, 3132, 3133, 3611],
+		'espaco': 12, 'grupo': (2, 3, 3),
+		'monstros': {
+			8: [('Falcon Knight', 6), ('Falcon Paladin', 4)],
+			9: [('Falcon Knight', 5), ('Falcon Paladin', 5)],
+			10: [('Falcon Knight', 4), ('Falcon Paladin', 6)],
+			11: [('Falcon Knight', 4), ('Falcon Paladin', 6)],
+		},
+	},
+	{
+		'n': 9, 'volta': (194, 391, 7), 'nome': 'Templo das Asuras', 'level': 600,
+		'estilo': 'terra', 'praca': 407,
+		'tema': {'parede': [1906, 1907, 391], 'pequeno': [3112, 3132, 3133, 1406, 1409, 3611],
+				 'grande': [1407, 1408, 386, 387, 390], 'luz': [1484]},
+		'x0': 1740, 'y0': 1400, 'w': 160, 'h': 160, 'andares': [8, 9, 10, 11], 'semente': 800,
+		# templo das Asuras: piso escuro e marmore
+		'chaos': [413, 413, 413, 10492], 'decoracao': [1442, 1443, 3611, 3613, 6476],
+		'espaco': 11, 'grupo': (2, 3, 3),
+		'monstros': {
+			8: [('True Midnight Asura', 5), ('True Dawnfire Asura', 5)],
+			9: [('True Midnight Asura', 5), ('True Dawnfire Asura', 5)],
+			10: [('True Midnight Asura', 5), ('True Dawnfire Asura', 5)],
+			11: [('True Midnight Asura', 5), ('True Dawnfire Asura', 5)],
+		},
+	},
+	{
+		'n': 10, 'volta': (170, 364, 7), 'nome': 'Forja do Ferumbras', 'level': 800,
+		'estilo': 'rocha', 'praca': 424, 'manchas': [4570],
+		'tema': {'parede': [891, 893, 4456, 4460], 'pequeno': [3112, 3132, 3133, 3611, 3613, 6476],
+				 'grande': [1335, 2697, 7020], 'luz': [1484, 1484]},
+		'x0': 1960, 'y0': 1400, 'w': 170, 'h': 170, 'andares': [8, 9, 10, 11], 'semente': 850,
+		# Ferumbras Ascension: rocha escura e ossadas (lava do 8.60 apaga itens: nao usar); monstros fortes, grupos menores
+		'chaos': [4405, 4406, 4570], 'decoracao': [3132, 3133, 3611, 3613, 6476],
+		'espaco': 14, 'grupo': (1, 2, 2),
+		'monstros': {
+			8: [('Brachiodemon', 5), ('Infernal Phantom', 4), ('Infernal Demon', 1)],
+			9: [('Brachiodemon', 4), ('Infernal Phantom', 4), ('Infernal Demon', 2)],
+			10: [('Brachiodemon', 3), ('Infernal Phantom', 4), ('Infernal Demon', 3)],
+			11: [('Brachiodemon', 2), ('Infernal Phantom', 4), ('Infernal Demon', 4)],
+		},
+	},
+	{
+		'n': 11, 'volta': (167, 413, 7), 'nome': 'Guerra das Almas', 'level': 1000,
+		'estilo': 'terra', 'praca': 413,
+		'tema': {'parede': [4223, 4225, 1906], 'pequeno': [4178, 4182, 4223, 4225, 3132, 3133, 3112],
+				 'grande': [2709, 2717, 10872, 2713], 'luz': [4172, 4172, 1484]},
+		'x0': 2200, 'y0': 1400, 'w': 180, 'h': 180, 'andares': [8, 9, 10, 11], 'semente': 900,
+		# Soul War: lama, pocas de pantano e ossadas; os monstros mais fortes do servidor
+		'chaos': [3264, 3265], 'decoracao': [3132, 3133, 3611, 3613, 6476],
+		'agua': 4691, 'lagos': 25,
+		'espaco': 14, 'grupo': (1, 2, 2),
+		'monstros': {
+			8: [('Many Faces', 3), ('Cloak of Terror', 3), ('Branchy Crawler', 2), ('Courage Leech', 2)],
+			9: [('Many Faces', 2), ('Cloak of Terror', 2), ('Branchy Crawler', 2), ('Courage Leech', 2), ('Turbulent Elemental', 2)],
+			10: [('Cloak of Terror', 2), ('Courage Leech', 2), ('Turbulent Elemental', 3), ('Bony Sea Devil', 3)],
+			11: [('Many Faces', 2), ('Turbulent Elemental', 3), ('Bony Sea Devil', 3), ('Courage Leech', 2)],
+		},
+	},
 ]
 
 

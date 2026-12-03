@@ -367,6 +367,11 @@ Rhyves (cidade do mapa original, no oeste) é a cidade VIP. Ela não aparece nos
 | 4 | Vem pra Melhor | 400+ | Retching Horror e Choking Fear (lama e poças de pântano, uns 420 por andar) | praia de areia branca (279, 416, 7) |
 | 5 | Sou de Isave | 450+ | Manticore, Sphinx, Feral Sphinx e Lamassu (areia de Kilmaresh, uns 740 por andar) | caverna dos rotworms (213, 387, 9) |
 | 6 | Vem ser Feliz | 200+ | Lumbering, Spiky e Menacing Carnivor (grama de Carnivora's Rocks, enorme: uns 1.170 por andar) | casinha na beira do lago (307, 338, 7) |
+| 7 | Ninho das Cobras | 500+ | Cobra Scout, Cobra Assassin e Cobra Vizier (Cobra Bastion) | praça a leste do templo de Rhyves (177, 375, 7) |
+| 8 | Fortaleza dos Falcoes | 550+ | Falcon Knight e Falcon Paladin | praça a leste do templo (181, 381, 7) |
+| 9 | Templo das Asuras | 600+ | True Midnight Asura e True Dawnfire Asura | leste de Rhyves (193, 391, 7) |
+| 10 | Forja do Ferumbras | 800+ | Brachiodemon, Infernal Phantom e Infernal Demon | norte do templo (169, 364, 7) |
+| 11 | Guerra das Almas | 1000+ | Many Faces, Cloak of Terror, Branchy Crawler, Courage Leech, Turbulent Elemental e Bony Sea Devil (Soul War) | sul de Rhyves (166, 413, 7) |
 
 As hunts são geradas pelo `tools/criar_hunts.py`. Cada uma tem o seu tema: piso com manchas, parede de terra ou de rocha de montanha, decoração junto às paredes e espalhada (teias, estalagmites, esqueletos, lápides, estátuas, árvores secas, palmeiras, obeliscos...), luzes espaçadas, lagos e pântanos com margem e uma pracinha iluminada na chegada. Para criar outra, acrescente um bloco na lista `HUNTS`, rode `python3 tools/criar_hunts.py` e comprima o mapa (`xz -T0 -6 -k -f data/world/forgotten.otbm`). O script também grava a chegada da hunt em `helblazer_cavernas.lua` e os spawns entre os marcadores `HUNT n`.
 

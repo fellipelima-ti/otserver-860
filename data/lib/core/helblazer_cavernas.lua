@@ -1,5 +1,5 @@
 --[[
-	FolgaOt - as 6 hunts VIP (portais espalhados em volta de Rhyves; a descricao de cada portal diz para qual hunt ele leva)
+	FolgaOt - as hunts VIP (portais espalhados em volta de Rhyves; a descricao de cada portal diz para qual hunt ele leva)
 	Para abrir uma hunt: ponha o destino (Position) e, se quiser, o nome e o level minimo.
 	Enquanto o destino for nil, o portal avisa "em breve". 
 	Portais: action id 47901 a 47906 (tools/criar_folgaria.py). Script: data/scripts/helblazer/cavernas.lua
@@ -12,6 +12,11 @@ FOLGARIA_CAVERNAS = {
 	[4]  = {nome = "Vem pra Melhor", level = 400, destino = Position(2136, 1170, 8)},
 	[5]  = {nome = "Sou de Isave", level = 450, destino = Position(2409, 1185, 8)},
 	[6]  = {nome = "Vem ser Feliz", level = 200, destino = Position(2602, 1199, 8)},
+	[7]  = {nome = "Ninho das Cobras", level = 500, destino = Position(1385, 1483, 8)},
+	[8]  = {nome = "Fortaleza dos Falcoes", level = 550, destino = Position(1595, 1484, 8)},
+	[9]  = {nome = "Templo das Asuras", level = 600, destino = Position(1820, 1481, 8)},
+	[10] = {nome = "Forja do Ferumbras", level = 800, destino = Position(2047, 1480, 8)},
+	[11] = {nome = "Guerra das Almas", level = 1000, destino = Position(2290, 1489, 8)},
 }
 
 -- posicao do portal de cada hunt (tools/vip_rhyves.py)
@@ -22,6 +27,11 @@ FOLGARIA_PORTAIS_POS = {
 	[4] = Position(279, 416, 7),
 	[5] = Position(213, 387, 9),
 	[6] = Position(307, 338, 7),
+	[7] = Position(177, 375, 7),
+	[8] = Position(181, 381, 7),
+	[9] = Position(193, 391, 7),
+	[10] = Position(169, 364, 7),
+	[11] = Position(166, 413, 7),
 }
 
 -- onde fica o portal de cada hunt (tools/vip_rhyves.py, PORTAIS)
@@ -32,6 +42,11 @@ FOLGARIA_PORTAIS_ONDE = {
 	[4] = "na praia de areia branca, a leste, ao lado da pedra grande",
 	[5] = "na caverna dos rotworms, logo a leste da cidade",
 	[6] = "na casinha de madeira na beira do lago, a nordeste",
+	[7] = "na praca a leste do templo de Rhyves",
+	[8] = "na praca a leste do templo, perto do portal das cobras",
+	[9] = "no leste de Rhyves, perto da saida da cidade",
+	[10] = "ao norte do templo de Rhyves",
+	[11] = "no sul de Rhyves",
 }
 
 -- texto com a situacao de cada hunt 
