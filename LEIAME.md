@@ -512,6 +512,12 @@ Rodar de novo atualiza o servidor (o banco não é apagado).
 quantidade e chance), com busca por monstro ou item. Os dados e as imagens ficam em `site/bestiario/`; depois de mudar
 monstros ou loot, gere de novo com `python3 tools/gerar_bestiario.py <Tibia.dat> <Tibia.spr>` e rode o `./instalar-site.sh`.
 
+**Página Magias** (menu Biblioteca): todas as magias e runas com o ícone do jogo, palavras, level, mana, vocações e uma
+prévia animada (o personagem lança a magia, o projétil voa e o efeito aparece na área real dela). Filtros por vocação e
+tipo, busca e "só as exclusivas". Os dados e as imagens ficam em `site/magias/`; depois de mudar magias, gere de novo com
+`python3 tools/gerar_magias.py <Tibia.dat> <Tibia.spr> <spell-icons-32x32.png> <modules/gamelib/spells.lua>` (os dois
+últimos são do OTClient) e rode o `./instalar-site.sh`.
+
 **Confirmação de e-mail e chave de recuperação:** ao criar a conta, o jogador recebe um e-mail para confirmar o endereço.
 Ao clicar no link, a conta ganha uma **chave de recuperação de 32 caracteres** (letras e números), que aparece na tela e
 chega por e-mail; ela vale na página "Perdi minha conta" mesmo sem o e-mail. Quem ainda não confirmou vê um aviso ao entrar

@@ -65,6 +65,12 @@ if [ -d "$DIR/site/bestiario" ]; then
 	rm -rf "$SITE/folgaot-bestiario"
 	cp -r "$DIR/site/bestiario" "$SITE/folgaot-bestiario"
 fi
+# pagina Magias: dados, icones e animacoes gerados por tools/gerar_magias.py
+if [ -d "$DIR/site/magias" ]; then
+	rm -rf "$SITE/folgaot-magias"
+	cp -r "$DIR/site/magias" "$SITE/folgaot-magias"
+	chown -R www-data:www-data "$SITE/folgaot-magias" 2> /dev/null || true
+fi
 # plugin da chave de recuperacao (32 caracteres, gerada ao confirmar o e-mail) e e-mails em portugues
 cp -r "$DIR/site/plugins/." "$SITE/plugins/"
 cp "$DIR/site/mail/"*.twig "$SITE/system/templates/"
@@ -140,6 +146,8 @@ INSERT INTO myaac_settings (name, \`key\`, value) VALUES ('core', 'template', 'f
 ('core', 'meta_favicon', '/images/folgaot-icone.png'), ('core', 'meta_og_image', '/images/folgaot-icone.png');"
 	# menu Biblioteca: "Monstros" do MyAAC vira a nossa pagina Monstros e loot
 	mysql "$DB_NOME" -e "UPDATE myaac_menu SET name = 'Monstros e loot', link = 'bestiario' WHERE template = 'folgaot' AND link = 'monsters';"
+	# menu Biblioteca: "Magias" do MyAAC vira a nossa pagina Magias (com icones e animacoes)
+	mysql "$DB_NOME" -e "UPDATE myaac_menu SET name = 'Magias', link = 'magias' WHERE template = 'folgaot' AND link = 'spells';"
 	# nomes do menu com acento (os menus ficam no banco desde a primeira instalacao)
 	mysql "$DB_NOME" -e "UPDATE myaac_menu SET name = CASE link
 		WHEN 'news' THEN 'Notícias' WHEN 'news/archive' THEN 'Arquivo de notícias' WHEN 'change-log' THEN 'Mudanças'
