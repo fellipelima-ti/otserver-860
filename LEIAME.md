@@ -459,8 +459,19 @@ Portal em **Thais (32353, 32219, 7)**, na frente do Alfaiate Adalberto, **só pa
 **4 andares com 480 cabines** (120 por andar): em cada cabine um **Saco de Pancada** (não bate, não anda, não morre, não dá
 experiência nem loot) e o lugar do jogador na frente. Andares ligados por buraco (desce) e escada (sobe); portal de volta
 para Thais em cada andar. Todo o prédio é zona sem PvP, e quem está lá dentro **não é desconectado por ficar parado**.
-Se o VIP acabar, o jogador volta para Thais. Para mudar andares/cabines: `tools/criar_treino.py` (gera o prédio no mapa);
-portal e regras em `data/scripts/helblazer/treino_online.lua`.
+Se o VIP acabar, o jogador volta para Thais.
+
+Lá dentro:
+- **skills e magic level sobem 50% mais rápido** (`TREINO_ONLINE.bonus`);
+- **escudo treina junto**: quem ataca o saco colado nele, de escudo na mão, ganha treino de shielding como se bloqueasse um
+  golpe a cada 2 segundos (o saco não bate de verdade, então ninguém fica preso "em batalha" e dá para deslogar na cabine);
+- **mana mais rápida** para o mago treinar magic level soltando magia: +1% da mana máxima a cada 2 segundos (mínimo 10);
+- **relatório**: ao sair aparece quanto tempo treinou e quanto cada skill subiu; `!treino` mostra isso lá dentro.
+
+Visual: piso diferente em cada andar (mármore branco, madeira, mármore preto e ladrilho), tapete vermelho nos corredores,
+lâmpadas acesas em cima de cada cabine, bandeiras e tapeçarias, estátua de anjo e placa com o número do andar na chegada.
+Para mudar andares/cabines/decoração: `tools/criar_treino.py` (gera o prédio no mapa); portal, bônus e regras em
+`data/scripts/helblazer/treino_online.lua`.
 
 ## Bot do cliente (painel Bot)
 

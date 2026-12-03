@@ -29,6 +29,14 @@ CABINES = 20                  # cabines por fileira
 VOLTA = (32353, 32220, 7)     # Thais, na frente do portal de entrada
 
 PISO, BURACO, ESCADA, PORTAL, BRASEIRO = 424, 383, 1386, 1387, 1484
+PISOS = {7: 406, 8: 405, 9: 407, 10: 414}   # piso de cada andar (marmore branco, madeira, marmore preto, ladrilho)
+# tapete vermelho em 9 pecas: cantos, bordas e meio
+TAPETE = {'tl': 1794, 't': 1795, 'tr': 1796, 'l': 1797, 'm': 1798, 'r': 1799, 'bl': 1800, 'b': 1801, 'br': 1802}
+LAMPADA_H = 2038        # lampada acesa, parede horizontal
+TAPECARIA_V = [1868, 1871]  # tapecarias vermelha e azul, parede vertical
+BANDEIRA_H = 1435       # bandeira vermelha, parede horizontal
+PLACA_V = 1430          # placa de parede (vertical)
+ESTATUA = 1448          # estatua de anjo
 PAREDE_H, PAREDE_V, PAREDE_CANTO, PAREDE_POSTE = 1050, 1049, 1053, 1051
 NOPVP = 4  # flag de piso: zona sem PvP
 SACO = 'Saco de Pancada'
@@ -77,15 +85,53 @@ def peca(paredes, x, y):
 	return PAREDE_POSTE
 
 
+def tapete(area, z, x0, y0, x1, y1, pular=()):
+	"""Tapete vermelho no retangulo (x0, y0)-(x1, y1), em coordenadas relativas."""
+	for x in range(x0, x1 + 1):
+		for y in range(y0, y1 + 1):
+			if (x, y) in pular:
+				continue
+			v = 't' if y == y0 else ('b' if y == y1 else '')
+			h = 'l' if x == x0 else ('r' if x == x1 else '')
+			area.item(X0 + x, Y0 + y, z, TAPETE[(v + h) or 'm'])
+
+
+def decorar(area, z, largura, altura, paredes):
+	"""Tapetes nos corredores, lampadas em cima das cabines, bandeiras, tapecarias e a placa do andar."""
+	n = ANDARES.index(z) + 1
+	meio = altura // 2
+	# corredor da esquerda: tapete (menos onde tem buraco, braseiro e portal)
+	pular = {(1, 1), (1, altura - 2), (2, meio + 1), (1, 2), (1, altura - 4)}
+	tapete(area, z, 1, 1, 2, altura - 2, pular)
+	for b in range(BLOCOS):
+		yb = b * 7
+		# corredor de cada bloco de cabines
+		tapete(area, z, 4, yb + 3, largura - 2, yb + 4)
+		# lampada acesa na parede em cima de cada saco (ilumina as cabines)
+		for i in range(CABINES):
+			area.item(X0 + 4 + 2 * i, Y0 + yb, z, LAMPADA_H)
+	# parede de cima do corredor da esquerda: bandeiras
+	for x in (1, 2):
+		area.item(X0 + x, Y0, z, BANDEIRA_H)
+	# parede da esquerda: tapecarias alternadas e a placa do andar na chegada
+	for y in range(2, altura - 2, 3):
+		if y not in (meio, meio + 1):
+			area.item(X0, Y0 + y, z, TAPECARIA_V[(y // 3) % 2])
+	area.item(X0, Y0 + meio, z, PLACA_V, desc='Centro de Treino VIP - andar %d de %d. Buraco desce, escada sobe.' % (n, len(ANDARES)))
+	# estatua de anjo ao lado da chegada
+	area.item(X0 + 1, Y0 + meio - 1, z, ESTATUA)
+
+
 def main():
 	largura, altura, paredes, sacos, jogadores = planta()
 	area = Area()
 	for z in ANDARES:
 		for x in range(largura):
 			for y in range(altura):
-				area.chao(X0 + x, Y0 + y, z, PISO, NOPVP)
+				area.chao(X0 + x, Y0 + y, z, PISOS.get(z, PISO), NOPVP)
 				if (x, y) in paredes:
 					area.item(X0 + x, Y0 + y, z, peca(paredes, x, y))
+		decorar(area, z, largura, altura, paredes)
 	# ligacoes entre andares no corredor da esquerda (buraco desce, escada sobe para o piso de baixo dela)
 	for z, z2 in zip(ANDARES, ANDARES[1:]):
 		hx, hy = 1, 2 if z % 2 else altura - 4
