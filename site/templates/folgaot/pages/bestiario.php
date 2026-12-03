@@ -50,7 +50,7 @@ $folgaVersao = is_file($folgaDados) ? filemtime($folgaDados) : 0;
 		}).join('') : '<tr><td colspan="4">Este monstro não dropa itens.</td></tr>';
 		return '<details class="fo-best-card"><summary><span class="fo-best-img">' + img + '</span><span class="fo-best-info"><b>' +
 			esc(m.n) + (m.b ? ' <span class="fo-best-tag">BOSS</span>' : '') + '</b><small>Vida ' + fmt(m.v) + ' &middot; Exp ' + fmt(m.e) +
-			(m.s ? ' &middot; no mapa: ' + fmt(m.s) + 'x' : '') + ' &middot; ' + m.l.length + (m.l.length === 1 ? ' item' : ' itens') + '</small>'</span></summary>' +
+			(m.s ? ' &middot; no mapa: ' + fmt(m.s) + 'x' : '') + ' &middot; ' + m.l.length + (m.l.length === 1 ? ' item' : ' itens') + '</small></span></summary>' +
 			'<table class="fo-tabela fo-best-loot"><tr><th></th><th>Item</th><th>Qtd</th><th>Chance</th></tr>' + loot + '</table></details>';
 	}
 
