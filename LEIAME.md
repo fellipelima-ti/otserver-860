@@ -464,6 +464,11 @@ portal e regras em `data/scripts/helblazer/treino_online.lua`.
 
 ## Bot do cliente (painel Bot)
 
+O bot abre na aba **FolgaBot**, no estilo do MageBot e em português: cura forte e leve por magia (% de vida), poção de vida e
+de mana (% e id do item), haste automático, magic shield, atacar o monstro mais perto, treinar mana, fazer runa, comer e
+anti-idle — cada um com botão liga/desliga e valores que ficam salvos (padrões por vocação). Arquivo:
+`cliente/mods/game_bot/default_configs/FolgaOt/vBot/folgabot.lua` (em latin-1, por causa dos acentos no cliente).
+
 O OTClient FolgaOt vem com o **vBot** como config **FolgaOt**, já selecionada para todo personagem (antes abria no simples
 "cavebot_1.3"), com o painel em português e uma config de TargetBot pronta ("todos os monstros"). O `montar-cliente.sh` monta
 isso; o arquivo do TargetBot fica em `cliente/mods/game_bot/default_configs/FolgaOt/`. Nas regras do site: só o bot do cliente
