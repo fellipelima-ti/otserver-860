@@ -511,8 +511,9 @@ O bot abre na aba **FolgaBot**, com os painéis do MageBot, em português e com 
 Rotas (Record/Start/Stop), loot e o resto ficam nas abas do vBot (CaveBot, TargetBot, HealBot, Conditions, Combo...).
 Ficaram de fora as trapaças do MageBot (speedhack, level spy pelo andar, revelar invisível, multi-client etc.).
 Arquivo: `cliente/mods/game_bot/default_configs/FolgaOt/vBot/folgabot.lua` (em latin-1, por causa dos acentos no cliente).
-A cada versão nova do FolgaBot, troque o arquivo `versao_folgabot_N.txt` (N+1): o cliente copia os scripts de novo para
-quem já tinha a config (as configurações salvas do jogador ficam).
+O cliente vem com o bot **já ligado** na config FolgaOt (quem estava em outra config, como vBot_4.8 ou cavebot, é trocado
+uma vez para a FolgaOt). Sempre que o `folgabot.lua` muda, o cliente copia os scripts de novo para quem já tinha a config
+(as configurações salvas do jogador ficam). O topo da aba mostra a versão ("FolgaBot v2").
 
 O OTClient FolgaOt vem com o **vBot** como config **FolgaOt**, já selecionada para todo personagem (antes abria no simples
 "cavebot_1.3"), com o painel em português e uma config de TargetBot pronta ("todos os monstros"). O `montar-cliente.sh` monta
