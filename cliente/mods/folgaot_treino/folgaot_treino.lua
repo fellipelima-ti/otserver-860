@@ -2,14 +2,25 @@
 local OPCODE = 202
 local janela = nil
 
+-- avisa o servidor que este cliente tem a janela (sem o aviso, o servidor explica o !treinar no chat)
+local function avisar()
+  local protocolo = g_game.getProtocolGame()
+  if protocolo then
+    protocolo:sendExtendedOpcode(OPCODE, json.encode({action = "ola"}))
+  end
+end
+
 function init()
   ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
-  connect(g_game, { onGameEnd = fechar })
+  connect(g_game, { onGameStart = avisar, onGameEnd = fechar })
+  if g_game.isOnline() then
+    avisar()
+  end
 end
 
 function terminate()
   ProtocolGame.unregisterExtendedOpcode(OPCODE, onOpcode)
-  disconnect(g_game, { onGameEnd = fechar })
+  disconnect(g_game, { onGameStart = avisar, onGameEnd = fechar })
   fechar()
 end
 

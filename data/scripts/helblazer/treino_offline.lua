@@ -106,16 +106,19 @@ local function treinar(player, e)
 	end, 1000, player:getId())
 end
 
+-- clientes que avisaram que tem a janela de escolha (mod folgaot_treino do OTClient FolgaOt)
+local comJanela = {}
+
 local usar = Action()
 function usar.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if player:isUsingOtClient() then
+	-- a mensagem vai sempre (serve em qualquer cliente); no OTClient FolgaOt atualizado abre tambem a janela
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[Treino] Escolha a skill na janela ou diga, ao lado da estatua: !treinar " .. listaTexto() .. " (ex.: !treinar espada).")
+	if comJanela[player:getId()] and player:isUsingOtClient() then
 		local opcoes = {}
 		for _, e in ipairs(T.skills) do
 			opcoes[#opcoes + 1] = {chave = e.chave, nome = e.nome}
 		end
 		player:sendExtendedOpcode(T.opcode, json.encode({action = "escolher", data = {opcoes = opcoes}}))
-	else
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[Treino] Escolha a skill dizendo, ao lado da estatua: !treinar " .. listaTexto() .. " (ex.: !treinar espada).")
 	end
 	return true
 end
@@ -129,7 +132,14 @@ function escolha.onExtendedOpcode(player, opcode, buffer)
 		return true
 	end
 	local ok, pacote = pcall(json.decode, buffer)
-	if not ok or type(pacote) ~= "table" or pacote.action ~= "treinar" or type(pacote.data) ~= "table" then
+	if not ok or type(pacote) ~= "table" then
+		return true
+	end
+	if pacote.action == "ola" then
+		comJanela[player:getId()] = true
+		return true
+	end
+	if pacote.action ~= "treinar" or type(pacote.data) ~= "table" then
 		return true
 	end
 	local e = porChave(pacote.data.chave)
