@@ -28,6 +28,8 @@ $title = 'Sistemas do FolgaOt';
 		<p>Thais é a capital. O Marinheiro Folga, em cada porto, leva você a qualquer cidade por 100 gold.</p></div>
 	<div class="fo-card"><h3>&#9876; Tasks, diário e criatura do dia</h3>
 		<p>Tasks com recompensa (<code>!task</code>), recompensa diária com sequência (<code>!diario</code>) e uma criatura por dia com experiência e loot extras (<code>!boosted</code>).</p></div>
+	<div class="fo-card"><h3>&#9878; Treino offline</h3>
+		<p>No andar de cima do templo de Thais, perto do portal da cidade VIP: use a estátua da skill (espada, machado, clava, distância, escudo ou magia), saia do jogo e, ao voltar, ganhe a skill pelo tempo que ficou fora (10 minutos a 12 horas).</p></div>
 	<div class="fo-card"><h3>&#128176; Loja de jogador</h3>
 		<p>Monte sua própria loja com um vendedor NPC, venda por gold ou FOC e receba até offline.</p></div>
 </div>

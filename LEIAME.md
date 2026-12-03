@@ -453,6 +453,14 @@ senão "Preço atual"). Depois de mudar a planilha: `python3 tools/aplicar_preco
 **Montarias só com VIP:** quem comprou continua dono da montaria, mas só consegue montar com o VIP ativo
 (a equipe passa). Quando o VIP acaba, o jogador é desmontado sozinho.
 
+## Treino offline
+
+Seis estátuas no **andar de cima do templo de Thais**, no corredor perto do portal da cidade VIP: espada, machado e clava
+(à esquerda), distância, escudo e magia (à direita). O jogador usa a estátua, sai do jogo e, quando volta, ganha a skill pelo
+tempo que ficou fora (mínimo 10 minutos, máximo 12 horas). Espada, machado, clava e distância também treinam o escudo.
+As rates do servidor valem. As estátuas são criadas pelo servidor ao ligar; posições, tempos e "só VIP" ficam em
+`data/scripts/helblazer/treino_offline.lua`.
+
 ## Comandos de GM rápidos
 
 | Comando | O que faz |
