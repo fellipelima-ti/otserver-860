@@ -453,6 +453,16 @@ senão "Preço atual"). Depois de mudar a planilha: `python3 tools/aplicar_preco
 **Montarias só com VIP:** quem comprou continua dono da montaria, mas só consegue montar com o VIP ativo
 (a equipe passa). Quando o VIP acaba, o jogador é desmontado sozinho.
 
+## Mercador de Loot (em cada cidade)
+
+Ao ligar, o servidor põe um **Mercador de Loot** perto do templo de cada cidade (num piso livre a 2-8 sqm; não precisa
+editar o mapa). Ele compra de uma vez todo o loot que tem preço: `vender loot` (tudo o que está na LootFOC) ou
+`vender mochila` (a mochila, menos a LootFOC), confirma com `sim`, e o dinheiro vai para o banco. `preco <item>` diz o valor.
+Itens raros, épicos e lendários não são vendidos. Preços: o maior valor que algum NPC paga pelo item (NPCs do FolgaOt e do
+Canary), só para itens que monstros dropam, em `data/lib/core/helblazer_precos_loot.lua` (gere de novo com
+`python3 tools/gerar_precos_loot.py /caminho/do/canary`). NPC: `data/npc/scripts/mercador_loot.lua`; posições:
+`data/scripts/helblazer/mercador_loot.lua`.
+
 ## Centro de Treino VIP (treino online)
 
 Portal em **Thais (32353, 32219, 7)**, na frente do Alfaiate Adalberto, **só para VIP** (a equipe passa). Leva a um prédio de
