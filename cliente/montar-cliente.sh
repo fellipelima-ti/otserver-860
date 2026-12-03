@@ -73,7 +73,7 @@ if [ -d "$BOT/default_configs/vBot_4.8" ]; then
 	sed -i 's/"Status: login to enable bot"/"Status: entre no jogo para ligar o bot"/; s/"Status: disabled\\nPress off button to enable"/"Status: desligado\\nClique em Off para ligar"/' "$BOT/bot.lua"
 	sed -i "s/tr('Status: waiting')/tr('Status: aguardando')/; s/tr('Edit')/tr('Editar')/" "$BOT/bot.otui"
 	# quem ja tem a config FolgaOt antiga (sem a aba FolgaBot) recebe a nova
-	sed -i 's#        if not g_resources.directoryExists(targetDir) then#        if not g_resources.directoryExists(targetDir) or (configName == "FolgaOt" and not g_resources.fileExists(targetDir .. "/vBot/folgabot.lua")) then#' "$BOT/bot.lua"
+	sed -i 's#^        if not g_resources.directoryExists(targetDir) then#        if not g_resources.directoryExists(targetDir) or (configName == "FolgaOt" and not g_resources.fileExists(targetDir .. "/vBot/folgabot.lua")) then#' "$BOT/bot.lua"
 	echo "   bot do cliente: config FolgaOt (vBot) selecionada por padrao"
 fi
 
