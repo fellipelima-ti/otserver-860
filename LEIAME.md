@@ -462,6 +462,13 @@ para Thais em cada andar. Todo o prédio é zona sem PvP, e quem está lá dentr
 Se o VIP acabar, o jogador volta para Thais. Para mudar andares/cabines: `tools/criar_treino.py` (gera o prédio no mapa);
 portal e regras em `data/scripts/helblazer/treino_online.lua`.
 
+## Bot do cliente (painel Bot)
+
+O OTClient FolgaOt vem com o **vBot** como config **FolgaOt**, já selecionada para todo personagem (antes abria no simples
+"cavebot_1.3"), com o painel em português e uma config de TargetBot pronta ("todos os monstros"). O `montar-cliente.sh` monta
+isso; o arquivo do TargetBot fica em `cliente/mods/game_bot/default_configs/FolgaOt/`. Nas regras do site: só o bot do cliente
+é permitido.
+
 ## Treino offline
 
 Seis estátuas no **andar de cima do templo de Thais**, no corredor perto do portal da cidade VIP: espada, machado e clava

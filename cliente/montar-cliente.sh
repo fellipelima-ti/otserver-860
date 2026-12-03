@@ -63,6 +63,18 @@ if [ -f "$MAGIAS" ]; then
 	echo "   magias de Monk removidas da lista do cliente"
 fi
 
+# Bot do cliente (painel Bot): config "FolgaOt" (o vBot completo) ja vem selecionada e o painel em portugues
+BOT="$DEST/mods/game_bot"
+if [ -d "$BOT/default_configs/vBot_4.8" ]; then
+	# o vBot completo vira a config FolgaOt (sem apagar os arquivos do FolgaOt ja copiados, ex.: targetbot_configs)
+	mkdir -p "$BOT/default_configs/FolgaOt"
+	cp -rn "$BOT/default_configs/vBot_4.8/." "$BOT/default_configs/FolgaOt/"
+	sed -i 's/config=""/config="FolgaOt"/; s/configList:setCurrentOption(settings\[index\].config)/configList:setCurrentOption(settings[index].config ~= "" and settings[index].config or "FolgaOt")/' "$BOT/bot.lua"
+	sed -i 's/"Status: login to enable bot"/"Status: entre no jogo para ligar o bot"/; s/"Status: disabled\\nPress off button to enable"/"Status: desligado\\nClique em Off para ligar"/' "$BOT/bot.lua"
+	sed -i "s/tr('Status: waiting')/tr('Status: aguardando')/; s/tr('Edit')/tr('Editar')/" "$BOT/bot.otui"
+	echo "   bot do cliente: config FolgaOt (vBot) selecionada por padrao"
+fi
+
 echo ">> [5/5] Pacote de sprites estendido (com montarias, ~51 MB)..."
 mkdir -p "$DEST/data/things/860"
 if [ -f "$DEST/data/things/860/Tibia.spr" ] && [ "$(stat -c %s "$DEST/data/things/860/Tibia.spr")" -gt 200000000 ]; then

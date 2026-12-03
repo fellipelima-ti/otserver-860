@@ -30,6 +30,8 @@ $title = 'Sistemas do FolgaOt';
 		<p>Tasks com recompensa (<code>!task</code>), recompensa diária com sequência (<code>!diario</code>) e uma criatura por dia com experiência e loot extras (<code>!boosted</code>).</p></div>
 	<div class="fo-card"><h3>&#9876; Centro de Treino VIP</h3>
 		<p>Portal em Thais: 4 andares com 480 cabines, cada uma com um saco de pancada. Treine skill e magia sem ser desconectado por ficar parado. Só para VIP.</p></div>
+	<div class="fo-card"><h3>&#129302; Bot do cliente liberado</h3>
+		<p>O OTClient FolgaOt já vem com o bot (painel Bot, config <b>FolgaOt</b>): cura, alvo, cavebot e mais. É o único bot permitido.</p></div>
 	<div class="fo-card"><h3>&#9878; Treino offline</h3>
 		<p>No andar de cima do templo de Thais, perto do portal da cidade VIP: use a estátua da skill (espada, machado, clava, distância, escudo ou magia), saia do jogo e, ao voltar, ganhe a skill pelo tempo que ficou fora (10 minutos a 12 horas).</p></div>
 	<div class="fo-card"><h3>&#128176; Loja de jogador</h3>
