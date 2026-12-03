@@ -33,7 +33,7 @@ $title = 'Sistemas do FolgaOt';
 	<div class="fo-card"><h3>&#129302; Bot do cliente liberado</h3>
 		<p>O OTClient FolgaOt já vem com o bot (painel Bot, config <b>FolgaOt</b>): cura, alvo, cavebot e mais. É o único bot permitido.</p></div>
 	<div class="fo-card"><h3>&#9878; Treino offline</h3>
-		<p>No andar de cima do templo de Thais, perto do portal da cidade VIP: use a estátua da skill (espada, machado, clava, distância, escudo ou magia), saia do jogo e, ao voltar, ganhe a skill pelo tempo que ficou fora (10 minutos a 12 horas).</p></div>
+		<p>No andar de cima do templo de Thais, perto do portal da cidade VIP: use a estátua de treino e escolha a skill (espada, machado, clava, distância, escudo ou magia), saia do jogo e, ao voltar, ganhe a skill pelo tempo que ficou fora (10 minutos a 12 horas).</p></div>
 	<div class="fo-card"><h3>&#128176; Loja de jogador</h3>
 		<p>Monte sua própria loja com um vendedor NPC, venda por gold ou FOC e receba até offline.</p></div>
 </div>

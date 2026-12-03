@@ -1,0 +1,37 @@
+MainWindow
+  id: treinoWindow
+  !text: tr('Treino offline')
+  size: 320 330
+  @onEscape: modules.folgaot_treino.fechar()
+
+  Label
+    id: titulo
+    text-wrap: true
+    text-auto-resize: true
+    text-align: center
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-left: 6
+    margin-right: 6
+    !text: tr('Escolha o que treinar. Você sai do jogo e, ao voltar, ganha a skill pelo tempo que ficou fora (10 min a 12 h).')
+
+  Panel
+    id: botoes
+    anchors.top: titulo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: cancelar.top
+    margin-top: 8
+    margin-bottom: 8
+    layout:
+      type: verticalBox
+      spacing: 4
+
+  Button
+    id: cancelar
+    !text: tr('Cancelar')
+    width: 90
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    @onClick: modules.folgaot_treino.fechar()

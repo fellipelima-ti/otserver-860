@@ -1,0 +1,11 @@
+Module
+  name: folgaot_treino
+  description: FolgaOt - janela para escolher a skill do treino offline
+  author: FolgaOt
+  website: https://github.com/fellipelima-ti/otserver-860
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1002
+  scripts: [ folgaot_treino ]
+  @onLoad: init()
+  @onUnload: terminate()

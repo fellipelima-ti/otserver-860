@@ -1,10 +1,10 @@
 --[[
 	FolgaOt - treino de skill offline (como no Tibia atual / Canary)
 
-	As estatuas ficam no andar de cima do templo de Thais, perto do portal da cidade VIP
-	(sao criadas pelo servidor ao ligar; nao precisa editar o mapa).
-	O jogador usa a estatua da skill, sai do jogo e, quando volta, ganha a skill pelo tempo
-	que ficou fora: de 10 minutos ate 12 horas.
+	Uma estatua no andar de cima do templo de Thais (32369, 32241, 6), perto do portal da cidade VIP
+	(criada pelo servidor ao ligar; nao precisa editar o mapa). Ao usar a estatua, o OTClient FolgaOt abre
+	uma janela para escolher a skill; em outro cliente, o jogador diz !treinar <skill> ao lado dela.
+	O jogador sai do jogo e, quando volta, ganha a skill pelo tempo que ficou fora: de 10 minutos ate 12 horas.
 	  - espada, machado, clava e distancia: treinam a skill e tambem o escudo (shielding)
 	  - escudo: so o shielding
 	  - magia: magic level
@@ -17,14 +17,16 @@ TREINO_OFFLINE = {
 	maximo = 12 * 60 * 60,     -- tempo maximo contado (segundos)
 	storageSkill = 47970,
 	storageInicio = 47971,
-	estatuas = {
-		-- aid, item (aparencia), skill, nome, posicao
-		{aid = 47960, item = 1444, skill = SKILL_SWORD, nome = "espada", pos = Position(32361, 32241, 6)},
-		{aid = 47961, item = 1449, skill = SKILL_AXE, nome = "machado", pos = Position(32363, 32241, 6)},
-		{aid = 47962, item = 1450, skill = SKILL_CLUB, nome = "clava", pos = Position(32365, 32241, 6)},
-		{aid = 47963, item = 1448, skill = SKILL_DISTANCE, nome = "distancia", pos = Position(32373, 32241, 6)},
-		{aid = 47964, item = 1451, skill = SKILL_SHIELD, nome = "escudo", pos = Position(32375, 32241, 6)},
-		{aid = 47965, item = 1445, skill = SKILL_MAGLEVEL, nome = "magia", pos = Position(32377, 32241, 6)},
+	-- uma estatua so, no centro do corredor de cima do templo de Thais; ao usar, o jogador escolhe a skill
+	estatua = {aid = 47960, item = 1444, pos = Position(32369, 32241, 6)},
+	opcode = 202, -- janela de escolha no OTClient FolgaOt (mods/folgaot_treino)
+	skills = {
+		{chave = "espada", skill = SKILL_SWORD, nome = "Espada (sword)"},
+		{chave = "machado", skill = SKILL_AXE, nome = "Machado (axe)"},
+		{chave = "clava", skill = SKILL_CLUB, nome = "Clava (club)"},
+		{chave = "distancia", skill = SKILL_DISTANCE, nome = "Dist\226ncia (distance)"},
+		{chave = "escudo", skill = SKILL_SHIELD, nome = "Escudo (shielding)"},
+		{chave = "magia", skill = SKILL_MAGLEVEL, nome = "Magia (magic level)"},
 	},
 }
 
@@ -32,70 +34,125 @@ local T = TREINO_OFFLINE
 local NOMES_SKILL = {[SKILL_SWORD] = "Sword", [SKILL_AXE] = "Axe", [SKILL_CLUB] = "Club", [SKILL_DISTANCE] = "Distance",
 	[SKILL_SHIELD] = "Shielding", [SKILL_MAGLEVEL] = "Magic level"}
 
-local function porAid(aid)
-	for _, e in ipairs(T.estatuas) do
-		if e.aid == aid then
+local function porChave(chave)
+	chave = tostring(chave or ""):lower():gsub("[^a-z]", "")
+	for _, e in ipairs(T.skills) do
+		if e.chave == chave then
 			return e
 		end
 	end
 	return nil
 end
 
--- ao ligar: coloca as estatuas (se ainda nao estiverem la)
+local function listaTexto()
+	local t = {}
+	for _, e in ipairs(T.skills) do
+		t[#t + 1] = e.chave
+	end
+	return table.concat(t, ", ")
+end
+
+local function pertoDaEstatua(player)
+	local p, e = player:getPosition(), T.estatua.pos
+	return p.z == e.z and math.max(math.abs(p.x - e.x), math.abs(p.y - e.y)) <= 2
+end
+
+-- ao ligar: coloca a estatua (se ainda nao estiver la)
 local criar = GlobalEvent("FolgaOtTreinoOfflineEstatuas")
 function criar.onStartup()
-	for _, e in ipairs(T.estatuas) do
-		local tile = Tile(e.pos)
-		if tile then
-			local item = tile:getItemById(e.item) or Game.createItem(e.item, 1, e.pos)
-			if item then
-				item:setActionId(e.aid)
-				item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, string.format(
-					"Estatua de treino (%s). Use para sair do jogo treinando %s: ao voltar, voce ganha a skill pelo tempo que ficou fora (10 min a 12 h).",
-					e.nome, NOMES_SKILL[e.skill]))
-			end
-		else
-			print(string.format(">> [Treino offline] posicao da estatua de %s nao existe no mapa", e.nome))
-		end
+	local e = T.estatua
+	local tile = Tile(e.pos)
+	if not tile then
+		print(">> [Treino offline] a posicao da estatua nao existe no mapa")
+		return true
+	end
+	local item = tile:getItemById(e.item) or Game.createItem(e.item, 1, e.pos)
+	if item then
+		item:setActionId(e.aid)
+		item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION,
+			"Estatua de treino offline. Use para escolher a skill (espada, machado, clava, distancia, escudo ou magia): voce sai do jogo e, ao voltar, ganha a skill pelo tempo que ficou fora (10 min a 12 h).")
 	end
 	return true
 end
 criar:register()
 
-local usar = Action()
-function usar.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	local e = porAid(item:getActionId())
-	if not e then
-		return false
-	end
+-- comeca o treino da skill escolhida (checa tudo de novo) e tira o jogador do jogo
+local function treinar(player, e)
 	if T.soVip and helblazerEhVip and not helblazerEhVip(player) and not player:getGroup():getAccess() then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[Treino] O treino offline e so para VIP. Compre VIP com FolgaCoins: !vip")
-		return true
+		return
+	end
+	if not pertoDaEstatua(player) then
+		player:sendCancelMessage("Fique ao lado da estatua de treino (templo de Thais, andar de cima).")
+		return
 	end
 	if player:isPzLocked() or player:getCondition(CONDITION_INFIGHT, CONDITIONID_DEFAULT) then
 		player:sendCancelMessage("Voce esta em batalha. Espere sair do combate para treinar.")
-		return true
+		return
 	end
 	if e.skill ~= SKILL_MAGLEVEL and player:getVocation():getId() == 0 then
 		player:sendCancelMessage("Escolha uma vocacao antes de treinar.")
-		return true
+		return
 	end
 	player:setStorageValue(T.storageSkill, e.skill)
 	player:setStorageValue(T.storageInicio, os.time())
-	item:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
-	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Treino] Treinando %s offline. Fique pelo menos 10 minutos fora do jogo (conta ate 12 horas).", NOMES_SKILL[e.skill]))
+	T.estatua.pos:sendMagicEffect(CONST_ME_MAGIC_BLUE)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Treino] Treinando %s offline. Fique pelo menos 10 minutos fora do jogo (conta ate 12 horas).", e.nome))
 	addEvent(function(cid)
 		local p = Player(cid)
 		if p then
 			p:remove()
 		end
 	end, 1000, player:getId())
+end
+
+local usar = Action()
+function usar.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if player:isUsingOtClient() then
+		local opcoes = {}
+		for _, e in ipairs(T.skills) do
+			opcoes[#opcoes + 1] = {chave = e.chave, nome = e.nome}
+		end
+		player:sendExtendedOpcode(T.opcode, json.encode({action = "escolher", data = {opcoes = opcoes}}))
+	else
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[Treino] Escolha a skill dizendo, ao lado da estatua: !treinar " .. listaTexto() .. " (ex.: !treinar espada).")
+	end
 	return true
 end
-for _, e in ipairs(T.estatuas) do
-	usar:aid(e.aid)
-end
+usar:aid(T.estatua.aid)
 usar:register()
+
+-- resposta da janela do OTClient FolgaOt
+local escolha = CreatureEvent("FolgaOtTreinoEscolha")
+function escolha.onExtendedOpcode(player, opcode, buffer)
+	if opcode ~= T.opcode then
+		return true
+	end
+	local ok, pacote = pcall(json.decode, buffer)
+	if not ok or type(pacote) ~= "table" or pacote.action ~= "treinar" or type(pacote.data) ~= "table" then
+		return true
+	end
+	local e = porChave(pacote.data.chave)
+	if e then
+		treinar(player, e)
+	end
+	return true
+end
+escolha:register()
+
+-- reserva para quem nao usa o OTClient FolgaOt: !treinar espada
+local cmd = TalkAction("!treinar")
+function cmd.onSay(player, words, param)
+	local e = porChave(param)
+	if not e then
+		player:sendCancelMessage("Use ao lado da estatua de treino: !treinar " .. listaTexto())
+		return false
+	end
+	treinar(player, e)
+	return false
+end
+cmd:separator(" ")
+cmd:register()
 
 -- ao voltar: aplica o treino
 local function nivel(player, skill)
@@ -107,6 +164,7 @@ end
 
 local login = CreatureEvent("FolgaOtTreinoOfflineLogin")
 function login.onLogin(player)
+	player:registerEvent("FolgaOtTreinoEscolha")
 	local skill = player:getStorageValue(T.storageSkill)
 	local inicio = player:getStorageValue(T.storageInicio)
 	if skill < 0 or inicio <= 0 then

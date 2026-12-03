@@ -476,10 +476,12 @@ isso; o arquivo do TargetBot fica em `cliente/mods/game_bot/default_configs/Folg
 
 ## Treino offline
 
-Seis estátuas no **andar de cima do templo de Thais**, no corredor perto do portal da cidade VIP: espada, machado e clava
-(à esquerda), distância, escudo e magia (à direita). O jogador usa a estátua, sai do jogo e, quando volta, ganha a skill pelo
-tempo que ficou fora (mínimo 10 minutos, máximo 12 horas). Espada, machado, clava e distância também treinam o escudo.
-As rates do servidor valem. As estátuas são criadas pelo servidor ao ligar; posições, tempos e "só VIP" ficam em
+Uma estátua no centro do **andar de cima do templo de Thais** (32369, 32241, 6), perto do portal da cidade VIP. Ao usar a
+estátua, o OTClient FolgaOt abre a janela **Treino offline** para escolher a skill: espada, machado, clava, distância, escudo
+ou magia (mod `cliente/mods/folgaot_treino`, opcode 202). Em outro cliente, o jogador diz `!treinar espada` (ou machado,
+clava, distancia, escudo, magia) ao lado dela. Ele sai do jogo e, quando volta, ganha a skill pelo tempo que ficou fora
+(mínimo 10 minutos, máximo 12 horas). Espada, machado, clava e distância também treinam o escudo. As rates do servidor
+valem. A estátua é criada pelo servidor ao ligar; posição, tempos e "só VIP" ficam em
 `data/scripts/helblazer/treino_offline.lua`.
 
 ## Comandos de GM rápidos
