@@ -9,6 +9,7 @@
 	!autoloot gold                 liga/desliga: moedas do loot vao direto para o banco
 	!autoloot limpar               esvazia a lista
 
+	So para VIP (a equipe passa). Quem nao tem VIP ativo nao usa os comandos e o loot fica no corpo.
 	So vale para o dono do loot (quem causou mais dano) e se ele estiver perto do monstro.
 	Limites em data/lib/core/helblazer_sistemas.lua (HELBLAZER_AUTOLOOT).
 ]]
@@ -50,9 +51,18 @@ local function acharItem(nome)
 	return it
 end
 
+-- autoloot so para VIP (a equipe passa)
+local function podeUsar(player)
+	return player:getGroup():getAccess() or (helblazerEhVip and helblazerEhVip(player))
+end
+
 local comando = TalkAction("!autoloot")
 
 function comando.onSay(player, words, param)
+	if not podeUsar(player) then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[VIP] O autoloot e so para VIP: os itens da sua lista caem direto na LootFOC. Compre VIP com FolgaCoins: !vip")
+		return false
+	end
 	local acao, resto = param:match("^%s*(%S*)%s*(.-)%s*$")
 	acao = (acao or ""):lower()
 
@@ -116,7 +126,7 @@ local coleta = EventCallback
 
 coleta.onDropLoot = function(monster, corpse)
 	local player = Player(corpse:getCorpseOwner())
-	if not player then
+	if not player or not podeUsar(player) then
 		return
 	end
 

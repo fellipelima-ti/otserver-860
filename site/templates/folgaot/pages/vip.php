@@ -48,6 +48,7 @@ if ($logged) {
 	<tr><td>Bosses VIP</td><td>Cavaleiro Caído e Capitão Maré Negra, perto de Rhyves, com baú de recompensa. <a href="<?php echo getLink('bosses'); ?>">Ver bosses</a></td></tr>
 	<tr><td>Experiência</td><td>+10% de experiência de monstros</td></tr>
 	<tr><td>Raridade</td><td>+10% de chance de item Raro, Épico ou Lendário</td></tr>
+	<tr><td>Autoloot</td><td><code>!autoloot add &lt;item&gt;</code>: os itens da sua lista saem do corpo e caem direto na LootFOC</td></tr>
 	<tr><td>Montarias</td><td>Só quem tem VIP ativo consegue montar (as montarias compradas continuam suas)</td></tr>
 	<tr><td>Barco</td><td>Viagens com o Marinheiro Folga de graça</td></tr>
 	<tr><td>Conta inteira</td><td>Vale para todos os personagens da conta. Comprar com o VIP ativo soma os dias.</td></tr>

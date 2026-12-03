@@ -8,7 +8,7 @@ $grupos = [
 		['!boosted', 'criatura do dia (+50% exp e loot em dobro)'],
 		['!bosses', 'bosses, salas livres e o seu tempo de espera'],
 	],
-	'Loot' => [
+	'Loot (só VIP)' => [
 		['!autoloot add <item>', 'põe um item na sua lista de autoloot'],
 		['!autoloot remove <item>', 'tira um item da lista'],
 		['!autoloot gold', 'liga/desliga o gold direto para o banco'],

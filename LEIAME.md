@@ -443,6 +443,8 @@ Os preços padrão da store vêm de `docs/store_precos_folgaot.xlsx` (aba Store:
 senão "Preço atual"). Depois de mudar a planilha: `python3 tools/aplicar_precos.py docs/store_precos_folgaot.xlsx`
 (gera `data/lib/core/helblazer_precos.lua`) e reinicie o servidor. O `/preco` no jogo continua valendo por cima.
 
+**Autoloot só com VIP:** `!autoloot add <item>` monta a lista e, ao matar, os itens da lista saem do corpo e caem na LootFOC (sem LootFOC, na mochila). Sem VIP ativo os comandos não funcionam e o loot fica no corpo (a equipe passa).
+
 **Montarias só com VIP:** quem comprou continua dono da montaria, mas só consegue montar com o VIP ativo
 (a equipe passa). Quando o VIP acaba, o jogador é desmontado sozinho.
 
