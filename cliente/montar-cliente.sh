@@ -79,9 +79,10 @@ import sys
 p = sys.argv[1]
 s = open(p, encoding='latin-1').read()
 if 'folgaotBotMudou' not in s:
-	velho = '        if not g_resources.directoryExists(targetDir) then'
-	assert velho in s, 'bot.lua diferente do esperado'
-	s = s.replace(velho, '        if not g_resources.directoryExists(targetDir) or (configName == "FolgaOt" and folgaotBotMudou(configName, targetDir)) then')
+	# so a primeira checagem (a de dentro, depois do makeDir, tem 12 espacos e tem que ficar como esta)
+	velho = '\n        if not g_resources.directoryExists(targetDir) then\n'
+	assert s.count(velho) == 1, 'bot.lua diferente do esperado'
+	s = s.replace(velho, '\n        if not g_resources.directoryExists(targetDir) or (configName == "FolgaOt" and folgaotBotMudou(configName, targetDir)) then\n', 1)
 	s = s.replace('function createDefaultConfigs()', '''-- FolgaOt: copia de novo a config FolgaOt quando o folgabot.lua do cliente mudou (as configuracoes salvas ficam)
 function folgaotBotMudou(configName, targetDir)
     local novo = "default_configs/" .. configName .. "/vBot/folgabot.lua"
