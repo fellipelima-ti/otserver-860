@@ -563,6 +563,13 @@ servidor e 37360 no cliente. O desenho fica em `cliente/folgaot_sprites/mochila_
 `montar-cliente.sh` põe o item no Tibia.dat/Tibia.spr com `tools/sprite_item_novo.py`. As LootFOCs antigas (jewelled backpack)
 viram a mochila nova quando o jogador loga, com tudo dentro. Imagem grande para o site: `site/templates/folgaot/images/lootfoc.png`.
 
+**Página Itens** (menu Biblioteca): todos os equipamentos do jogo separados por categoria (capacetes, armaduras, calças,
+botas, escudos, espadas, machados, clavas, distância, munição, varinhas, amuletos, anéis e mochilas), com imagem, ataque,
+defesa, armadura, bônus, proteções, level e vocação para usar, peso, quanto o Mercador de Loot paga e quem dropa (com link
+para a página Monstros e loot). Filtros por categoria e vocação, busca e ordem por nome, level, força ou preço. Dados em
+`site/itens/`; gere de novo com `python3 tools/gerar_itens.py <Tibia.dat> <Tibia.spr>` (rode antes o gerar_bestiario.py,
+de onde vem o "quem dropa") e o `./instalar-site.sh`.
+
 **Página Magias** (menu Biblioteca): todas as magias e runas com o ícone do jogo, palavras, level, mana, vocações e uma
 prévia animada (o personagem lança a magia, o projétil voa e o efeito aparece na área real dela). Filtros por vocação e
 tipo, busca e "só as exclusivas". Os dados e as imagens ficam em `site/magias/`; depois de mudar magias, gere de novo com

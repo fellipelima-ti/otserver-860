@@ -65,6 +65,12 @@ if [ -d "$DIR/site/bestiario" ]; then
 	rm -rf "$SITE/folgaot-bestiario"
 	cp -r "$DIR/site/bestiario" "$SITE/folgaot-bestiario"
 fi
+# pagina Itens: dados e imagens gerados por tools/gerar_itens.py
+if [ -d "$DIR/site/itens" ]; then
+	rm -rf "$SITE/folgaot-itens"
+	cp -r "$DIR/site/itens" "$SITE/folgaot-itens"
+	chown -R www-data:www-data "$SITE/folgaot-itens" 2> /dev/null || true
+fi
 # pagina Magias: dados, icones e animacoes gerados por tools/gerar_magias.py
 if [ -d "$DIR/site/magias" ]; then
 	rm -rf "$SITE/folgaot-magias"
@@ -154,6 +160,11 @@ INSERT INTO myaac_settings (name, \`key\`, value) VALUES ('core', 'template', 'f
 		WHEN 'online' THEN 'Quem está online' WHEN 'last-kills' THEN 'Últimas mortes' WHEN 'ots-info' THEN 'Informações do servidor'
 		WHEN 'exp-stages' THEN 'Estágios de experiência' WHEN 'exp-table' THEN 'Tabela de experiência' ELSE name END
 		WHERE template = 'folgaot';"
+	# menu Biblioteca: pagina Itens (logo depois de Monstros e loot)
+	if [ -z "$(mysql "$DB_NOME" -N -e "SELECT id FROM myaac_menu WHERE template = 'folgaot' AND link = 'itens'")" ]; then
+		mysql "$DB_NOME" -e "INSERT INTO myaac_menu (template, name, link, blank, color, category, ordering, enabled)
+			SELECT 'folgaot', 'Itens', 'itens', 0, '', category, ordering, 1 FROM myaac_menu WHERE template = 'folgaot' AND link = 'bestiario' LIMIT 1;"
+	fi
 	# menu Conta: pagina Confirmar conta (plugin folgaot-conta)
 	if [ -z "$(mysql "$DB_NOME" -N -e "SELECT id FROM myaac_menu WHERE template = 'folgaot' AND link = 'confirmar'")" ]; then
 		mysql "$DB_NOME" -e "INSERT INTO myaac_menu (template, name, link, blank, color, category, ordering, enabled)

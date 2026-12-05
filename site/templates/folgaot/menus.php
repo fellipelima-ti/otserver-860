@@ -31,6 +31,7 @@ return [
 	],
 	MENU_CATEGORY_LIBRARY => [
 		'Monstros e loot' => 'bestiario',
+		'Itens' => 'itens',
 		'Magias' => 'magias',
 		'Informações do servidor' => 'ots-info',
 		'Estágios de experiência' => 'exp-stages',

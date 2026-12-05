@@ -85,6 +85,11 @@ $folgaVersao = is_file($folgaDados) ? filemtime($folgaDados) : 0;
 	busca.addEventListener('input', function () { clearTimeout(t); t = setTimeout(filtrar, 200); });
 	[ordem, soMapa, soBoss].forEach(function (e) { e.addEventListener('change', filtrar); });
 	mais.addEventListener('click', function () { mostrando += POR_PAGINA; desenhar(); });
+	// link vindo da pagina Itens (#nome do monstro): ja abre filtrado
+	if (location.hash.length > 1) {
+		busca.value = decodeURIComponent(location.hash.slice(1));
+		soMapa.checked = false;
+	}
 	filtrar();
 })();
 </script>
