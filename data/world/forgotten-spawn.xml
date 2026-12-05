@@ -82194,7 +82194,6 @@
 		<monster name="Cobra" x="0" y="0" z="5" spawntime="90" />
 	</spawn>
 	<spawn centerx="32988" centery="32391" centerz="5" radius="1">
-		<monster name="Ghoul" x="0" y="0" z="5" spawntime="90" />
 	</spawn>
 	<spawn centerx="33000" centery="32409" centerz="5" radius="1">
 		<monster name="Ghoul" x="0" y="0" z="5" spawntime="90" />

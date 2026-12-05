@@ -34,6 +34,8 @@ $title = 'Sistemas do FolgaOt';
 		<p>O OTClient FolgaOt já vem com o bot (painel Bot, config <b>FolgaOt</b>): cura, alvo, cavebot e mais. É o único bot permitido.</p></div>
 	<div class="fo-card"><h3>&#9878; Treino offline</h3>
 		<p>No andar de cima do templo de Thais, perto do portal da cidade VIP: use a estátua de treino e escolha a skill (espada, machado, clava, distância, escudo ou magia), saia do jogo e, ao voltar, ganhe a skill pelo tempo que ficou fora (10 minutos a 12 horas).</p></div>
+	<div class="fo-card"><h3>&#10024; Imbuements</h3>
+		<p>No santuário da cidade VIP, coloque nos seus equipamentos roubo de vida e mana, crítico, dano elemental, proteções, skills e velocidade, usando os materiais que os monstros dropam. Até 2 por item, 20 horas cada.</p></div>
 	<div class="fo-card"><h3>&#9876; Invasões</h3>
 		<p>De tempos em tempos uma horda ataca uma cidade: 3 ondas de monstros e um chefe no fim. Quem ajudar a derrotar o chefe ganha FOC. Veja com <code>!invasao</code>.</p></div>
 	<div class="fo-card"><h3>&#128197; Eventos da semana</h3>

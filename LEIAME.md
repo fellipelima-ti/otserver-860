@@ -464,6 +464,20 @@ senão "Preço atual"). Depois de mudar a planilha: `python3 tools/aplicar_preco
 - **Eventos da semana** (`data/scripts/helblazer/eventos_semana.lua`): sábado e domingo XP em dobro, quarta loot em dobro,
   sexta skills 2x. Avisa no login e na virada do dia; `!eventos` mostra a semana.
 
+## Imbuements
+
+Santuário de imbuement na **cidade VIP** (Rhyves), perto da chegada do portal (o servidor cria ao ligar). Ao usar o
+santuário, o OTClient FolgaOt abre a janela (mod `cliente/mods/folgaot_imbuement`, opcode 204): escolha o item equipado,
+o imbuement e o nível (Básico, Intrincado, Poderoso), vendo o custo e quantos materiais você tem. Em outro cliente:
+`!imbuir <slot> <tipo> <nível>` e `!imbuir remover <slot> <tipo>`.
+- Cada item aceita até 2 imbuements (tipos diferentes); cada um dura 20 horas. Ao olhar o item, aparece o que ele tem.
+- Custo como no Tibia: 25 / +15 / +10 materiais de monstro e 7.500 / 60.000 / 250.000 gold (mochila + banco).
+- Tipos: vampirismo e vazio (roubo de vida/mana), golpe (crítico com "CRÍTICO!" em cima do monstro), dano elemental
+  (fogo, terra, gelo, energia, morte), proteções (fogo, terra, gelo, energia, morte, sagrado), skills (espada, machado,
+  clava, distância, escudo, magic level) e velocidade (botas).
+- O santuário (item 45060) não é "usar com": o `tools/ajustar_dat.py` tira essa marcação do items.otb e do Tibia.dat do
+  cliente (o `montar-cliente.sh` faz isso). Script: `data/scripts/helblazer/imbuements.lua`.
+
 ## Mercado (marketplace) no depot
 
 Ao lado de um armário de depot, o jogador abre o **Mercado**: no OTClient FolgaOt pelo botão **Mercado** do painel (ou

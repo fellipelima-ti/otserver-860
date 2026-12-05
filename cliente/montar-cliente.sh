@@ -125,6 +125,8 @@ fi
 # itens com desenho proprio do FolgaOt (o servidor ja conhece esses ids no items.otb)
 # mochila da LootFOC: item 37360 do cliente (57360 no servidor), com as marcacoes da jewelled backpack
 python3 "$DIR/../tools/sprite_item_novo.py" "$DEST/data/things/860" "$DIR/folgaot_sprites/mochila_lootfoc.rgba" 5801 37360
+# santuario de imbuement (25060): sem "usar com", para o clique abrir a janela direto (igual ao items.otb do servidor)
+python3 "$DIR/../tools/ajustar_dat.py" "$DEST/data/things/860" multiuse 25060
 
 VERSAO_FOLGAOT="$(git -c safe.directory='*' -C "$DIR/.." log -1 --format='%h %cd' --date=format:'%d/%m/%Y %H:%M' 2>/dev/null || echo '?')"
 echo "$VERSAO_FOLGAOT" > "$DEST/folgaot-versao.txt"

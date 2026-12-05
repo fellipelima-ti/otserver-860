@@ -1,0 +1,11 @@
+Module
+  name: folgaot_imbuement
+  description: FolgaOt - janela do santuario de imbuement
+  author: FolgaOt
+  website: https://github.com/fellipelima-ti/otserver-860
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1004
+  scripts: [ folgaot_imbuement ]
+  @onLoad: init()
+  @onUnload: terminate()
