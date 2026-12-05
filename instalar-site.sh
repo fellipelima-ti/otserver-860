@@ -82,6 +82,35 @@ cp -r "$DIR/site/plugins/." "$SITE/plugins/"
 cp "$DIR/site/mail/"*.twig "$SITE/system/templates/"
 sed -i "s#success('You have now verified your e-mail, this will increase the security of your account. Thank you for doing this. You can now <a href=' . getLink('account/manage') . '>log in</a>.');#success('E-mail confirmado! Obrigado. Agora você pode <a href=' . getLink('account/manage') . '>entrar na sua conta</a>.');#" "$SITE/system/pages/account/confirm-email.php" 2> /dev/null || true
 sed -i "s#Agora voce pode <a href#Agora você pode <a href#" "$SITE/system/pages/account/confirm-email.php" 2> /dev/null || true
+# criar conta: se o e-mail de confirmacao falhar (SMTP fora do ar, senha de app trocada...), o MyAAC apagava a conta
+# recem-criada e mostrava erro. Agora a conta fica criada e ja confirmada, para o jogador nao perder o cadastro.
+python3 - "$SITE/system/pages/account/create.php" <<'PYCONTA' || echo "   AVISO: nao consegui ajustar a criacao de conta (system/pages/account/create.php)"
+import sys
+p = sys.argv[1]
+s = open(p, encoding='utf-8').read()
+if 'FolgaOt: e-mail falhou' not in s:
+	velho = """				error('An error occurred while sending email! Account not created. Try again. For Admin: More info can be found in system/logs/mailer-error.log');
+				$new_account->delete();
+
+				return;"""
+	novo = """				// FolgaOt: e-mail falhou - a conta fica criada e ja confirmada (antes o MyAAC apagava a conta)
+				AccountEmailVerify::where('account_id', $new_account->getId())->delete();
+				$contaFolga = \\MyAAC\\Models\\Account::find($new_account->getId());
+				if ($contaFolga) {
+					$contaFolga->email_verified = 1;
+					$contaFolga->save();
+				}
+				log_append('mailer-error.log', 'FolgaOt: e-mail de confirmacao nao enviado para ' . $email . ' (conta criada assim mesmo)');
+				warning('Sua conta foi criada! Não conseguimos enviar o e-mail de confirmação agora, mas você já pode entrar e jogar.');
+				$twig->display('success.html.twig', array(
+					'title' => 'Conta criada',
+					'description' => 'Sua conta é <b>' . $tmp_account . '</b>. Guarde o nome da conta e a senha num lugar seguro e nunca passe para ninguém.',
+					'custom_buttons' => setting('core.account_create_character_create') ? '' : null
+				));"""
+	if velho in s:
+		s = s.replace(velho, novo)
+		open(p, 'w', encoding='utf-8').write(s)
+PYCONTA
 # icone do site (aba do navegador): a moeda do FolgaOt no lugar do "M" do MyAAC
 cp "$DIR/site/icone/favicon.png" "$SITE/images/favicon.png"
 cp "$DIR/site/icone/favicon.png" "$SITE/images/folgaot-icone.png"
