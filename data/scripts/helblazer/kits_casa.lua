@@ -4,8 +4,8 @@
 	O kit (decoration kit com o atributo "kit" = id do movel) fica na mochila. Usando o kit dentro da sua casa,
 	o movel e montado no piso para onde o personagem esta olhando. !embrulhar (olhando para um movel montado
 	por kit) guarda de novo no kit. So o dono da casa ou um sub-dono pode montar e embrulhar.
-	Upgrades que funcionam: caixa de correio, santuario de imbuement (vira o nosso, 45060), bonecos de exercicio
-	(exercicio.lua) e santuario de recompensa diaria (da o premio do !diario).
+	Upgrades que funcionam: caixa de correio, santuario de imbuement (vira o nosso, 45060) e santuario de recompensa
+	diaria (da o premio do !diario).
 	Camas: o kit monta as 2 metades (a 2a na direcao da cama). Casks e kegs: as cargas ficam no item ("cargas") e voltam
 	para o kit ao embrulhar; usar o cask/keg enche os frascos vazios da mochila com a pocao dele.
 ]]

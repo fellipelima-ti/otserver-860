@@ -6,7 +6,7 @@ Uso (na pasta do servidor):
   python3 tools/gerar_store_canary.py <pasta do canary> <Tibia.dat> <Tibia.spr>
 
 Le data/modules/scripts/gamestore/catalog/*.lua do Canary e grava data/lib/core/helblazer_store_canary.lua com:
-runas, pocoes, armas de exercicio, decoracoes, moveis, upgrades de casa e outfits completos, so com o que o nosso
+runas, pocoes, decoracoes, moveis, upgrades de casa (sem os bonecos de exercicio) e outfits completos, so com o que o nosso
 cliente desenha (itens com id do cliente <= ao maior do Tibia.dat e no items.otb; outfits com desenho no Tibia.spr).
 Os precos do Canary (Tibia Coins) viram FOC divididos por 3 (como as pocoes que ja vendiamos).
 Tambem acrescenta os outfits da Store no data/XML/outfits.xml (entre marcadores, unlocked="no").
@@ -59,7 +59,7 @@ end
 io.write("{" .. table.concat(out, ",") .. "}")
 '''
 
-ARQUIVOS = ['consumables_runes', 'consumables_potions', 'consumables_exercise_weapons', 'house_decorations',
+ARQUIVOS = ['consumables_runes', 'consumables_potions', 'house_decorations',
 	'house_furniture', 'house_upgrades', 'cosmetics_outfits', 'consumables_casks', 'consumables_kegs', 'beds']
 
 
@@ -93,13 +93,13 @@ def main():
 		return look <= max_outfit and look in sprites.roupas and roupa(sprites, look).getbbox() is not None
 
 	blocos = {}
-	for chave, arquivo in (('runas', 'consumables_runes'), ('pocoes', 'consumables_potions'), ('exercicio', 'consumables_exercise_weapons'),
+	for chave, arquivo in (('runas', 'consumables_runes'), ('pocoes', 'consumables_potions'),
 			('decoracoes', 'house_decorations'), ('moveis', 'house_furniture'), ('upgrades', 'house_upgrades'),
 			('casks', 'consumables_casks'), ('kegs', 'consumables_kegs')):
 		linhas = []
 		for o in d[arquivo].get('offers', []):
 			sid = item(o.get('itemtype'))
-			if not sid:
+			if not sid or 'Exercise Dummy' in o['name']:  # sem treino com armas de exercicio
 				continue
 			qtd = o.get('count') or (500 if chave == 'kegs' else 1)
 			linhas.append('\t\t{%s, %d, %d, %d},' % (lua_str(o['name']), sid, qtd, foc(o['price'])))
@@ -126,7 +126,7 @@ def main():
 		f.write('-- FolgaOt: ofertas da Store trazidas do Canary (gerado por tools/gerar_store_canary.py)\n')
 		f.write('-- {nome, id do servidor, quantidade, preco em FOC}; outfits: {nome, looktype masculino, feminino, preco}\n')
 		f.write('HELBLAZER_STORE_CANARY = {\n')
-		for chave in ('runas', 'pocoes', 'exercicio', 'decoracoes', 'moveis', 'upgrades', 'casks', 'kegs', 'camas', 'outfits'):
+		for chave in ('runas', 'pocoes', 'decoracoes', 'moveis', 'upgrades', 'casks', 'kegs', 'camas', 'outfits'):
 			f.write('\t%s = {\n%s\n\t},\n' % (chave, '\n'.join(blocos[chave])))
 		f.write('}\n')
 

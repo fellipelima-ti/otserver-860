@@ -555,10 +555,8 @@ Comandos: `!prey`, `!prey escolher|lista|bonus|monstro`. Script: `data/scripts/h
 `data/lib/core/helblazer_store_canary.lua` só com o que o nosso cliente desenha (preço em FOC = Tibia Coins / 3), e põe os
 outfits no `data/XML/outfits.xml` (marcadores STORE CANARY). Categorias novas na Store (`store_janela.lua`):
 - **Poções** (22, em 100 e 250) e **Runas** (26; 250 cargas = 3 runas, o 8.60 leva até 100 por runa);
-- **Treino**: armas de exercício (normal, durable, lasting) para usar num boneco de exercício (`data/scripts/helblazer/exercicio.lua`):
-  bonecos públicos em Thais e na cidade VIP (criados ao ligar) e os de casa da Store (+10%); só em área protegida;
-- **Casa**: decorações (195) e móveis (90), divididos por letras, e upgrades (caixa de correio, santuário de imbuement, bonecos de
-  exercício, santuário de recompensa diária). Vêm num kit: usando o kit dentro da sua casa, o móvel é montado no piso à frente;
+- **Casa**: decorações (195) e móveis (90), divididos por letras, e upgrades (caixa de correio, santuário de imbuement,
+  santuário de recompensa diária; sem bonecos e armas de exercício). Vêm num kit: usando o kit dentro da sua casa, o móvel é montado no piso à frente;
   `!embrulhar` guarda de novo (`data/scripts/helblazer/kits_casa.lua`);
 - **Outfits** completos (51, com os 2 addons, para os dois sexos);
 - **Utilidades**: Gold Converter, espaço de prey permanente (sem VIP), troca de sexo e troca de nome (`!nome`, `troca_nome.lua`).

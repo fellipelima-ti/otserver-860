@@ -256,14 +256,6 @@ local function montar()
 			string.format("%s: %d cargas (em %d runas), direto na sua mochila.", r[1], r[3], math.ceil(r[3] / 100)), darRuna(r[2], r[3]))
 	end
 
-	-- Treino com armas de exercicio (data/scripts/helblazer/exercicio.lua)
-	categoria("Treino", 9, CAT_ITEM)
-	for _, a in ipairs(SC.exercicio or {}) do
-		oferta("Treino", CAT_ITEM, a[1], a[2], a[4], 1,
-			a[1] .. ".\n\nUse a arma num boneco de exercicio (Centro de Treino, cidade VIP ou o boneco da sua casa) para treinar a skill dela sem parar, ate as cargas acabarem. Funciona so em area protegida.",
-			darItemId(a[2], math.max(1, ItemType(a[2]):getCharges())))
-	end
-
 	-- Casa: decoracoes, moveis e upgrades vem num kit (use o kit no chao da sua casa: data/scripts/helblazer/kits_casa.lua)
 	categoria("Casa", 13, CAT_ITEM)
 	local function casa(titulo, lista, texto)
@@ -292,7 +284,7 @@ local function montar()
 	end
 	emFaixas("Decora\231\245es", SC.decoracoes or {}, "Decoracao para a sua casa.")
 	emFaixas("M\243veis", SC.moveis or {}, "Movel para a sua casa.")
-	casa("Upgrades da casa", SC.upgrades or {}, "Funciona de verdade: caixa de correio, santuario de imbuement e bonecos de exercicio (+10% de treino).")
+	casa("Upgrades da casa", SC.upgrades or {}, "Funciona de verdade: caixa de correio, santuario de imbuement e santuario de recompensa diaria.")
 	categoria("Casks e kegs", 13, CAT_ITEM, "Casa")
 	for _, lista in ipairs({SC.casks or {}, SC.kegs or {}}) do
 		for _, k in ipairs(lista) do
