@@ -473,7 +473,7 @@ Charms (desbloqueados com pontos e colocados num monstro com bestiário completo
 Gelo, Choque, Maldição e Divino (10% de chance de causar 5% da vida máxima do monstro no elemento), Esquiva (10% de não
 levar o golpe), Adrenalina (10% de correr mais ao levar golpe), Golpe Baixo (8% de crítico +50%) e Estripar (20% de loot
 dobrado). Janela no OTClient FolgaOt (botão Bestiário no painel; mod `cliente/mods/folgaot_bestiario`, opcode 205).
-Comandos: `!bestiario [monstro]`, `!charms`, `!charm desbloquear|usar|tirar`. Script: `data/scripts/helblazer/bestiario.lua`.
+Aviso de progresso na tela a cada 10% das mortes (`!bestiario avisos off` desliga). Comandos: `!bestiario [monstro]`, `!charms`, `!charm desbloquear|usar|tirar`. Script: `data/scripts/helblazer/bestiario.lua`.
 
 ## Bosstiary
 

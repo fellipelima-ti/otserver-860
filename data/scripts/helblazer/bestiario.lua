@@ -12,11 +12,11 @@
 	  Esquiva: 10% de chance de nao levar o golpe do monstro;  Adrenalina: 10% de chance de correr mais por 10 s ao
 	  levar golpe;  Golpe Baixo: 8% de chance de critico (+50%) no monstro;  Estripar: 20% de chance de loot extra.
 	No OTClient FolgaOt: janela do Bestiario (mod cliente/mods/folgaot_bestiario, opcode 205, botao no painel).
-	Comandos: !bestiario [monstro], !charms, !charm desbloquear <charm>, !charm usar <charm> <monstro>, !charm tirar <charm>.
+	Comandos: !bestiario [monstro], !bestiario avisos on|off (aviso a cada 10%), !charms, !charm desbloquear <charm>, !charm usar <charm> <monstro>, !charm tirar <charm>.
 	Dados: tabelas folgaot_bestiario e folgaot_charms; pontos de charm no storage 48200.
 ]]
 
-BESTIARIO = {opcode = 205, storagePontos = 48200}
+BESTIARIO = {opcode = 205, storagePontos = 48200, storageAvisos = 48202}
 local B = BESTIARIO
 
 local CHARMS = {
@@ -142,6 +142,13 @@ local function contarMorte(player, mt)
 	mortes[guid][nome] = agora
 	sujos[guid][nome] = true
 	local e0, e1 = etapa(antes, total), etapa(agora, total)
+	-- aviso de progresso a cada 10% (desliga com !bestiario avisos off)
+	local passo = math.max(1, math.floor(total / 10))
+	if e1 == e0 and e1 < 3 and math.floor(agora / passo) > math.floor(antes / passo) and player:getStorageValue(B.storageAvisos) ~= 0 then
+		local proxima = e1 == 0 and math.ceil(total / 10) or (e1 == 1 and math.ceil(total / 2) or total)
+		player:sendTextMessage(MESSAGE_STATUS_SMALL, string.format("[Bestiario] %s: %d/%d (%d%%). Proxima etapa em %d mortes.",
+			mt:name(), agora, total, math.floor(agora * 100 / total), proxima - agora))
+	end
 	if e1 > e0 then
 		if e1 == 3 then
 			addPontos(player, pts)
@@ -492,6 +499,11 @@ iniciar:register()
 local cmdB = TalkAction("!bestiario")
 function cmdB.onSay(player, words, param)
 	param = param:gsub("^%s+", ""):gsub("%s+$", "")
+	if param == "avisos off" or param == "avisos on" then
+		player:setStorageValue(B.storageAvisos, param == "avisos on" and 1 or 0)
+		player:sendTextMessage(MESSAGE_INFO_DESCR, "[Bestiario] Avisos de progresso " .. (param == "avisos on" and "ligados." or "desligados (as etapas continuam avisando)."))
+		return false
+	end
 	if param == "" then
 		local l = lista(player, "", 1)
 		player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("[Bestiario] %d monstros com mortes, %d completos, %d pontos de charm. Veja um: !bestiario <monstro>. Charms: !charms",
