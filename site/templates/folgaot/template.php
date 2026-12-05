@@ -117,7 +117,7 @@ $folgaUri = trim(explode('?', URI)[0] ?? '', '/');
 					<input type="password" name="password_login" placeholder="Senha" maxlength="29" />
 					<button type="submit" class="fo-botao fo-botao-vermelho">Entrar</button>
 				</form>
-				<a class="fo-link" href="<?php echo getLink('account/create'); ?>">Criar conta grátis</a>
+				<a class="fo-link" href="<?php echo getLink('account/create'); ?>">Criar conta</a>
 				<a class="fo-link" href="<?php echo getLink('account/lost'); ?>">Esqueci a senha</a>
 			<?php } ?>
 		</section>

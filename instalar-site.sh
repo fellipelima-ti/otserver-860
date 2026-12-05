@@ -111,6 +111,65 @@ if 'FolgaOt: e-mail falhou' not in s:
 		s = s.replace(velho, novo)
 		open(p, 'w', encoding='utf-8').write(s)
 PYCONTA
+# textos de "conta criada" e "personagem criado" em portugues e com o nome do servidor (o MyAAC dizia "See you in Tibia!")
+python3 - "$SITE/system/pages/account/create.php" "$SITE/system/src/CreateCharacter.php" <<'PYTEXTOS' || echo "   AVISO: nao consegui traduzir os textos de conta criada"
+import sys
+trocas = {
+	sys.argv[1]: [
+		("""			echo 'Your account';
+			if(setting('core.account_create_character_create')) {
+				echo ' and character have';
+			}
+			else {
+				echo ' has';
+			}
+
+			echo ' been created.';
+			if(!setting('core.account_create_character_create')) {
+				echo ' Now you can login and create your first character.';
+			}
+
+			echo ' See you in Tibia!<br/><br/>';""",
+		"""			if(setting('core.account_create_character_create')) {
+				echo 'Sua conta e o seu personagem foram criados.';
+			}
+			else {
+				echo 'Sua conta foi criada. Agora entre e crie o seu primeiro personagem.';
+			}
+			echo ' Nos vemos no ' . configLua('serverName') . '!<br/><br/>';"""),
+		("echo 'Your account has been created.<br/><br/>';", "echo 'Sua conta foi criada.<br/><br/>';"),
+		("$title = 'Create Account';", "$title = 'Criar conta';"),
+		('warning("Before you can login - you need to verify your E-Mail. The verification link has been sent to $email. If the message is not coming - remember to check the SPAM folder.");',
+		 'warning("Antes de entrar, confirme o seu e-mail: mandamos o link de confirmação para $email. Se não chegar, olhe a caixa de spam.");'),
+		("'title' => 'Account Created',", "'title' => 'Conta criada',"),
+		("""'Your account ' . $account_type . ' is <b>' . $tmp_account . '</b><br/>You will need the account ' . $account_type . ' and your password to play on ' . configLua('serverName') . '.
+						Please keep your account ' . $account_type . ' and password in a safe place and
+						never give your account ' . $account_type . ' or password to anybody.',""",
+		 """'Sua conta é <b>' . $tmp_account . '</b>.<br/>Você vai precisar do nome da conta e da senha para jogar no ' . configLua('serverName') . '.
+						Guarde os dois num lugar seguro e nunca passe para ninguém.',"""),
+	],
+	sys.argv[2]: [
+		("""			'title' => 'Character Created',
+			'description' => 'The character <b>' . $name . '</b> has been created.<br/>
+					Please select the outfit when you log in for the first time.<br/><br/>
+					<b>See you on ' . configLua('serverName') . '!</b>'""",
+		 """			'title' => 'Personagem criado',
+			'description' => 'O personagem <b>' . $name . '</b> foi criado.<br/>
+					Escolha a roupa dele quando entrar no jogo pela primeira vez.<br/><br/>
+					<b>Nos vemos no ' . configLua('serverName') . '!</b>'"""),
+	],
+}
+for arq, lista in trocas.items():
+	try:
+		s = open(arq, encoding='utf-8').read()
+	except OSError:
+		continue
+	novo = s
+	for velho, bom in lista:
+		novo = novo.replace(velho, bom)
+	if novo != s:
+		open(arq, 'w', encoding='utf-8').write(novo)
+PYTEXTOS
 # icone do site (aba do navegador): a moeda do FolgaOt no lugar do "M" do MyAAC
 cp "$DIR/site/icone/favicon.png" "$SITE/images/favicon.png"
 cp "$DIR/site/icone/favicon.png" "$SITE/images/folgaot-icone.png"
