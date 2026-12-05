@@ -14,6 +14,7 @@ return [
 	],
 	MENU_CATEGORY_ACCOUNT => [
 		'Minha conta' => 'account/manage',
+		'Suporte' => 'suporte',
 		'Criar conta' => 'account/create',
 		'Confirmar conta' => 'confirmar',
 		'Perdi minha conta' => 'account/lost',

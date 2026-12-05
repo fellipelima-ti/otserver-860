@@ -258,6 +258,11 @@ INSERT INTO myaac_settings (name, \`key\`, value) VALUES ('core', 'template', 'f
 		mysql "$DB_NOME" -e "INSERT INTO myaac_menu (template, name, link, blank, color, category, ordering, enabled)
 			SELECT 'folgaot', 'Confirmar conta', 'confirmar', 0, '', category, ordering, 1 FROM myaac_menu WHERE template = 'folgaot' AND link = 'account/lost' LIMIT 1;"
 	fi
+	# menu Conta: pagina Suporte (tickets, os mesmos do jogo)
+	if [ -z "$(mysql "$DB_NOME" -N -e "SELECT id FROM myaac_menu WHERE template = 'folgaot' AND link = 'suporte'")" ]; then
+		mysql "$DB_NOME" -e "INSERT INTO myaac_menu (template, name, link, blank, color, category, ordering, enabled)
+			SELECT 'folgaot', 'Suporte', 'suporte', 0, '', category, ordering, 1 FROM myaac_menu WHERE template = 'folgaot' AND link = 'account/manage' LIMIT 1;"
+	fi
 	# troca as noticias de exemplo do MyAAC (so se ainda forem as de exemplo)
 	mysql "$DB_NOME" -e "UPDATE myaac_news SET title = 'Bem-vindo ao FolgaOt!', body = '<p>O FolgaOt está no ar! Crie sua conta, baixe o cliente na página <b>Baixar cliente</b> e venha jogar.</p><p>Veja os sistemas exclusivos, os bosses e a VIP no menu <b>FolgaOt</b>.</p>' WHERE type = 1 AND body LIKE '%MyAAC is just READY%';
 DELETE FROM myaac_news WHERE type = 2 AND body LIKE '%my-aac.org%';"

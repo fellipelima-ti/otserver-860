@@ -486,6 +486,15 @@ ficam salvas por personagem (`g_settings`, nó `folgaot_assistente`). Itens usam
 potion, 238 great mana potion). O FolgaBot continua no cliente (botão Bot), mas vem desligado e fechado
 (`montar-cliente.sh`, marcador `folgaot3`), para os dois não agirem ao mesmo tempo.
 
+## Tickets de suporte
+
+O jogador fala com a staff sem sair do jogo: botão **Suporte** do OTClient FolgaOt (mod `cliente/mods/folgaot_ticket`,
+opcode 207), `!ticket <mensagem>` e `!tickets` pelo chat, ou a página **Suporte** do site (menu Conta). Tudo usa as
+mesmas tabelas (`folgaot_tickets` e `folgaot_ticket_msgs`, criadas pelo servidor ao ligar). Até 3 chamados abertos por
+conta e 1 minuto entre chamados novos. A staff (personagem de grupo com acesso no jogo; no site, conta de tipo 3+ ou admin
+do MyAAC) vê todos os chamados abertos, responde e fecha. Quem está online recebe aviso na hora; quem estava fora é avisado
+ao entrar. Script: `data/scripts/helblazer/tickets.lua`; site: `site/templates/folgaot/pages/suporte.php`.
+
 ## Prey
 
 Três espaços de prey (o 3º só para VIP). Em cada um o jogador escolhe 1 de 9 monstros sorteados e ganha por 2 horas um
