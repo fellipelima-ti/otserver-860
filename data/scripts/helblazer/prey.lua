@@ -12,7 +12,7 @@
 	Dados: tabela folgaot_prey; coringas no storage 48300.
 ]]
 
-PREY = {opcode = 206, storageCoringas = 48300, duracao = 2 * 60 * 60, listaGratis = 20 * 60 * 60, goldPorLevel = 150}
+PREY = {opcode = 206, storageCoringas = 48300, storageSlotPermanente = 48310, duracao = 2 * 60 * 60, listaGratis = 20 * 60 * 60, goldPorLevel = 150}
 local P = PREY
 local BONUS = {"dano", "defesa", "xp", "loot"}
 local NOME_BONUS = {dano = "Dano", defesa = "Defesa", xp = "Experiencia", loot = "Loot"}
@@ -100,6 +100,7 @@ end
 
 local function slotLiberado(player, slot)
 	return slot <= 2 or player:getGroup():getAccess() or (helblazerEhVip and helblazerEhVip(player))
+		or player:getStorageValue(PREY.storageSlotPermanente) == 1 -- comprado na Store
 end
 
 local function emUso(guid)
@@ -169,7 +170,7 @@ local function escolher(player, slot, n)
 		return false, "Espaco invalido (1, 2 ou 3)."
 	end
 	if not slotLiberado(player, slot) then
-		return false, "O 3o espaco de prey e so para VIP (!vip)."
+		return false, "O 3o espaco de prey e so para VIP (!vip) ou com o espaco permanente da Store."
 	end
 	if s.monstro ~= "" and s.fim > os.time() then
 		return false, "Esse espaco ja tem um prey ativo."
@@ -193,7 +194,7 @@ local function novaLista(player, slot)
 		return false, "Espaco invalido."
 	end
 	if not slotLiberado(player, slot) then
-		return false, "O 3o espaco de prey e so para VIP (!vip)."
+		return false, "O 3o espaco de prey e so para VIP (!vip) ou com o espaco permanente da Store."
 	end
 	local custo = 0
 	if s.gratis > os.time() then
@@ -237,7 +238,7 @@ local function escolherQualquer(player, slot, nome)
 		return false, "Espaco invalido."
 	end
 	if not slotLiberado(player, slot) then
-		return false, "O 3o espaco de prey e so para VIP (!vip)."
+		return false, "O 3o espaco de prey e so para VIP (!vip) ou com o espaco permanente da Store."
 	end
 	local mt = MonsterType(nome or "")
 	if not mt or mt:isBoss() or mt:experience() <= 0 then

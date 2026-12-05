@@ -49,6 +49,81 @@ local function oferta(cat, tipo, nome, id, preco, qtd, descricao, entregar)
 	})
 end
 
+local function darItemId(id, qtd)
+	return function(player)
+		local item = Game.createItem(id, qtd)
+		if not item then
+			return false, "Nao foi possivel criar o item."
+		end
+		if player:addItemEx(item) ~= RETURNVALUE_NOERROR then
+			item:remove()
+			return false, "Voce nao tem espaco ou capacidade. Libere e tente de novo."
+		end
+		return true
+	end
+end
+
+-- runas: no 8.60 a runa nao empilha e cada uma leva no maximo 100 cargas (250 cargas = 100 + 100 + 50)
+local function darRuna(id, cargas)
+	return function(player)
+		local feitos, resta = {}, cargas
+		while resta > 0 do
+			local n = math.min(100, resta)
+			local item = Game.createItem(id, n)
+			if not item or player:addItemEx(item) ~= RETURNVALUE_NOERROR then
+				if item then item:remove() end
+				for _, f in ipairs(feitos) do f:remove() end
+				return false, "Voce nao tem espaco ou capacidade. Libere e tente de novo."
+			end
+			feitos[#feitos + 1] = item
+			resta = resta - n
+		end
+		return true
+	end
+end
+
+-- itens que empilham: pilhas de 100
+local function darPilhas(id, qtd)
+	return function(player)
+		local t = ItemType(id)
+		if player:getFreeCapacity() < t:getWeight(qtd) then
+			return false, "Voce nao tem capacidade para levar tudo. Libere e tente de novo."
+		end
+		local feitos = {}
+		local resta = qtd
+		while resta > 0 do
+			local n = math.min(100, resta)
+			local item = Game.createItem(id, n)
+			if not item or player:addItemEx(item) ~= RETURNVALUE_NOERROR then
+				if item then item:remove() end
+				for _, f in ipairs(feitos) do f:remove() end
+				return false, "Voce nao tem espaco na mochila. Libere e tente de novo."
+			end
+			feitos[#feitos + 1] = item
+			resta = resta - n
+		end
+		return true
+	end
+end
+
+-- kit de casa: o item vira o movel quando usado no chao da casa (kits_casa.lua)
+local function darKit(id, nome)
+	return function(player)
+		if not folgaotCriarKit then
+			return false, "Kits indisponiveis. Avise um GM."
+		end
+		local kit = folgaotCriarKit(id, nome)
+		if not kit then
+			return false, "Nao foi possivel criar o kit."
+		end
+		if player:addItemEx(kit) ~= RETURNVALUE_NOERROR then
+			kit:remove()
+			return false, "Voce nao tem espaco na mochila. Libere e tente de novo."
+		end
+		return true
+	end
+end
+
 local function darItem(nome, qtd)
 	return function(player)
 		local it = ItemType(nome)
@@ -164,19 +239,114 @@ local function montar()
 			return true
 		end)
 
-	-- Pocoes
-	categoria("Poções", 10, CAT_ITEM)
-	for _, p in ipairs({
-		{"ultimate health potion", 10}, {"great health potion", 6}, {"great mana potion", 6},
-		{"great spirit potion", 6}, {"strong health potion", 4}, {"strong mana potion", 4},
-	}) do
-		local it = ItemType(p[1])
-		if it and it:getId() ~= 0 then
-			local nome = it:getName():gsub("(%a)(%a*)", function(a, b) return a:upper() .. b end)
-			oferta("Poções", CAT_ITEM, nome, it:getId(), p[2], 100,
-				string.format("100 %s, direto na sua mochila.", it:getPluralName()), darItem(p[1], 100))
+	-- Do Canary (data/lib/core/helblazer_store_canary.lua, gerado por tools/gerar_store_canary.py)
+	local SC = HELBLAZER_STORE_CANARY or {}
+
+	-- Pocoes (100 e 250, em pilhas de 100)
+	categoria("Po\231\245es", 10, CAT_ITEM)
+	for _, p in ipairs(SC.pocoes or {}) do
+		oferta("Po\231\245es", CAT_ITEM, string.format("%s (%d)", p[1], p[3]), p[2], p[4], p[3],
+			string.format("%d %s, direto na sua mochila.", p[3], ItemType(p[2]):getPluralName()), darPilhas(p[2], p[3]))
+	end
+
+	-- Runas (uma runa com 250 cargas)
+	categoria("Runas", 10, CAT_ITEM)
+	for _, r in ipairs(SC.runas or {}) do
+		oferta("Runas", CAT_ITEM, r[1], r[2], r[4], 1,
+			string.format("%s: %d cargas (em %d runas), direto na sua mochila.", r[1], r[3], math.ceil(r[3] / 100)), darRuna(r[2], r[3]))
+	end
+
+	-- Treino com armas de exercicio (data/scripts/helblazer/exercicio.lua)
+	categoria("Treino", 9, CAT_ITEM)
+	for _, a in ipairs(SC.exercicio or {}) do
+		oferta("Treino", CAT_ITEM, a[1], a[2], a[4], 1,
+			a[1] .. ".\n\nUse a arma num boneco de exercicio (Centro de Treino, cidade VIP ou o boneco da sua casa) para treinar a skill dela sem parar, ate as cargas acabarem. Funciona so em area protegida.",
+			darItemId(a[2], math.max(1, ItemType(a[2]):getCharges())))
+	end
+
+	-- Casa: decoracoes, moveis e upgrades vem num kit (use o kit no chao da sua casa: data/scripts/helblazer/kits_casa.lua)
+	categoria("Casa", 13, CAT_ITEM)
+	local function casa(titulo, lista, texto)
+		categoria(titulo, 13, CAT_ITEM, "Casa")
+		for _, k in ipairs(lista) do
+			oferta(titulo, CAT_ITEM, k[1], k[2], k[4], 1,
+				k[1] .. ".\n\n" .. texto .. "\n\nVem num kit: coloque o kit no chao da sua casa e use para montar. Para guardar de novo, use !embrulhar olhando para o movel.",
+				darKit(k[2], k[1]))
 		end
 	end
+	-- a mensagem de cada categoria tem tamanho maximo: listas grandes viram faixas de letras (ate 45 ofertas)
+	local function emFaixas(base, lista, texto)
+		local ord = {}
+		for _, k in ipairs(lista) do ord[#ord + 1] = k end
+		table.sort(ord, function(a, b) return a[1]:lower() < b[1]:lower() end)
+		local n = math.max(1, math.ceil(#ord / 45))
+		local por = math.ceil(#ord / n)
+		for c = 1, n do
+			local parte = {}
+			for x = (c - 1) * por + 1, math.min(#ord, c * por) do parte[#parte + 1] = ord[x] end
+			if #parte > 0 then
+				local titulo = n == 1 and base or string.format("%s %s-%s", base, parte[1][1]:sub(1, 1):upper(), parte[#parte][1]:sub(1, 1):upper())
+				casa(titulo, parte, texto)
+			end
+		end
+	end
+	emFaixas("Decora\231\245es", SC.decoracoes or {}, "Decoracao para a sua casa.")
+	emFaixas("M\243veis", SC.moveis or {}, "Movel para a sua casa.")
+	casa("Upgrades da casa", SC.upgrades or {}, "Funciona de verdade: caixa de correio, santuario de imbuement e bonecos de exercicio (+10% de treino).")
+	ofertas["Casa"] = nil
+
+	-- Outfits completos (com os 2 addons, para os dois sexos)
+	categoria("Outfits", 14, CAT_MONTARIA)
+	for _, o in ipairs(SC.outfits or {}) do
+		oferta("Outfits", CAT_MONTARIA, "Outfit " .. o[1], o[2], o[4], 1,
+			"Outfit " .. o[1] .. " completo, com os 2 addons, para personagem masculino e feminino.\n\nTroque na janela de outfits (Ctrl+O).",
+			function(player)
+				if player:hasOutfit(o[2], 3) and player:hasOutfit(o[3], 3) then
+					return false, "Voce ja tem esse outfit completo."
+				end
+				player:addOutfitAddon(o[2], 3)
+				player:addOutfitAddon(o[3], 3)
+				player:getPosition():sendMagicEffect(CONST_ME_GIFT_WRAPS)
+				return true
+			end)
+	end
+
+	-- Utilidades
+	categoria("Utilidades", 17, CAT_EXTRA)
+	local conv = ItemType("gold converter")
+	if conv and conv:getId() ~= 0 then
+		oferta("Utilidades", CAT_EXTRA, "Gold Converter", conv:getId(), 2, 1,
+			"Use para trocar o seu dinheiro: 100 gold viram 1 platinum, 100 platinum viram 1 crystal (e o contrario se usar numa pilha). 500 usos.",
+			darItemId(conv:getId(), math.max(1, conv:getCharges())))
+	end
+	oferta("Utilidades", CAT_EXTRA, "Espa\231o de prey permanente", "Prey_Wildcard", 300, 1,
+		"Libera para sempre o 3o espaco do Prey neste personagem, mesmo sem VIP.",
+		function(player)
+			if player:getStorageValue(PREY and PREY.storageSlotPermanente or 48310) == 1 then
+				return false, "Voce ja tem o espaco de prey permanente."
+			end
+			player:setStorageValue(PREY and PREY.storageSlotPermanente or 48310, 1)
+			return true
+		end)
+	oferta("Utilidades", CAT_EXTRA, "Troca de sexo", "Temple_Teleport", 40, 1,
+		"Troca o sexo do personagem (os outfits continuam seus).",
+		function(player)
+			local novo = player:getSex() == PLAYERSEX_FEMALE and PLAYERSEX_MALE or PLAYERSEX_FEMALE
+			player:setSex(novo)
+			local o = player:getOutfit()
+			o.lookType = novo == PLAYERSEX_FEMALE and 136 or 128
+			o.lookAddons = 0
+			player:setOutfit(o)
+			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+			return true
+		end)
+	oferta("Utilidades", CAT_EXTRA, "Troca de nome", "Temple_Teleport", 85, 1,
+		"Da direito a trocar o nome do personagem uma vez: depois da compra, digite !nome <nome novo>. O personagem sai do jogo e entra com o nome novo.",
+		function(player)
+			player:setStorageValue(47220, math.max(0, player:getStorageValue(47220)) + 1)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[Store] Digite !nome <nome novo> para trocar o nome do personagem.")
+			return true
+		end)
 
 	-- Montarias (divididas por letra: a mensagem para o cliente tem tamanho maximo)
 	categoria("Montarias", 14, CAT_MONTARIA)

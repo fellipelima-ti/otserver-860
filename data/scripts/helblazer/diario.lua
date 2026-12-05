@@ -46,6 +46,11 @@ end
 
 diario:register()
 
+-- o santuario de recompensa diaria das casas (Store, kits_casa.lua) usa o mesmo premio
+function folgaotPegarDiario(player)
+	return diario.onSay(player, "!diario", "")
+end
+
 local login = CreatureEvent("HelblazerDiarioLogin")
 
 function login.onLogin(player)

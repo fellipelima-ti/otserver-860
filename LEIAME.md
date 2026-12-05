@@ -517,6 +517,21 @@ bônus contra ele: dano, defesa, experiência ou loot, de 8% a 40% (1 a 10 estre
 escolhem qualquer monstro. Janela no OTClient FolgaOt (botão Prey no painel; mod `cliente/mods/folgaot_prey`, opcode 206).
 Comandos: `!prey`, `!prey escolher|lista|bonus|monstro`. Script: `data/scripts/helblazer/prey.lua` (tabela `folgaot_prey`).
 
+## Store: ofertas trazidas do Canary
+
+`python3 tools/gerar_store_canary.py <canary> <Tibia.dat> <Tibia.spr>` lê o catálogo da Store do Canary e grava
+`data/lib/core/helblazer_store_canary.lua` só com o que o nosso cliente desenha (preço em FOC = Tibia Coins / 3), e põe os
+outfits no `data/XML/outfits.xml` (marcadores STORE CANARY). Categorias novas na Store (`store_janela.lua`):
+- **Poções** (22, em 100 e 250) e **Runas** (26; 250 cargas = 3 runas, o 8.60 leva até 100 por runa);
+- **Treino**: armas de exercício (normal, durable, lasting) para usar num boneco de exercício (`data/scripts/helblazer/exercicio.lua`):
+  bonecos públicos em Thais e na cidade VIP (criados ao ligar) e os de casa da Store (+10%); só em área protegida;
+- **Casa**: decorações (195) e móveis (90), divididos por letras, e upgrades (caixa de correio, santuário de imbuement, bonecos de
+  exercício, santuário de recompensa diária). Vêm num kit: usando o kit dentro da sua casa, o móvel é montado no piso à frente;
+  `!embrulhar` guarda de novo (`data/scripts/helblazer/kits_casa.lua`);
+- **Outfits** completos (51, com os 2 addons, para os dois sexos);
+- **Utilidades**: Gold Converter, espaço de prey permanente (sem VIP), troca de sexo e troca de nome (`!nome`, `troca_nome.lua`).
+As montarias da Store já eram todas as que o cliente desenha. Observação: a janela de outfits do 8.60 mostra até 50 outfits.
+
 ## Quest do FolgaOt: A Lenda de Rhyves
 
 Quest própria da cidade VIP. O **Anciao Rhyvaldo** (criado pelo servidor ao lado da Guia Marina, em Rhyves) conta a
