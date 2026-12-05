@@ -483,6 +483,18 @@ bônus contra ele: dano, defesa, experiência ou loot, de 8% a 40% (1 a 10 estre
 escolhem qualquer monstro. Janela no OTClient FolgaOt (botão Prey no painel; mod `cliente/mods/folgaot_prey`, opcode 206).
 Comandos: `!prey`, `!prey escolher|lista|bonus|monstro`. Script: `data/scripts/helblazer/prey.lua` (tabela `folgaot_prey`).
 
+## Quests (baús do Tibia atual)
+
+Os baús de quest do Tibia atual (Annihilator, Demon Helmet, Queen of the Banshees, Pits of Inferno, Behemoth, Secret Library,
+Barbarian Arena, Paradox Tower e mais 120 quests, 345 baús) vêm da tabela do Canary: `tools/gerar_baus_quest.py <canary>`
+gera `data/lib/core/helblazer_baus.lua` (posição, recompensa com os ids do nosso servidor, storage 49000+). Ao ligar,
+`data/scripts/helblazer/baus_quest.lua` põe o action id 47990 nos baús (e cria o baú se o mapa não tiver um ali). Cada
+personagem pega cada recompensa uma vez; baús da mesma quest com o mesmo storage são "escolha um"; os da Secret Library
+voltam em 24 horas. Chaves saem com o número da porta. Alavanca do Annihilator: 4 jogadores level 100+ nos pisos ao lado,
+6 demons na sala. Portas de quest e de level do mapa do Canary (sem action id no mapa) abrem para todos
+(`data/scripts/actions/others/doors.lua`). `!quests` mostra o que o jogador já abriu. Os baús das nossas ilhas
+(Rhyves, Saund, Varak, Oken, Jorvik) continuam no sistema antigo (`data/actions/scripts/quests/quests.lua`).
+
 ## Hazard (Jardins Primais)
 
 A área dos Jardins Primais (Gnomprona Gardens do Tibia atual, x 33502–33796, y 32740–32996, andares 13 a 15) tem o

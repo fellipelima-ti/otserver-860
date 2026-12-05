@@ -58,7 +58,10 @@ local door = Action()
 function door.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local itemId = item:getId()
 	if table.contains(closedQuestDoors, itemId) then
-		if player:getStorageValue(item.actionid) ~= -1 or player:getGroup():getAccess() then
+		-- FolgaOt: no Tibia atual (mapa do Canary) as portas de quest nao tem action id no mapa
+		-- (o Canary poe por script); la elas abrem para todos (os baus ja contam uma vez por personagem)
+		local p = item:getPosition()
+		if item.actionid == 0 or p.x >= 30000 or player:getStorageValue(item.actionid) ~= -1 or player:getGroup():getAccess() then
 			item:transform(itemId + 1)
 			player:teleportTo(toPosition, true)
 		else
@@ -66,7 +69,8 @@ function door.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		end
 		return true
 	elseif table.contains(closedLevelDoors, itemId) then
-		if item.actionid > 0 and player:getLevel() >= item.actionid - actionIds.levelDoor or player:getGroup():getAccess() then
+		-- FolgaOt: porta de level sem action id (mapa do Canary) abre para todos
+		if item.actionid == 0 or player:getLevel() >= item.actionid - actionIds.levelDoor or player:getGroup():getAccess() then
 			item:transform(itemId + 1)
 			player:teleportTo(toPosition, true)
 		else
