@@ -60,7 +60,7 @@ io.write("{" .. table.concat(out, ",") .. "}")
 '''
 
 ARQUIVOS = ['consumables_runes', 'consumables_potions', 'consumables_exercise_weapons', 'house_decorations',
-	'house_furniture', 'house_upgrades', 'cosmetics_outfits']
+	'house_furniture', 'house_upgrades', 'cosmetics_outfits', 'consumables_casks', 'consumables_kegs', 'beds']
 
 
 def foc(preco):
@@ -94,14 +94,25 @@ def main():
 
 	blocos = {}
 	for chave, arquivo in (('runas', 'consumables_runes'), ('pocoes', 'consumables_potions'), ('exercicio', 'consumables_exercise_weapons'),
-			('decoracoes', 'house_decorations'), ('moveis', 'house_furniture'), ('upgrades', 'house_upgrades')):
+			('decoracoes', 'house_decorations'), ('moveis', 'house_furniture'), ('upgrades', 'house_upgrades'),
+			('casks', 'consumables_casks'), ('kegs', 'consumables_kegs')):
 		linhas = []
 		for o in d[arquivo].get('offers', []):
 			sid = item(o.get('itemtype'))
 			if not sid:
 				continue
-			linhas.append('\t\t{%s, %d, %d, %d},' % (lua_str(o['name']), sid, o.get('count') or 1, foc(o['price'])))
+			qtd = o.get('count') or (500 if chave == 'kegs' else 1)
+			linhas.append('\t\t{%s, %d, %d, %d},' % (lua_str(o['name']), sid, qtd, foc(o['price'])))
 		blocos[chave] = linhas
+	camas = []
+	xml = open('data/items/items.xml', encoding='latin-1').read()
+	for o in d.get('beds', {}).get('offers', []):
+		ids = o.get('itemtype')
+		if isinstance(ids, list) and len(ids) == 2 and all(item(i) for i in ids):
+			m = re.search(r'<item id="%d".*?partnerdirection" value="(\w+)"' % item(ids[0]), xml, re.S | re.I)
+			direcao = m.group(1).lower() if m else 'south'
+			camas.append('\t\t{%s, %d, %d, %d, "%s"},' % (lua_str(o['name']), item(ids[0]), item(ids[1]), foc(o['price']), direcao))
+	blocos['camas'] = camas
 	outfits = []
 	for o in d['cosmetics_outfits'].get('offers', []):
 		sx = o.get('sexId')
@@ -115,7 +126,7 @@ def main():
 		f.write('-- FolgaOt: ofertas da Store trazidas do Canary (gerado por tools/gerar_store_canary.py)\n')
 		f.write('-- {nome, id do servidor, quantidade, preco em FOC}; outfits: {nome, looktype masculino, feminino, preco}\n')
 		f.write('HELBLAZER_STORE_CANARY = {\n')
-		for chave in ('runas', 'pocoes', 'exercicio', 'decoracoes', 'moveis', 'upgrades', 'outfits'):
+		for chave in ('runas', 'pocoes', 'exercicio', 'decoracoes', 'moveis', 'upgrades', 'casks', 'kegs', 'camas', 'outfits'):
 			f.write('\t%s = {\n%s\n\t},\n' % (chave, '\n'.join(blocos[chave])))
 		f.write('}\n')
 

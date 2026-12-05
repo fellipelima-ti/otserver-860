@@ -107,12 +107,12 @@ local function darPilhas(id, qtd)
 end
 
 -- kit de casa: o item vira o movel quando usado no chao da casa (kits_casa.lua)
-local function darKit(id, nome)
+local function darKit(id, nome, extra)
 	return function(player)
 		if not folgaotCriarKit then
 			return false, "Kits indisponiveis. Avise um GM."
 		end
-		local kit = folgaotCriarKit(id, nome)
+		local kit = folgaotCriarKit(id, nome, extra)
 		if not kit then
 			return false, "Nao foi possivel criar o kit."
 		end
@@ -293,6 +293,20 @@ local function montar()
 	emFaixas("Decora\231\245es", SC.decoracoes or {}, "Decoracao para a sua casa.")
 	emFaixas("M\243veis", SC.moveis or {}, "Movel para a sua casa.")
 	casa("Upgrades da casa", SC.upgrades or {}, "Funciona de verdade: caixa de correio, santuario de imbuement e bonecos de exercicio (+10% de treino).")
+	categoria("Casks e kegs", 13, CAT_ITEM, "Casa")
+	for _, lista in ipairs({SC.casks or {}, SC.kegs or {}}) do
+		for _, k in ipairs(lista) do
+			oferta("Casks e kegs", CAT_ITEM, k[1], k[2], k[4], 1,
+				string.format("%s com %d cargas.\n\nMonte na sua casa e use para encher os frascos vazios (empty potion flask) da sua mochila: cada carga vira uma pocao. Vem num kit; !embrulhar guarda de novo com as cargas que sobraram.", k[1], k[3]),
+				darKit(k[2], k[1], {cargas = k[3]}))
+		end
+	end
+	categoria("Camas", 13, CAT_ITEM, "Casa")
+	for _, k in ipairs(SC.camas or {}) do
+		oferta("Camas", CAT_ITEM, k[1], k[2], k[4], 1,
+			k[1] .. ".\n\nDurma para recuperar vida, mana e soul e treinar enquanto estiver fora. Vem num kit que monta as 2 partes: olhe para um piso livre da casa com outro piso livre depois dele.",
+			darKit(k[2], k[1], {par = k[3], dir = k[5]}))
+	end
 	ofertas["Casa"] = nil
 
 	-- Outfits completos (com os 2 addons, para os dois sexos)

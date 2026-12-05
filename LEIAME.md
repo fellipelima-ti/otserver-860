@@ -530,6 +530,10 @@ outfits no `data/XML/outfits.xml` (marcadores STORE CANARY). Categorias novas na
   `!embrulhar` guarda de novo (`data/scripts/helblazer/kits_casa.lua`);
 - **Outfits** completos (51, com os 2 addons, para os dois sexos);
 - **Utilidades**: Gold Converter, espaço de prey permanente (sem VIP), troca de sexo e troca de nome (`!nome`, `troca_nome.lua`).
+- **Casks e kegs** (em Casa): montados na casa, enchem os frascos vazios da mochila com a poção deles (cask 1.000 cargas,
+  keg 500; as cargas ficam no item e voltam para o kit ao embrulhar);
+- **Camas** (em Casa, 9): o kit monta as 2 metades (o piso da frente e o seguinte) e funcionam como cama de casa.
+Móveis fixos (cama, cask, caixa de correio...) não saem por `item:remove()`; o `!embrulhar` transforma numa moeda e tira.
 As montarias da Store já eram todas as que o cliente desenha. Observação: a janela de outfits do 8.60 mostra até 50 outfits.
 
 ## Quest do FolgaOt: A Lenda de Rhyves
