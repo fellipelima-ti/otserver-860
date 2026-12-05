@@ -10,7 +10,12 @@ Uso (na pasta do servidor, depois de tools/gerar_baus_quest.py e tools/portar_qu
   recompensa pega vira uma missao concluida.
 - Banshee, Pits of Inferno e Inquisition ganham as etapas das quests portadas do Canary (selos, tronos, salas).
 """
+import json
+import os
 import re
+import subprocess
+import sys
+import tempfile
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import quoteattr
 
@@ -55,6 +60,71 @@ def ler_baus():
 		out.append({'pos': (x, y, z), 'storage': st, 'quest': quest, 'premio': premio, 'horas': 'horas =' in resto,
 			'recipiente': 'recipiente =' in resto})
 	return out
+
+
+CATALOGO = '/data-otservbr-global/lib/core/quests/catalog'
+DUMP = r'''
+local function proxy(path)
+	return setmetatable({}, {__index = function(t, k) return proxy(path .. "." .. k) end, __tostring = function() return path end})
+end
+setmetatable(_G, {__index = function(t, k) return proxy(k) end})
+local function js(s)
+	s = tostring(s):gsub('\\', '\\\\'):gsub('"', '\\"'):gsub('\n', ' '):gsub('[%c]', ' ')
+	return '"' .. s .. '"'
+end
+local out = {}
+for i = 2, #arg do
+	local ok, q = pcall(dofile, arg[1] .. "/" .. arg[i])
+	if ok and type(q) == "table" and q.name then
+		local ms = {}
+		for _, m in pairs(q.missions or {}) do
+			local d = type(m.description) == "string" and m.description or ""
+			local st = {}
+			for k, v in pairs(type(m.states) == "table" and m.states or {}) do
+				if type(v) == "string" then st[#st + 1] = "[" .. tonumber(k) .. "," .. js(v) .. "]" end
+			end
+			ms[#ms + 1] = string.format('{"n":%s,"s":%s,"a":%d,"b":%d,"d":%s,"id":%d,"st":[%s]}', js(m.name or ""), js(m.storageId),
+				tonumber(m.startValue) or 0, tonumber(m.endValue) or 0, js(d), tonumber(m.missionId) or 0, table.concat(st, ","))
+		end
+		out[#out + 1] = string.format('{"nome":%s,"s":%s,"v":%d,"m":[%s]}', js(q.name), js(q.startStorageId), tonumber(q.startStorageValue) or 1, table.concat(ms, ","))
+	end
+end
+io.write("[" .. table.concat(out, ",") .. "]")
+'''
+
+
+def quests_do_canary(qs, ja):
+	"""Missoes do quest log do Canary cujas storages existem no nosso servidor (quests portadas)."""
+	canary = os.environ.get('CANARY', '/home/user/opentibiabr/canary')
+	pasta = canary + CATALOGO
+	if not os.path.isdir(pasta):
+		print('catalogo do Canary nao encontrado (CANARY=%s): quests do Canary ficam fora do log' % canary)
+		return []
+	with tempfile.TemporaryDirectory() as tmp:
+		lua = os.path.join(tmp, 'd.lua')
+		open(lua, 'w').write(DUMP)
+		saida = subprocess.run(['lua5.1', lua, pasta] + sorted(os.listdir(pasta)), capture_output=True, text=True).stdout
+	blocos = []
+	for q in json.loads(saida or '[]'):
+		if q['nome'].lower() in ja:
+			continue
+		ms = [m for m in sorted(q['m'], key=lambda m: m['id']) if m['s'] in qs]
+		if not ms:
+			continue
+		ini = qs.get(q['s'], qs[ms[0]['s']])
+		linhas = ['\t<quest name=%s startstorageid="%d" startstoragevalue="%d">' % (quoteattr(q['nome']), ini, q['v'] if q['s'] in qs else ms[0]['a'])]
+		for m in ms:
+			attrs = 'name=%s storageid="%d" startvalue="%d" endvalue="%d"' % (quoteattr(m['n'] or q['nome']), qs[m['s']], m['a'], max(m['a'], m['b']))
+			if m['st']:
+				linhas.append('\t\t<mission %s>' % attrs)
+				for k, v in sorted(m['st']):
+					linhas.append('\t\t\t<missionstate id="%d" description=%s />' % (k, quoteattr(v)))
+				linhas.append('\t\t</mission>')
+			else:
+				linhas.append('\t\t<mission %s description=%s />' % (attrs, quoteattr(m['d'] or m['n'] or q['nome'])))
+		linhas.append('\t</quest>')
+		blocos.append('\n'.join(linhas))
+	return blocos
 
 
 def main():
@@ -117,12 +187,15 @@ def main():
 		xml[3:3] = blocos
 	except FileNotFoundError:
 		pass
+	# quests portadas do Canary: as missoes do quest log dele (so as storages que existem aqui)
+	canary = quests_do_canary(qs, {q.lower() for q in ordem})
+	xml.extend(canary)
 	xml.append('</quests>')
 	open(SAIDA_XML, 'w', encoding='utf-8').write('\n'.join(xml) + '\n')
 	with open(SAIDA_LUA, 'w', encoding='latin-1') as f:
 		f.write('-- FolgaOt: storage de cada quest no quest log (gerado por tools/gerar_quest_log.py)\n')
 		f.write('HELBLAZER_QUEST_LOG = {\n' + '\n'.join('\t[%s] = %d,' % (quoteattr(q).replace("'", '"'), v) for q, v in sorted(log.items(), key=lambda kv: kv[1])) + '\n}\n')
-	print('quests no quest log: %d' % len(ordem))
+	print('quests no quest log: %d (+%d do quest log do Canary)' % (len(ordem), len(canary)))
 
 
 if __name__ == '__main__':

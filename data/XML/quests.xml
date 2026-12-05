@@ -1269,4 +1269,138 @@
 			<missionstate id="1" description="Voce pegou esta recompensa." />
 		</mission>
 	</quest>
+	<quest name="The Ancient Tombs" startstorageid="49503" startstoragevalue="1">
+		<mission name="Omruc's Treasure" storageid="49523" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Now you can start the steps until you reach Omruc's room." />
+			<missionstate id="2" description="You defeated Omruc and received a helmet adornment." />
+		</mission>
+		<mission name="Thalas' Treasure" storageid="49526" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Congratulations, you have pulled all 8 levers and can now continue to the next step." />
+			<missionstate id="2" description="You defeated Thalas and received a Gem Holder" />
+		</mission>
+		<mission name="Diphtrah's Treasure" storageid="49504" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Now you need to pull all 11 levers to be able to continue." />
+			<missionstate id="2" description="Now you need to use all the plaques before accessing Diphtrah's room." />
+			<missionstate id="3" description="Congratulations, this step has been completed." />
+		</mission>
+		<mission name="Mahrdis' Treasure" storageid="49514" startvalue="1" endvalue="2">
+			<missionstate id="1" description="You need to defeat Mahrdis and receive a Helmet Ornament." />
+			<missionstate id="2" description="You defeated Mahrdis and received a Helmet Ornament." />
+		</mission>
+		<mission name="Vashresamun's Treasure" storageid="49529" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Once you've started this quest, you'll need to play the musicals before teleporting." />
+			<missionstate id="2" description="Congratulations, you played the musical correctly, now you can continue." />
+			<missionstate id="3" description="You solved the musical riddles of Vashresamun's Tomb and received a left horn." />
+		</mission>
+		<mission name="Morguthis' Treasure" storageid="49522" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Now you need to go over the blue fireworks on the path." />
+			<missionstate id="2" description="You defeated Morguthis and received a Right Horn." />
+		</mission>
+		<mission name="Rahemos' Treasure" storageid="49524" startvalue="1" endvalue="2">
+			<missionstate id="1" description="You have started the steps to access Rahemos' room, and you will need to pull some levers to get to Rahemos' room." />
+			<missionstate id="2" description="You defeated Rahemos and received a Helmet Piece." />
+		</mission>
+	</quest>
+	<quest name="The Ultimate Challenges" startstorageid="52348" startstoragevalue="1">
+		<mission name="Barbarian Arena - Greenhorn Mode" storageid="52348" startvalue="1" endvalue="2">
+			<missionstate id="1" description="You have to defeat all enemies in this mode." />
+			<missionstate id="2" description="You have defeated all enemies in this mode." />
+		</mission>
+		<mission name="Barbarian Arena - Scrapper Mode" storageid="52349" startvalue="1" endvalue="2">
+			<missionstate id="1" description="You have to defeat all enemies in this mode." />
+			<missionstate id="2" description="You have defeated all enemies in this mode." />
+		</mission>
+		<mission name="Barbarian Arena - Warlord Mode" storageid="52350" startvalue="1" endvalue="2">
+			<missionstate id="1" description="You have to defeat all enemies in this mode." />
+			<missionstate id="2" description="You have defeated all enemies in this mode." />
+		</mission>
+	</quest>
+	<quest name="Spirithunters Quest" startstorageid="52624" startstoragevalue="1">
+		<mission name="Method" storageid="52624" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Use the item on the tombstones." />
+			<missionstate id="2" description="You have used these item in the tombstones." />
+		</mission>
+		<mission name="First Mission" storageid="52624" startvalue="2" endvalue="4">
+			<missionstate id="3" description="Talk to Sinclair and take the ghost residue." />
+			<missionstate id="4" description="You got the ghost waste." />
+		</mission>
+		<mission name="Second Mission" storageid="52624" startvalue="4" endvalue="6">
+			<missionstate id="5" description="You need to get more samples of ghosts." />
+			<missionstate id="6" description="You got all the ghost scraps." />
+		</mission>
+	</quest>
+	<quest name="Grave Danger" startstorageid="52303" startstoragevalue="1">
+		<mission name="01 The grave in Edron" storageid="52303" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find the grave in Edron's north." />
+			<missionstate id="2" description="The Edron grave was visited." />
+		</mission>
+		<mission name="02 The grave in the dark cathedral" storageid="52302" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find the grave in the dark cathedral." />
+			<missionstate id="2" description="The grave in the dark cathedral was visited." />
+		</mission>
+		<mission name="03 The grave in Ghostlands" storageid="52305" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find the grave in the ghostlands." />
+			<missionstate id="2" description="The grave in the Ghostlands was visited." />
+		</mission>
+		<mission name="04 The grave in Cormaya" storageid="52300" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find the grave in Cormaya." />
+			<missionstate id="2" description="The grave in Cormaya was visited." />
+		</mission>
+		<mission name="05 The grave in the Femor Hills" storageid="52304" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find the grave in the Femor Hills." />
+			<missionstate id="2" description="The grave in the Femor Hills was visited." />
+		</mission>
+		<mission name="06 The grave on an isle NE of Ankrahmun" storageid="52299" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find the grave on an isle north-east of Ankrahmun." />
+			<missionstate id="2" description="The grave on an isle north-east of Ankrahmun was visited." />
+		</mission>
+		<mission name="07 The grave in Kilmaresh" storageid="52307" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find the grave in Kilmaresh." />
+			<missionstate id="2" description="The grave in Kilmaresh was visited." />
+		</mission>
+		<mission name="08 The grave in Vengoth" storageid="52311" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find the grave in Vengoth." />
+			<missionstate id="2" description="The grave in Vengoth was visited." />
+		</mission>
+		<mission name="09 The grave in Darashia" storageid="52301" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find the grave in Darashia." />
+			<missionstate id="2" description="The grave in Darashia was visited." />
+		</mission>
+		<mission name="10 The grave in the old Thais temple" storageid="52310" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find the grave in the old Thais temple." />
+			<missionstate id="2" description="The grave in the old temple of Thais has been visited." />
+		</mission>
+		<mission name="11 The grave at the orclands entrance" storageid="52308" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find the grave at the orclands entrance." />
+			<missionstate id="2" description="The grave at the orcland entrance was visited." />
+		</mission>
+		<mission name="12 The grave on the southern ice islands" storageid="52306" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find the grave on the southern ice islands." />
+			<missionstate id="2" description="The grave on the southern ice islands was visited." />
+		</mission>
+	</quest>
+	<quest name="The Outlaw Camp" startstorageid="52496" startstoragevalue="1">
+		<mission name="Outlaw Treasure" storageid="52496" startvalue="1" endvalue="1" description="You made your way through the Outlaw Camp and found the hidden treasure of the bandits." />
+	</quest>
+	<quest name="The Dream Courts" startstorageid="52251" startstoragevalue="1">
+		<mission name="The Dream Courts" storageid="52278" startvalue="1" endvalue="3">
+			<missionstate id="2" description="You must kill the Nightmare Beast." />
+			<missionstate id="3" description="By defeating the dreadful Nightmare Beast you did the Winter Court and the Summer Court alike a great favor. From now on, the dream elves will regard you as a friend." />
+		</mission>
+		<mission name="Unsafe Release" storageid="52268" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Part I" />
+			<missionstate id="2" description="Part II" />
+			<missionstate id="3" description="Andre was happy to hear that the compass works as intendend. From now on it is possible that he will charge your compass again. It can be used to give acess to mystical chests once a day." />
+		</mission>
+		<mission name="Haunted House" storageid="52246" startvalue="1" endvalue="6">
+			<missionstate id="2" description="Part I - burried catedral" />
+			<missionstate id="3" description="Part II - puzzle dos livros" />
+			<missionstate id="4" description="Part III - bosses" />
+			<missionstate id="5" description="Part IV - last stone" />
+			<missionstate id="6" description="Activating the ward stone after defeating the Faceless Bane has gained you acess to the deepest mysteries of the dream courts." />
+		</mission>
+		<mission name="The Seven Keys" storageid="52261" startvalue="1" endvalue="2">
+			<missionstate id="2" description="You found the seven keys to unlock the Seven Dream Doors in the Labyrinth of Summer's and Winter's Dreams." />
+		</mission>
+	</quest>
 </quests>
