@@ -166,14 +166,18 @@ def ler_regiao(caminho, x0, y0, x1, y1, zs):
 	return out
 
 
-def editar_mapa(caminho, adicionar=None, remover_blocos=(), remover_towns=()):
+def editar_mapa(caminho, adicionar=None, remover_blocos=(), remover_towns=(), remover_pisos=()):
 	"""Acrescenta itens em pisos que ja existem (adicionar = {(x, y, z): [(iid, at), ...]}),
-	apaga blocos inteiros e cidades (pelo id). Devolve quantos pisos receberam itens."""
+	apaga blocos inteiros, pisos soltos (remover_pisos = {(x, y, z)}) e cidades (pelo id).
+	Devolve quantos pisos receberam itens."""
 	adicionar = adicionar or {}
 	remover_blocos = set(remover_blocos)
 	por_bloco = defaultdict(dict)
 	for (x, y, z), lista in adicionar.items():
 		por_bloco[(x & 0xFF00, y & 0xFF00, z)][(x & 0xFF, y & 0xFF)] = lista
+	tirar = defaultdict(set)
+	for (x, y, z) in remover_pisos:
+		tirar[(x & 0xFF00, y & 0xFF00, z)].add((x & 0xFF, y & 0xFF))
 	L = Leitor(caminho)
 	d = L.d
 	out = bytearray(d[:4])
@@ -192,15 +196,18 @@ def editar_mapa(caminho, adicionar=None, remover_blocos=(), remover_towns=()):
 			if base in remover_blocos:
 				L.pular_no_cru()
 				continue
-			if base not in por_bloco:
+			if base not in por_bloco and base not in tirar:
 				out += L.pular_no_cru()
 				continue
-			alvos = por_bloco[base]
+			alvos = por_bloco.get(base, {})
+			sair = tirar.get(base, set())
 			L.p += 2
 			out += bytes([START, T_TILEAREA]) + escapar(L.props_ate_filho())
 			while d[L.p] == START:
 				txy = _props_tile(L)
 				cru = L.pular_no_cru()
+				if txy in sair:
+					continue
 				if txy in alvos:
 					extra = b''.join(no_item(iid, at) for iid, at in alvos[txy])
 					cru = cru[:-1] + extra + cru[-1:]
