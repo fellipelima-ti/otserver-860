@@ -60,12 +60,28 @@ local function desenhar(d)
       end
       c.ativo.resta:setText('Resta ' .. tempo(s.resta))
       c.ativo.trocarBonus.onClick = function() enviar('bonus', {slot = slot}) end
+      -- voltar para a escolha: lista nova (gratis a cada 20 horas, senao custa gold); o prey atual acaba
+      c.ativo.trocarMonstro:setTooltip((s.gratisEm or 0) > 0 and string.format('Custa %s gold (gratis em %s). O prey atual acaba.', formatar(s.custoLista), tempo(s.gratisEm)) or 'Gratis. O prey atual acaba.')
+      c.ativo.trocarMonstro.onClick = function()
+        if janela and janela.confirmar == slot then
+          janela.confirmar = nil
+          enviar('lista', {slot = slot})
+        elseif janela then
+          janela.confirmar = slot
+          janela.status:setText('Clique de novo para confirmar (o prey de ' .. s.monstro .. ' acaba).')
+          janela.status:setColor('#ffd98a')
+        end
+      end
     else
       c.ativo:setVisible(false)
       c.escolha:setVisible(true)
       for i, nome in ipairs(s.opcoes or {}) do
         local b = g_ui.createWidget('PreyOpcao', c.escolha.opcoes)
         b:setText(nome)
+        local lk = (s.looks or {})[i] or {}
+        if (lk[1] or 0) > 0 then
+          b.criatura:setOutfit({type = lk[1], head = lk[2], body = lk[3], legs = lk[4], feet = lk[5], addons = lk[6]})
+        end
         b.onClick = function() enviar('escolher', {slot = slot, n = i}) end
       end
       if (s.gratisEm or 0) > 0 then
@@ -92,7 +108,7 @@ local function onOpcode(protocol, opcode, buffer)
   end
 end
 
-local function alternar()
+function alternar()
   if janela then
     fechar()
     return

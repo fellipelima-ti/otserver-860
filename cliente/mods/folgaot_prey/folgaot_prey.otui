@@ -1,6 +1,15 @@
 PreyOpcao < Button
-  height: 22
-  margin-bottom: 2
+  height: 24
+  text-align: left
+  text-offset: 40 0
+
+  UICreature
+    id: criatura
+    size: 24 24
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 2
+    phantom: true
 
 PreyColuna < Panel
   width: 236
@@ -84,6 +93,14 @@ PreyColuna < Panel
       anchors.bottom: parent.bottom
       anchors.left: parent.left
       anchors.right: parent.right
+
+    Button
+      id: trocarMonstro
+      !text: tr('Trocar monstro (lista nova)')
+      anchors.bottom: trocarBonus.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-bottom: 4
 
   Panel
     id: escolha

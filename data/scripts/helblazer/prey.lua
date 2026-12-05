@@ -358,7 +358,15 @@ local function estado(player)
 			nomeBonus = NOME_BONUS[s.bonus] or "", estrelas = s.estrelas, valor = ativo and valor(s.estrelas) or 0,
 			resta = ativo and (s.fim - os.time()) or 0, opcoes = ativo and {} or s.opcoes,
 			gratisEm = math.max(0, s.gratis - os.time()), custoLista = player:getLevel() * P.goldPorLevel, look = look,
+			looks = {},
 		}
+		if not ativo then
+			for i, nome in ipairs(s.opcoes) do
+				local mt = MonsterType(nome)
+				local o = mt and mt:outfit() or {}
+				slots[slot].looks[i] = {o.lookType or 0, o.lookHead or 0, o.lookBody or 0, o.lookLegs or 0, o.lookFeet or 0, o.lookAddons or 0}
+			end
+		end
 	end
 	return {slots = slots, coringas = coringas(player)}
 end
