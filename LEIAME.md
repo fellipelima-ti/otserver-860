@@ -517,6 +517,16 @@ bônus contra ele: dano, defesa, experiência ou loot, de 8% a 40% (1 a 10 estre
 escolhem qualquer monstro. Janela no OTClient FolgaOt (botão Prey no painel; mod `cliente/mods/folgaot_prey`, opcode 206).
 Comandos: `!prey`, `!prey escolher|lista|bonus|monstro`. Script: `data/scripts/helblazer/prey.lua` (tabela `folgaot_prey`).
 
+## Quest do FolgaOt: A Lenda de Rhyves
+
+Quest própria da cidade VIP. O **Anciao Rhyvaldo** (criado pelo servidor ao lado da Guia Marina, em Rhyves) conta a
+lenda: (1) derrotar 200 monstros nas hunts VIP; (2) achar os 3 braseiros antigos perto dos portais das hunts da ilha dos
+elfos, do lago e da caverna dos rotworms (o console mostra onde ficaram); (3) derrotar os guardiões, o Cavaleiro Caído e o
+Capitão Maré Negra (os bosses VIP); (4) voltar ao ancião: 20 FOC, 1.000.000 de experiência e um equipamento Lendário,
+com anúncio para o servidor. Só para VIP. Etapas no quest log (`data/XML/quests_folgaot.xml`, que o
+`tools/gerar_quest_log.py` junta no `quests.xml`) e em `!lenda`. Script: `data/scripts/helblazer/lenda_rhyves.lua`;
+NPC: `data/npc/Anciao Rhyvaldo.xml` (o NPC só marca o pedido no storage 47205; storages 47200 a 47205).
+
 ## Quests (baús do Tibia atual)
 
 Os baús de quest do Tibia atual (Annihilator, Demon Helmet, Queen of the Banshees, Pits of Inferno, Behemoth, Secret Library,

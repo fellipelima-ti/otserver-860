@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Anciao Rhyvaldo" script="anciao_rhyvaldo.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100" />
+	<look type="130" head="0" body="114" legs="94" feet="114" addons="3" />
+	<parameters>
+		<parameter key="message_greet" value="Ah, |PLAYERNAME|... poucos chegam a Rhyves. Quer ouvir a {lenda} desta cidade?" />
+		<parameter key="message_farewell" value="Que os ventos de Rhyves te guiem, |PLAYERNAME|." />
+		<parameter key="message_walkaway" value="Que os ventos de Rhyves te guiem." />
+	</parameters>
+</npc>

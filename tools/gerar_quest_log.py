@@ -110,6 +110,13 @@ def main():
 				xml.append('\t\t\t<missionstate id="%d" description=%s />' % (i, quoteattr(desc)))
 			xml.append('\t\t</mission>')
 		xml.append('\t</quest>')
+	# quests proprias do FolgaOt (data/XML/quests_folgaot.xml) entram no comeco da lista
+	try:
+		proprias = open('data/XML/quests_folgaot.xml', encoding='utf-8').read()
+		blocos = re.findall(r'\t<quest .*?</quest>', proprias, re.S)
+		xml[3:3] = blocos
+	except FileNotFoundError:
+		pass
 	xml.append('</quests>')
 	open(SAIDA_XML, 'w', encoding='utf-8').write('\n'.join(xml) + '\n')
 	with open(SAIDA_LUA, 'w', encoding='latin-1') as f:

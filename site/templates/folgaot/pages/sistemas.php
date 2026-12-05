@@ -42,6 +42,8 @@ $title = 'Sistemas do FolgaOt';
 		<p>Fale com a staff dentro do jogo: botão Suporte do cliente, <code>!ticket</code> ou a página Suporte do site. Você recebe um aviso quando a staff responde.</p></div>
 	<div class="fo-card"><h3>&#127919; Prey</h3>
 		<p>Escolha um monstro e ganhe por 2 horas bônus de dano, defesa, experiência ou loot contra ele (8% a 40%). Lista nova grátis a cada 20 horas; coringas da Store trocam o bônus ou escolhem qualquer monstro. O 3º espaço é VIP.</p></div>
+	<div class="fo-card"><h3>&#128220; A Lenda de Rhyves</h3>
+		<p>Quest exclusiva da cidade VIP: fale com o Ancião Rhyvaldo, prove o seu valor nas hunts VIP, ache os 3 braseiros antigos e derrote os guardiões de Rhyves. Recompensa: FOC, experiência e um equipamento Lendário. Veja com <code>!lenda</code>.</p></div>
 	<div class="fo-card"><h3>&#128273; Quests clássicas</h3>
 		<p>Mais de 120 quests do Tibia com os baús e recompensas originais: Annihilator, Demon Helmet, Queen of the Banshees, Pits of Inferno, Behemoth, Paradox Tower, Secret Library e muitas outras. Paradox Tower, Banshee, Inquisition e Pits of Inferno com as alavancas, selos, tronos e salas de boss do Tibia. Tudo aparece no Quest Log do jogo; cada recompensa uma vez por personagem. Veja também <code>!quests</code>.</p></div>
 	<div class="fo-card"><h3>&#9762; Hazard nos Jardins Primais</h3>

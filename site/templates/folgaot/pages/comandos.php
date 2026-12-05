@@ -20,6 +20,7 @@ $grupos = [
 		['!bestiario', 'seu bestiario (ou !bestiario <monstro>); !charms e !charm para os charms'],
 		['!prey', 'seus espaços de prey: bônus de dano, defesa, XP ou loot contra um monstro (no OTClient: botão Prey)'],
 		['!ticket', 'abre um chamado de suporte com a staff (ou use o botão Suporte do cliente / a página Suporte do site); !tickets mostra os seus'],
+		['!lenda', 'o seu progresso na quest A Lenda de Rhyves (cidade VIP)'],
 		['!quests', 'os baús de quest que você já abriu (Annihilator, Demon Helmet, Banshee, Pits of Inferno...)'],
 		['!hazard', 'seu nível de hazard nos Jardins Primais (ou !hazard <nível> para escolher)'],
 		['!forja', 'encanta a arma com um elemento na forja da cidade VIP (ou use a forja com o OTClient FolgaOt)'],
