@@ -463,6 +463,14 @@ mesmo limite (20 ofertas). Gold sai da mochila e do banco; o vendedor recebe no 
 Em outro cliente: `!mercado buscar <item>` e `!mercado comprar <número> [quantidade]` (vender: `!loja vender <preço>`).
 Servidor: `data/scripts/helblazer/mercado.lua` (opcode 203); janela: `cliente/mods/folgaot_mercado`.
 
+## Verificação do mapa
+
+`python3 tools/auditar_mapa.py [Tibia.dat]` lê o mapa inteiro e grava `docs/auditoria_mapa.md`: teleportes com destino sem
+piso, escadas e buracos sem saída (com a mesma conta do servidor), spawns de monstros e NPCs em lugar bloqueado ou em
+protection zone, templos sem piso, unique ids repetidos e itens desconhecidos ou sem desenho. `python3 tools/corrigir_mapa.py`
+conserta o que dá automaticamente: move os monstros/NPCs bloqueados para o piso livre mais perto (ou tira o monstro) e os
+templos sem piso. Depois: `xz -T0 -6 -k -f data/world/forgotten.otbm`.
+
 ## Mercador de Loot (em cada cidade)
 
 Ao ligar, o servidor põe um **Mercador de Loot** perto do templo de cada cidade (num piso livre a 2-8 sqm; não precisa
