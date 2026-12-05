@@ -34,7 +34,7 @@ function QC.uid_M(ev, ...) ligar(ev, "M", "uid", ...) end
 function QC.aid_M(ev, ...) ligar(ev, "M", "aid", ...) end
 
 -- Action:position(p) do Canary: action id nosso pela posicao
-QC.aidLivre = 48990
+QC.aidLivre = 44999
 function QC.pos_A(ev, p)
 	QC.aidLivre = QC.aidLivre + 1
 	ev:aid(QC.aidLivre)
@@ -263,4 +263,151 @@ if not Creature.checkCreatureInsideDoor then
 		end
 		return false
 	end
+end
+
+-- ===== BossLever do Canary (versao FolgaOt): alavanca de boss com pisos para o grupo =====
+-- config: boss {name, position}, requiredLevel, playerPositions {{pos, teleport, effect}}, monsters, specPos {from, to},
+--         exit, timeToFightAgain (segundos, padrao 20 h), timeToDefeat (segundos, padrao 30 min), minPlayers, onUseExtra
+local BL = {}
+BL.__index = BL
+
+local function blStorage(nome)
+	local h = 0
+	for i = 1, #nome do
+		h = (h * 31 + nome:byte(i)) % 100
+	end
+	return 47100 + h -- espera de cada boss (47100 a 47199)
+end
+
+local function blNaArea(area, pos)
+	return pos.z >= area.from.z and pos.z <= area.to.z and pos.x >= area.from.x and pos.x <= area.to.x and pos.y >= area.from.y and pos.y <= area.to.y
+end
+
+local function blTexto(seg)
+	local h, m = math.floor(seg / 3600), math.floor(seg % 3600 / 60)
+	return h > 0 and string.format("%dh%02dmin", h, m) or string.format("%d min", math.max(1, m))
+end
+
+function BossLever(config)
+	local o = setmetatable({cfg = config, acao = Action()}, BL)
+	local self = o
+	function o.acao.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+		return self:onUse(player, item)
+	end
+	return o
+end
+
+function BL:position(p) QC.pos_A(self.acao, p) end
+function BL:uid(id) QC.uid_A(self.acao, id) end
+function BL:aid(id) QC.aid_A(self.acao, id) end
+function BL:register() self.acao:register() end
+
+function BL:onUse(player, item)
+	local c = self.cfg
+	local nome = c.boss and c.boss.name or "boss"
+	local grupo = {}
+	for i, p in ipairs(c.playerPositions or {}) do
+		local tile = Tile(p.pos)
+		local cr = tile and tile:getTopCreature()
+		if cr and cr:isPlayer() then
+			grupo[#grupo + 1] = {player = cr, destino = p.teleport, efeito = p.effect}
+		elseif i == 1 then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Fique no primeiro piso ao lado da alavanca.")
+			return true
+		end
+	end
+	if #grupo < (c.minPlayers or 1) then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("Sao precisos %d jogadores.", c.minPlayers or 1))
+		return true
+	end
+	local st = blStorage(nome)
+	for _, g in ipairs(grupo) do
+		local p = g.player
+		if not p:getGroup():getAccess() then
+			if p:getLevel() < (c.requiredLevel or 0) then
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("Todos precisam de level %d.", c.requiredLevel))
+				return true
+			end
+			local espera = p:getStorageValue(st) - os.time()
+			if espera > 0 then
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("%s ainda espera %s para enfrentar o %s de novo.", p:getName(), blTexto(espera), nome))
+				return true
+			end
+		end
+	end
+	if c.specPos then
+		for _, p in ipairs(Game.getPlayers()) do
+			if blNaArea(c.specPos, p:getPosition()) then
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Ja tem um grupo enfrentando o " .. nome .. ".")
+				return true
+			end
+		end
+		Position.hasCreatureInArea(c.specPos.from, c.specPos.to, true, false)
+	end
+	if c.onUseExtra and c.onUseExtra(player, grupo) == false then
+		return true
+	end
+	if c.boss and c.boss.position then
+		if not Game.createMonster(nome, c.boss.position, true, true) then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "O boss nao conseguiu aparecer. Avise um GM.")
+			return true
+		end
+	end
+	for _, m in ipairs(c.monsters or {}) do
+		Game.createMonster(m.name, m.pos, true, true)
+	end
+	local tempo = c.timeToFightAgain or 20 * 3600
+	for _, g in ipairs(grupo) do
+		g.player:setStorageValue(st, os.time() + tempo)
+		if g.destino then
+			g.player:teleportTo(g.destino)
+			g.destino:sendMagicEffect(g.efeito or CONST_ME_TELEPORT)
+		end
+	end
+	if c.specPos and c.exit then
+		local area, saida = c.specPos, c.exit
+		addEvent(function()
+			for _, p in ipairs(Game.getPlayers()) do
+				if blNaArea(area, p:getPosition()) then
+					p:teleportTo(saida)
+					p:sendTextMessage(MESSAGE_EVENT_ADVANCE, "O tempo acabou.")
+				end
+			end
+		end, (c.timeToDefeat or 30 * 60) * 1000)
+	end
+	item:transform(item:getId() == 1945 and 1946 or (item:getId() == 1946 and 1945 or item:getId()))
+	return true
+end
+
+function Position:hasCreature(teleportTo)
+	local tile = Tile(self)
+	local creature = tile and tile:getTopCreature()
+	if creature then
+		creature:teleportTo(teleportTo, true)
+	end
+end
+
+if not Position.isInRange then
+	function Position:isInRange(from, to)
+		return self.x >= from.x and self.x <= to.x and self.y >= from.y and self.y <= to.y and self.z >= from.z and self.z <= to.z
+	end
+end
+
+if not Player.getPossessivePronoun then
+	function Player:getPossessivePronoun() return self:getSex() == PLAYERSEX_FEMALE and "her" or "his" end
+end
+
+-- espera de boss do Canary = a do BossLever (storage 47100 a 47199 pelo nome)
+if not Player.canFightBoss then
+	function Player:canFightBoss(nome)
+		local h = 0
+		for i = 1, #nome do
+			h = (h * 31 + nome:byte(i)) % 100
+		end
+		return self:getStorageValue(47100 + h) <= os.time()
+	end
+end
+
+if not Monster.setReward then
+	function Monster:setReward() return true end -- baus de recompensa de boss do Canary nao existem aqui
 end

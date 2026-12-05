@@ -1,0 +1,5 @@
+-- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
+DEMON_OAK_POSITION = Position(32716, 32351, 7)
+DEMON_OAK_KICK_POSITION = Position(32716, 32340, 7)
+DEMON_OAK_ENTER_POSITION = Position(32716, 32347, 7)
+DEMON_OAK_REWARDROOM_POSITION = Position(32714, 32398, 8)

@@ -24,28 +24,31 @@ import tempfile
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from estender_itens import ler_otb  # noqa: E402
 
-QUESTS = ['the_paradox_tower', 'the_queen_of_the_banshees', 'the_inquisition_quest', 'the_pits_of_inferno_quest']
-LIBS = ['the_queen_of_the_banshees.lua']
+QUESTS = ['the_paradox_tower', 'the_queen_of_the_banshees', 'the_inquisition_quest', 'the_pits_of_inferno_quest',
+	'demon_helmet', 'desert_dungeon_quest', 'draconia', 'thais_lighthouse', 'the_ancient_tombs', 'dreamers_challenge_quest',
+	'demon_oak', 'koshei_the_deathless_quest', 'the_hidden_city_of_beregar', 'raging_mage_tower', 'the_secret_library_quest',
+	'the_great_dragon_hunt_quest', 'elemental_spheres', 'barbarian_test', 'the_thieves_guild_quest']
+LIBS = ['the_queen_of_the_banshees.lua', 'demon_oak.lua']
 PULAR = {'actions_rewards.lua'}  # baus da Inquisition ficam no sistema de baus (baus_quest.lua)
 SAIDA = 'data/scripts/quests_canary'
 # ajustes a mao depois da conversao: ids que o regex nao pega, alavancas que no nosso mapa sao outras
 # e pre-requisitos que dependem de conversas com NPC que nao temos (ficam liberados)
 AJUSTES = {
-	'movement-1-first_seal_close_mw.lua': [('1497, leverPosition, 2773, 27260', '1497, leverPosition, 1946, 1945')],
-	'action-1-first_seal_lever.lua': [('wall.position, 2129', 'wall.position, 1497'), ('itemid == 47260', 'itemid == 1945'), ('transform(52400)', 'transform(1945)')],
-	'actions_ladder_levers.lua': [('{ 4797, 4799 }', '{ 4808, 4810 }')],
-	'movement_strange_carvings_in _the_southeast.lua': [('item:getId() == 599', 'item:getId() == 474')],
-	'move_let_the _quest.lua': [('item:getId() == 599', 'item:getId() == 474')],
-	'action_third_floor_lever.lua': [('itemid == 10044', 'itemid == 1945'), ('transform(10045)', 'transform(1946)'), ('transform(10044)', 'transform(1945)'), ('itemid == 10045', 'itemid == 1946')],
-	'movements_entrance.lua': [(' and player:getStorageValue(QS["Storage.Quest.U8_2.TheInquisitionQuest.Questline"]) >= 20', '')],
-	'actions_ungreez_door.lua': [('player:getStorageValue(QS["Storage.Quest.U8_2.TheInquisitionQuest.Questline"]) == 18', 'true')],
-	'actions_vampire_hunt.lua': [('player:getStorageValue(QS["Storage.Quest.U8_2.TheInquisitionQuest.Questline"]) == 8', 'player:getStorageValue(QS["Storage.Quest.U8_2.TheInquisitionQuest.Questline"]) < 9'), ('"The Weakened Count"', '"The Count"')],
-	'movements_pumin_teleport.lua': [('player:getStorageValue(QS["Storage.Quest.U7_9.ThePitsOfInferno.ThronePumin"]) >= 9', 'true')],
-	'movements_throne.lua': [('if player:getStorageValue(throne.storage) == 9 then', 'if player:getStorageValue(throne.storage) < 10 then')],
+	'the_queen_of_the_banshees/movement-1-first_seal_close_mw.lua': [('1497, leverPosition, 2773, 27260', '1497, leverPosition, 1946, 1945')],
+	'the_queen_of_the_banshees/action-1-first_seal_lever.lua': [('wall.position, 2129', 'wall.position, 1497'), ('itemid == 47260', 'itemid == 1945'), ('transform(52400)', 'transform(1945)')],
+	'the_pits_of_inferno_quest/actions_ladder_levers.lua': [('{ 4797, 4799 }', '{ 4808, 4810 }')],
+	'the_paradox_tower/movement_strange_carvings_in _the_southeast.lua': [('item:getId() == 599', 'item:getId() == 474')],
+	'the_paradox_tower/move_let_the _quest.lua': [('item:getId() == 599', 'item:getId() == 474')],
+	'the_paradox_tower/action_third_floor_lever.lua': [('itemid == 10044', 'itemid == 1945'), ('transform(10045)', 'transform(1946)'), ('transform(10044)', 'transform(1945)'), ('itemid == 10045', 'itemid == 1946')],
+	'the_inquisition_quest/movements_entrance.lua': [(' and player:getStorageValue(QS["Storage.Quest.U8_2.TheInquisitionQuest.Questline"]) >= 20', '')],
+	'the_inquisition_quest/actions_ungreez_door.lua': [('player:getStorageValue(QS["Storage.Quest.U8_2.TheInquisitionQuest.Questline"]) == 18', 'true')],
+	'the_inquisition_quest/actions_vampire_hunt.lua': [('player:getStorageValue(QS["Storage.Quest.U8_2.TheInquisitionQuest.Questline"]) == 8', 'player:getStorageValue(QS["Storage.Quest.U8_2.TheInquisitionQuest.Questline"]) < 9'), ('"The Weakened Count"', '"The Count"')],
+	'the_pits_of_inferno_quest/movements_pumin_teleport.lua': [('player:getStorageValue(QS["Storage.Quest.U7_9.ThePitsOfInferno.ThronePumin"]) >= 9', 'true')],
+	'the_pits_of_inferno_quest/movements_throne.lua': [('if player:getStorageValue(throne.storage) == 9 then', 'if player:getStorageValue(throne.storage) < 10 then')],
 }
 DADOS = 'data/scripts/lib/quests_canary_dados.lua'
 STORAGE_BASE = 49400
-AID_BASE = 48700
+AID_BASE = 43000
 
 DUMP = r'''
 local function proxy(path)
@@ -130,7 +133,13 @@ def main():
 	usados, relatorio = set(), []
 	base = canary + '/data-otservbr-global/scripts/quests/'
 	os.makedirs(SAIDA, exist_ok=True)
-	fontes = [(q, f, os.path.join(base, q, f)) for q in QUESTS for f in sorted(os.listdir(base + q)) if f not in PULAR]
+	fontes = []
+	for q in QUESTS:
+		for raiz, _, arqs in sorted(os.walk(base + q)):
+			for f in sorted(arqs):
+				if f.endswith('.lua') and f not in PULAR:
+					rel = os.path.relpath(os.path.join(raiz, f), base + q)
+					fontes.append((q, rel, os.path.join(raiz, f)))
 	fontes += [('lib', f, canary + '/data-otservbr-global/lib/quests/' + f) for f in LIBS]
 	for quest, nome, caminho in fontes:
 		s = open(caminho, encoding='utf-8').read()
@@ -161,7 +170,7 @@ def main():
 		s = re.sub(r'QC\.(uid|aid)_(A|M)\((\w+), \)', r'QC.\1_\2(\3)', s)
 		s = s.replace('item.uid', 'QC.uid_of(item)').replace('item.actionid', 'QC.aid_of(item)')
 		s = s.replace('Game.getStorageValue(', 'QC.gsv(')
-		for velho, novo in AJUSTES.get(nome, []):
+		for velho, novo in AJUSTES.get(quest + '/' + nome, []):
 			if velho not in s:
 				print('AJUSTE NAO APLICADO em %s: %s' % (nome, velho))
 			s = s.replace(velho, novo)
@@ -178,7 +187,7 @@ def main():
 		for tab_ids in re.findall(r'\[(\d+)\]\s*=', s):
 			usados.add('uid:' + tab_ids)
 			usados.add('aid:' + tab_ids)
-		destino = os.path.join(SAIDA, quest, nome.replace(' ', '_')) if quest != 'lib' else 'data/scripts/lib/quests_canary_' + nome
+		destino = os.path.join(SAIDA, quest, nome.replace(' ', '_').replace('/', '__')) if quest != 'lib' else 'data/scripts/lib/quests_canary_' + nome
 		os.makedirs(os.path.dirname(destino), exist_ok=True)
 		cab = '-- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py\n'
 		open(destino, 'w', encoding='latin-1', errors='replace').write(cab + s)
@@ -194,11 +203,39 @@ def main():
 		aids[chave] = AID_BASE + len(aids)
 		ps = ', '.join('{Position(%d, %d, %d), %d}' % (p[0], p[1], p[2], conv(i) if i else 0) for p, i in idx[chave])
 		linhas_pos.append('\t["%s"] = {aid = %d, pos = {%s}},' % (chave, aids[chave], ps))
-	for i, nome in enumerate(sorted(storages)):
-		storages[nome] = STORAGE_BASE + i
+	# storages ja usados mantem o numero (quem ja comecou a quest nao perde o progresso); novos vem depois
+	antigos = {}
+	if os.path.exists(DADOS):
+		antigos = dict((k, int(v)) for k, v in re.findall(r'\["([^"]+)"\] = (\d+),', open(DADOS, encoding='latin-1').read().split('QS = {')[-1]))
+	proximo = max(list(antigos.values()) + [STORAGE_BASE - 1]) + 1
+	for nome in sorted(storages):
+		if nome in antigos:
+			storages[nome] = antigos[nome]
+		else:
+			storages[nome] = proximo
+			proximo += 1
+	if proximo > 49599:
+		raise SystemExit('storages passaram de 49599 (o quest log comeca em 49600)')
+	# eventos de criatura dos scripts portados que, no Canary, vem no arquivo do monstro (monster.events)
+	nomes_ev = set()
+	for raiz, _, arqs in os.walk(SAIDA):
+		for f in arqs:
+			if f.endswith('.lua'):
+				nomes_ev |= set(re.findall(r'CreatureEvent\(\s*"([^"]+)"', open(os.path.join(raiz, f), encoding='latin-1').read()))
+	eventos = {}
+	for raiz, _, arqs in os.walk(canary + '/data-otservbr-global/monster'):
+		for f in arqs:
+			t = open(os.path.join(raiz, f), encoding='utf-8', errors='replace').read()
+			m = re.search(r'createMonsterType\(\s*"([^"]+)"', t)
+			ev = re.search(r'monster\.events\s*=\s*\{([^}]*)\}', t)
+			if m and ev:
+				lista = [e for e in re.findall(r'"([^"]+)"', ev.group(1)) if e in nomes_ev]
+				if lista:
+					eventos[m.group(1).lower()] = lista
 	with open(DADOS, 'w', encoding='latin-1') as f:
 		f.write('-- FolgaOt: dados das quests portadas do Canary (gerado por tools/portar_quests_canary.py)\n')
 		f.write('QC_POS = {\n' + '\n'.join(linhas_pos) + '\n}\n\n')
+		f.write('QC_EVENTOS = {\n' + '\n'.join('\t["%s"] = {%s},' % (k, ', '.join('"%s"' % e for e in v)) for k, v in sorted(eventos.items())) + '\n}\n\n')
 		f.write('QS = {\n' + '\n'.join('\t["%s"] = %d,' % (k, v) for k, v in sorted(storages.items(), key=lambda kv: kv[1])) + '\n}\n')
 	print('arquivos: %d; posicoes: %d (de %d ids usados); storages: %d' % (len(fontes), len(linhas_pos), len(usados), len(storages)))
 	if relatorio:
