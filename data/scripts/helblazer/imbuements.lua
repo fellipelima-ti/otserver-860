@@ -222,12 +222,16 @@ end
 
 local alvoMonstro = CreatureEvent("FolgaOtImbueMonstro")
 function alvoMonstro.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	-- o servidor passa o dano positivo so para o 1o evento da criatura; os seguintes recebem negativo (creatureevent.cpp)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage)
 	return noAtaque(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
 end
 alvoMonstro:register()
 
 local alvoJogador = CreatureEvent("FolgaOtImbueJogador")
 function alvoJogador.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	-- o servidor passa o dano positivo so para o 1o evento da criatura; os seguintes recebem negativo (creatureevent.cpp)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage)
 	primaryDamage, primaryType, secondaryDamage, secondaryType = noAtaque(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
 	return protecao(creature, primaryDamage, primaryType), primaryType, protecao(creature, secondaryDamage, secondaryType), secondaryType
 end

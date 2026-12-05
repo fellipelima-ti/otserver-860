@@ -1,0 +1,201 @@
+ForjaElemento < Button
+  height: 26
+  margin-bottom: 3
+
+ForjaNivel < Button
+  height: 26
+  width: 120
+  margin-right: 4
+
+ForjaCusto < Panel
+  height: 36
+  width: 170
+  margin-right: 6
+
+  Item
+    id: item
+    size: 32 32
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    virtual: true
+    phantom: true
+
+  Label
+    id: texto
+    anchors.left: item.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    text-wrap: true
+    text-auto-resize: false
+    height: 30
+    phantom: true
+
+MainWindow
+  id: forjaWindow
+  text: Forja do FolgaOt
+  size: 600 400
+  @onEscape: modules.folgaot_forja.fechar()
+
+  Panel
+    id: esquerda
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.bottom: rodape.top
+    width: 170
+    margin-bottom: 6
+
+    Label
+      id: tArma
+      text: Arma equipada
+      anchors.top: parent.top
+      anchors.left: parent.left
+      color: #e0aa48
+
+    Panel
+      id: moldura
+      anchors.top: tArma.bottom
+      anchors.left: parent.left
+      size: 84 84
+      margin-top: 4
+      background-color: #1a1412
+      border-width: 1
+      border-color: #5a3d2e
+
+      Item
+        id: arma
+        size: 64 64
+        anchors.centerIn: parent
+        virtual: true
+
+    Label
+      id: nomeArma
+      anchors.top: moldura.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+      text-wrap: true
+      text-auto-resize: true
+      color: #e8d8c0
+
+    Label
+      id: tEl
+      text: Elemento
+      anchors.top: nomeArma.bottom
+      anchors.left: parent.left
+      margin-top: 8
+      color: #e0aa48
+
+    Panel
+      id: elementos
+      anchors.top: tEl.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      margin-top: 4
+      layout:
+        type: verticalBox
+
+  Panel
+    id: direita
+    anchors.top: parent.top
+    anchors.left: esquerda.right
+    anchors.right: parent.right
+    anchors.bottom: rodape.top
+    margin-left: 12
+    margin-bottom: 6
+
+    Label
+      id: atual
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      text-wrap: true
+      text-auto-resize: true
+      color: #7fd67f
+
+    Label
+      id: tNivel
+      text: Encantamento
+      anchors.top: atual.bottom
+      anchors.left: parent.left
+      margin-top: 10
+      color: #e0aa48
+
+    Panel
+      id: niveis
+      anchors.top: tNivel.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 28
+      margin-top: 4
+      layout:
+        type: horizontalBox
+
+    Label
+      id: explica
+      anchors.top: niveis.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      text-wrap: true
+      text-auto-resize: true
+      color: #c8bba8
+
+    Label
+      id: tCusto
+      text: Requisitos
+      anchors.top: explica.bottom
+      anchors.left: parent.left
+      margin-top: 10
+      color: #e0aa48
+
+    Panel
+      id: custos
+      anchors.top: tCusto.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 38
+      margin-top: 4
+      layout:
+        type: horizontalBox
+
+    Label
+      id: tempo
+      anchors.top: custos.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 10
+      text-wrap: true
+      text-auto-resize: true
+      color: #a89a88
+      text: O tempo (24 horas) so corre com a arma equipada, em combate e fora de area protegida. Parado no templo nao gasta.
+
+    Button
+      id: encantar
+      text: Encantar
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      size: 110 26
+
+  Panel
+    id: rodape
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 24
+
+    Label
+      id: status
+      anchors.left: parent.left
+      anchors.right: fecharBotao.left
+      anchors.verticalCenter: parent.verticalCenter
+      color: #a89a88
+
+    Button
+      id: fecharBotao
+      text: Fechar
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      size: 70 22
+      @onClick: modules.folgaot_forja.fechar()

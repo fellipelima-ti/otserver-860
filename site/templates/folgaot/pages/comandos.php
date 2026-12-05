@@ -22,6 +22,7 @@ $grupos = [
 		['!ticket', 'abre um chamado de suporte com a staff (ou use o botão Suporte do cliente / a página Suporte do site); !tickets mostra os seus'],
 		['!quests', 'os baús de quest que você já abriu (Annihilator, Demon Helmet, Banshee, Pits of Inferno...)'],
 		['!hazard', 'seu nível de hazard nos Jardins Primais (ou !hazard <nível> para escolher)'],
+		['!forja', 'encanta a arma com um elemento na forja da cidade VIP (ou use a forja com o OTClient FolgaOt)'],
 		['!imbuir', 'imbuements no santuario da cidade VIP (ou use o santuario com o OTClient FolgaOt)'],
 		['!eventos', 'mostra os eventos da semana (XP, loot e skills em dobro)'],
 		['!invasao', 'mostra se tem invasao acontecendo'],

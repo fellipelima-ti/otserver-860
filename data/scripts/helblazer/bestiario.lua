@@ -183,6 +183,8 @@ end
 -- atacando o monstro
 local ataque = CreatureEvent("FolgaOtCharmMonstro")
 function ataque.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	-- o servidor passa o dano positivo so para o 1o evento da criatura; os seguintes recebem negativo (creatureevent.cpp)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage)
 	if not attacker or not attacker:isPlayer() or primaryType == COMBAT_HEALING or primaryDamage + secondaryDamage <= 0 then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end
@@ -214,6 +216,8 @@ ataque:register()
 local SUB_ADRENALINA = 48201
 local defesa = CreatureEvent("FolgaOtCharmJogador")
 function defesa.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	-- o servidor passa o dano positivo so para o 1o evento da criatura; os seguintes recebem negativo (creatureevent.cpp)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage)
 	if not attacker or not attacker:isMonster() or primaryType == COMBAT_HEALING or primaryDamage + secondaryDamage <= 0 then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end

@@ -1,0 +1,11 @@
+Module
+  name: folgaot_forja
+  description: FolgaOt - janela da forja (encantamento elemental)
+  author: FolgaOt
+  website: https://github.com/fellipelima-ti/otserver-860
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1009
+  scripts: [ folgaot_forja ]
+  @onLoad: init()
+  @onUnload: terminate()

@@ -495,6 +495,20 @@ conta e 1 minuto entre chamados novos. A staff (personagem de grupo com acesso n
 do MyAAC) vê todos os chamados abertos, responde e fecha. Quem está online recebe aviso na hora; quem estava fora é avisado
 ao entrar. Script: `data/scripts/helblazer/tickets.lua`; site: `site/templates/folgaot/pages/suporte.php`.
 
+## Forja (encantamento elemental)
+
+Forja na cidade VIP, ao lado do santuário de imbuement (o servidor cria ao ligar). Com a arma equipada, o jogador escolhe
+um elemento (fogo, gelo, terra, energia, morte, sagrado) e o nível: **Menor** +5% (100.000 gold), **Maior** +10%
+(300.000 gold + 5 gemas do elemento) ou **Mítico** +15% (500.000 gold + 15 gemas + 10 FOC). Gemas: small ruby, sapphire,
+emerald, amethyst, topaz e diamond. Cada golpe da arma causa esse dano extra do elemento em monstros e jogadores por 24
+horas, que só correm com a arma equipada, em combate e fora de área protegida. Encantar de novo troca o encantamento.
+Janela no OTClient FolgaOt ao usar a forja (mod `cliente/mods/folgaot_forja`, opcode 208); `!forja <elemento> <nível>`
+em outro cliente. Script: `data/scripts/helblazer/forja.lua` (atributo "forja" no item).
+
+Observação sobre `onHealthChange`: quando uma criatura tem vários eventos de dano, o servidor passa o dano positivo só
+para o primeiro; os seguintes recebem o valor negativo (`creatureevent.cpp` inverte o sinal depois de cada evento). Todos
+os nossos eventos começam com `math.abs` no dano (o servidor aceita qualquer sinal no retorno).
+
 ## Prey
 
 Três espaços de prey (o 3º só para VIP). Em cada um o jogador escolhe 1 de 9 monstros sorteados e ganha por 2 horas um

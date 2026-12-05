@@ -56,6 +56,8 @@ end
 -- monstro marcado recebendo dano de jogador
 local auraMonstro = CreatureEvent("FolgaotAuraMonstro")
 function auraMonstro.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	-- o servidor passa o dano positivo so para o 1o evento da criatura; os seguintes recebem negativo (creatureevent.cpp)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage)
 	if primaryType == COMBAT_HEALING then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end
@@ -72,6 +74,8 @@ auraMonstro:register()
 -- jogador recebendo dano
 local jogador = CreatureEvent("FolgaotMagiasJogador")
 function jogador.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	-- o servidor passa o dano positivo so para o 1o evento da criatura; os seguintes recebem negativo (creatureevent.cpp)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage)
 	if primaryType == COMBAT_HEALING then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end

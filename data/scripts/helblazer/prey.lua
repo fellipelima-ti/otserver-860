@@ -278,6 +278,8 @@ end
 
 local ataque = CreatureEvent("FolgaOtPreyMonstro")
 function ataque.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	-- o servidor passa o dano positivo so para o 1o evento da criatura; os seguintes recebem negativo (creatureevent.cpp)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage)
 	if attacker and attacker:isPlayer() and primaryType ~= COMBAT_HEALING and primaryDamage + secondaryDamage > 0 then
 		local b, v = preyDe(attacker, creature)
 		if b == "dano" then
@@ -291,6 +293,8 @@ ataque:register()
 
 local defesa = CreatureEvent("FolgaOtPreyJogador")
 function defesa.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	-- o servidor passa o dano positivo so para o 1o evento da criatura; os seguintes recebem negativo (creatureevent.cpp)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage)
 	if attacker and attacker:isMonster() and primaryType ~= COMBAT_HEALING and primaryDamage + secondaryDamage > 0 then
 		local b, v = preyDe(creature, attacker)
 		if b == "defesa" then

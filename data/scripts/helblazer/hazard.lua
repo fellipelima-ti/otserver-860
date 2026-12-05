@@ -144,6 +144,8 @@ nascer:register()
 -- monstro batendo no jogador: critico e dano extra
 local alvoJogador = CreatureEvent("FolgaOtHazardJogador")
 function alvoJogador.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	-- o servidor passa o dano positivo so para o 1o evento da criatura; os seguintes recebem negativo (creatureevent.cpp)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage)
 	if not attacker or not attacker:isMonster() or primaryType == COMBAT_HEALING or primaryDamage + secondaryDamage <= 0
 		or not ehHazard(attacker) then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
@@ -168,6 +170,8 @@ alvoJogador:register()
 -- jogador batendo no monstro: esquiva
 local alvoMonstro = CreatureEvent("FolgaOtHazardMonstro")
 function alvoMonstro.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	-- o servidor passa o dano positivo so para o 1o evento da criatura; os seguintes recebem negativo (creatureevent.cpp)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage)
 	if not attacker or not attacker:isPlayer() or primaryType == COMBAT_HEALING or primaryDamage + secondaryDamage <= 0 then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end

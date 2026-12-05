@@ -46,6 +46,8 @@ $title = 'Sistemas do FolgaOt';
 		<p>Mais de 120 quests do Tibia com os baús e recompensas originais: Annihilator, Demon Helmet, Queen of the Banshees, Pits of Inferno, Behemoth, Paradox Tower, Secret Library e muitas outras. Paradox Tower, Banshee, Inquisition e Pits of Inferno com as alavancas, selos, tronos e salas de boss do Tibia. Tudo aparece no Quest Log do jogo; cada recompensa uma vez por personagem. Veja também <code>!quests</code>.</p></div>
 	<div class="fo-card"><h3>&#9762; Hazard nos Jardins Primais</h3>
 		<p>Portal VIP em Rhyves para os Jardins Primais. Escolha o nível de hazard (até 12): monstros mais fortes, mas mais experiência e loot. Derrote o The Primal Menace no seu nível máximo para liberar o próximo. Veja com <code>!hazard</code>.</p></div>
+	<div class="fo-card"><h3>&#128293; Forja</h3>
+		<p>Na forja da cidade VIP, encante a sua arma com um elemento: +5%, +10% ou +15% de dano de fogo, gelo, terra, energia, morte ou sagrado por 24 horas de combate. O tempo só corre equipado, em combate e fora de PZ.</p></div>
 	<div class="fo-card"><h3>&#10024; Imbuements</h3>
 		<p>No santuário da cidade VIP, coloque nos seus equipamentos roubo de vida e mana, crítico, dano elemental, proteções, skills e velocidade, usando os materiais que os monstros dropam. Até 2 por item, 20 horas cada.</p></div>
 	<div class="fo-card"><h3>&#9876; Invasões</h3>
