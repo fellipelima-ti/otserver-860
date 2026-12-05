@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Hireling" script="hireling.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100" />
+	<look type="128" head="114" body="94" legs="79" feet="114" addons="1" />
+	<parameters>
+		<parameter key="message_greet" value="As suas ordens, |PLAYERNAME|! Diga {ajuda} para ver o que eu sei fazer." />
+		<parameter key="message_farewell" value="Ate logo, |PLAYERNAME|." />
+		<parameter key="message_walkaway" value="Ate logo." />
+		<parameter key="message_sendtrade" value="Veja o que eu tenho." />
+	</parameters>
+</npc>

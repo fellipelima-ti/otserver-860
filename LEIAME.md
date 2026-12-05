@@ -533,6 +533,12 @@ outfits no `data/XML/outfits.xml` (marcadores STORE CANARY). Categorias novas na
 - **Casks e kegs** (em Casa): montados na casa, enchem os frascos vazios da mochila com a poção deles (cask 1.000 cargas,
   keg 500; as cargas ficam no item e voltam para o kit ao embrulhar);
 - **Camas** (em Casa, 9): o kit monta as 2 metades (o piso da frente e o seguinte) e funcionam como cama de casa.
+- **Hirelings**: o contrato (50 FOC) vem num kit; usado dentro da sua casa (só o dono), o Hireling aparece no piso à frente
+  (até 2 por casa). Habilidades (84 FOC cada, valem para todos os hirelings do personagem): **banqueiro** (depositar, sacar,
+  saldo), **vendedor** (trade com poções, runas e comida; compra frascos vazios) e **cozinheiro** (`refeicao` uma vez por dia:
+  vida e mana cheias, regeneração por 1 hora e 10 presuntos). `!hireling recolher` (olhando para ele) devolve o contrato.
+  Ficam nas tabelas `folgaot_hirelings`/`folgaot_hireling_skills` (criadas sozinhas) e voltam quando o servidor liga, se a casa
+  ainda for do mesmo dono (`data/scripts/helblazer/hirelings.lua`, NPC `data/npc/Hireling.xml`).
 Móveis fixos (cama, cask, caixa de correio...) não saem por `item:remove()`; o `!embrulhar` transforma numa moeda e tira.
 As montarias da Store já eram todas as que o cliente desenha. Observação: a janela de outfits do 8.60 mostra até 50 outfits.
 

@@ -68,6 +68,9 @@ end
 
 local usarKit = Action()
 function usarKit.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if item:getCustomAttribute("hireling") and folgaotUsarContrato then
+		return folgaotUsarContrato(player, item)
+	end
 	local id = tonumber(item:getCustomAttribute("kit"))
 	if not id then
 		return false

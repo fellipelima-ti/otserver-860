@@ -362,6 +362,38 @@ local function montar()
 			return true
 		end)
 
+	-- Hirelings (hirelings.lua)
+	categoria("Hirelings", 17, CAT_EXTRA)
+	oferta("Hirelings", CAT_EXTRA, "Contrato de hireling", "Temple_Teleport", 50, 1,
+		"Um ajudante que mora na sua casa (ate 2 por casa). Use o contrato dentro da casa, olhando para um piso livre. Sem habilidades ele so conversa: compre banqueiro, vendedor e cozinheiro abaixo (valem para todos os seus hirelings).",
+		function(player)
+			if not folgaotHirelingContrato then
+				return false, "Hirelings indisponiveis. Avise um GM."
+			end
+			local kit = folgaotHirelingContrato()
+			if not kit then
+				return false, "Nao foi possivel criar o contrato."
+			end
+			if player:addItemEx(kit) ~= RETURNVALUE_NOERROR then
+				kit:remove()
+				return false, "Voce nao tem espaco na mochila. Libere e tente de novo."
+			end
+			return true
+		end)
+	for _, h in ipairs({
+		{"Hireling: banqueiro", 1, "O seu hireling passa a guardar e sacar dinheiro do banco (depositar, sacar, saldo)."},
+		{"Hireling: vendedor", 2, "O seu hireling passa a vender pocoes, runas e comida, e compra frascos vazios (trade)."},
+		{"Hireling: cozinheiro", 4, "Uma vez por dia o seu hireling serve uma refeicao (refeicao): vida e mana cheias, regeneracao por 1 hora e presuntos."},
+	}) do
+		oferta("Hirelings", CAT_EXTRA, h[1], "Temple_Teleport", 84, 1, h[3],
+			function(player)
+				if not folgaotHirelingHabilidade then
+					return false, "Hirelings indisponiveis. Avise um GM."
+				end
+				return folgaotHirelingHabilidade(player, h[2])
+			end)
+	end
+
 	-- Montarias (divididas por letra: a mensagem para o cliente tem tamanho maximo)
 	categoria("Montarias", 14, CAT_MONTARIA)
 	local faixas = {{"Montarias A-D", "a", "d"}, {"Montarias E-L", "e", "l"}, {"Montarias M-R", "m", "r"}, {"Montarias S-Z", "s", "z"}}
