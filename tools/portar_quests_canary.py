@@ -27,9 +27,13 @@ from estender_itens import ler_otb  # noqa: E402
 QUESTS = ['the_paradox_tower', 'the_queen_of_the_banshees', 'the_inquisition_quest', 'the_pits_of_inferno_quest',
 	'demon_helmet', 'desert_dungeon_quest', 'draconia', 'thais_lighthouse', 'the_ancient_tombs', 'dreamers_challenge_quest',
 	'demon_oak', 'koshei_the_deathless_quest', 'the_hidden_city_of_beregar', 'raging_mage_tower', 'the_secret_library_quest',
-	'the_great_dragon_hunt_quest', 'elemental_spheres', 'barbarian_test', 'the_thieves_guild_quest']
-LIBS = ['the_queen_of_the_banshees.lua', 'demon_oak.lua']
-PULAR = {'actions_rewards.lua'}  # baus da Inquisition ficam no sistema de baus (baus_quest.lua)
+	'the_great_dragon_hunt_quest', 'elemental_spheres', 'barbarian_test', 'the_thieves_guild_quest',
+	'ferumbras_ascension', 'heart_of_destruction', 'cults_of_tibia', 'the_dream_courts_quest', 'forgotten_knowledge',
+	'grave_danger_quest', 'dangerous_depth', 'feaster_of_souls', 'kilmaresh_quest', 'the_first_dragon', 'wrath_of_the_emperor',
+	'lions_rock', 'svargrond_arena', 'the_cursed_crystal', 'the_order_of_lion']  # rotten_blood_quest: os bosses nao tem desenho no nosso cliente
+LIBS = ['the_queen_of_the_banshees.lua', 'demon_oak.lua', 'svargrond_arena.lua', 'the_cursed_crystal.lua']
+# fora: soul_war e cradle_of_monsters (dependem de zonas, KV e taints do Canary)
+PULAR = {'actions_rewards.lua', 'globalevents_the_dream_courts.lua', 'actions_portal_brain_head.lua', 'movements_vortex.lua'}  # baus da Inquisition no sistema de baus; os outros dependem de mapa extra, zonas ou config do Canary
 SAIDA = 'data/scripts/quests_canary'
 # ajustes a mao depois da conversao: ids que o regex nao pega, alavancas que no nosso mapa sao outras
 # e pre-requisitos que dependem de conversas com NPC que nao temos (ficam liberados)
@@ -207,15 +211,15 @@ def main():
 	antigos = {}
 	if os.path.exists(DADOS):
 		antigos = dict((k, int(v)) for k, v in re.findall(r'\["([^"]+)"\] = (\d+),', open(DADOS, encoding='latin-1').read().split('QS = {')[-1]))
-	proximo = max(list(antigos.values()) + [STORAGE_BASE - 1]) + 1
+	# faixas livres: 49400-49599 (o quest log comeca em 49600) e depois 52000-59999
+	usados = set(antigos.values())
+	faixas = list(range(STORAGE_BASE, 49600)) + list(range(52000, 60000))
+	livres = (n for n in faixas if n not in usados)
 	for nome in sorted(storages):
 		if nome in antigos:
 			storages[nome] = antigos[nome]
 		else:
-			storages[nome] = proximo
-			proximo += 1
-	if proximo > 49599:
-		raise SystemExit('storages passaram de 49599 (o quest log comeca em 49600)')
+			storages[nome] = next(livres)
 	# eventos de criatura dos scripts portados que, no Canary, vem no arquivo do monstro (monster.events)
 	nomes_ev = set()
 	for raiz, _, arqs in os.walk(SAIDA):

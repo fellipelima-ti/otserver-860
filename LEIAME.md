@@ -529,7 +529,7 @@ voltam em 24 horas. Chaves saem com o número da porta. Alavanca do Annihilator:
 (`data/scripts/actions/others/doors.lua`). `!quests` mostra o que o jogador já abriu. Os baús das nossas ilhas
 (Rhyves, Saund, Varak, Oken, Jorvik) continuam no sistema antigo (`data/actions/scripts/quests/quests.lua`).
 
-**Mecânicas portadas do Canary** (Paradox Tower, Queen of the Banshees, Inquisition, Pits of Inferno, Demon Helmet, Desert Dungeon, Draconia, Thais Lighthouse, Ancient Tombs, Dreamer's Challenge, Demon Oak, Koshei, Beregar, Raging Mage Tower, Secret Library, Great Dragon Hunt, Elemental Spheres, Barbarian Test e Thieves Guild; a lista fica em `QUESTS` no portador):
+**Mecânicas portadas do Canary** (Paradox Tower, Queen of the Banshees, Inquisition, Pits of Inferno, Demon Helmet, Desert Dungeon, Draconia, Thais Lighthouse, Ancient Tombs, Dreamer's Challenge, Demon Oak, Koshei, Beregar, Raging Mage Tower, Secret Library, Great Dragon Hunt, Elemental Spheres, Barbarian Test, Thieves Guild e, com os bosses do Tibia atual, Ferumbras Ascension, Heart of Destruction, Cults of Tibia, Dream Courts, Forgotten Knowledge, Grave Danger, Dangerous Depth, Feaster of Souls, Kilmaresh, The First Dragon, Wrath of the Emperor, Lion's Rock, Svargrond Arena, Cursed Crystal e Order of the Lion; a lista fica em `QUESTS` no portador; Soul War, Cradle of Monsters e Rotten Blood ficaram de fora porque dependem de zonas/KV do Canary ou de bosses sem desenho no nosso cliente):
 `python3 tools/portar_quests_canary.py <canary>` copia os scripts das quests para `data/scripts/quests_canary/`
 convertendo ids de item (cliente → servidor), storages (`QS[...]`, 49400+) e unique/action ids. No Canary esses ids são
 postos por tabela ao ligar; aqui cada um vira um action id nosso (48700+) colocado no item da mesma posição
@@ -539,7 +539,7 @@ com NPC que não temos (Henricus na Inquisition, burocratas do Pumin) ficam libe
 alavancas em outro lugar, então `data/scripts/quests_canary/ajustes_folgaot.lua` põe um portal no andar 12
 (32801, 32330) para o andar dos tronos e do tesouro (level 80+). Os baús da Inquisition dão os addons de Demon Hunter. Alavancas de boss do Canary (`BossLever`) têm versão própria em `quests_canary.lua` (grupo nos pisos, level,
 espera de 20 h no storage 47100+, 30 min para matar); os eventos de morte dos bosses (monster.events do Canary) são
-ligados no nascimento do monstro (`QC_EVENTOS`, `registrar_eventos.lua`). Storages já usados mantêm o número quando
+ligados no nascimento do monstro (`QC_EVENTOS`, `registrar_eventos.lua`). Os 39 bosses dessas alavancas que o nosso servidor não tinha foram importados do Canary (`tools/importar_monstros.py --monstro`). Storages novos das quests portadas usam 49400-49599 e 52000-59999. Storages já usados mantêm o número quando
 o portador roda de novo.
 
 **Quest log**: `python3 tools/gerar_quest_log.py` gera `data/XML/quests.xml` (132 quests; cada recompensa é uma missão,

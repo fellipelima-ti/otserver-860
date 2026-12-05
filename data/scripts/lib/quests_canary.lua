@@ -411,3 +411,46 @@ end
 if not Monster.setReward then
 	function Monster:setReward() return true end -- baus de recompensa de boss do Canary nao existem aqui
 end
+
+-- duracao "20h", "1d12h", "30m" (em ms, como no Canary)
+if not ParseDuration then
+	function ParseDuration(duration)
+		if not duration then return nil end
+		if type(duration) == "number" then return duration end
+		local mult = {w = 7 * 24 * 3600000, d = 24 * 3600000, h = 3600000, m = 60000, s = 1000, ms = 1}
+		local total = 0
+		for num, unidade in string.gmatch(duration, "([%d%.]+)(%a+)") do
+			total = total + (tonumber(num) or 0) * (mult[unidade] or 0)
+		end
+		return total
+	end
+end
+
+if not toKey then
+	function toKey(str)
+		return (str:lower():gsub(" ", "-"):gsub("%s+", ""))
+	end
+end
+
+if configManager and not configManager.getFloat then
+	configManager.getFloat = function(key) return tonumber(configManager.getNumber(key)) or 1 end
+end
+
+if not SimpleTeleport then
+	-- piso que leva para outro lugar (com condicao opcional), como no Canary
+	function SimpleTeleport(from, destination, condition, disableEffect)
+		local teleport = MoveEvent()
+		function teleport.onStepIn(creature, item, position, fromPosition)
+			local player = creature:getPlayer()
+			if not player then return false end
+			if condition and not condition(player, item, position, fromPosition) then return false end
+			player:teleportTo(destination)
+			if not disableEffect then player:getPosition():sendMagicEffect(CONST_ME_TELEPORT) end
+			return true
+		end
+		teleport:type("stepin")
+		teleport:position(from)
+		teleport:register()
+		return teleport
+	end
+end

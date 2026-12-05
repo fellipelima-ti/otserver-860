@@ -1,0 +1,11 @@
+-- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
+local deathAngryPlant = CreatureEvent("AngryPlantDeath")
+
+function deathAngryPlant.onDeath(creature, corpse, lasthitkiller, mostdamagekiller, lasthitunjustified, mostdamageunjustified)
+	if corpse then
+		corpse:setAttribute(ITEM_ATTRIBUTE_UNIQUEID, 1066)
+	end
+	return true
+end
+
+deathAngryPlant:register()
