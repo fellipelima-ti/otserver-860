@@ -17,7 +17,7 @@ monster.outfit = {
 monster.health = 1250
 monster.maxHealth = 1250
 monster.race = "undead"
-monster.corpse = 0
+monster.corpse = 6028
 monster.speed = 65
 monster.manaCost = 0
 

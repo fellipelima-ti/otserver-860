@@ -5,7 +5,7 @@ local monster = {}
 monster.description = "a mercurial menace"
 monster.experience = 12095
 monster.outfit = {
-	lookType = 1561,
+	lookType = 1314, -- a original do Canary nao tem desenho no nosso cliente
 	lookHead = 85,
 	lookBody = 1,
 	lookLegs = 85,
@@ -30,7 +30,7 @@ monster.Bestiary = {
 monster.health = 18500
 monster.maxHealth = 18500
 monster.race = "blood"
-monster.corpse = 0
+monster.corpse = 5999
 monster.speed = 190
 monster.manaCost = 0
 

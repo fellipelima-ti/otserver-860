@@ -483,6 +483,22 @@ bônus contra ele: dano, defesa, experiência ou loot, de 8% a 40% (1 a 10 estre
 escolhem qualquer monstro. Janela no OTClient FolgaOt (botão Prey no painel; mod `cliente/mods/folgaot_prey`, opcode 206).
 Comandos: `!prey`, `!prey escolher|lista|bonus|monstro`. Script: `data/scripts/helblazer/prey.lua` (tabela `folgaot_prey`).
 
+## Hazard (Jardins Primais)
+
+A área dos Jardins Primais (Gnomprona Gardens do Tibia atual, x 33502–33796, y 32740–32996, andares 13 a 15) tem o
+sistema de hazard do Canary. Acesso: portal VIP em Rhyves (sala do portal da hunt 8, level 300+; o servidor cria o portal
+ao ligar) ou barco de Gnomprona; no saguão tem o portal de volta para Rhyves. Nível de hazard 0 a 12 (começa no 1):
+por nível, os monstros dão +2% de dano, 7,5% de chance de crítico e 0,85% de esquiva; o jogador ganha +3,5% de XP e 4%
+de chance de loot extra. Ao matar, chance de ovo primal (pise logo; se demorar explode, e se ninguém pisar nasce um
+Fungosaurus) e, raramente, o Plunder Patriarch. Em grupo vale o menor nível dos membros na área.
+Para subir o nível máximo: derrotar o boss **The Primal Menace** (portal no saguão de Gnomprona, sala igual à dos outros
+bosses) jogando no nível máximo; na luta ele chama feras primais que viram Fungosaurus.
+Comandos: `!hazard`, `!hazard <nível>`. Script: `data/scripts/helblazer/hazard.lua`.
+
+Monstros do Canary cuja aparência está em branco no nosso Tibia.spr (os primais, Naga, Makara...) usam uma aparência
+parecida (`APARENCIA_SUBSTITUTA` em `tools/importar_monstros.py`), e os que não tinham corpo desenhável ganharam um
+corpo do 8.60 da mesma raça (`CORPO_PADRAO`); sem corpo, o monstro não dava loot.
+
 ## Imbuements
 
 Santuário de imbuement na **cidade VIP** (Rhyves), perto da chegada do portal (o servidor cria ao ligar). Ao usar o

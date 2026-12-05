@@ -5,7 +5,7 @@ local monster = {}
 monster.description = "a foam stalker"
 monster.experience = 3120
 monster.outfit = {
-	lookType = 1562,
+	lookType = 1397, -- a original do Canary nao tem desenho no nosso cliente
 }
 
 monster.raceId = 2259
@@ -24,7 +24,7 @@ monster.Bestiary = {
 monster.health = 4500
 monster.maxHealth = 4500
 monster.race = "blood"
-monster.corpse = 0
+monster.corpse = 5999
 monster.speed = 180
 monster.manaCost = 0
 

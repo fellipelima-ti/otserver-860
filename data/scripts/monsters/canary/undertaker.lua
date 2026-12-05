@@ -5,7 +5,7 @@ local monster = {}
 monster.description = "an undertaker"
 monster.experience = 13543
 monster.outfit = {
-	lookType = 1551,
+	lookType = 1272, -- a original do Canary nao tem desenho no nosso cliente
 	lookHead = 85,
 	lookBody = 1,
 	lookLegs = 85,
@@ -30,7 +30,7 @@ monster.Bestiary = {
 monster.health = 20100
 monster.maxHealth = 20100
 monster.race = "venom"
-monster.corpse = 0
+monster.corpse = 5977
 monster.speed = 205
 monster.manaCost = 0
 

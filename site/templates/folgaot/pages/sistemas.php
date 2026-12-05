@@ -38,6 +38,8 @@ $title = 'Sistemas do FolgaOt';
 		<p>Cada monstro que você mata conta no seu bestiário: libera informações, loot e, ao completar, pontos de charm. Use os pontos em charms como Chama, Esquiva, Golpe Baixo e Estripar contra o monstro que escolher.</p></div>
 	<div class="fo-card"><h3>&#127919; Prey</h3>
 		<p>Escolha um monstro e ganhe por 2 horas bônus de dano, defesa, experiência ou loot contra ele (8% a 40%). Lista nova grátis a cada 20 horas; coringas da Store trocam o bônus ou escolhem qualquer monstro. O 3º espaço é VIP.</p></div>
+	<div class="fo-card"><h3>&#9762; Hazard nos Jardins Primais</h3>
+		<p>Portal VIP em Rhyves para os Jardins Primais. Escolha o nível de hazard (até 12): monstros mais fortes, mas mais experiência e loot. Derrote o The Primal Menace no seu nível máximo para liberar o próximo. Veja com <code>!hazard</code>.</p></div>
 	<div class="fo-card"><h3>&#10024; Imbuements</h3>
 		<p>No santuário da cidade VIP, coloque nos seus equipamentos roubo de vida e mana, crítico, dano elemental, proteções, skills e velocidade, usando os materiais que os monstros dropam. Até 2 por item, 20 horas cada.</p></div>
 	<div class="fo-card"><h3>&#9876; Invasões</h3>

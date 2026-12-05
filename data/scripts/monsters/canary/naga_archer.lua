@@ -5,7 +5,7 @@ local monster = {}
 monster.description = "a naga archer"
 monster.experience = 5150
 monster.outfit = {
-	lookType = 1537,
+	lookType = 1183, -- a original do Canary nao tem desenho no nosso cliente
 	lookHead = 55,
 	lookBody = 6,
 	lookLegs = 0,
@@ -30,7 +30,7 @@ monster.Bestiary = {
 monster.health = 4640
 monster.maxHealth = 4640
 monster.race = "blood"
-monster.corpse = 0
+monster.corpse = 5999
 monster.speed = 182
 monster.manaCost = 0
 

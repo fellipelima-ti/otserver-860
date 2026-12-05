@@ -17,6 +17,8 @@ FOLGARIA_CAVERNAS = {
 	[9]  = {nome = "Templo das Asuras", level = 600, destino = Position(1820, 1481, 8)},
 	[10] = {nome = "Forja do Ferumbras", level = 800, destino = Position(2047, 1480, 8)},
 	[11] = {nome = "Guerra das Almas", level = 1000, destino = Position(2290, 1489, 8)},
+	-- portal criado pelo servidor (data/scripts/helblazer/hazard.lua)
+	[12] = {nome = "Jardins Primais (Hazard)", level = 300, destino = Position(33517, 32858, 14)},
 }
 
 -- posicao do portal de cada hunt (tools/vip_rhyves.py)
@@ -32,6 +34,7 @@ FOLGARIA_PORTAIS_POS = {
 	[9] = Position(193, 391, 7),
 	[10] = Position(169, 364, 7),
 	[11] = Position(166, 413, 7),
+	[12] = Position(183, 380, 7),
 }
 
 -- onde fica o portal de cada hunt (tools/vip_rhyves.py, PORTAIS)
@@ -47,6 +50,7 @@ FOLGARIA_PORTAIS_ONDE = {
 	[9] = "no leste de Rhyves, perto da saida da cidade",
 	[10] = "ao norte do templo de Rhyves",
 	[11] = "no sul de Rhyves",
+	[12] = "na sala do portal da Fortaleza dos Falcoes, a leste do templo",
 }
 
 -- texto com a situacao de cada hunt 

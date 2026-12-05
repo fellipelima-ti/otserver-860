@@ -19,6 +19,7 @@ $grupos = [
 		['!store comprar lootfoc', 'compra a LootFOC (450 FOC)'],
 		['!bestiario', 'seu bestiario (ou !bestiario <monstro>); !charms e !charm para os charms'],
 		['!prey', 'seus espaços de prey: bônus de dano, defesa, XP ou loot contra um monstro (no OTClient: botão Prey)'],
+		['!hazard', 'seu nível de hazard nos Jardins Primais (ou !hazard <nível> para escolher)'],
 		['!imbuir', 'imbuements no santuario da cidade VIP (ou use o santuario com o OTClient FolgaOt)'],
 		['!eventos', 'mostra os eventos da semana (XP, loot e skills em dobro)'],
 		['!invasao', 'mostra se tem invasao acontecendo'],

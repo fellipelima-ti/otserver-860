@@ -28,6 +28,10 @@ from estender_itens import ler_otb  # noqa: E402
 
 SAIDA = 'data/scripts/monsters/canary'
 SPAWN = 'data/world/forgotten-spawn.xml'
+# corpo do 8.60 por raca (behemoth, giant spider, lich, demon, energy elemental)
+# aparencias que existem no Tibia.dat mas estao em branco no Tibia.spr do nosso cliente: trocadas por uma parecida
+APARENCIA_SUBSTITUTA = {'Gore Horn': 1213, 'Hulking Prehemoth': 1039, 'Sabretooth': 1040, 'Emerald Tortoise': 1052, 'Two-Headed Turtle': 1054, 'Undertaker': 1272, 'Nighthunter': 1046, 'Stalking Stalk': 1364, 'Mantosaurus': 1125, 'Headpecker': 1188, 'Noxious Ripptor': 1129, 'Gorerilla': 1313, 'Shrieking Cry-Stal': 1365, 'Mercurial Menace': 1314, 'Sulphider': 1344, 'Sulphur Spouter': 1412, 'Fungosaurus': 1309, 'Plunder Patriarch': 1260, 'The Primal Menace': 1214, 'Jungle Moa': 1190, 'Parder': 1290, 'Makara': 1396, 'Foam Stalker': 1397, 'Naga Archer': 1183, 'Naga Warrior': 1184}
+CORPO_PADRAO = {'blood': 5999, 'venom': 5977, 'undead': 6028, 'fire': 5995, 'energy': 8966}
 
 
 def nossos_monstros():
@@ -127,12 +131,19 @@ class Conversor:
 				return None
 			texto = texto[:m.start()] + 'lookTypeEx = %d' % sid + texto[m.end():]
 		texto = tirar_funcoes(texto)
+		nome = re.search(r'createMonsterType\("([^"]+)"', texto)
+		if nome and nome.group(1) in APARENCIA_SUBSTITUTA:
+			texto = re.sub(r'lookType\s*=\s*\d+', 'lookType = %d' % APARENCIA_SUBSTITUTA[nome.group(1)], texto, count=1)
 		# racas que o nosso servidor conhece
 		texto = re.sub(r'monster\.race\s*=\s*"(?!venom"|blood"|undead"|fire"|energy")[^"]*"', 'monster.race = "blood"', texto)
 		m = re.search(r'monster\.corpse\s*=\s*(\d+)', texto)
 		if m:
 			sid = self.item(int(m.group(1))) if int(m.group(1)) else 0
-			texto = texto[:m.start()] + 'monster.corpse = %d' % (sid or 0) + texto[m.end():]
+			if not sid:
+				# corpo que o nosso cliente nao desenha: um do 8.60 da mesma raca (sem corpo nao tem loot)
+				raca = re.search(r'monster\.race\s*=\s*"(\w+)"', texto)
+				sid = CORPO_PADRAO.get(raca.group(1) if raca else 'blood', CORPO_PADRAO['blood'])
+			texto = texto[:m.start()] + 'monster.corpse = %d' % sid + texto[m.end():]
 		out, no_loot, prof = [], False, 0
 		for ln in texto.split('\n'):
 			if re.match(r'^monster\.loot\s*=\s*\{', ln):
