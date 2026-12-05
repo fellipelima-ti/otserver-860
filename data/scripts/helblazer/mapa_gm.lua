@@ -1,0 +1,141 @@
+--[[
+	FolgaOt - consertar bugs visuais do mapa pelo jogo (so GM)
+
+	/itens               mostra os itens do piso a frente e do piso onde voce esta (id e nome)
+	/tiraritem <id>      tira esse item do piso a frente (ou do seu piso)
+	/tiraritem <id> <r>  tira esse item de todos os pisos num raio r (ate 10) no mesmo andar
+	Cada item tirado fica anotado em data/world/forgotten-remover.txt (x,y,z,id) e e tirado de novo toda vez que o
+	servidor liga (o mapa .otbm nao muda). Para passar de vez para o mapa: mande esse arquivo para quem cuida do mapa.
+	O arquivo nao esta no git (o "git reset --hard" da atualizacao nao apaga as suas anotacoes).
+]]
+
+local ARQUIVO = "data/world/forgotten-remover.txt"
+
+local function frente(player)
+	local p = player:getPosition()
+	p:getNextPosition(player:getDirection())
+	return p
+end
+
+local function tirar(item)
+	if item:remove() then
+		return true
+	end
+	-- itens fixos (sem "moveable") nao saem com remove(): vira moeda e sai
+	item:transform(2148)
+	return item:remove()
+end
+
+local function tirarDoPiso(pos, id)
+	local tile = Tile(pos)
+	if not tile then
+		return false
+	end
+	for _, it in ipairs(tile:getItems() or {}) do
+		if it:getId() == id then
+			return tirar(it)
+		end
+	end
+	return false
+end
+
+local function anotar(lista)
+	local f = io.open(ARQUIVO, "a")
+	if not f then
+		return false
+	end
+	for _, l in ipairs(lista) do
+		f:write(string.format("%d,%d,%d,%d\n", l[1], l[2], l[3], l[4]))
+	end
+	f:close()
+	return true
+end
+
+local cmdItens = TalkAction("/itens")
+function cmdItens.onSay(player, words, param)
+	if not player:getGroup():getAccess() then
+		return true
+	end
+	local texto = {}
+	for _, info in ipairs({{"a frente", frente(player)}, {"aqui", player:getPosition()}}) do
+		local pos = info[2]
+		local tile = Tile(pos)
+		local l = {}
+		if tile then
+			for _, it in ipairs(tile:getItems() or {}) do
+				l[#l + 1] = string.format("%d %s", it:getId(), it:getName() ~= "" and it:getName() or "(sem nome)")
+			end
+			local g = tile:getGround()
+			if g then table.insert(l, 1, string.format("chao %d", g:getId())) end
+		end
+		texto[#texto + 1] = string.format("%s (%d,%d,%d): %s", info[1], pos.x, pos.y, pos.z, #l > 0 and table.concat(l, ", ") or "nada")
+	end
+	player:showTextDialog(1950, "Itens do piso\n\n" .. table.concat(texto, "\n\n") .. "\n\nPara tirar: /tiraritem <id> [raio]")
+	return false
+end
+cmdItens:register()
+
+local cmdTirar = TalkAction("/tiraritem")
+cmdTirar:separator(" ")
+function cmdTirar.onSay(player, words, param)
+	if not player:getGroup():getAccess() then
+		return true
+	end
+	local id, raio = param:match("^(%d+)%s*(%d*)$")
+	id, raio = tonumber(id), tonumber(raio)
+	if not id then
+		player:sendCancelMessage("Use: /tiraritem <id> [raio]   (veja o id com /itens)")
+		return false
+	end
+	local tirados = {}
+	if raio then
+		raio = math.min(10, raio)
+		local c = player:getPosition()
+		for dy = -raio, raio do
+			for dx = -raio, raio do
+				local p = Position(c.x + dx, c.y + dy, c.z)
+				while tirarDoPiso(p, id) do
+					tirados[#tirados + 1] = {p.x, p.y, p.z, id}
+				end
+			end
+		end
+	else
+		for _, p in ipairs({frente(player), player:getPosition()}) do
+			if #tirados == 0 and tirarDoPiso(p, id) then
+				tirados[#tirados + 1] = {p.x, p.y, p.z, id}
+			end
+		end
+	end
+	if #tirados == 0 then
+		player:sendCancelMessage("Nao achei o item " .. id .. " (o chao nao sai por aqui).")
+		return false
+	end
+	anotar(tirados)
+	player:getPosition():sendMagicEffect(CONST_ME_POFF)
+	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("[Mapa] %d item(ns) %d tirado(s) e anotado(s) em %s.", #tirados, id, ARQUIVO))
+	return false
+end
+cmdTirar:register()
+
+local iniciar = GlobalEvent("FolgaOtMapaRemover")
+function iniciar.onStartup()
+	local f = io.open(ARQUIVO, "r")
+	if not f then
+		return true
+	end
+	local ok, falta = 0, 0
+	for linha in f:lines() do
+		local x, y, z, id = linha:match("^%s*(%d+),(%d+),(%d+),(%d+)")
+		if x then
+			if tirarDoPiso(Position(tonumber(x), tonumber(y), tonumber(z)), tonumber(id)) then
+				ok = ok + 1
+			else
+				falta = falta + 1
+			end
+		end
+	end
+	f:close()
+	print(string.format(">> [Mapa] %d itens tirados (%s); %d ja nao estavam la", ok, ARQUIVO, falta))
+	return true
+end
+iniciar:register()

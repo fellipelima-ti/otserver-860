@@ -487,6 +487,14 @@ O Boss do dia conta 2 mortes. Cada 100 pontos de boss dão +1% (até 50%) de cha
 Bosses saem do Bestiário (não contam lá). Aba **Bosses** na janela do Bestiário do cliente; comando `!bosstiary [boss]`.
 Tabela `folgaot_bosstiario` (criada sozinha).
 
+## Consertar bugs visuais do mapa pelo jogo (GM)
+
+`data/scripts/helblazer/mapa_gm.lua`: `/itens` mostra os itens do piso à frente e do seu piso (id e nome);
+`/tiraritem <id>` tira o item do piso à frente (ou do seu); `/tiraritem <id> <raio>` tira esse item num raio (até 10) no
+mesmo andar. Cada remoção é anotada em `data/world/forgotten-remover.txt` (x,y,z,id; fora do git, então a atualização não
+apaga) e refeita toda vez que o servidor liga. Serve para peças de parede/montanha do Tibia atual que ficaram soltas no mapa
+e aparecem como "sombras".
+
 ## Analisador de hunt
 
 O OTClient já traz os analisadores do Tibia atual (botão Analisadores: Hunting, Loot, Supply, Impact, Input, XP e Party

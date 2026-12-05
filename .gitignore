@@ -14,3 +14,6 @@ data/logs/*
 data/world/forgotten.otbm
 __pycache__/
 *.novo
+
+# Itens do mapa tirados pelo GM no jogo (/tiraritem; data/scripts/helblazer/mapa_gm.lua)
+data/world/forgotten-remover.txt
