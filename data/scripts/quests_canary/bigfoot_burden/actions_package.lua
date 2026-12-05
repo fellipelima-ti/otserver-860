@@ -1,0 +1,9 @@
+-- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
+local bigfootPackage = Action()
+function bigfootPackage.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	item:transform(item.itemid - 1)
+	return true
+end
+
+bigfootPackage:id(35802)
+bigfootPackage:register()

@@ -1,0 +1,24 @@
+-- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
+local config = {
+	[2772] = { position = { Position(32623, 32188, 9), Position(32623, 32189, 9) } },
+	[2773] = { position = { Position(32623, 32189, 9), Position(32623, 32188, 9) } },
+}
+
+local theOutlawOven = Action()
+function theOutlawOven.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	local useItem = config[item.itemid]
+	if not useItem then
+		return true
+	end
+
+	local oven = Tile(useItem.position[1]):getTopTopItem()
+	if oven and table.contains({ 1786, 1787 }, oven.itemid) then
+		oven:moveTo(useItem.position[2])
+	end
+
+	item:transform(item.itemid == 1945 and 1946 or 1945)
+	return true
+end
+
+QC.uid_A(theOutlawOven, 30031)
+theOutlawOven:register()

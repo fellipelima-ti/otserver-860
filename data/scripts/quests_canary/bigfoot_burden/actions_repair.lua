@@ -1,0 +1,30 @@
+-- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
+local bigfootRepair = Action()
+function bigfootRepair.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if not target:isMonster() then
+		return false
+	end
+
+	if target:getName():lower() ~= "damaged crystal golem" then
+		return false
+	end
+
+	if player:getStorageValue(QS["Storage.Quest.U9_60.BigfootsBurden.MissionTinkersBell"]) ~= 1 then
+		return false
+	end
+
+	if player:getStorageValue(QS["Storage.Quest.U9_60.BigfootsBurden.GolemCount"]) >= 4 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have returned enough golems for now. Give the gnomes some time for their repairs. Report back now.")
+		return true
+	end
+
+	player:setStorageValue(QS["Storage.Quest.U9_60.BigfootsBurden.GolemCount"], player:getStorageValue(QS["Storage.Quest.U9_60.BigfootsBurden.GolemCount"]) + 1)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The golem has been returned to the gnomish workshop.")
+	target:remove()
+	player:getPosition():sendMagicEffect(CONST_ME_ENERGYHIT)
+
+	return true
+end
+
+bigfootRepair:id(35832)
+bigfootRepair:register()

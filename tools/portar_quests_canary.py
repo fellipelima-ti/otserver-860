@@ -30,9 +30,11 @@ QUESTS = ['the_paradox_tower', 'the_queen_of_the_banshees', 'the_inquisition_que
 	'the_great_dragon_hunt_quest', 'elemental_spheres', 'barbarian_test', 'the_thieves_guild_quest',
 	'ferumbras_ascension', 'heart_of_destruction', 'cults_of_tibia', 'the_dream_courts_quest', 'forgotten_knowledge',
 	'grave_danger_quest', 'dangerous_depth', 'feaster_of_souls', 'kilmaresh_quest', 'the_first_dragon', 'wrath_of_the_emperor',
-	'lions_rock', 'svargrond_arena', 'the_cursed_crystal', 'the_order_of_lion']  # rotten_blood_quest: os bosses nao tem desenho no nosso cliente
+	'lions_rock', 'svargrond_arena', 'the_cursed_crystal', 'the_order_of_lion',
+	# quarta leva
+	'a_pirates_tail', 'adventures_of_galthen', 'too_hot_to_handle_quest', 'no_rest_for_the_wicked', 'behemoth', 'devil_helmet', 'edron_rope', 'giant_smithhammer', 'mysterious_ornate', 'triangle_tower_quest', 'white_pearl', 'waterfall', 'deeper_fibula', 'alawars_vault', 'assassin_outfit', 'thais_quest', 'the_ape_city', 'hidden_threats', 'liquid_black', 'oramond', 'roshamuul_quest', 'their_masters_voice', 'the_outlaw_camp', 'the_ice_islands_quest', 'the_shattered_isles_quest', 'grimvale', 'hero_of_rathleton', 'dark_trails', 'secret_service', 'chayenne_realm', 'children_of_the_revolution', 'unnatural_selection', 'what_a_foolish_quest', 'bigfoot_burden', 'the_new_frontier', 'in_service_of_yalahar', 'the_gravedigger_of_drefia', 'tinder_box_quest_chyllfroest', 'to_blind_the_enemy_quest', 'tower_defence_quest', 'troll_sabotage', 'sea_of_light', 'spirit_hunters', 'the_lost_brother', 'hot_cuisine', 'rottin_wood_and_married_men', 'the_tainted_soul', 'extension_mota', 'fathers_burden', 'formogar_mine_hoist', 'mintwallin_quest', 'parchment_room', 'druid_outfits_quest', 'hunter_outfits_quest', 'krailos', 'the_travelling_trader', 'tibia_tales', 'the_explorer_society', 'the_postman_missions_quest', 'an_uneasy_alliance', 'the_djinn_war_quest']  # rotten_blood_quest: os bosses nao tem desenho no nosso cliente
 LIBS = ['the_queen_of_the_banshees.lua', 'demon_oak.lua', 'svargrond_arena.lua', 'the_cursed_crystal.lua']
-# fora: soul_war e cradle_of_monsters (dependem de zonas, KV e taints do Canary)
+# fora: soul_war, cradle_of_monsters, threatened_dreams, the_hunt_for_the_sea_serpent e primal_ordeal_quest (dependem de zonas, KV e taints do Canary)
 PULAR = {'actions_rewards.lua', 'globalevents_the_dream_courts.lua', 'actions_portal_brain_head.lua', 'movements_vortex.lua'}  # baus da Inquisition no sistema de baus; os outros dependem de mapa extra, zonas ou config do Canary
 SAIDA = 'data/scripts/quests_canary'
 # ajustes a mao depois da conversao: ids que o regex nao pega, alavancas que no nosso mapa sao outras

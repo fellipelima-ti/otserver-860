@@ -1,0 +1,20 @@
+-- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
+local mission4ParchmentDecyphering = MoveEvent()
+
+function mission4ParchmentDecyphering.onStepIn(creature, item, position, fromPosition)
+	local player = creature:getPlayer()
+	if not player then
+		return true
+	end
+
+	if player:getStorageValue(QS["Storage.Quest.U7_6.TheApeCity.Questline"]) == 7 and player:getStorageValue(QS["Storage.Quest.U7_6.TheApeCity.ParchmentDecyphering"]) ~= 1 then
+		player:setStorageValue(QS["Storage.Quest.U7_6.TheApeCity.ParchmentDecyphering"], 1)
+	end
+
+	player:say("!-! -O- I_I (/( --I Morgathla", TALKTYPE_MONSTER_SAY)
+	return true
+end
+
+mission4ParchmentDecyphering:type("stepin")
+QC.aid_M(mission4ParchmentDecyphering, 12124)
+mission4ParchmentDecyphering:register()
