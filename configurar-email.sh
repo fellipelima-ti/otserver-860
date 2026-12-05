@@ -42,6 +42,19 @@ REMETENTE="${REMETENTE:-$USUARIO}"
 read -r -s -p "Senha (de app) do e-mail (nao aparece enquanto digita): " SENHA
 echo
 if [ "$HOST" = "gmail" ] || [ "$HOST" = "gmail.com" ]; then HOST="smtp.gmail.com"; fi
+# Gmail mostra a senha de app em 4 grupos ("abcd efgh ijkl mnop"): tira os espacos
+if [ "$HOST" = "smtp.gmail.com" ]; then
+	SENHA="$(printf '%s' "$SENHA" | tr -d '[:space:]')"
+	if ! [[ "$SENHA" =~ ^[a-zA-Z]{16}$ ]]; then
+		echo "A senha de app do Gmail tem 16 letras (sem numeros). A que voce digitou nao parece uma senha de app."
+		echo "Gere uma em https://myaccount.google.com/apppasswords (precisa da verificacao em duas etapas ligada)."
+		read -r -p "Usar essa senha mesmo assim? (s/N) " CONF
+		if [ "${CONF:-n}" != "s" ]; then
+			echo "Nada foi mudado; rode de novo com a senha de app."
+			exit 1
+		fi
+	fi
+fi
 if [[ "$USUARIO" != *@* ]]; then
 	echo "O usuario tem que ser o endereco de e-mail completo (ex.: fulano@gmail.com). Nada foi mudado; rode de novo."
 	exit 1
