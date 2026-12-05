@@ -107,7 +107,7 @@ local function meta(mt)
 end
 
 local function conta(mt)
-	return mt and not mt:isBoss() and mt:experience() > 0
+	return mt and not mt:isBoss() and mt:experience() > 0 and not (folgaotEhBossBosstiary and folgaotEhBossBosstiary(mt:name()))
 end
 
 local function etapa(n, total)

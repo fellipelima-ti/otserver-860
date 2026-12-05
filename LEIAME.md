@@ -475,6 +475,18 @@ levar o golpe), Adrenalina (10% de correr mais ao levar golpe), Golpe Baixo (8% 
 dobrado). Janela no OTClient FolgaOt (botão Bestiário no painel; mod `cliente/mods/folgaot_bestiario`, opcode 205).
 Comandos: `!bestiario [monstro]`, `!charms`, `!charm desbloquear|usar|tirar`. Script: `data/scripts/helblazer/bestiario.lua`.
 
+## Bosstiary
+
+Como no Tibia atual (`data/scripts/helblazer/bosstiario.lua`): cada boss morto conta para todos que bateram nele.
+Classes (lista em `data/lib/core/helblazer_bosstiario.lua`, gerada por `python3 tools/gerar_bosstiario.py <canary>` com os
+bosses do Canary que existem no servidor, mais os bosses das salas do FolgaOt):
+- **Bane**: 25 / 100 / 300 mortes = 5 / 15 / 30 pontos (Prowess, Expertise, Mastery);
+- **Archfoe**: 5 / 20 / 60 mortes = 10 / 30 / 60 pontos;
+- **Nemesis**: 1 / 3 / 5 mortes = 10 / 30 / 60 pontos.
+O Boss do dia conta 2 mortes. Cada 100 pontos de boss dão +1% (até 50%) de chance de o boss dropar o loot duas vezes.
+Bosses saem do Bestiário (não contam lá). Aba **Bosses** na janela do Bestiário do cliente; comando `!bosstiary [boss]`.
+Tabela `folgaot_bosstiario` (criada sozinha).
+
 ## Assistente (no lugar do bot)
 
 Janela própria do OTClient FolgaOt (botão Assistente no painel ou Ctrl+J; mod `cliente/mods/folgaot_assistente`), no

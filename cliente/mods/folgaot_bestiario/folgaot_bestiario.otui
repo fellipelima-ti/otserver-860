@@ -80,6 +80,15 @@ MainWindow
     margin-left: 4
     @onClick: modules.folgaot_bestiario.mostrar('charms')
 
+  Button
+    id: abaBosses
+    !text: tr('Bosses')
+    width: 120
+    anchors.top: parent.top
+    anchors.left: abaCharms.right
+    margin-left: 4
+    @onClick: modules.folgaot_bestiario.mostrar('bosses')
+
   Label
     id: pontos
     anchors.top: parent.top
@@ -102,7 +111,7 @@ MainWindow
       anchors.top: parent.top
       anchors.left: parent.left
       width: 220
-      placeholder: Buscar monstro...
+      placeholder: Buscar...
 
     Button
       id: anterior

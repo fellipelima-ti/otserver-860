@@ -1,7 +1,9 @@
--- FolgaOt: janela do Bestiario e dos Charms (data/scripts/helblazer/bestiario.lua, opcode 205)
+-- FolgaOt: janela do Bestiario, dos Charms e do Bosstiary (data/scripts/helblazer/bestiario.lua e bosstiario.lua, opcode 205)
 local OPCODE = 205
 local janela, botao = nil, nil
 local pagina, totalPaginas = 1, 1
+local modo = 'best' -- 'best' ou 'bosses' (o painel da lista e o mesmo)
+local NIVEIS = {[0] = 'nenhum', [1] = 'Prowess', [2] = 'Expertise', [3] = 'Mastery'}
 local ETAPAS = {[0] = 'nao descoberto', [1] = 'etapa 1 de 3', [2] = 'etapa 2 de 3', [3] = 'completo'}
 
 local function enviar(acao, d)
@@ -36,7 +38,7 @@ local function status(texto, erro)
 end
 
 function buscar(p)
-  if janela then enviar('lista', {busca = janela.best.busca:getText(), pagina = p or 1}) end
+  if janela then enviar(modo == 'bosses' and 'blista' or 'lista', {busca = janela.best.busca:getText(), pagina = p or 1}) end
 end
 
 function mudarPagina(d)
@@ -46,11 +48,19 @@ end
 
 function mostrar(qual)
   if not janela then return end
-  janela.best:setVisible(qual == 'best')
+  janela.best:setVisible(qual ~= 'charms')
   janela.charms:setVisible(qual == 'charms')
   janela.abaBest:setColor(qual == 'best' and '#ffd98a' or '#a89a88')
   janela.abaCharms:setColor(qual == 'charms' and '#ffd98a' or '#a89a88')
-  if qual == 'best' then buscar(pagina) else enviar('charms') end
+  janela.abaBosses:setColor(qual == 'bosses' and '#ffd98a' or '#a89a88')
+  if qual == 'charms' then enviar('charms') return end
+  if modo ~= qual then
+    modo = qual
+    pagina = 1
+    janela.best.busca:setText('')
+    janela.best.lista:destroyChildren()
+  end
+  buscar(pagina)
 end
 
 local function abrirJanela()
@@ -128,6 +138,50 @@ local function desenharDetalhe(d)
   janela.charms.monstro:setText(d.nome)
 end
 
+local function desenharBosses(d)
+  local l = janela.best.lista
+  l:destroyChildren()
+  pagina = d.pagina or 1
+  totalPaginas = math.max(1, math.ceil((d.total or 0) / (d.porPagina or 60)))
+  janela.pontos:setText(string.format('%d pontos de boss  -  loot em dobro %d%%  -  %d em Mastery', d.pontos or 0, d.bonus or 0, d.mestres or 0))
+  for _, it in ipairs(d.itens or {}) do
+    local w = g_ui.createWidget('BestLinha', l)
+    w:setText(it[1] .. '  (' .. it[5] .. ')')
+    w.prog:setText(it[4] == 3 and 'Mastery' or (formatar(it[2]) .. '/' .. formatar(it[3])))
+    w.prog:setColor(it[4] == 3 and '#7fd67f' or (it[2] > 0 and '#ffd98a' or '#7a6e60'))
+    w.onClick = function() enviar('bdetalhe', {nome = it[1]}) end
+  end
+end
+
+local function desenharBoss(d)
+  local info = janela.best.info
+  if d.erro then status(d.erro, true) return end
+  local lk = d.look or {}
+  if (lk[1] or 0) > 0 then
+    info.criatura:setOutfit({type = lk[1], head = lk[2], body = lk[3], legs = lk[4], feet = lk[5], addons = lk[6]})
+  end
+  info.nome:setText(d.nome)
+  local m, p = d.metas or {}, d.pts or {}
+  local t = {string.format('%s  -  %s mortes  -  %s', d.classe or '', formatar(d.mortes), NIVEIS[d.nivel or 0] or '')}
+  t[#t + 1] = string.format('Metas: %d / %d / %d mortes', m[1] or 0, m[2] or 0, m[3] or 0)
+  t[#t + 1] = string.format('Pontos: %d / %d / %d  (ganhos: %d)', p[1] or 0, p[2] or 0, p[3] or 0, d.pontos or 0)
+  if d.doDia then t[#t + 1] = 'Boss do dia: cada morte conta 2!' end
+  if d.vida then t[#t + 1] = string.format('Vida: %s   Experiencia: %s', formatar(d.vida), formatar(d.exp)) end
+  info.dados:setText(table.concat(t, '\n'))
+  info.loot:destroyChildren()
+  if d.loot then
+    info.tituloLoot:setText('Loot (' .. #d.loot .. ' itens):')
+    for _, l in ipairs(d.loot) do
+      local w = g_ui.createWidget('BestLoot', info.loot)
+      w:setItemId(l[2])
+      if (l[4] or 1) > 1 then w:setItemCount(l[4]) end
+      w:setTooltip(string.format('%s - %s%%', l[1], tostring(l[3]):gsub('%.', ',')))
+    end
+  else
+    info.tituloLoot:setText('Loot: derrote este boss uma vez para ver.')
+  end
+end
+
 local function desenharCharms(d)
   local l = janela.charms.listaCharms
   l:destroyChildren()
@@ -162,11 +216,13 @@ local function onOpcode(protocol, opcode, buffer)
   if p.action == 'lista' then desenharLista(d)
   elseif p.action == 'detalhe' then desenharDetalhe(d)
   elseif p.action == 'charms' then desenharCharms(d)
+  elseif p.action == 'blista' then desenharBosses(d)
+  elseif p.action == 'bdetalhe' then desenharBoss(d)
   elseif p.action == 'msg' then status(d.texto, d.erro)
   end
 end
 
-local function alternar()
+function alternar()
   if janela then fechar() else abrirJanela() end
 end
 
