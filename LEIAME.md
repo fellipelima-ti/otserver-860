@@ -495,6 +495,20 @@ voltam em 24 horas. Chaves saem com o número da porta. Alavanca do Annihilator:
 (`data/scripts/actions/others/doors.lua`). `!quests` mostra o que o jogador já abriu. Os baús das nossas ilhas
 (Rhyves, Saund, Varak, Oken, Jorvik) continuam no sistema antigo (`data/actions/scripts/quests/quests.lua`).
 
+**Mecânicas portadas do Canary** (Paradox Tower, Queen of the Banshees, Inquisition, Pits of Inferno):
+`python3 tools/portar_quests_canary.py <canary>` copia os scripts das quests para `data/scripts/quests_canary/`
+convertendo ids de item (cliente → servidor), storages (`QS[...]`, 49400+) e unique/action ids. No Canary esses ids são
+postos por tabela ao ligar; aqui cada um vira um action id nosso (48700+) colocado no item da mesma posição
+(`data/scripts/lib/quests_canary.lua` e `quests_canary_dados.lua`; o console mostra quantos pontos foram ligados e quais
+objetos do Canary não existem no nosso mapa). Ajustes à mão ficam em `AJUSTES` no portador; pré-requisitos de conversa
+com NPC que não temos (Henricus na Inquisition, burocratas do Pumin) ficam liberados. A POI do mapa 8.60 tem as 15
+alavancas em outro lugar, então `data/scripts/quests_canary/ajustes_folgaot.lua` põe um portal no andar 12
+(32801, 32330) para o andar dos tronos e do tesouro (level 80+). Os baús da Inquisition dão os addons de Demon Hunter.
+
+**Quest log**: `python3 tools/gerar_quest_log.py` gera `data/XML/quests.xml` (132 quests; cada recompensa é uma missão,
+mais os selos da Banshee, os tronos da POI e as salas da Inquisition) e `data/lib/core/helblazer_quest_log.lua`
+(storage 49600+ que faz a quest aparecer quando o jogador abre o primeiro baú).
+
 ## Hazard (Jardins Primais)
 
 A área dos Jardins Primais (Gnomprona Gardens do Tibia atual, x 33502–33796, y 32740–32996, andares 13 a 15) tem o

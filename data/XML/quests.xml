@@ -1,14 +1,1192 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: gerado por tools/gerar_quest_log.py -->
 <quests>
-	<quest name="Example Quest I" startstorageid="1001" startstoragevalue="1">
-		<mission name="Example Mission 1" storageid="1001" startvalue="1" endvalue="3" ignoreendvalue="true">
-			<missionstate id="1" description="Example description 1" />
-			<missionstate id="2" description="Example description 2" />
-			<missionstate id="3" description="Example description 3" />
+	<quest name="Adoreduh" startstorageid="49600" startstoragevalue="1">
+		<mission name="Recompensa: silver rune emblem" storageid="49046" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
 		</mission>
-		<mission name="Example Mission 2" storageid="1001" startvalue="4" endvalue="5">
-			<missionstate id="4" description="Example description 1" />
-			<missionstate id="5" description="Example description 2" />
+	</quest>
+	<quest name="Alawars Vault" startstorageid="49601" startstoragevalue="1">
+		<mission name="Recompensa: 3 white pearl" storageid="49064" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: broadsword" storageid="49065" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="An Interest In Botany" startstorageid="49602" startstoragevalue="1">
+		<mission name="Recompensa: botany almanach" storageid="49288" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Banana Quest" startstorageid="49603" startstoragevalue="1">
+		<mission name="Recompensa: banana" storageid="49038" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: banana" storageid="49039" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Barbarian Arena" startstorageid="49604" startstoragevalue="1">
+		<mission name="Recompensa: piggy bank, surprise bag, bar of chocolate, 10 candy, ice cream cone" storageid="49229" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 100 sniper arrow, 100 onyx arrow" storageid="49230" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Escolha uma: orcish maul ou headchopper ou blacksteel sword" storageid="49231" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 10 candy, ice cream cone, bar of chocolate, baby seal doll" storageid="49232" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 100 onyx arrow, 200 power bolt, silver rune emblem, silver rune emblem" storageid="49233" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Escolha uma: cranial basher ou heroic axe ou mystic blade" storageid="49234" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 10 candy, bar of chocolate, ice cream cone, panda teddy" storageid="49235" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: silver rune emblem, silver rune emblem, bullseye potion, mastermind potion, 100 infernal bolt" storageid="49236" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Escolha uma: blessed sceptre ou royal axe ou the justice seeker" storageid="49237" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Barbarian Axe" startstorageid="49605" startstoragevalue="1">
+		<mission name="Escolha uma: barbarian axe ou scimitar" storageid="49047" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Battle Axe" startstorageid="49606" startstoragevalue="1">
+		<mission name="Recompensa: battle axe" storageid="49194" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Bear Room" startstorageid="49607" startstoragevalue="1">
+		<mission name="Recompensa: 12 arrow, 40 gold coin" storageid="49128" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: brass helmet" storageid="49129" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: chain armor" storageid="49130" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Behemoth Quest" startstorageid="49608" startstoragevalue="1">
+		<mission name="Recompensa: guardian halberd" storageid="49071" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: demon shield" storageid="49072" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: golden armor" storageid="49073" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 3 small diamond, 4 small sapphire, crystal ring, life ring, platinum amulet" storageid="49092" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Berserker Treasure" startstorageid="49609" startstoragevalue="1">
+		<mission name="Recompensa: 98 gold coin, 77 gold coin, 3 white pearl" storageid="49084" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Blackknight" startstorageid="49610" startstoragevalue="1">
+		<mission name="Recompensa: crown armor" storageid="49066" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: crown shield" storageid="49067" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Blood Herb" startstorageid="49611" startstoragevalue="1">
+		<mission name="Recompensa: blood herb" storageid="49125" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Brown Mushrooms" startstorageid="49612" startstoragevalue="1">
+		<mission name="Recompensa: 5 brown mushroom" storageid="49292" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Children Of The Revolution" startstorageid="49613" startstoragevalue="1">
+		<mission name="Recompensa: Tome of Knowledge" storageid="49281" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: flask of extra greasy oil" storageid="49282" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: Tome of Knowledge" storageid="49283" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Circle Room" startstorageid="49614" startstoragevalue="1">
+		<mission name="Recompensa: war hammer" storageid="49136" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: dwarven axe" storageid="49137" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Combat Knife" startstorageid="49615" startstoragevalue="1">
+		<mission name="Recompensa: combat knife" storageid="49131" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Crusader Helmet" startstorageid="49616" startstoragevalue="1">
+		<mission name="Recompensa: crusader helmet" storageid="49178" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Crystal Wand" startstorageid="49617" startstoragevalue="1">
+		<mission name="Recompensa: crystal wand" storageid="49138" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: silver rune emblem" storageid="49139" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Darashia Dragon" startstorageid="49618" startstoragevalue="1">
+		<mission name="Recompensa: life ring" storageid="49277" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Dark Armor" startstorageid="49619" startstoragevalue="1">
+		<mission name="Recompensa: dark armor" storageid="49048" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Dark Trails" startstorageid="49620" startstoragevalue="1">
+		<mission name="Recompensa: small notebook" storageid="49293" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 5 glooth bag, belongings of a deceased" storageid="49294" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 10 glooth bag, belongings of a deceased" storageid="49295" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Dawnport" startstorageid="49621" startstoragevalue="1">
+		<mission name="Recompensa: legion helmet" storageid="49028" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: torn log book" storageid="49029" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Dead Archer" startstorageid="49622" startstoragevalue="1">
+		<mission name="Recompensa: bow, 5 poison arrow, mana potion, health potion" storageid="49183" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Deeper Fibula" startstorageid="49623" startstoragevalue="1">
+		<mission name="Recompensa: tower shield" storageid="49030" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: warrior helmet" storageid="49031" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: dwarven ring" storageid="49032" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: elven amulet" storageid="49033" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: knight axe" storageid="49034" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Demon Helmet" startstorageid="49624" startstoragevalue="1">
+		<mission name="Recompensa: steel boots" storageid="49049" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: demon helmet" storageid="49050" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: demon shield" storageid="49051" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Demona Ring" startstorageid="49625" startstoragevalue="1">
+		<mission name="Recompensa: stealth ring" storageid="49140" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: energy ring" storageid="49141" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Desert Dungeon" startstorageid="49626" startstoragevalue="1">
+		<mission name="Recompensa: 100 platinum coin" storageid="49171" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 250 protection amulet, ring of healing, magic light wand, ankh" storageid="49172" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Devil Helmet" startstorageid="49627" startstoragevalue="1">
+		<mission name="Recompensa: 4 small sapphire" storageid="49153" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: devil helmet" storageid="49154" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: halberd" storageid="49155" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Double Hero" startstorageid="49628" startstoragevalue="1">
+		<mission name="Recompensa: red gem" storageid="49052" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: club ring" storageid="49053" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Doublet" startstorageid="49629" startstoragevalue="1">
+		<mission name="Recompensa: doublet" storageid="49195" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Draconia" startstorageid="49630" startstoragevalue="1">
+		<mission name="Recompensa: ice rapier, serpent sword" storageid="49044" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 5 stone skin amulet, energy ring" storageid="49045" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Dragon Corpse" startstorageid="49631" startstoragevalue="1">
+		<mission name="Recompensa: legion helmet, copper shield" storageid="49175" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Dragon Tower" startstorageid="49632" startstoragevalue="1">
+		<mission name="Recompensa: mana potion, health potion, 30 burst arrow, 60 poison arrow" storageid="49090" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: bow, 2 small sapphire" storageid="49091" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Dreamers Challenge" startstorageid="49633" startstoragevalue="1">
+		<mission name="Recompensa: book, longsword, chain helmet, chain legs" storageid="49209" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: book" storageid="49210" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Escolha uma: certificate, special flask, brown bread ou certificate, special flask, brown bread ou certificate, special " storageid="49211" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 3 small diamond" storageid="49212" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Druid Outfits" startstorageid="49634" startstoragevalue="1">
+		<mission name="Recompensa: Ceiron's wolf tooth chain" storageid="49204" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Edron Goblin" startstorageid="49635" startstoragevalue="1">
+		<mission name="Recompensa: 200 silver amulet" storageid="49054" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: steel shield" storageid="49055" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Elephant Tusk" startstorageid="49636" startstoragevalue="1">
+		<mission name="Recompensa: 2 tusk" storageid="49199" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Emperors Cookies" startstorageid="49637" startstoragevalue="1">
+		<mission name="Recompensa: copper key, 27 exploding cookie" storageid="49004" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Explorer Brooch" startstorageid="49638" startstoragevalue="1">
+		<mission name="Recompensa: explorer brooch" storageid="49040" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Explorer Society" startstorageid="49639" startstoragevalue="1">
+		<mission name="Recompensa: talon" storageid="49094" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: hammer of mighty cheating" storageid="49095" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 100 gold coin" storageid="49096" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: white pearl, skull of Ratha" storageid="49100" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: wolf tooth chain, dwarven ring" storageid="49101" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: book" storageid="49200" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: book" storageid="49201" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Family Brooch" startstorageid="49640" startstoragevalue="1">
+		<mission name="Recompensa: family brooch" storageid="49074" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Fanfare" startstorageid="49641" startstoragevalue="1">
+		<mission name="Recompensa: fanfare" storageid="49156" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Ferumbras Ascension" startstorageid="49642" startstoragevalue="1">
+		<mission name="Recompensa: rite of eternal night" storageid="49297" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: bones" storageid="49298" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: vampire teeth" storageid="49299" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Fire Axe" startstorageid="49643" startstoragevalue="1">
+		<mission name="Recompensa: fire axe" storageid="49056" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: ring of healing, 200 dragon necklace, 7 small diamond, fire axe" storageid="49085" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Fishing Box" startstorageid="49644" startstoragevalue="1">
+		<mission name="Recompensa: 5 platinum coin, 3 rainbow trout, 3 green perch" storageid="49238" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Geomancer" startstorageid="49645" startstoragevalue="1">
+		<mission name="Recompensa: small sapphire, small diamond, dwarven ring" storageid="49148" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Ghostsilver Lantern Quest" startstorageid="49646" startstoragevalue="1">
+		<mission name="Recompensa: ghostsilver lantern" storageid="49300" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Ghoul Room" startstorageid="49647" startstoragevalue="1">
+		<mission name="Recompensa: 150 garlic necklace" storageid="49150" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: club ring" storageid="49151" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Goblin Temple" startstorageid="49648" startstoragevalue="1">
+		<mission name="Recompensa: sandals, 5 small stone, 50 gold coin" storageid="49132" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: pan, 4 snowball, special flask" storageid="49133" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Griffin Shield" startstorageid="49649" startstoragevalue="1">
+		<mission name="Recompensa: griffin shield" storageid="49179" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: obsidian lance" storageid="49180" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: dwarven axe" storageid="49181" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Halls Of Hope" startstorageid="49650" startstoragevalue="1">
+		<mission name="Recompensa: heavy old tome" storageid="49023" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: heavy old tome" storageid="49024" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: heavy old tome" storageid="49025" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: heavy old tome" storageid="49026" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: heavy old tome" storageid="49027" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Heaven Blossom" startstorageid="49651" startstoragevalue="1">
+		<mission name="Recompensa: heaven blossom" storageid="49157" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Hidden Threats" startstorageid="49652" startstoragevalue="1">
+		<mission name="Recompensa: metal file" storageid="49108" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: rusted key fragment" storageid="49109" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: rusted key fragment" storageid="49110" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Honey Flower" startstorageid="49653" startstoragevalue="1">
+		<mission name="Recompensa: honey flower" storageid="49196" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Hunter Outfits" startstorageid="49654" startstoragevalue="1">
+		<mission name="Recompensa: Elane's crossbow" storageid="49205" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Imbuing Crystal Quest" startstorageid="49655" startstoragevalue="1">
+		<mission name="Recompensa: imbuing crystal" storageid="49302" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Iron Hammer" startstorageid="49656" startstoragevalue="1">
+		<mission name="Recompensa: iron hammer" storageid="49186" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Iron Helmet" startstorageid="49657" startstoragevalue="1">
+		<mission name="Recompensa: worn leather boots, 3 sudden death rune, leather armor, iron helmet, longsword, stamped letter" storageid="49182" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Iron Ore" startstorageid="49658" startstoragevalue="1">
+		<mission name="Recompensa: iron ore" storageid="49158" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Isle of the Mists" startstorageid="49659" startstoragevalue="1">
+		<mission name="Recompensa: small emerald" storageid="49159" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Katana" startstorageid="49660" startstoragevalue="1">
+		<mission name="Recompensa: viking helmet" storageid="49176" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: katana" storageid="49177" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Knight Outfits" startstorageid="49661" startstoragevalue="1">
+		<mission name="Recompensa: damaged steel helmet" storageid="49206" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Koshei The Deathless" startstorageid="49662" startstoragevalue="1">
+		<mission name="Recompensa: piece of a broken amulet" storageid="49239" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: piece of a broken amulet" storageid="49240" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: piece of a broken amulet" storageid="49241" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: piece of a broken amulet" storageid="49242" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: blue legs" storageid="49243" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 100 platinum coin" storageid="49244" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 100 gold coin" storageid="49245" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Life Ring" startstorageid="49663" startstoragevalue="1">
+		<mission name="Recompensa: life ring, 200 dragon necklace" storageid="49145" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Lighthouse" startstorageid="49664" startstoragevalue="1">
+		<mission name="Recompensa: battle hammer" storageid="49036" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: dark shield" storageid="49037" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Lone Medusa" startstorageid="49665" startstoragevalue="1">
+		<mission name="Recompensa: 4 black pearl" storageid="49278" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Longsword" startstorageid="49666" startstoragevalue="1">
+		<mission name="Recompensa: longsword" storageid="49160" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: wedding ring" storageid="49161" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 3 blank rune, wooden doll, 76 gold coin, mirror" storageid="49162" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Mad Mage Room" startstorageid="49667" startstoragevalue="1">
+		<mission name="Recompensa: star amulet" storageid="49097" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: hat of the mad" storageid="49098" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 5 stone skin amulet" storageid="49099" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Minotaur Hell" startstorageid="49668" startstoragevalue="1">
+		<mission name="Recompensa: fishing rod" storageid="49134" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: carlin sword" storageid="49135" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Minotaur Leather" startstorageid="49669" startstoragevalue="1">
+		<mission name="Recompensa: minotaur leather" storageid="49163" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Mint Wall" startstorageid="49670" startstoragevalue="1">
+		<mission name="Recompensa: small diamond" storageid="49152" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Naginata" startstorageid="49671" startstoragevalue="1">
+		<mission name="Recompensa: naginata" storageid="49149" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Nightmare Teddy Quest" startstorageid="49672" startstoragevalue="1">
+		<mission name="Recompensa: nightmare teddy" storageid="49296" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Noble Armor" startstorageid="49673" startstoragevalue="1">
+		<mission name="Recompensa: noble armor" storageid="49146" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: crown helmet" storageid="49147" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Old Parchment" startstorageid="49674" startstoragevalue="1">
+		<mission name="Recompensa: old parchment" storageid="49117" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Orc Fortress" startstorageid="49675" startstoragevalue="1">
+		<mission name="Recompensa: knight axe" storageid="49041" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: knight armor" storageid="49042" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: fire sword" storageid="49043" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Orc Shaman" startstorageid="49676" startstoragevalue="1">
+		<mission name="Recompensa: magic light wand, axe ring, blank rune" storageid="49164" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Oriental Outfits" startstorageid="49677" startstoragevalue="1">
+		<mission name="Recompensa: coral comb" storageid="49207" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Ornamented Shield" startstorageid="49678" startstoragevalue="1">
+		<mission name="Recompensa: crystal key, magical inkwell, steel helmet, ornamented shield, book, spike sword, dragon necklace, might rin" storageid="49081" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: lyre, Dragha's spellbook, garlic necklace, 5 platinum coin, time ring" storageid="49082" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Painting of a Girl" startstorageid="49679" startstoragevalue="1">
+		<mission name="Recompensa: painting of a girl" storageid="49301" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Panpipe" startstorageid="49680" startstoragevalue="1">
+		<mission name="Recompensa: 2 small amethyst, power ring, panpipes" storageid="49083" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Parchment Room" startstorageid="49681" startstoragevalue="1">
+		<mission name="Recompensa: golden key, skull, 2 talon, stealth ring, bone" storageid="49093" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Petrified Scream Quest" startstorageid="49682" startstoragevalue="1">
+		<mission name="Recompensa: 5 petrified scream" storageid="49303" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Plate Armor" startstorageid="49683" startstoragevalue="1">
+		<mission name="Recompensa: plate armor" storageid="49187" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Poison Daggers" startstorageid="49684" startstoragevalue="1">
+		<mission name="Recompensa: 30 poison arrow, poison dagger" storageid="49086" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Power Bolt" startstorageid="49685" startstoragevalue="1">
+		<mission name="Recompensa: book" storageid="49126" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 5 power bolt, 12 burst arrow" storageid="49184" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Power Ring" startstorageid="49686" startstoragevalue="1">
+		<mission name="Recompensa: gold coin" storageid="49165" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 200 bronze amulet" storageid="49166" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Present Box" startstorageid="49687" startstoragevalue="1">
+		<mission name="Recompensa: empty jug, present, cup, plate" storageid="49127" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Purple Tome" startstorageid="49688" startstoragevalue="1">
+		<mission name="Recompensa: map" storageid="49142" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: map" storageid="49143" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: purple tome" storageid="49144" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Ring Quest" startstorageid="49689" startstoragevalue="1">
+		<mission name="Recompensa: time ring" storageid="49057" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: sword ring" storageid="49058" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Scale Armor" startstorageid="49690" startstoragevalue="1">
+		<mission name="Recompensa: scale armor" storageid="49167" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Secret Service" startstorageid="49691" startstoragevalue="1">
+		<mission name="Recompensa: File AH-X17L89" storageid="49246" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: family signet ring" storageid="49247" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: spellbook" storageid="49248" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: building plans for a ship" storageid="49249" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: suspicious documents" storageid="49250" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: elven poetry book" storageid="49251" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: rotten heart of a tree" storageid="49252" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: parchment" storageid="49253" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: lottery ticket" storageid="49254" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: old parchment" storageid="49255" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Serpentine Tower" startstorageid="49692" startstoragevalue="1">
+		<mission name="Recompensa: white pearl" storageid="49198" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Shaman Treasure" startstorageid="49693" startstoragevalue="1">
+		<mission name="Recompensa: 3 blank rune" storageid="49087" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Shards of Ancient Winters" startstorageid="49694" startstoragevalue="1">
+		<mission name="Recompensa: 3 rainbow trout, 48 gold coin, shard" storageid="49224" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: skeleton decoration, 89 gold coin, shard" storageid="49225" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: bullseye potion, 10 platinum coin, shard" storageid="49226" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: berserk potion, 200 gold coin, 3 demonic essence, shard" storageid="49227" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: lion trophy, 2 platinum coin, shard" storageid="49228" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Short Sword" startstorageid="49695" startstoragevalue="1">
+		<mission name="Recompensa: book" storageid="49035" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Silver Amulet" startstorageid="49696" startstoragevalue="1">
+		<mission name="Recompensa: 200 silver amulet" storageid="49168" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Silver Brooch" startstorageid="49697" startstoragevalue="1">
+		<mission name="Recompensa: silver brooch, 2 small ruby, 3 small diamond" storageid="49169" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Simon The Beggars Favorite Staff" startstorageid="49698" startstoragevalue="1">
+		<mission name="Recompensa: staff" storageid="49203" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Six Rubies" startstorageid="49699" startstoragevalue="1">
+		<mission name="Recompensa: 6 small ruby" storageid="49170" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Spike Sword" startstorageid="49700" startstoragevalue="1">
+		<mission name="Recompensa: spike sword" storageid="49185" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Stealth Ring" startstorageid="49701" startstoragevalue="1">
+		<mission name="Recompensa: 250 protection amulet" storageid="49188" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: stealth ring" storageid="49189" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Steel Helmet" startstorageid="49702" startstoragevalue="1">
+		<mission name="Recompensa: 56 gold coin" storageid="49190" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 47 gold coin" storageid="49191" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: steel helmet" storageid="49192" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: scroll" storageid="49193" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Strong Potions" startstorageid="49703" startstoragevalue="1">
+		<mission name="Recompensa: 5 strong mana potion" storageid="49088" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="The Annihilator" startstorageid="49704" startstoragevalue="1">
+		<mission name="Escolha uma: demon armor ou magic sword ou stonecutter axe ou annihilation bear" storageid="49102" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="The Hidden City Of Beregar" startstorageid="49705" startstoragevalue="1">
+		<mission name="Recompensa: gold ingot" storageid="49271" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 3 small topaz" storageid="49272" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: rusty armor" storageid="49273" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: prison cell key" storageid="49274" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 13 platinum coin, rope, shovel, mana potion, 2 great health potion" storageid="49275" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: firewalker boots" storageid="49276" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="The Ice Islands" startstorageid="49706" startstoragevalue="1">
+		<mission name="Recompensa: 20 power bolt, crossbow, bullseye potion, 100 gold coin, shard" storageid="49222" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: sheet of paper" storageid="49223" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="The Inquisition Quest" startstorageid="49707" startstoragevalue="1">
+		<mission name="Recompensa: witches' grimoire" storageid="49264" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="As salas da Inquisicao" storageid="49433" startvalue="0" endvalue="6">
+			<missionstate id="0" description="Voce chegou a sala de Ushuriel. Derrote o guardiao e passe para a sala de Zugurosh." />
+			<missionstate id="1" description="Voce chegou a sala de Zugurosh. Derrote o guardiao e passe para a sala de Madareth." />
+			<missionstate id="2" description="Voce chegou a sala de Madareth. Derrote o guardiao e passe para a sala de Latrivan e Golgordan." />
+			<missionstate id="3" description="Voce chegou a sala de Latrivan e Golgordan. Derrote o guardiao e passe para a sala de Annihilon." />
+			<missionstate id="4" description="Voce chegou a sala de Annihilon. Derrote o guardiao e passe para a sala de Hellgorak." />
+			<missionstate id="5" description="Voce chegou a sala de Hellgorak. Derrote o guardiao e passe para a sala de Shadow Nexus." />
+			<missionstate id="6" description="Voce chegou a sala de Shadow Nexus. Escolha um dos baus da sala do tesouro." />
+		</mission>
+	</quest>
+	<quest name="The Medusa Quest" startstorageid="49708" startstoragevalue="1">
+		<mission name="Recompensa: medusa shield, blue robe, skull staff" storageid="49197" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="The New Frontier" startstorageid="49709" startstoragevalue="1">
+		<mission name="Recompensa: berserk potion, mastermind potion, bullseye potion" storageid="49111" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 2 gold ingot" storageid="49112" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: piggy bank" storageid="49113" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: Tome of Knowledge" storageid="49279" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: Tome of Knowledge" storageid="49280" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="The Paradox Tower" startstorageid="49710" startstoragevalue="1">
+		<mission name="Recompensa: phoenix egg" storageid="49420" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 100 platinum coin" storageid="49421" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 32 talon" storageid="49422" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: wand of cosmic energy" storageid="49423" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="The Pits Of Inferno" startstorageid="49711" startstoragevalue="1">
+		<mission name="Recompensa: holy Tible" storageid="49213" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: book" storageid="49214" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: ceremonial ankh, death ring, life ring, 3 orichalcum pearl, 5 white pearl, 11 platinum coin, 2 soul orb, 3 u" storageid="49215" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: silver rune emblem, silver rune emblem, silver rune emblem, silver rune emblem" storageid="49216" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 100 platinum coin" storageid="49217" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: frozen starlight" storageid="49218" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: stuffed dragon" storageid="49219" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: pair of soft boots" storageid="49220" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Escolha uma: arcane staff ou the avenger ou arbalest" storageid="49221" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Trono de Infernatil" storageid="49429" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce absorveu o espirito de Infernatil." />
+		</mission>
+		<mission name="Trono de Tafariel" storageid="49431" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce absorveu o espirito de Tafariel." />
+		</mission>
+		<mission name="Trono de Verminor" storageid="49432" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce absorveu o espirito de Verminor." />
+		</mission>
+		<mission name="Trono de Apocalypse" storageid="49426" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce absorveu o espirito de Apocalypse." />
+		</mission>
+		<mission name="Trono de Bazir" storageid="49428" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce absorveu o espirito de Bazir." />
+		</mission>
+		<mission name="Trono de Ashfalor" storageid="49427" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce absorveu o espirito de Ashfalor." />
+		</mission>
+		<mission name="Trono de Pumin" storageid="49430" startvalue="10" endvalue="10">
+			<missionstate id="10" description="Voce absorveu o espirito de Pumin." />
+		</mission>
+	</quest>
+	<quest name="The Queen Of The Banshees" startstorageid="49712" startstoragevalue="1">
+		<mission name="Recompensa: stone skin amulet" storageid="49075" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: stealth ring" storageid="49076" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: tower shield" storageid="49077" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: giant sword" storageid="49078" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: boots of haste" storageid="49079" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 100 platinum coin" storageid="49080" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="O primeiro selo" storageid="49408" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce passou pelo selo dos fantasmas." />
+		</mission>
+		<mission name="O segundo selo" storageid="49413" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce passou pelo selo das perolas." />
+		</mission>
+		<mission name="O terceiro selo" storageid="49417" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce passou pelo selo das alavancas." />
+		</mission>
+		<mission name="O quarto selo" storageid="49410" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce passou pelo selo do sacrificio de sangue." />
+		</mission>
+		<mission name="O quinto selo" storageid="49404" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce passou pelo selo do caminho certo." />
+		</mission>
+		<mission name="O sexto selo" storageid="49415" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce passou pelo selo das fogueiras." />
+		</mission>
+	</quest>
+	<quest name="The Secret Library" startstorageid="49713" startstoragevalue="1">
+		<mission name="Recompensa: sample of monster blood" storageid="49304" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: bony rod" storageid="49305" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: broken compass" storageid="49306" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: old letter" storageid="49307" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: strand of hair" storageid="49308" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: lotus key" storageid="49309" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: eye key" storageid="49310" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: scribbled notes" storageid="49311" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: piece of ebony" storageid="49312" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: peacock ballad" storageid="49313" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: silver chimes" storageid="49314" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: skull" storageid="49315" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: sealed scroll" storageid="49316" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 2 small enchanted sapphire" storageid="49317" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: fishing rod" storageid="49318" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: shovel" storageid="49319" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: hawser" storageid="49320" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="The Shattered Isles" startstorageid="49714" startstoragevalue="1">
+		<mission name="Recompensa: nature magic spellbook" storageid="49208" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="The Thieves Guild Quest" startstorageid="49715" startstoragevalue="1">
+		<mission name="Recompensa: suspicious surprise bag" storageid="49265" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: textbook" storageid="49266" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: golden goblet" storageid="49267" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: compromising letter" storageid="49268" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Escolha uma: modified crossbow ou assassin dagger ou spellbook of warding" storageid="49269" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Threatened Dreams" startstorageid="49716" startstoragevalue="1">
+		<mission name="Recompensa: book with old legends" storageid="49114" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: dark moon mirror" storageid="49115" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Throwing Star" startstorageid="49717" startstoragevalue="1">
+		<mission name="Recompensa: 10 throwing star" storageid="49173" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Time Ring" startstorageid="49718" startstoragevalue="1">
+		<mission name="Recompensa: crystal ball" storageid="49068" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: time ring" storageid="49069" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 50 elven amulet" storageid="49070" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="To Blind The Enemy" startstorageid="49719" startstoragevalue="1">
+		<mission name="Recompensa: dwarven shield" storageid="49256" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: morning star" storageid="49257" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: strong mana potion, blank rune, Dragha's spellbook" storageid="49258" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: 2 small diamond, 100 gold coin" storageid="49259" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="To Outfox a Fox" startstorageid="49720" startstoragevalue="1">
+		<mission name="Recompensa: mining helmet" storageid="49260" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Tomes Of Knowledge" startstorageid="49721" startstoragevalue="1">
+		<mission name="Recompensa: Tome of Knowledge" storageid="49118" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: Tome of Knowledge" storageid="49284" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: Tome of Knowledge" storageid="49285" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: Tome of Knowledge" storageid="49286" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: Tome of Knowledge" storageid="49287" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Triangle Tower" startstorageid="49722" startstoragevalue="1">
+		<mission name="Recompensa: 150 garlic necklace, 2 small sapphire, dwarven ring" storageid="49174" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Troll Cave" startstorageid="49723" startstoragevalue="1">
+		<mission name="Escolha uma: 150 garlic necklace ou brass legs" storageid="49059" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Vampire Hunter Quest" startstorageid="49724" startstoragevalue="1">
+		<mission name="Recompensa: blood skull" storageid="49270" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Vampire Shield" startstorageid="49725" startstoragevalue="1">
+		<mission name="Recompensa: dragon lance" storageid="49060" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: vampire shield" storageid="49061" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: strange symbol, black pearl, mysterious fetish" storageid="49089" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Waterfall Quest" startstorageid="49726" startstoragevalue="1">
+		<mission name="Recompensa: pirate hat, dwarven ring" storageid="49261" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Wedding Ring" startstorageid="49727" startstoragevalue="1">
+		<mission name="Recompensa: 200 dragon necklace" storageid="49062" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: wedding ring" storageid="49063" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="What a Foolish Quest" startstorageid="49728" startstoragevalue="1">
+		<mission name="Recompensa: watch" storageid="49262" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: kitchen knife, book" storageid="49263" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Whisper Moss" startstorageid="49729" startstoragevalue="1">
+		<mission name="Recompensa: whisper moss" storageid="49116" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Witch House Quest" startstorageid="49730" startstoragevalue="1">
+		<mission name="Recompensa: 2 black pearl, crystal necklace, 100 gold coin" storageid="49202" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+	</quest>
+	<quest name="Wrath Of The Emperor" startstorageid="49731" startstoragevalue="1">
+		<mission name="Recompensa: 100 platinum coin" storageid="49289" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Recompensa: black jade cobra, dragon backpack, jewelled backpack, blue gem, 10 black pearl, 5 gold ingot, 10 red dragon " storageid="49290" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
+		</mission>
+		<mission name="Escolha uma: royal scale robe ou royal draken mail ou elite draken helmet" storageid="49291" startvalue="1" endvalue="1">
+			<missionstate id="1" description="Voce pegou esta recompensa." />
 		</mission>
 	</quest>
 </quests>

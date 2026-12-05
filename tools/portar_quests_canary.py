@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""
+FolgaOt - porta scripts de quest do Canary (opentibiabr) para o nosso servidor.
+
+Uso (na pasta do servidor):
+  python3 tools/portar_quests_canary.py <pasta do canary>
+
+Para cada quest de QUESTS, copia os scripts para data/scripts/quests_canary/<quest>/ e converte:
+  - ids de item do cliente (Canary) para os do nosso servidor, nos lugares onde o script usa id de item;
+  - Storage.X / GlobalStorage.X / Game.get|setStorageValue("x") para numeros nossos (49400+, QS[...]);
+  - :uid(n) / :aid(n) / Action:position(p) -> QC.uid_A/QC.aid_M/... : o servidor poe um action id nosso
+    no item certo de cada posicao ao ligar (as posicoes vem das tabelas de inicializacao do Canary);
+  - item.uid / item.actionid -> QC.uid_of(item) / QC.aid_of(item) (pela posicao do item).
+Gera data/scripts/lib/quests_canary_dados.lua (posicoes, storages) e copia as libs das quests.
+Depois de rodar, confira o relatorio: numeros grandes que sobraram podem ser ids de item a converter.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+sys.path.insert(0, __file__.rsplit('/', 1)[0])
+from estender_itens import ler_otb  # noqa: E402
+
+QUESTS = ['the_paradox_tower', 'the_queen_of_the_banshees', 'the_inquisition_quest', 'the_pits_of_inferno_quest']
+LIBS = ['the_queen_of_the_banshees.lua']
+PULAR = {'actions_rewards.lua'}  # baus da Inquisition ficam no sistema de baus (baus_quest.lua)
+SAIDA = 'data/scripts/quests_canary'
+# ajustes a mao depois da conversao: ids que o regex nao pega, alavancas que no nosso mapa sao outras
+# e pre-requisitos que dependem de conversas com NPC que nao temos (ficam liberados)
+AJUSTES = {
+	'movement-1-first_seal_close_mw.lua': [('1497, leverPosition, 2773, 27260', '1497, leverPosition, 1946, 1945')],
+	'action-1-first_seal_lever.lua': [('wall.position, 2129', 'wall.position, 1497'), ('itemid == 47260', 'itemid == 1945'), ('transform(52400)', 'transform(1945)')],
+	'actions_ladder_levers.lua': [('{ 4797, 4799 }', '{ 4808, 4810 }')],
+	'movement_strange_carvings_in _the_southeast.lua': [('item:getId() == 599', 'item:getId() == 474')],
+	'move_let_the _quest.lua': [('item:getId() == 599', 'item:getId() == 474')],
+	'action_third_floor_lever.lua': [('itemid == 10044', 'itemid == 1945'), ('transform(10045)', 'transform(1946)'), ('transform(10044)', 'transform(1945)'), ('itemid == 10045', 'itemid == 1946')],
+	'movements_entrance.lua': [(' and player:getStorageValue(QS["Storage.Quest.U8_2.TheInquisitionQuest.Questline"]) >= 20', '')],
+	'actions_ungreez_door.lua': [('player:getStorageValue(QS["Storage.Quest.U8_2.TheInquisitionQuest.Questline"]) == 18', 'true')],
+	'actions_vampire_hunt.lua': [('player:getStorageValue(QS["Storage.Quest.U8_2.TheInquisitionQuest.Questline"]) == 8', 'player:getStorageValue(QS["Storage.Quest.U8_2.TheInquisitionQuest.Questline"]) < 9'), ('"The Weakened Count"', '"The Count"')],
+	'movements_pumin_teleport.lua': [('player:getStorageValue(QS["Storage.Quest.U7_9.ThePitsOfInferno.ThronePumin"]) >= 9', 'true')],
+	'movements_throne.lua': [('if player:getStorageValue(throne.storage) == 9 then', 'if player:getStorageValue(throne.storage) < 10 then')],
+}
+DADOS = 'data/scripts/lib/quests_canary_dados.lua'
+STORAGE_BASE = 49400
+AID_BASE = 48700
+
+DUMP = r'''
+local function proxy(path)
+	return setmetatable({}, {__index = function(t, k) return proxy(path .. "." .. k) end, __tostring = function() return path end})
+end
+Storage = proxy("Storage")
+setmetatable(_G, {__index = function(t, k) return proxy(k) end})
+local base = arg[1]
+for _, f in ipairs({"lever", "tile", "teleport", "item", "teleport_item", "door_quest", "door_key", "door_level", "corpse"}) do
+	dofile(base .. "/" .. f .. ".lua")
+end
+local function ser(v)
+	local t = type(v)
+	if t == "number" or t == "boolean" then return tostring(v)
+	elseif t == "string" then return string.format("%q", v)
+	elseif t == "table" then
+		local mt = getmetatable(v)
+		if mt and mt.__tostring then return string.format("%q", "S:" .. tostring(v)) end
+		local parts = {}
+		if #v > 0 then for i = 1, #v do parts[#parts + 1] = ser(v[i]) end return "[" .. table.concat(parts, ",") .. "]" end
+		for k, x in pairs(v) do parts[#parts + 1] = string.format("%q", tostring(k)) .. ":" .. ser(x) end
+		return "{" .. table.concat(parts, ",") .. "}"
+	end
+	return "null"
+end
+local out = {}
+for _, n in ipairs({"LeverAction", "LeverUnique", "TileAction", "TileUnique", "TeleportAction", "TeleportUnique", "ItemAction", "ItemUnique", "TeleportItemAction", "TeleportItemUnique", "QuestDoorAction", "QuestDoorUnique", "KeyDoorAction", "LevelDoorAction", "CorpseAction", "CorpseUnique"}) do
+	local v = rawget(_G, n)
+	if type(v) == "table" and not getmetatable(v) then out[#out + 1] = string.format("%q", n) .. ":" .. ser(v) end
+end
+local f = io.open(arg[2], "w") f:write("{" .. table.concat(out, ",") .. "}") f:close()
+'''
+
+# lugares onde o numero e id de item
+CONTEXTOS = [
+	r'getItemById\(\s*', r'Game\.createItem\(\s*', r':createItem\(\s*', r'transform\(\s*', r'hasItem\(\s*', r':removeItem\(\s*',
+	r'transformItem\(\s*', r'itemid\s*==\s*', r'itemid\s*~=\s*', r'getItemCount\(\s*', r'addItem\(\s*', r'getItemName\(\s*',
+	r'ItemType\(\s*', r'(?:Id|Ids|wallDown|wallUp|itemId|pearlId|campfireId)\s*=\s*', r'\bid\(\s*',
+]
+
+
+def carregar_posicoes(canary):
+	with tempfile.TemporaryDirectory() as tmp:
+		lua, js = os.path.join(tmp, 'd.lua'), os.path.join(tmp, 't.json')
+		open(lua, 'w').write(DUMP)
+		subprocess.run(['lua5.1', lua, canary + '/data-otservbr-global/startup/tables', js], check=True)
+		d = json.load(open(js))
+	idx = {}
+	for tab, v in d.items():
+		if not isinstance(v, dict):
+			continue
+		kind = 'aid' if 'Action' in tab else 'uid'
+		for k, e in v.items():
+			if not k.lstrip('-').isdigit():
+				continue
+			ps = e.get('itemPos') or e.get('position')
+			if isinstance(ps, dict):
+				ps = [ps]
+			for p in ps or []:
+				if isinstance(p, dict) and 'x' in p:
+					idx.setdefault('%s:%d' % (kind, int(k)), []).append(((p['x'], p['y'], p['z']), e.get('itemId') or 0))
+	return idx
+
+
+def main():
+	canary = sys.argv[1]
+	_, _, c2s, _ = ler_otb('data/items/items.otb')
+	idx = carregar_posicoes(canary)
+
+	def conv(n):
+		n = int(n)
+		s = c2s.get(n)
+		return s if s else n
+
+	storages = {}
+
+	def storage(nome):
+		if nome not in storages:
+			storages[nome] = None
+		return 'QS["%s"]' % nome
+
+	usados, relatorio = set(), []
+	base = canary + '/data-otservbr-global/scripts/quests/'
+	os.makedirs(SAIDA, exist_ok=True)
+	fontes = [(q, f, os.path.join(base, q, f)) for q in QUESTS for f in sorted(os.listdir(base + q)) if f not in PULAR]
+	fontes += [('lib', f, canary + '/data-otservbr-global/lib/quests/' + f) for f in LIBS]
+	for quest, nome, caminho in fontes:
+		s = open(caminho, encoding='utf-8').read()
+		# ids de item nos contextos conhecidos (inclusive listas { a, b } logo depois)
+		for ctx in CONTEXTOS:
+			s = re.sub('(' + ctx + r')(\{\s*)?((?:\d+\s*,\s*)*\d+)', lambda m: m.group(1) + (m.group(2) or '') + re.sub(r'\d+', lambda n: str(conv(n.group(0))), m.group(3)), s)
+		s = re.sub(r'(itemid\s*==\s*\d+\s+and\s+)(\d+)(\s+or\s+)(\d+)', lambda m: m.group(1) + str(conv(m.group(2))) + m.group(3) + str(conv(m.group(4))), s)
+		s = re.sub(r'(table\.contains\(\s*\{\s*)((?:\d+\s*,\s*)*\d+)', lambda m: m.group(1) + re.sub(r'\d+', lambda n: str(conv(n.group(0))), m.group(2)), s)
+		s = re.sub(r'(revertItem\([^,]+,\s*)(\d+)', lambda m: m.group(1) + str(conv(m.group(2))), s)
+		s = re.sub(r'(\[\d+\]\s*=\s*)(\d{4,5})(,)', lambda m: m.group(1) + str(conv(m.group(2))) + m.group(3) if quest == 'the_inquisition_quest' and 'reward' in nome else m.group(0), s)
+		# storages
+		s = re.sub(r'\b(?:Storage|GlobalStorage)\.[A-Za-z0-9_.]+', lambda m: storage(m.group(0)), s)
+		s = re.sub(r'Game\.(get|set)StorageValue\(\s*"([^"]+)"', lambda m: 'Game.%sStorageValue(%s' % (m.group(1), storage('Game.' + m.group(2))), s)
+		s = s.replace('FirstParadoxAcess', storage('FirstParadoxAcess'))
+		# eventos: uid/aid/position -> action id nosso
+		tipos = dict(re.findall(r'local\s+(\w+)\s*=\s*(Action|MoveEvent)\(\)', s))
+		tipos.update(dict(re.findall(r'^(\w+)\s*=\s*(Action|MoveEvent)\(\)', s, re.M)))
+
+		def ev(m):
+			obj, metodo = m.group(1), m.group(2)
+			t = tipos.get(obj)
+			if not t:
+				return m.group(0)
+			if metodo == 'position' and t == 'MoveEvent':
+				return m.group(0)
+			return 'QC.%s_%s(%s, ' % (metodo[:3] if metodo != 'position' else 'pos', 'A' if t == 'Action' else 'M', obj)
+		s = re.sub(r'(\w+):(uid|aid|position)\(', ev, s)
+		s = re.sub(r'QC\.(uid|aid)_(A|M)\((\w+), \)', r'QC.\1_\2(\3)', s)
+		s = s.replace('item.uid', 'QC.uid_of(item)').replace('item.actionid', 'QC.aid_of(item)')
+		s = s.replace('Game.getStorageValue(', 'QC.gsv(')
+		for velho, novo in AJUSTES.get(nome, []):
+			if velho not in s:
+				print('AJUSTE NAO APLICADO em %s: %s' % (nome, velho))
+			s = s.replace(velho, novo)
+		s = s.replace('logger.error(', 'print(').replace('logger.info(', 'print(').replace('logger.debug(', 'print(')
+		for kind, ids in (('uid', re.findall(r'QC\.uid_[AM]\(\w+,\s*([^)]*)\)', s)), ('aid', re.findall(r'QC\.aid_[AM]\(\w+,\s*([^)]*)\)', s))):
+			for grupo in ids:
+				for n in re.findall(r'\d+', grupo):
+					usados.add('%s:%s' % (kind, n))
+		# faixas usadas em for (for value = 2050, 2065 do ... QC.uid_A(x, value))
+		for a, b in re.findall(r'for\s+\w+\s*=\s*(\d+)\s*,\s*(\d+)\s+do', s):
+			for n in range(int(a), int(b) + 1):
+				usados.add('uid:%d' % n)
+				usados.add('aid:%d' % n)
+		for tab_ids in re.findall(r'\[(\d+)\]\s*=', s):
+			usados.add('uid:' + tab_ids)
+			usados.add('aid:' + tab_ids)
+		destino = os.path.join(SAIDA, quest, nome.replace(' ', '_')) if quest != 'lib' else 'data/scripts/lib/quests_canary_' + nome
+		os.makedirs(os.path.dirname(destino), exist_ok=True)
+		cab = '-- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py\n'
+		open(destino, 'w', encoding='latin-1', errors='replace').write(cab + s)
+		for n in re.findall(r'(?<![\w.])(\d{4,5})(?![\w.])', s):
+			if 1000 <= int(n) < 30000 and int(n) in c2s and c2s[int(n)] != int(n):
+				relatorio.append('%s/%s: %s' % (quest, nome, n))
+
+	linhas_pos = []
+	aids = {}
+	for chave in sorted(usados, key=lambda k: (k.split(':')[0], int(k.split(':')[1]))):
+		if chave not in idx:
+			continue
+		aids[chave] = AID_BASE + len(aids)
+		ps = ', '.join('{Position(%d, %d, %d), %d}' % (p[0], p[1], p[2], conv(i) if i else 0) for p, i in idx[chave])
+		linhas_pos.append('\t["%s"] = {aid = %d, pos = {%s}},' % (chave, aids[chave], ps))
+	for i, nome in enumerate(sorted(storages)):
+		storages[nome] = STORAGE_BASE + i
+	with open(DADOS, 'w', encoding='latin-1') as f:
+		f.write('-- FolgaOt: dados das quests portadas do Canary (gerado por tools/portar_quests_canary.py)\n')
+		f.write('QC_POS = {\n' + '\n'.join(linhas_pos) + '\n}\n\n')
+		f.write('QS = {\n' + '\n'.join('\t["%s"] = %d,' % (k, v) for k, v in sorted(storages.items(), key=lambda kv: kv[1])) + '\n}\n')
+	print('arquivos: %d; posicoes: %d (de %d ids usados); storages: %d' % (len(fontes), len(linhas_pos), len(usados), len(storages)))
+	if relatorio:
+		print('numeros que podem ser id de item (confira):')
+		print('\n'.join(sorted(set(relatorio))))
+
+
+if __name__ == '__main__':
+	main()

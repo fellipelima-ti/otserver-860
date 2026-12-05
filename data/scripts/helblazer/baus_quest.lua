@@ -154,6 +154,16 @@ function bau.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		end
 	end
 	player:setStorageValue(b.storage, b.horas and (os.time() + b.horas * 3600) or 1)
+	local log = HELBLAZER_QUEST_LOG and HELBLAZER_QUEST_LOG[b.quest]
+	if log and player:getStorageValue(log) < 1 then
+		player:setStorageValue(log, 1) -- aparece no quest log
+	end
+	if b.quest == "The Inquisition Quest" then
+		-- como no Tibia: os addons de Demon Hunter vem com a recompensa
+		player:addOutfitAddon(288, 3)
+		player:addOutfitAddon(289, 3)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[The Inquisition Quest] Voce ganhou os addons de Demon Hunter.")
+	end
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[%s] Voce encontrou %s.", b.quest, table.concat(texto, ", ")))
 	player:getPosition():sendMagicEffect(CONST_ME_FIREWORK_YELLOW)
 	return true
@@ -233,6 +243,33 @@ function anni.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 end
 anni:aid(AID_ANNI)
 anni:register()
+
+-- quests portadas do Canary: aparecem no quest log para quem ja comecou (selo, trono ou sala)
+local COMECO = {
+	["The Queen Of The Banshees"] = "Storage.Quest.U7_2.TheQueenOfTheBanshees.FirstSeal",
+	["The Pits Of Inferno"] = "Storage.Quest.U7_9.ThePitsOfInferno.ShortcutHubDoor",
+	["The Inquisition Quest"] = "Storage.Quest.U8_2.TheInquisitionQuest.EnterTeleport",
+	["The Paradox Tower"] = "FirstParadoxAcess",
+}
+local login = CreatureEvent("FolgaOtQuestLogLogin")
+function login.onLogin(player)
+	-- quem abriu baus antes do quest log existir
+	for _, b in ipairs(HELBLAZER_BAUS) do
+		local log = HELBLAZER_QUEST_LOG and HELBLAZER_QUEST_LOG[b.quest]
+		if log and not b.horas and player:getStorageValue(b.storage) >= 1 and player:getStorageValue(log) < 1 then
+			player:setStorageValue(log, 1)
+		end
+	end
+	for quest, chaveQS in pairs(COMECO) do
+		local log = HELBLAZER_QUEST_LOG and HELBLAZER_QUEST_LOG[quest]
+		local st = QS and QS[chaveQS]
+		if log and st and player:getStorageValue(log) < 1 and player:getStorageValue(st) >= 0 and (player:getStorageValue(st) >= 1 or quest == "The Inquisition Quest") then
+			player:setStorageValue(log, 1)
+		end
+	end
+	return true
+end
+login:register()
 
 local cmd = TalkAction("!quests")
 function cmd.onSay(player, words, param)

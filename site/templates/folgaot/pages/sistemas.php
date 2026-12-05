@@ -39,7 +39,7 @@ $title = 'Sistemas do FolgaOt';
 	<div class="fo-card"><h3>&#127919; Prey</h3>
 		<p>Escolha um monstro e ganhe por 2 horas bônus de dano, defesa, experiência ou loot contra ele (8% a 40%). Lista nova grátis a cada 20 horas; coringas da Store trocam o bônus ou escolhem qualquer monstro. O 3º espaço é VIP.</p></div>
 	<div class="fo-card"><h3>&#128273; Quests clássicas</h3>
-		<p>Mais de 120 quests do Tibia com os baús e recompensas originais: Annihilator, Demon Helmet, Queen of the Banshees, Pits of Inferno, Behemoth, Paradox Tower, Secret Library e muitas outras. Cada recompensa uma vez por personagem. Veja as suas com <code>!quests</code>.</p></div>
+		<p>Mais de 120 quests do Tibia com os baús e recompensas originais: Annihilator, Demon Helmet, Queen of the Banshees, Pits of Inferno, Behemoth, Paradox Tower, Secret Library e muitas outras. Paradox Tower, Banshee, Inquisition e Pits of Inferno com as alavancas, selos, tronos e salas de boss do Tibia. Tudo aparece no Quest Log do jogo; cada recompensa uma vez por personagem. Veja também <code>!quests</code>.</p></div>
 	<div class="fo-card"><h3>&#9762; Hazard nos Jardins Primais</h3>
 		<p>Portal VIP em Rhyves para os Jardins Primais. Escolha o nível de hazard (até 12): monstros mais fortes, mas mais experiência e loot. Derrote o The Primal Menace no seu nível máximo para liberar o próximo. Veja com <code>!hazard</code>.</p></div>
 	<div class="fo-card"><h3>&#10024; Imbuements</h3>
