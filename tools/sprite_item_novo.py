@@ -8,7 +8,7 @@ Uso:
   - desenho.rgba: 32x32 pixels em RGBA cru (4096 bytes), gerado a partir do PNG em cliente/folgaot_sprites/;
   - o item novo copia todas as marcacoes do item base (container, pega, etc.), so troca o desenho;
   - o id novo tem que ser o proximo id de item do Tibia.dat (o servidor ja conhece esse id no items.otb).
-Pode rodar de novo: se o item ja estiver la, nao muda nada. So usa a biblioteca padrao do Python.
+Pode rodar de novo: se o item ja estiver la, nao muda nada; se estiver com outro desenho, troca o desenho. So usa a biblioteca padrao do Python.
 """
 import os
 import struct
@@ -95,7 +95,25 @@ def main():
 		if sprite_do_item(novo) == sprite:
 			print('   item %d (desenho novo) ja esta no cliente' % novo)
 			return
-		sys.exit('o id %d ja existe no Tibia.dat com outro desenho' % novo)
+		# o item ja existe com o desenho antigo: poe o desenho novo no fim do Tibia.spr e aponta o item para ele
+		ini, fim_attr, fim = lista[novo - 100]
+		if fim - fim_attr != 7 + 4:
+			sys.exit('o id %d ja existe no Tibia.dat e nao e um item simples' % novo)
+		novo_sid = n_spr + 1
+		tabela = bytearray()
+		for i in range(n_spr):
+			off = struct.unpack('<I', s[8 + i * 4:12 + i * 4])[0]
+			tabela += struct.pack('<I', off + 4 if off else 0)
+		dados = s[8 + n_spr * 4:]
+		tabela += struct.pack('<I', 8 + (n_spr + 1) * 4 + len(dados))
+		s2 = s[:4] + struct.pack('<I', n_spr + 1) + bytes(tabela) + dados + sprite
+		d2 = d[:fim - 4] + struct.pack('<I', novo_sid) + d[fim:]
+		open(spr_c + '.novo', 'wb').write(s2)
+		open(dat_c + '.novo', 'wb').write(d2)
+		os.replace(spr_c + '.novo', spr_c)
+		os.replace(dat_c + '.novo', dat_c)
+		print('   item %d: desenho trocado no cliente' % novo)
+		return
 	if itens + 1 != novo:
 		sys.exit('o Tibia.dat tem %d itens: o id novo tem que ser %d (pediu %d)' % (itens, itens + 1, novo))
 

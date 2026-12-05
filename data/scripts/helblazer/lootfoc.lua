@@ -4,7 +4,7 @@
 	!store                    mostra o que esta a venda por FOC
 	!store comprar lootfoc    compra a LootFOC (450 FOC)
 
-	LootFOC: uma bolsa com desenho proprio (item 57360, mochila preta e vermelha com o brasao F do FolgaOt;
+	LootFOC: uma bolsa com desenho proprio (item 57360, saco medieval vermelho e preto com o F dourado do FolgaOt;
 	sprite em cliente/folgaot_sprites, posto no cliente pelo tools/sprite_item_novo.py) com action id 47600, que NAO PESA.
 	O Tibia 8.60 mostra no maximo 255 espacos por bolsa, entao a LootFOC vem com 3 paginas dentro dela
 	(bolsas "LootFOC pagina 2/3/4", tambem sem peso): 252 + 3 x 255 = 1.017 espacos no total. Com ela no inventario, os itens da lista do !autoloot vao direto para ela.
