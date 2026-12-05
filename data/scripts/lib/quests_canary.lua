@@ -454,3 +454,22 @@ if not SimpleTeleport then
 		return teleport
 	end
 end
+
+-- constantes e funcoes do Canary que o TFS 1.5 nao tem (usadas por bosses das quests portadas)
+SCHEDULER_MIN_TICKS = SCHEDULER_MIN_TICKS or 50
+
+-- storage em monstro (no Canary toda criatura tem storage; aqui so jogador tem): guardado em memoria pelo id
+QC.storageCriatura = QC.storageCriatura or {}
+if not Monster.getStorageValue then
+	function Monster.getStorageValue(self, chave)
+		local t = QC.storageCriatura[self:getId()]
+		local v = t and t[chave]
+		return v == nil and -1 or v
+	end
+	function Monster.setStorageValue(self, chave, valor)
+		local id = self:getId()
+		QC.storageCriatura[id] = QC.storageCriatura[id] or {}
+		QC.storageCriatura[id][chave] = valor
+		return true
+	end
+end
