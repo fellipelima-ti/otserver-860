@@ -487,6 +487,15 @@ O Boss do dia conta 2 mortes. Cada 100 pontos de boss dão +1% (até 50%) de cha
 Bosses saem do Bestiário (não contam lá). Aba **Bosses** na janela do Bestiário do cliente; comando `!bosstiary [boss]`.
 Tabela `folgaot_bosstiario` (criada sozinha).
 
+## Analisador de hunt
+
+O OTClient já traz os analisadores do Tibia atual (botão Analisadores: Hunting, Loot, Supply, Impact, Input, XP e Party
+Hunt), mas no 8.60 só o de XP recebia dados. Agora o servidor (`data/scripts/helblazer/analisador.lua`, opcode 209) manda
+dano causado e recebido (com elemento e monstro), cura, monstros mortos, loot (com o preço do Mercador de Loot), poções,
+runas e munição gastas (preço de NPC; contados quando somem do inventário fora de área protegida) e o Party Hunt (loot,
+gastos, dano e cura de cada membro; o botão de zerar funciona para o líder). O mod `cliente/mods/folgaot_analisador`
+repassa tudo para os analisadores do cliente. Precisa do `./publicar-cliente.sh`.
+
 ## Assistente (no lugar do bot)
 
 Janela própria do OTClient FolgaOt (botão Assistente no painel ou Ctrl+J; mod `cliente/mods/folgaot_assistente`), no

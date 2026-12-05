@@ -1,0 +1,11 @@
+Module
+  name: folgaot_analisador
+  description: FolgaOt - dados do servidor para os analisadores de hunt (game_analyser)
+  author: FolgaOt
+  website: https://github.com/fellipelima-ti/otserver-860
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1009
+  scripts: [ folgaot_analisador ]
+  @onLoad: init()
+  @onUnload: terminate()
