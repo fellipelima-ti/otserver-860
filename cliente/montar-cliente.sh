@@ -63,49 +63,9 @@ if [ -f "$MAGIAS" ]; then
 	echo "   magias de Monk removidas da lista do cliente"
 fi
 
-# Bot do cliente (painel Bot): config "FolgaOt" (o vBot completo) ja vem selecionada e o painel em portugues
-BOT="$DEST/mods/game_bot"
-if [ -d "$BOT/default_configs/vBot_4.8" ]; then
-	# o vBot completo vira a config FolgaOt (sem apagar os arquivos do FolgaOt ja copiados, ex.: targetbot_configs)
-	mkdir -p "$BOT/default_configs/FolgaOt"
-	cp -rn "$BOT/default_configs/vBot_4.8/." "$BOT/default_configs/FolgaOt/"
-	sed -i 's/config=""/config="FolgaOt"/; s/configList:setCurrentOption(settings\[index\].config)/configList:setCurrentOption(settings[index].config ~= "" and settings[index].config or "FolgaOt")/' "$BOT/bot.lua"
-	sed -i 's/"Status: login to enable bot"/"Status: entre no jogo para ligar o bot"/; s/"Status: disabled\\nPress off button to enable"/"Status: desligado\\nClique em Off para ligar"/' "$BOT/bot.lua"
-	sed -i "s/tr('Status: waiting')/tr('Status: aguardando')/; s/tr('Edit')/tr('Editar')/" "$BOT/bot.otui"
-	# quem ja tem a config FolgaOt recebe os scripts novos sempre que o folgabot.lua mudar
-	# (compara o arquivo do cliente com o copiado; as configuracoes salvas do jogador ficam)
-	python3 - "$BOT/bot.lua" <<'PYBOT'
-import sys
-p = sys.argv[1]
-s = open(p, encoding='latin-1').read()
-if 'folgaotBotMudou' not in s:
-	# so a primeira checagem (a de dentro, depois do makeDir, tem 12 espacos e tem que ficar como esta)
-	velho = '\n        if not g_resources.directoryExists(targetDir) then\n'
-	assert s.count(velho) == 1, 'bot.lua diferente do esperado'
-	s = s.replace(velho, '\n        if not g_resources.directoryExists(targetDir) or (configName == "FolgaOt" and folgaotBotMudou(configName, targetDir)) then\n', 1)
-	s = s.replace('function createDefaultConfigs()', '''-- FolgaOt: copia de novo a config FolgaOt quando o folgabot.lua do cliente mudou (as configuracoes salvas ficam)
-function folgaotBotMudou(configName, targetDir)
-    local novo = "default_configs/" .. configName .. "/vBot/folgabot.lua"
-    local atual = targetDir .. "/vBot/folgabot.lua"
-    if not g_resources.fileExists(novo) then
-        return false
-    end
-    if not g_resources.fileExists(atual) then
-        return true
-    end
-    return g_resources.readFileContents(novo) ~= g_resources.readFileContents(atual)
-end
-
-function createDefaultConfigs()''')
-	open(p, 'w', encoding='latin-1').write(s)
-PYBOT
-	# O Assistente FolgaOt (mods/folgaot_assistente) faz cura, combate, suporte e cavebot no lugar do bot:
-	# o bot continua no cliente (botao Bot), mas vem desligado e fechado; uma vez por personagem quem estava
-	# com ele ligado tambem fica desligado (para os dois nao agirem ao mesmo tempo). Config FolgaOt ja selecionada.
-	sed -i 's#^  configList:setCurrentOption(settings\[index\].config ~= "" and settings\[index\].config or "FolgaOt")#  if not settings[index].folgaot3 then settings[index].folgaot3 = true; settings[index].folgaot2 = true; settings[index].config = "FolgaOt"; settings[index].enabled = false; g_settings.setNode("bot", settings); scheduleEvent(function() if botWindow then botWindow:close() end if botButton then botButton:setOn(false) end end, 1000) end\n&#' "$BOT/bot.lua"
-	grep -q "folgaot3" "$BOT/bot.lua" || echo "   AVISO: nao consegui ajustar o bot.lua"
-	echo "   bot do cliente: desligado por padrao (o Assistente FolgaOt faz o trabalho)"
-fi
+# Sem bot: o OTClient traz o mod game_bot (painel Bot); o FolgaOt usa so o Assistente (mods/folgaot_assistente)
+rm -rf "$DEST/mods/game_bot"
+echo "   bot do cliente removido (o Assistente FolgaOt faz cura, combate, suporte e cavebot)"
 
 echo ">> [5/5] Pacote de sprites estendido (com montarias, ~51 MB)..."
 mkdir -p "$DEST/data/things/860"

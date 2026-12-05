@@ -736,32 +736,10 @@ lâmpadas acesas em cima de cada cabine, bandeiras e tapeçarias, estátua de an
 Para mudar andares/cabines/decoração: `tools/criar_treino.py` (gera o prédio no mapa); portal, bônus e regras em
 `data/scripts/helblazer/treino_online.lua`.
 
-## Bot do cliente (painel Bot)
+## Sem bot no cliente
 
-O bot abre na aba **FolgaBot**, com os painéis do MageBot, em português e com botão liga/desliga e valores salvos
-(padrões por vocação):
-- **Cura / Proteção:** cura por magia em 3 níveis (leve, média e forte, cada uma com % de vida e mana mínima), intervalo entre
-  curas (heal timer), poção de vida e de mana (% e id), intervalo de poção, UH em mim e curar paralisia;
-- **Hotkeys editáveis:** 8 teclas com ação (FOLLOW, SDMAX, UHMAX, PARAMAX, GFBMAX, EXPLOMAX, MWALL no cursor, AUTOSSA,
-  ATACAR ou qualquer magia/fala);
-- **Ataque / Caça:** atacar automático (range e lista de monstros), runa no alvo (fire timer), magia de ataque no alvo, magia
-  em área com X monstros perto, segurar ataque e seguir líder;
-- **CaveBot:** liga/desliga CaveBot e TargetBot e evitar players (pausa a rota com player estranho na tela);
-- **Curar amigo:** lista de nomes, % de vida e modo (sio, UH ou poção);
-- **Runemaker / Treino:** fazer runa, treinar mana, autolog (sai se aparecer player estranho), comer e anti-idle;
-- **Especiais:** auto haste, auto magic shield, SSA com vida baixa e luz total;
-- **Alarmes:** player estranho na tela, vida baixa e atacado por player.
-Rotas (Record/Start/Stop), loot e o resto ficam nas abas do vBot (CaveBot, TargetBot, HealBot, Conditions, Combo...).
-Ficaram de fora as trapaças do MageBot (speedhack, level spy pelo andar, revelar invisível, multi-client etc.).
-Arquivo: `cliente/mods/game_bot/default_configs/FolgaOt/vBot/folgabot.lua` (em latin-1, por causa dos acentos no cliente).
-O cliente vem com o bot **já ligado** na config FolgaOt (quem estava em outra config, como vBot_4.8 ou cavebot, é trocado
-uma vez para a FolgaOt). Sempre que o `folgabot.lua` muda, o cliente copia os scripts de novo para quem já tinha a config
-(as configurações salvas do jogador ficam). O topo da aba mostra a versão ("FolgaBot v2").
-
-O OTClient FolgaOt vem com o **vBot** como config **FolgaOt**, já selecionada para todo personagem (antes abria no simples
-"cavebot_1.3"), com o painel em português e uma config de TargetBot pronta ("todos os monstros"). O `montar-cliente.sh` monta
-isso; o arquivo do TargetBot fica em `cliente/mods/game_bot/default_configs/FolgaOt/`. Nas regras do site: só o bot do cliente
-é permitido.
+O cliente do FolgaOt não tem mais o bot (painel Bot / vBot): o `montar-cliente.sh` apaga o `mods/game_bot` que vem no
+OTClient. Cura, combate, suporte, equipamento e cavebot (com auto explore) ficam no **Assistente** (botão Assistente ou Ctrl+J).
 
 ## Treino offline
 
