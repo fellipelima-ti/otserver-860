@@ -507,6 +507,26 @@ conta e 1 minuto entre chamados novos. A staff (personagem de grupo com acesso n
 do MyAAC) vê todos os chamados abertos, responde e fecha. Quem está online recebe aviso na hora; quem estava fora é avisado
 ao entrar. Script: `data/scripts/helblazer/tickets.lua`; site: `site/templates/folgaot/pages/suporte.php`.
 
+## Leilão de casas (site)
+
+Página **Comunidade > Leilão de casas** (`site/templates/folgaot/pages/leilao.php`): o jogador escolhe uma casa livre e dá
+o lance com um personagem da conta, usando o dinheiro do **banco**. O 1º lance abre o leilão por 24 horas; lance nos
+últimos 10 minutos estica para 10 minutos. Lance mínimo: o preço da casa (metros × `housePriceEachSQM`) e depois 5% acima
+do lance atual. O personagem não pode ter casa nem estar ganhando outro leilão. O servidor
+(`data/scripts/helblazer/leilao_casas.lua`) fecha o leilão: cobra do banco do vencedor (online ou offline) e entrega a casa;
+sem dinheiro, cancela. Usa as colunas `bid`, `bid_end`, `last_bid` e `highest_bidder` da tabela `houses`. Casa em leilão não
+pode ser comprada com `!buyhouse`. No jogo: `!leilao`.
+
+## Guerras de guild (site)
+
+Página **Comunidade > Guerras de guild** (`site/templates/folgaot/pages/guerras.php`): o líder declara guerra contra outra
+guild (limite de 10 a 500 mortes e prazo de 1 a 30 dias); o líder da outra guild aceita ou recusa ali (o convite vale 3 dias).
+Placar das guerras em andamento, últimas guerras e a lista de mortes de cada uma. O servidor
+(`data/scripts/helblazer/guerras_guild.lua`) começa a guerra na hora para quem está online (método `Player:reloadWarList()`,
+acrescentado no C++: **precisa do `./install.sh`**), avisa as guilds a cada morte com o placar e termina no limite de mortes
+ou no prazo, anunciando o vencedor. Na guerra, os membros das duas guilds se atacam sem skull. As mortes são gravadas pelo
+`playerdeath.lua` do TFS (`guildwar_kills`). No jogo: `!guerra`.
+
 ## Forja (encantamento elemental)
 
 Forja na cidade VIP, ao lado do santuário de imbuement (o servidor cria ao ligar). Com a arma equipada, o jogador escolhe

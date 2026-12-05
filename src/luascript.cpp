@@ -29,6 +29,7 @@
 #include "protocolstatus.h"
 #include "spells.h"
 #include "iologindata.h"
+#include "ioguild.h"
 #include "iomapserialize.h"
 #include "configmanager.h"
 #include "teleport.h"
@@ -2365,6 +2366,7 @@ void LuaScriptInterface::registerFunctions()
 	registerMethod("Player", "setTown", LuaScriptInterface::luaPlayerSetTown);
 
 	registerMethod("Player", "getGuild", LuaScriptInterface::luaPlayerGetGuild);
+	registerMethod("Player", "reloadWarList", LuaScriptInterface::luaPlayerReloadWarList);
 	registerMethod("Player", "setGuild", LuaScriptInterface::luaPlayerSetGuild);
 
 	registerMethod("Player", "getGuildLevel", LuaScriptInterface::luaPlayerGetGuildLevel);
@@ -8582,6 +8584,24 @@ int LuaScriptInterface::luaPlayerSetTown(lua_State* L)
 	} else {
 		lua_pushnil(L);
 	}
+	return 1;
+}
+
+int LuaScriptInterface::luaPlayerReloadWarList(lua_State* L)
+{
+	// player:reloadWarList() -- FolgaOt: rele as guerras da guild no banco (guerra comeca/termina sem relogar)
+	Player* player = getUserdata<Player>(L, 1);
+	if (!player) {
+		lua_pushnil(L);
+		return 1;
+	}
+
+	player->guildWarVector.clear();
+	if (Guild* guild = player->getGuild()) {
+		IOGuild::getWarList(guild->getId(), player->guildWarVector);
+	}
+	g_game.updateCreatureSkull(player);
+	pushBoolean(L, true);
 	return 1;
 }
 

@@ -896,6 +896,7 @@ class LuaScriptInterface
 		static int luaPlayerSetTown(lua_State* L);
 
 		static int luaPlayerGetGuild(lua_State* L);
+		static int luaPlayerReloadWarList(lua_State* L);
 		static int luaPlayerSetGuild(lua_State* L);
 
 		static int luaPlayerGetGuildLevel(lua_State* L);

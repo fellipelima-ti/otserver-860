@@ -34,6 +34,14 @@ function onSay(player, words, param)
 		return false
 	end
 
+	-- FolgaOt: casa com leilao aberto no site (leilao_casas.lua) nao pode ser comprada direto
+	local leilao = db.storeQuery("SELECT `id` FROM `houses` WHERE `id` = " .. house:getId() .. " AND `bid_end` > 0")
+	if leilao then
+		result.free(leilao)
+		player:sendCancelMessage("Esta casa esta em leilao. De o seu lance no site (Comunidade > Leilao de casas).")
+		return false
+	end
+
 	if player:getHouse() then
 		player:sendCancelMessage("You are already the owner of a house.")
 		return false

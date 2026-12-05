@@ -27,7 +27,9 @@ return [
 		'Ranking' => 'highscores',
 		'Últimas mortes' => 'last-kills',
 		'Casas' => 'houses',
+		'Leilão de casas' => 'leilao',
 		'Guilds' => 'guilds',
+		'Guerras de guild' => 'guerras',
 		'Equipe' => 'team',
 	],
 	MENU_CATEGORY_LIBRARY => [

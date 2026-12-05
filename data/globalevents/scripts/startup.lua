@@ -1,7 +1,7 @@
 function onStartup()
 
 	db.query("TRUNCATE TABLE `players_online`")
-	db.asyncQuery("DELETE FROM `guild_wars` WHERE `status` = 0")
+	-- FolgaOt: convites de guerra so expiram depois de 3 dias (data/scripts/helblazer/guerras_guild.lua)
 	db.asyncQuery("DELETE FROM `players` WHERE `deletion` != 0 AND `deletion` < " .. os.time())
 	db.asyncQuery("DELETE FROM `ip_bans` WHERE `expires_at` != 0 AND `expires_at` <= " .. os.time())
 
