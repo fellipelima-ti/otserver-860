@@ -15,6 +15,9 @@ local function instalar()
 		`war_id` int NOT NULL, `frags` int NOT NULL DEFAULT 50, `dias` int NOT NULL DEFAULT 7,
 		`avisada` tinyint NOT NULL DEFAULT 0, PRIMARY KEY (`war_id`)
 	) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8]])
+	-- City War (city_war.lua): tipo 'arena' e duracao em minutos
+	db.query("ALTER TABLE `folgaot_guerras` ADD COLUMN IF NOT EXISTS `tipo` varchar(10) NOT NULL DEFAULT 'aberta'")
+	db.query("ALTER TABLE `folgaot_guerras` ADD COLUMN IF NOT EXISTS `minutos` int NOT NULL DEFAULT 0")
 	-- convites com mais de 3 dias expiram (o startup.lua do TFS apagava todos a cada reinicio)
 	db.query("DELETE FROM `guild_wars` WHERE `status` = 0 AND `started` < " .. (os.time() - 3 * 86400))
 end
@@ -58,40 +61,56 @@ end
 local function terminar(w, a, b, motivo)
 	db.query(string.format("UPDATE `guild_wars` SET `status` = 4, `ended` = %d WHERE `id` = %d", os.time(), w.id))
 	recarregar(w.g1, w.g2)
+	if w.tipo == "arena" and folgaotCityWarFim then
+		folgaotCityWarFim(w.id)
+	end
 	local res
 	if a == b then
 		res = string.format("empate em %d x %d", a, b)
 	else
 		res = string.format("vitoria de %s, %d x %d", a > b and w.n1 or w.n2, math.max(a, b), math.min(a, b))
 	end
-	Game.broadcastMessage(string.format("[Guerra] Acabou a guerra %s x %s (%s): %s.", w.n1, w.n2, motivo, res), MESSAGE_EVENT_ADVANCE)
+	Game.broadcastMessage(string.format("[%s] Acabou a guerra %s x %s (%s): %s.", w.tipo == "arena" and "City War" or "Guerra", w.n1, w.n2, motivo, res), MESSAGE_EVENT_ADVANCE)
 end
 
 local verificar = GlobalEvent("FolgaOtGuerras")
 function verificar.onThink(interval)
 	local r = db.storeQuery([[SELECT w.`id`, w.`guild1`, w.`guild2`, w.`name1`, w.`name2`, w.`started`,
-		COALESCE(f.`frags`, 50) AS `frags`, COALESCE(f.`dias`, 7) AS `dias`, COALESCE(f.`avisada`, 0) AS `avisada`
+		COALESCE(f.`frags`, 50) AS `frags`, COALESCE(f.`dias`, 7) AS `dias`, COALESCE(f.`avisada`, 0) AS `avisada`,
+		COALESCE(f.`tipo`, 'aberta') AS `tipo`, COALESCE(f.`minutos`, 0) AS `minutos`
 		FROM `guild_wars` w LEFT JOIN `folgaot_guerras` f ON f.`war_id` = w.`id` WHERE w.`status` = 1 AND w.`ended` = 0]])
 	local lista = {}
 	if r then
 		repeat
 			lista[#lista + 1] = {id = result.getNumber(r, "id"), g1 = result.getNumber(r, "guild1"), g2 = result.getNumber(r, "guild2"),
 				n1 = result.getString(r, "name1"), n2 = result.getString(r, "name2"), inicio = result.getNumber(r, "started"),
-				frags = result.getNumber(r, "frags"), dias = result.getNumber(r, "dias"), avisada = result.getNumber(r, "avisada")}
+				frags = result.getNumber(r, "frags"), dias = result.getNumber(r, "dias"), avisada = result.getNumber(r, "avisada"),
+				tipo = result.getString(r, "tipo"), minutos = result.getNumber(r, "minutos")}
 		until not result.next(r)
 		result.free(r)
 	end
 	for _, w in ipairs(lista) do
+		local arena = w.tipo == "arena"
+		if arena and folgaotCityWarInicio and not (folgaotCityWarAtiva and folgaotCityWarAtiva()) then
+			folgaotCityWarInicio(w) -- tambem depois de reiniciar o servidor
+		end
 		if w.avisada == 0 then
 			db.query(string.format("INSERT INTO `folgaot_guerras` (`war_id`, `frags`, `dias`, `avisada`) VALUES (%d, %d, %d, 1) ON DUPLICATE KEY UPDATE `avisada` = 1", w.id, w.frags, w.dias))
 			recarregar(w.g1, w.g2)
-			Game.broadcastMessage(string.format("[Guerra] Comecou a guerra %s x %s! Vence quem chegar a %d mortes (prazo de %d dias). Placar no site e com !guerra.",
-				w.n1, w.n2, w.frags, w.dias), MESSAGE_EVENT_ADVANCE)
+			if arena then
+				Game.broadcastMessage(string.format("[City War] Comecou a City War %s x %s! Membros: digitem !citywar para entrar na arena. Vence quem chegar a %d mortes em %d minutos.",
+					w.n1, w.n2, w.frags, w.minutos), MESSAGE_EVENT_ADVANCE)
+			else
+				Game.broadcastMessage(string.format("[Guerra] Comecou a guerra %s x %s! Vence quem chegar a %d mortes (prazo de %d dias). Placar no site e com !guerra.",
+					w.n1, w.n2, w.frags, w.dias), MESSAGE_EVENT_ADVANCE)
+			end
 		else
 			local a, b = placar(w.id, w.g1, w.g2)
 			if a >= w.frags or b >= w.frags then
 				terminar(w, a, b, "limite de mortes")
-			elseif w.dias > 0 and os.time() >= w.inicio + w.dias * 86400 then
+			elseif arena and os.time() >= w.inicio + w.minutos * 60 then
+				terminar(w, a, b, "fim do tempo")
+			elseif not arena and w.dias > 0 and os.time() >= w.inicio + w.dias * 86400 then
 				terminar(w, a, b, "fim do prazo")
 			end
 		end

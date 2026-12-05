@@ -74,7 +74,8 @@ function onDeath(player, corpse, killer, mostDamageKiller, lastHitUnjustified, m
 			killerGuild = killerGuild and killerGuild:getId() or 0
 			if killerGuild ~= 0 and targetGuild ~= killerGuild and isInWar(playerId, killer:getId()) then
 				local warId = false
-				resultId = db.storeQuery("SELECT `id` FROM `guild_wars` WHERE `status` = 1 AND ((`guild1` = " .. killerGuild .. " AND `guild2` = " .. targetGuild .. ") OR (`guild1` = " .. targetGuild .. " AND `guild2` = " .. killerGuild .. "))")
+				-- FolgaOt: City War (tipo arena) so conta na arena (data/scripts/helblazer/city_war.lua)
+				resultId = db.storeQuery("SELECT w.`id` FROM `guild_wars` w LEFT JOIN `folgaot_guerras` f ON f.`war_id` = w.`id` WHERE w.`status` = 1 AND COALESCE(f.`tipo`, 'aberta') <> 'arena' AND ((w.`guild1` = " .. killerGuild .. " AND w.`guild2` = " .. targetGuild .. ") OR (w.`guild1` = " .. targetGuild .. " AND w.`guild2` = " .. killerGuild .. "))")
 				if resultId ~= false then
 					warId = result.getNumber(resultId, "id")
 					result.free(resultId)

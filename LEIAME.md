@@ -546,6 +546,18 @@ acrescentado no C++: **precisa do `./install.sh`**), avisa as guilds a cada mort
 ou no prazo, anunciando o vencedor. Na guerra, os membros das duas guilds se atacam sem skull. As mortes são gravadas pelo
 `playerdeath.lua` do TFS (`guildwar_kills`). No jogo: `!guerra`.
 
+## Nível de guild e City War
+
+- **Nível de guild** (`data/scripts/helblazer/guild_level.lua`): cada monstro morto dá pontos para a guild de quem bateu
+  (experiência do monstro / 50, uma vez por guild). A guild sobe do nível 1 ao 10 (1.000, 3.000, 7.000 ... 200.000 pontos) e
+  cada nível dá +1% de experiência para todos os membros (até +9%). `!guild` mostra; ranking na página Guerras de guild.
+- **City War** (`data/scripts/helblazer/city_war.lua`): na página Guerras de guild, o líder escolhe o tipo "City War"
+  (5 a 100 mortes, 10 a 60 minutos) e o líder da outra guild aceita. Os membros entram na arena com `!citywar` (sem
+  battle; guild que declarou no lado oeste) e saem com `!citywar sair`. Na arena ninguém morre de verdade: quem cai volta
+  com a vida cheia para o seu lado e a morte conta no placar. Fora da arena as duas guilds não podem se atacar por causa
+  dela. No fim (limite de mortes ou tempo) todos voltam para o templo. Uma City War por vez; a arena é criada ao ligar
+  (x 1400 a 1432, y 1000 a 1022, andar 7). O evento `onTargetCombat` foi ligado no `data/events/events.xml` para isso.
+
 ## Forja (encantamento elemental)
 
 Forja na cidade VIP, ao lado do santuário de imbuement (o servidor cria ao ligar). Com a arma equipada, o jogador escolhe
