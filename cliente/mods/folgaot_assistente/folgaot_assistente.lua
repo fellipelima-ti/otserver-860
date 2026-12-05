@@ -61,7 +61,7 @@ local function padrao()
     combate = {},
     suporte = {{tipo = 'magia', fonte = 'utani hur', cond = 'semhaste', valor = 0}},
     equip = {},
-    cavebot = {pontos = {}, atacar = true, alvos = '', distancia = 7},
+    cavebot = {pontos = {}, atacar = true, alvos = '', distancia = 7, explorar = false, raio = 50},
     outros = {ocioso = true, comer = 0},
   }
 end
@@ -80,6 +80,9 @@ local function carregar()
   end
   for k, v in pairs(p.ligado) do
     if cfg.ligado[k] == nil then cfg.ligado[k] = v end
+  end
+  for k, v in pairs(p.cavebot) do
+    if cfg.cavebot[k] == nil then cfg.cavebot[k] = v end
   end
 end
 
@@ -215,23 +218,137 @@ local function nomesAlvos()
   return t
 end
 
+-- Auto explore: sem pontos gravados, anda sozinho para os lugares da cave que ainda nao visitou (dentro do raio a
+-- partir de onde foi ligado) e ataca o que achar. Lugares visitados sao esquecidos depois de 4 minutos, para ele
+-- poder voltar e rodar a cave de novo. Nao sobe nem desce escadas (fica no andar onde foi ligado).
+local explorar = {visitados = {}, inicio = nil, dir = {0, 0}, desde = 0, limpeza = 0}
+
+local function chavePos(x, y, z)
+  return x .. ',' .. y .. ',' .. z
+end
+
+local function marcarVisitado(pos, agora)
+  for dy = -2, 2 do
+    for dx = -2, 2 do
+      explorar.visitados[chavePos(pos.x + dx, pos.y + dy, pos.z)] = agora
+    end
+  end
+end
+
+local function reiniciarExplorar()
+  explorar.visitados, explorar.inicio, explorar.dir, explorar.desde = {}, nil, {0, 0}, 0
+end
+
+local function sinal(n)
+  return n > 0 and 1 or (n < 0 and -1 or 0)
+end
+
+local function passoExplorar(player, agora)
+  local cb = cfg.cavebot
+  local pos = player:getPosition()
+  if not explorar.inicio or explorar.inicio.z ~= pos.z and not player:isAutoWalking() then
+    explorar.inicio = {x = pos.x, y = pos.y, z = pos.z}
+  end
+  marcarVisitado(pos, agora)
+  if agora >= explorar.limpeza then
+    for k, t in pairs(explorar.visitados) do
+      if agora - t > 4 * 60 * 1000 then explorar.visitados[k] = nil end
+    end
+    explorar.limpeza = agora + 10000
+  end
+  if player:isAutoWalking() and agora < explorar.desde + 8000 then return end
+  if agora < proximo.andar then return end
+  local raio = tonumber(cb.raio) or 50
+  local ini = explorar.inicio
+  local lista = {}
+  for dy = -5, 5 do
+    for dx = -7, 7 do
+      local d = math.max(math.abs(dx), math.abs(dy))
+      local x, y = pos.x + dx, pos.y + dy
+      if d >= 3 and not explorar.visitados[chavePos(x, y, pos.z)]
+          and math.max(math.abs(x - ini.x), math.abs(y - ini.y)) <= raio then
+        local tile = g_map.getTile({x = x, y = y, z = pos.z})
+        if tile and tile:isWalkable(true) and tile:isPathable() and not (tile.isHouseTile and tile:isHouseTile()) then
+          local livres = 0
+          for vy = -1, 1 do
+            for vx = -1, 1 do
+              if not explorar.visitados[chavePos(x + vx, y + vy, pos.z)] then livres = livres + 1 end
+            end
+          end
+          local nota = d + livres * 0.5 + math.random() * 1.5
+          if sinal(dx) == explorar.dir[1] and sinal(dy) == explorar.dir[2] then nota = nota + 3 end
+          lista[#lista + 1] = {x = x, y = y, z = pos.z, nota = nota, dx = sinal(dx), dy = sinal(dy)}
+        end
+      end
+    end
+  end
+  table.sort(lista, function(a, b) return a.nota > b.nota end)
+  for i = 1, math.min(6, #lista) do
+    local c = lista[i]
+    local _, res = g_map.findPath(pos, {x = c.x, y = c.y, z = c.z}, 400, 0)
+    if res == 0 then
+      player:autoWalk({x = c.x, y = c.y, z = c.z})
+      explorar.dir = {c.dx, c.dy}
+      explorar.desde = agora
+      proximo.andar = agora + 800
+      return
+    end
+  end
+  -- tudo por perto ja foi visitado: esquece o que e mais antigo que 30 s para poder voltar pelo caminho
+  for k, t in pairs(explorar.visitados) do
+    if agora - t > 30000 then explorar.visitados[k] = nil end
+  end
+  explorar.dir = {-explorar.dir[1], -explorar.dir[2]}
+  proximo.andar = agora + 1000
+end
+
 local cavebotIndice = 1
+local ignorados, ataqueAtual = {}, {id = 0, desde = 0, vida = 100}
 local function passoCavebot(player, agora)
   local cb = cfg.cavebot
+  -- alvo que nao da para alcancar (atras de parede, em outro lado do rio...) fica ignorado por 1 minuto
+  if g_game.isAttacking() then
+    local atual = g_game.getAttackingCreature()
+    if atual then
+      if ataqueAtual.id ~= atual:getId() then
+        ataqueAtual.id, ataqueAtual.desde, ataqueAtual.vida = atual:getId(), agora, atual:getHealthPercent()
+      elseif atual:getHealthPercent() < ataqueAtual.vida then
+        ataqueAtual.desde, ataqueAtual.vida = agora, atual:getHealthPercent()
+      elseif agora - ataqueAtual.desde > 6000 then
+        ignorados[atual:getId()] = agora + 60000
+        g_game.cancelAttack()
+      end
+    end
+  end
   if cb.atacar and not g_game.isAttacking() then
     local alvos = nomesAlvos()
     local todos = next(alvos) == nil
-    local pos, melhor, dist = player:getPosition(), nil, 99
+    local pos = player:getPosition()
+    local lista = {}
     for _, cr in ipairs(g_map.getSpectators(pos, false)) do
-      if cr:isMonster() and (todos or alvos[cr:getName():lower()]) then
+      if cr:isMonster() and (todos or alvos[cr:getName():lower()]) and (ignorados[cr:getId()] or 0) < agora then
         local p = cr:getPosition()
         local d = math.max(math.abs(p.x - pos.x), math.abs(p.y - pos.y))
-        if p.z == pos.z and d <= (tonumber(cb.distancia) or 7) and d < dist then melhor, dist = cr, d end
+        if p.z == pos.z and d <= (tonumber(cb.distancia) or 7) then lista[#lista + 1] = {cr = cr, d = d} end
       end
     end
-    if melhor then g_game.attack(melhor); return end
+    table.sort(lista, function(a, b) return a.d < b.d end)
+    for _, c in ipairs(lista) do
+      local alcanca = c.d <= 1
+      if not alcanca then
+        local _, res = g_map.findPath(pos, c.cr:getPosition(), 300, 2)
+        alcanca = res == 0
+      end
+      if alcanca then
+        g_game.attack(c.cr)
+        return
+      end
+      ignorados[c.cr:getId()] = agora + 10000
+    end
   end
-  if g_game.isAttacking() or #cb.pontos == 0 or agora < proximo.andar then return end
+  if g_game.isAttacking() then return end
+  if cb.explorar then passoExplorar(player, agora) return end
+  if #cb.pontos == 0 or agora < proximo.andar then return end
   if cavebotIndice > #cb.pontos then cavebotIndice = 1 end
   local alvo = cb.pontos[cavebotIndice]
   local pos = player:getPosition()
@@ -451,6 +568,9 @@ local function desenharCavebot()
   bt('Apagar último ponto', function() table.remove(cb.pontos); salvar(); desenhar() end)
   bt('Apagar todos', function() cb.pontos = {}; cavebotIndice = 1; salvar(); desenhar() end)
   checkOpcao('Atacar monstros perto', cb.atacar, function(v) cb.atacar = v end)
+  checkOpcao('Auto explore: anda sozinho pela cave (sem pontos), mata o que achar e roda a cave de novo', cb.explorar,
+    function(v) cb.explorar = v; reiniciarExplorar() end)
+  campoOpcao('Raio do auto explore (sqm a partir de onde ligou)', cb.raio, function(t) cb.raio = tonumber(t) or 50; reiniciarExplorar() end)
   campoOpcao('Só estes monstros (separe por vírgula; vazio = todos)', cb.alvos, function(t) cb.alvos = t end)
   campoOpcao('Distância máxima para atacar', cb.distancia, function(t) cb.distancia = tonumber(t) or 7 end)
   for i, p in ipairs(cb.pontos) do
@@ -517,7 +637,7 @@ local function abrir()
     b.onClick = function() abaAtual = a.id; desenhar() end
   end
   janela.ligado.onClick = function()
-    cfg.ligado[abaAtual] = not cfg.ligado[abaAtual]; salvar(); desenhar()
+    cfg.ligado[abaAtual] = not cfg.ligado[abaAtual]; if abaAtual == 'cavebot' then reiniciarExplorar() end; salvar(); desenhar()
   end
   janela.adicionar.onClick = function() abrirEditor(nil) end
   janela.rodape.geral.onClick = function() cfg.geral = not cfg.geral; salvar(); desenhar() end
@@ -532,6 +652,7 @@ alternar = abrir
 local function aoEntrar()
   carregar()
   cavebotIndice = 1
+  reiniciarExplorar()
 end
 
 local function aoSair()
