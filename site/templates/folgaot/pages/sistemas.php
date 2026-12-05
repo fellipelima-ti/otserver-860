@@ -34,6 +34,8 @@ $title = 'Sistemas do FolgaOt';
 		<p>O OTClient FolgaOt já vem com o bot (painel Bot, config <b>FolgaOt</b>): cura, alvo, cavebot e mais. É o único bot permitido.</p></div>
 	<div class="fo-card"><h3>&#9878; Treino offline</h3>
 		<p>No andar de cima do templo de Thais, perto do portal da cidade VIP: use a estátua de treino e escolha a skill (espada, machado, clava, distância, escudo ou magia), saia do jogo e, ao voltar, ganhe a skill pelo tempo que ficou fora (10 minutos a 12 horas).</p></div>
+	<div class="fo-card"><h3>&#128214; Bestiário e Charms</h3>
+		<p>Cada monstro que você mata conta no seu bestiário: libera informações, loot e, ao completar, pontos de charm. Use os pontos em charms como Chama, Esquiva, Golpe Baixo e Estripar contra o monstro que escolher.</p></div>
 	<div class="fo-card"><h3>&#10024; Imbuements</h3>
 		<p>No santuário da cidade VIP, coloque nos seus equipamentos roubo de vida e mana, crítico, dano elemental, proteções, skills e velocidade, usando os materiais que os monstros dropam. Até 2 por item, 20 horas cada.</p></div>
 	<div class="fo-card"><h3>&#9876; Invasões</h3>

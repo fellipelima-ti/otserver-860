@@ -1,0 +1,11 @@
+Module
+  name: folgaot_bestiario
+  description: FolgaOt - janela do Bestiario e dos Charms
+  author: FolgaOt
+  website: https://github.com/fellipelima-ti/otserver-860
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1005
+  scripts: [ folgaot_bestiario ]
+  @onLoad: init()
+  @onUnload: terminate()

@@ -464,6 +464,17 @@ senão "Preço atual"). Depois de mudar a planilha: `python3 tools/aplicar_preco
 - **Eventos da semana** (`data/scripts/helblazer/eventos_semana.lua`): sábado e domingo XP em dobro, quarta loot em dobro,
   sexta skills 2x. Avisa no login e na virada do dia; `!eventos` mostra a semana.
 
+## Bestiário e Charms
+
+Cada monstro morto conta para todos que causaram dano nele (tabela `folgaot_bestiario`). Etapas: 10% das mortes mostra
+vida, experiência e velocidade; 50% mostra resistências e loot; 100% completa e dá pontos de charm (até 99 de exp: 250
+mortes e 15 pontos; até 999: 500 e 25; até 4.999: 1.000 e 50; 5.000+: 2.500 e 100). Bosses não contam.
+Charms (desbloqueados com pontos e colocados num monstro com bestiário completo, um por monstro): Ferida, Chama, Veneno,
+Gelo, Choque, Maldição e Divino (10% de chance de causar 5% da vida máxima do monstro no elemento), Esquiva (10% de não
+levar o golpe), Adrenalina (10% de correr mais ao levar golpe), Golpe Baixo (8% de crítico +50%) e Estripar (20% de loot
+dobrado). Janela no OTClient FolgaOt (botão Bestiário no painel; mod `cliente/mods/folgaot_bestiario`, opcode 205).
+Comandos: `!bestiario [monstro]`, `!charms`, `!charm desbloquear|usar|tirar`. Script: `data/scripts/helblazer/bestiario.lua`.
+
 ## Imbuements
 
 Santuário de imbuement na **cidade VIP** (Rhyves), perto da chegada do portal (o servidor cria ao ligar). Ao usar o
