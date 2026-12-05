@@ -34,6 +34,10 @@ $title = 'Sistemas do FolgaOt';
 		<p>O OTClient FolgaOt já vem com o bot (painel Bot, config <b>FolgaOt</b>): cura, alvo, cavebot e mais. É o único bot permitido.</p></div>
 	<div class="fo-card"><h3>&#9878; Treino offline</h3>
 		<p>No andar de cima do templo de Thais, perto do portal da cidade VIP: use a estátua de treino e escolha a skill (espada, machado, clava, distância, escudo ou magia), saia do jogo e, ao voltar, ganhe a skill pelo tempo que ficou fora (10 minutos a 12 horas).</p></div>
+	<div class="fo-card"><h3>&#9876; Invasões</h3>
+		<p>De tempos em tempos uma horda ataca uma cidade: 3 ondas de monstros e um chefe no fim. Quem ajudar a derrotar o chefe ganha FOC. Veja com <code>!invasao</code>.</p></div>
+	<div class="fo-card"><h3>&#128197; Eventos da semana</h3>
+		<p>Sábado e domingo: XP em dobro. Quarta: loot em dobro. Sexta: skills 2x mais rápido. E todo dia tem Criatura do dia e Boss do dia com recompensa em dobro.</p></div>
 	<div class="fo-card"><h3>&#9878; Mercado no depot</h3>
 		<p>No depot, abra o Mercado (botão no cliente ou <code>!mercado</code>): compre e venda itens com todos os jogadores, por gold ou FOC, mesmo com o vendedor offline.</p></div>
 	<div class="fo-card"><h3>&#128181; Mercador de Loot</h3>

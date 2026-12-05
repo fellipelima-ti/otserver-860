@@ -7,8 +7,13 @@
 
 local function anuncio()
 	local b = HELBLAZER_BOOSTED
-	return string.format("Criatura do dia: %s (+%d%% de experiencia%s). Digite !boosted para ver de novo.",
-		helblazerBoostedHoje(), b.bonusExp, b.lootExtra and " e loot em dobro" or "")
+	local boss = ""
+	if helblazerBossDoDia and HELBLAZER_BOSSES then
+		local bb = HELBLAZER_BOSSES[helblazerBossDoDia()]
+		boss = string.format(" Boss do dia: %s (%s), com recompensa em dobro.", bb.nome, bb.cidade)
+	end
+	return string.format("Criatura do dia: %s (+%d%% de experiencia%s).%s Digite !boosted para ver de novo.",
+		helblazerBoostedHoje(), b.bonusExp, b.lootExtra and " e loot em dobro" or "", boss)
 end
 
 local boosted = TalkAction("!boosted")

@@ -453,6 +453,17 @@ senão "Preço atual"). Depois de mudar a planilha: `python3 tools/aplicar_preco
 **Montarias só com VIP:** quem comprou continua dono da montaria, mas só consegue montar com o VIP ativo
 (a equipe passa). Quando o VIP acaba, o jogador é desmontado sozinho.
 
+## Invasões, boss do dia e eventos da semana
+
+- **Invasões** (`data/scripts/helblazer/invasoes.lua`): a cada 2 a 4 horas (sorteado) uma horda ataca uma cidade (orcs,
+  minotauros, piratas, bárbaros, ciclopes, mortos-vivos, dragões, gelo eterno ou legião infernal): aviso para o servidor,
+  3 ondas em volta do templo (fora da protection zone, uma a cada 3 minutos) e o chefe no fim. Quem bater no chefe divide
+  10 FOC. O que sobrar some em 30 minutos. GM: `/invasao [cidade]` e `/invasao parar`; jogadores: `!invasao`.
+- **Boss do dia**: um dos 12 bosses é sorteado por dia; no baú dele o FOC vem em dobro, os itens são sorteados duas vezes e
+  há uma segunda chance de equipamento. Aparece no anúncio da Criatura do dia (`!boosted`) e no `!bosses`.
+- **Eventos da semana** (`data/scripts/helblazer/eventos_semana.lua`): sábado e domingo XP em dobro, quarta loot em dobro,
+  sexta skills 2x. Avisa no login e na virada do dia; `!eventos` mostra a semana.
+
 ## Mercado (marketplace) no depot
 
 Ao lado de um armário de depot, o jogador abre o **Mercado**: no OTClient FolgaOt pelo botão **Mercado** do painel (ou

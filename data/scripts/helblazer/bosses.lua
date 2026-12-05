@@ -657,8 +657,14 @@ function morte.onDeath(creature, corpse, killer, mostDamageKiller, lastHitUnjust
 end
 morte:register()
 
+-- Boss do dia: um dos bosses, sorteado a cada dia (muda a meia-noite, igual a Criatura do dia).
+-- No bau dele: FOC em dobro, itens sorteados duas vezes e uma segunda chance de equipamento.
+function helblazerBossDoDia()
+	return helblazerSorteio(helblazerDia() + 13, #HELBLAZER_BOSSES)
+end
+
 -- Bau de recompensa
-local function montarRecompensa(b)
+local function montarRecompensa(b, dobro)
 	local bolsa = Game.createItem(BOLSA, 1)
 	if not bolsa then
 		return nil
@@ -667,7 +673,15 @@ local function montarRecompensa(b)
 	bolsa:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Recompensa por derrotar o " .. b.nome .. ".")
 	local r = b.recompensa
 	local texto = {}
-	for _, it in ipairs(r.itens) do
+	local itens = r.itens
+	if dobro then
+		itens = {}
+		for _, it in ipairs(r.itens) do
+			itens[#itens + 1] = it
+			itens[#itens + 1] = it
+		end
+	end
+	for _, it in ipairs(itens) do
 		local tipo = ItemType(it[1])
 		if tipo and tipo:getId() ~= 0 and math.random(100) <= it[4] then
 			local qtd = math.random(it[2], it[3])
@@ -681,6 +695,7 @@ local function montarRecompensa(b)
 			texto[#texto + 1] = string.format("%d %s", qtd, qtd > 1 and tipo:getPluralName() or tipo:getName())
 		end
 	end
+	for _ = 1, dobro and 2 or 1 do
 	if math.random(100) <= r.chanceEquipamento then
 		local tipo = ItemType(r.equipamentos[math.random(#r.equipamentos)])
 		if tipo and tipo:getId() ~= 0 then
@@ -691,6 +706,7 @@ local function montarRecompensa(b)
 				texto[#texto + 1] = equip:getName()
 			end
 		end
+	end
 	end
 	return bolsa, texto
 end
@@ -711,7 +727,8 @@ function bau.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		player:sendCancelMessage("Voce ja pegou a sua recompensa.")
 		return true
 	end
-	local bolsa, texto = montarRecompensa(b)
+	local doDia = helblazerBossDoDia() == i
+	local bolsa, texto = montarRecompensa(b, doDia)
 	if not bolsa then
 		return true
 	end
@@ -721,9 +738,10 @@ function bau.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		return true
 	end
 	st.pegou[guid] = true
-	if b.recompensa.foc > 0 then
-		Loja.addCoins(player:getAccountId(), b.recompensa.foc)
-		texto[#texto + 1] = b.recompensa.foc .. " FOC"
+	local foc = b.recompensa.foc * (doDia and 2 or 1)
+	if foc > 0 then
+		Loja.addCoins(player:getAccountId(), foc)
+		texto[#texto + 1] = foc .. " FOC" .. (doDia and " (Boss do dia: recompensa em dobro)" or "")
 	end
 	player:getPosition():sendMagicEffect(CONST_ME_GIFT_WRAPS)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[Boss] Sua recompensa: " .. table.concat(texto, ", ") .. ".")
@@ -754,7 +772,7 @@ function cmd.onSay(player, words, param)
 	local linhas = {"Bosses do FolgaOt", ""}
 	for i, b in ipairs(HELBLAZER_BOSSES) do
 		local espera = player:getStorageValue(STORAGE_ESPERA + i) - os.time()
-		linhas[#linhas + 1] = string.format("%s - %s%s", b.nome, b.cidade, b.vip and " (VIP)" or "")
+		linhas[#linhas + 1] = string.format("%s - %s%s%s", b.nome, b.cidade, b.vip and " (VIP)" or "", helblazerBossDoDia() == i and "  << BOSS DO DIA: recompensa em dobro" or "")
 		linhas[#linhas + 1] = string.format("  Portal %s. Level %d+, ate %d jogadores, %d min para matar.", b.vip and ("perto de " .. b.cidade .. " (VIP)") or ("ao lado do templo de " .. b.cidade), b.levelMin, b.maxJogadores, b.tempoLimiteMin)
 		linhas[#linhas + 1] = "  " .. (espera > 0 and ("Voce pode enfrentar de novo em " .. textoTempo(espera) .. ".") or "Voce ja pode enfrentar.")
 		linhas[#linhas + 1] = "  " .. (estado[i] and estado[i].ativa and "Sala ocupada agora." or "Sala livre.")
