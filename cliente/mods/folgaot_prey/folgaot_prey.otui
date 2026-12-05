@@ -1,0 +1,196 @@
+PreyOpcao < Button
+  height: 22
+  margin-bottom: 2
+
+PreyColuna < Panel
+  width: 236
+  height: 372
+  background-color: #1a1310
+  border-width: 1
+  border-color: #3d1d16
+  margin-right: 6
+  padding: 6
+
+  Label
+    id: titulo
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    text-align: center
+    color: #e0aa48
+    font: verdana-11px-rounded
+
+  Panel
+    id: ativo
+    anchors.top: titulo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 6
+
+    Creature
+      id: criatura
+      size: 72 72
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+
+    Label
+      id: monstro
+      anchors.top: criatura.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+      text-align: center
+      color: #ffffff
+
+    UIWidget
+      id: icone
+      size: 64 64
+      anchors.top: monstro.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      margin-top: 6
+
+    Label
+      id: bonus
+      anchors.top: icone.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+      text-align: center
+      color: #7fd67f
+
+    Panel
+      id: estrelas
+      anchors.top: bonus.bottom
+      anchors.horizontalCenter: parent.horizontalCenter
+      size: 130 13
+      margin-top: 4
+      layout:
+        type: horizontalBox
+        spacing: 1
+
+    Label
+      id: resta
+      anchors.top: estrelas.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 6
+      text-align: center
+      color: #c8bba8
+
+    Button
+      id: trocarBonus
+      !text: tr('Trocar bônus (1 coringa)')
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+
+  Panel
+    id: escolha
+    anchors.top: titulo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 6
+    visible: false
+
+    Label
+      id: dica
+      anchors.top: parent.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      text-align: center
+      color: #c8bba8
+      !text: tr('Escolha um monstro:')
+
+    Panel
+      id: opcoes
+      anchors.top: dica.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 216
+      margin-top: 4
+      layout:
+        type: verticalBox
+
+    Button
+      id: novaLista
+      anchors.top: opcoes.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+
+    TextEdit
+      id: nome
+      anchors.top: novaLista.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 6
+      placeholder: qualquer monstro (5 coringas)
+
+    Button
+      id: qualquer
+      !text: tr('Escolher esse (5 coringas)')
+      anchors.top: nome.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 2
+
+  Label
+    id: bloqueado
+    anchors.centerIn: parent
+    text-align: center
+    color: #a89a88
+    visible: false
+    !text: tr('Só para VIP')
+
+MainWindow
+  id: preyWindow
+  text: Prey
+  size: 760 470
+  @onEscape: modules.folgaot_prey.fechar()
+
+  Label
+    id: info
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    text-wrap: true
+    text-auto-resize: true
+    text: Cada prey dá um bônus contra o monstro escolhido por 2 horas: dano, defesa, experiência ou loot (de 8 a 40 por cento).
+
+  Panel
+    id: colunas
+    anchors.top: info.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: status.top
+    margin-top: 6
+    margin-bottom: 6
+    layout:
+      type: horizontalBox
+
+  Label
+    id: status
+    anchors.left: parent.left
+    anchors.right: coringas.left
+    anchors.bottom: parent.bottom
+    margin-bottom: 4
+    color: #c8bba8
+
+  Label
+    id: coringas
+    anchors.right: fecharBotao.left
+    anchors.bottom: parent.bottom
+    margin-right: 10
+    margin-bottom: 4
+    color: #7fd67f
+    text-auto-resize: true
+
+  Button
+    id: fecharBotao
+    !text: tr('Fechar')
+    width: 80
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    @onClick: modules.folgaot_prey.fechar()

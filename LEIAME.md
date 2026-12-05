@@ -475,6 +475,14 @@ levar o golpe), Adrenalina (10% de correr mais ao levar golpe), Golpe Baixo (8% 
 dobrado). Janela no OTClient FolgaOt (botão Bestiário no painel; mod `cliente/mods/folgaot_bestiario`, opcode 205).
 Comandos: `!bestiario [monstro]`, `!charms`, `!charm desbloquear|usar|tirar`. Script: `data/scripts/helblazer/bestiario.lua`.
 
+## Prey
+
+Três espaços de prey (o 3º só para VIP). Em cada um o jogador escolhe 1 de 9 monstros sorteados e ganha por 2 horas um
+bônus contra ele: dano, defesa, experiência ou loot, de 8% a 40% (1 a 10 estrelas). Lista nova grátis a cada 20 horas
+(antes disso custa level x 150 gold). Coringas de prey (Store: 5 por 5 FOC): 1 troca o bônus mantendo o monstro, 5
+escolhem qualquer monstro. Janela no OTClient FolgaOt (botão Prey no painel; mod `cliente/mods/folgaot_prey`, opcode 206).
+Comandos: `!prey`, `!prey escolher|lista|bonus|monstro`. Script: `data/scripts/helblazer/prey.lua` (tabela `folgaot_prey`).
+
 ## Imbuements
 
 Santuário de imbuement na **cidade VIP** (Rhyves), perto da chegada do portal (o servidor cria ao ligar). Ao usar o

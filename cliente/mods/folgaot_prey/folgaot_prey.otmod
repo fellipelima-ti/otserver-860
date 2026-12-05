@@ -1,0 +1,11 @@
+Module
+  name: folgaot_prey
+  description: FolgaOt - janela do Prey
+  author: FolgaOt
+  website: https://github.com/fellipelima-ti/otserver-860
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1006
+  scripts: [ folgaot_prey ]
+  @onLoad: init()
+  @onUnload: terminate()

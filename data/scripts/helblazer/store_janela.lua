@@ -138,6 +138,16 @@ local function montar()
 			player:getPosition():sendMagicEffect(CONST_ME_HOLYDAMAGE)
 			return true
 		end)
+	oferta("Serviços", CAT_EXTRA, "5 coringas de prey", "Prey_Wildcard", 5, 1,
+		"Coringas do Prey: 1 troca o bônus de um prey (e renova as 2 horas), 5 escolhem qualquer monstro. Use na janela do Prey ou com !prey.",
+		function(player)
+			if not folgaotDarCoringas then
+				return false, "Prey indisponivel. Avise um GM."
+			end
+			folgaotDarCoringas(player, 5)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[Store] +5 coringas de prey. Use na janela do Prey ou com !prey.")
+			return true
+		end)
 	oferta("Serviços", CAT_EXTRA, "Teleporte para o templo", "Temple_Teleport", 3, 1,
 		"Leva você na hora para o templo da sua cidade. Não funciona com battle.",
 		function(player)
