@@ -475,6 +475,17 @@ levar o golpe), Adrenalina (10% de correr mais ao levar golpe), Golpe Baixo (8% 
 dobrado). Janela no OTClient FolgaOt (botão Bestiário no painel; mod `cliente/mods/folgaot_bestiario`, opcode 205).
 Comandos: `!bestiario [monstro]`, `!charms`, `!charm desbloquear|usar|tirar`. Script: `data/scripts/helblazer/bestiario.lua`.
 
+## Assistente (no lugar do bot)
+
+Janela própria do OTClient FolgaOt (botão Assistente no painel ou Ctrl+J; mod `cliente/mods/folgaot_assistente`), no
+estilo de tabela: abas **Cura** (magias e poções com condição HP%/MP%, "só se" e prioridade), **Combate** (magias e
+runas no alvo: tem alvo, monstros perto, vida do alvo), **Suporte** (haste, magic shield, a cada N segundos), **Equipamento**
+(anel e amuleto por condição), **Cavebot** (grava pontos, anda entre eles e ataca os monstros perto; o loot fica com o
+`!autoloot` do servidor) e **Outros** (anti-ocioso, comer). Cada aba liga/desliga sozinha e há um ON/OFF geral. As regras
+ficam salvas por personagem (`g_settings`, nó `folgaot_assistente`). Itens usam o id do cliente (ex.: 239 great health
+potion, 238 great mana potion). O FolgaBot continua no cliente (botão Bot), mas vem desligado e fechado
+(`montar-cliente.sh`, marcador `folgaot3`), para os dois não agirem ao mesmo tempo.
+
 ## Prey
 
 Três espaços de prey (o 3º só para VIP). Em cada um o jogador escolhe 1 de 9 monstros sorteados e ganha por 2 horas um

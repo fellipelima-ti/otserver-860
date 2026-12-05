@@ -36,6 +36,8 @@ $title = 'Sistemas do FolgaOt';
 		<p>No andar de cima do templo de Thais, perto do portal da cidade VIP: use a estátua de treino e escolha a skill (espada, machado, clava, distância, escudo ou magia), saia do jogo e, ao voltar, ganhe a skill pelo tempo que ficou fora (10 minutos a 12 horas).</p></div>
 	<div class="fo-card"><h3>&#128214; Bestiário e Charms</h3>
 		<p>Cada monstro que você mata conta no seu bestiário: libera informações, loot e, ao completar, pontos de charm. Use os pontos em charms como Chama, Esquiva, Golpe Baixo e Estripar contra o monstro que escolher.</p></div>
+	<div class="fo-card"><h3>&#129302; Assistente</h3>
+		<p>No OTClient FolgaOt, uma janela do próprio jogo (Ctrl+J) cuida da cura, combate, suporte, troca de anel e amuleto e de um cavebot simples, com regras em tabela, prioridade e condição. Sem precisar de bot.</p></div>
 	<div class="fo-card"><h3>&#127919; Prey</h3>
 		<p>Escolha um monstro e ganhe por 2 horas bônus de dano, defesa, experiência ou loot contra ele (8% a 40%). Lista nova grátis a cada 20 horas; coringas da Store trocam o bônus ou escolhem qualquer monstro. O 3º espaço é VIP.</p></div>
 	<div class="fo-card"><h3>&#128273; Quests clássicas</h3>

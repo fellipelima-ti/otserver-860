@@ -1,0 +1,558 @@
+-- FolgaOt: Assistente (no lugar do bot): cura, combate, suporte, equipamento, cavebot e outros, tudo numa janela
+-- As regras ficam salvas por personagem (g_settings, no "folgaot_assistente").
+local janela, botao, ciclo = nil, nil, nil
+local abaAtual = 'cura'
+local cfg = nil
+local proximo = {magia = 0, pocao = 0, ataque = 0, suporte = 0, equip = 0, andar = 0, ocioso = 0, comer = 0}
+local inicioSuporte = {}
+
+local ABAS = {
+  {id = 'cura', nome = 'Cura', titulo = 'Cura - lista de prioridade',
+    tipos = {{'magia', 'Magia'}, {'pocao', 'Poção'}},
+    conds = {{'hp', 'HP% <='}, {'mp', 'MP% <='}}, soSe = true},
+  {id = 'combate', nome = 'Combate', titulo = 'Combate - ataca o alvo selecionado',
+    tipos = {{'magia', 'Magia'}, {'runa', 'Runa no alvo'}},
+    conds = {{'alvo', 'Tem alvo'}, {'monstros', 'Monstros perto >='}, {'alvohp', 'Vida do alvo% <='}}, soSe = true},
+  {id = 'suporte', nome = 'Suporte', titulo = 'Suporte - magias e itens de apoio',
+    tipos = {{'magia', 'Magia'}, {'item', 'Usar item'}},
+    conds = {{'semhaste', 'Sem haste'}, {'semescudo', 'Sem magic shield'}, {'intervalo', 'A cada (segundos)'}, {'hp', 'HP% <='}}, soSe = true},
+  {id = 'equip', nome = 'Equipamento', titulo = 'Equipamento - anel e amuleto',
+    tipos = {{'anel', 'Anel'}, {'amuleto', 'Amuleto'}},
+    conds = {{'sempre', 'Sempre'}, {'hp', 'HP% <='}, {'mp', 'MP% <='}}, soSe = false},
+  {id = 'cavebot', nome = 'Cavebot', titulo = 'Cavebot - anda pelos pontos e ataca'},
+  {id = 'outros', nome = 'Outros', titulo = 'Outros'},
+}
+
+-- nomes das pocoes e runas mais usadas (id do cliente 8.60)
+local NOMES_ITENS = {
+  [266] = 'Health Potion', [236] = 'Strong Health Potion', [239] = 'Great Health Potion', [7643] = 'Ultimate Health Potion',
+  [268] = 'Mana Potion', [237] = 'Strong Mana Potion', [238] = 'Great Mana Potion', [7642] = 'Great Spirit Potion',
+  [3160] = 'Ultimate Healing Rune', [3155] = 'Sudden Death Rune', [3191] = 'Great Fireball Rune', [3200] = 'Explosion Rune',
+  [3161] = 'Avalanche Rune', [3202] = 'Thunderstorm Rune', [3175] = 'Stone Shower Rune', [3165] = 'Paralyze Rune',
+  [3052] = 'Life Ring', [3048] = 'Might Ring', [3051] = 'Energy Ring', [3081] = 'Stone Skin Amulet', [3049] = 'Stealth Ring',
+}
+
+local SO_SE = {{'', '-'}, {'mp', 'MP% >='}, {'hp', 'HP% >='}}
+
+local function abaInfo(id)
+  for _, a in ipairs(ABAS) do
+    if a.id == id then return a end
+  end
+end
+
+local function textoDe(lista, chave)
+  for _, v in ipairs(lista) do
+    if v[1] == chave then return v[2] end
+  end
+  return chave or ''
+end
+
+-- ===== configuracao =====
+local function padrao()
+  return {
+    geral = true,
+    ligado = {cura = true, combate = false, suporte = false, equip = false, cavebot = false, outros = true},
+    cura = {
+      {tipo = 'magia', fonte = 'exura gran', cond = 'hp', valor = 45},
+      {tipo = 'pocao', fonte = 239, cond = 'hp', valor = 50},
+      {tipo = 'magia', fonte = 'exura', cond = 'hp', valor = 75, soSe = 'mp', soSeValor = 20},
+      {tipo = 'pocao', fonte = 238, cond = 'mp', valor = 40},
+    },
+    combate = {},
+    suporte = {{tipo = 'magia', fonte = 'utani hur', cond = 'semhaste', valor = 0}},
+    equip = {},
+    cavebot = {pontos = {}, atacar = true, alvos = '', distancia = 7},
+    outros = {ocioso = true, comer = 0},
+  }
+end
+
+local function chaveSalvar()
+  return 'folgaot_assistente'
+end
+
+local function carregar()
+  local tudo = g_settings.getNode(chaveSalvar()) or {}
+  local nome = g_game.getCharacterName() or 'padrao'
+  cfg = tudo[nome] or padrao()
+  local p = padrao()
+  for k, v in pairs(p) do
+    if cfg[k] == nil then cfg[k] = v end
+  end
+  for k, v in pairs(p.ligado) do
+    if cfg.ligado[k] == nil then cfg.ligado[k] = v end
+  end
+end
+
+local function salvar()
+  if not cfg then return end
+  local tudo = g_settings.getNode(chaveSalvar()) or {}
+  tudo[g_game.getCharacterName() or 'padrao'] = cfg
+  g_settings.setNode(chaveSalvar(), tudo)
+  g_settings.save()
+end
+
+-- ===== execucao =====
+local function pct(atual, maximo)
+  if not maximo or maximo <= 0 then return 100 end
+  return atual * 100 / maximo
+end
+
+local function condOk(regra, player)
+  local hp = pct(player:getHealth(), player:getMaxHealth())
+  local mp = pct(player:getMana(), player:getMaxMana())
+  local v = tonumber(regra.valor) or 0
+  local c = regra.cond
+  local ok
+  if c == 'hp' then ok = hp <= v
+  elseif c == 'mp' then ok = mp <= v
+  elseif c == 'sempre' then ok = true
+  elseif c == 'semhaste' then ok = bit.band(player:getStates(), PlayerStates.Haste) == 0
+  elseif c == 'semescudo' then ok = bit.band(player:getStates(), PlayerStates.ManaShield) == 0
+  elseif c == 'intervalo' then
+    local chave = tostring(regra)
+    ok = (inicioSuporte[chave] or 0) <= g_clock.millis()
+    if ok then inicioSuporte[chave] = g_clock.millis() + math.max(1, v) * 1000 end
+  elseif c == 'alvo' then ok = g_game.isAttacking()
+  elseif c == 'alvohp' then
+    local alvo = g_game.getAttackingCreature()
+    ok = alvo and alvo:getHealthPercent() <= v
+  elseif c == 'monstros' then
+    local alvo = g_game.getAttackingCreature()
+    if not alvo then return false end
+    local n, pos = 0, player:getPosition()
+    for _, cr in ipairs(g_map.getSpectators(pos, false)) do
+      if cr:isMonster() then
+        local p = cr:getPosition()
+        if p.z == pos.z and math.max(math.abs(p.x - pos.x), math.abs(p.y - pos.y)) <= 3 then n = n + 1 end
+      end
+    end
+    ok = n >= v
+  end
+  if ok and regra.soSe and regra.soSe ~= '' then
+    local sv = tonumber(regra.soSeValor) or 0
+    if regra.soSe == 'mp' then ok = mp >= sv elseif regra.soSe == 'hp' then ok = hp >= sv end
+  end
+  return ok
+end
+
+local function usarMagia(palavras)
+  g_game.talk(palavras)
+end
+
+local function acharItem(id)
+  for _, c in pairs(g_game.getContainers()) do
+    for _, it in ipairs(c:getItems()) do
+      if it:getId() == id then return it end
+    end
+  end
+end
+
+local function equipar(id, slot)
+  local player = g_game.getLocalPlayer()
+  local atual = player:getInventoryItem(slot)
+  if atual and atual:getId() == id then return false end
+  local it = acharItem(id)
+  if not it then return false end
+  g_game.move(it, {x = 65535, y = slot, z = 0}, 1)
+  return true
+end
+
+local function passoCura(player, agora)
+  for _, r in ipairs(cfg.cura) do
+    if condOk(r, player) then
+      if r.tipo == 'magia' and agora >= proximo.magia then
+        usarMagia(r.fonte); proximo.magia = agora + 1000; return
+      elseif r.tipo == 'pocao' and agora >= proximo.pocao and tonumber(r.fonte) then
+        g_game.useInventoryItemWith(tonumber(r.fonte), player); proximo.pocao = agora + 1000; return
+      end
+    end
+  end
+end
+
+local function passoCombate(player, agora)
+  if agora < proximo.ataque or not g_game.isAttacking() then return end
+  local alvo = g_game.getAttackingCreature()
+  for _, r in ipairs(cfg.combate) do
+    if condOk(r, player) then
+      if r.tipo == 'magia' then usarMagia(r.fonte)
+      elseif r.tipo == 'runa' and alvo and tonumber(r.fonte) then g_game.useInventoryItemWith(tonumber(r.fonte), alvo) end
+      proximo.ataque = agora + 2000
+      return
+    end
+  end
+end
+
+local function passoSuporte(player, agora)
+  if agora < proximo.suporte then return end
+  for _, r in ipairs(cfg.suporte) do
+    if condOk(r, player) then
+      if r.tipo == 'magia' then usarMagia(r.fonte)
+      elseif tonumber(r.fonte) then g_game.useInventoryItem(tonumber(r.fonte)) end
+      proximo.suporte = agora + 1000
+      return
+    end
+  end
+end
+
+local function passoEquip(player, agora)
+  if agora < proximo.equip then return end
+  for _, r in ipairs(cfg.equip) do
+    if condOk(r, player) and tonumber(r.fonte) then
+      local slot = r.tipo == 'anel' and InventorySlotFinger or InventorySlotNeck
+      if equipar(tonumber(r.fonte), slot) then
+        proximo.equip = agora + 1000
+        return
+      end
+    end
+  end
+end
+
+local function nomesAlvos()
+  local t = {}
+  for nome in (cfg.cavebot.alvos or ''):gmatch('[^,]+') do
+    t[nome:trim():lower()] = true
+  end
+  return t
+end
+
+local cavebotIndice = 1
+local function passoCavebot(player, agora)
+  local cb = cfg.cavebot
+  if cb.atacar and not g_game.isAttacking() then
+    local alvos = nomesAlvos()
+    local todos = next(alvos) == nil
+    local pos, melhor, dist = player:getPosition(), nil, 99
+    for _, cr in ipairs(g_map.getSpectators(pos, false)) do
+      if cr:isMonster() and (todos or alvos[cr:getName():lower()]) then
+        local p = cr:getPosition()
+        local d = math.max(math.abs(p.x - pos.x), math.abs(p.y - pos.y))
+        if p.z == pos.z and d <= (tonumber(cb.distancia) or 7) and d < dist then melhor, dist = cr, d end
+      end
+    end
+    if melhor then g_game.attack(melhor); return end
+  end
+  if g_game.isAttacking() or #cb.pontos == 0 or agora < proximo.andar then return end
+  if cavebotIndice > #cb.pontos then cavebotIndice = 1 end
+  local alvo = cb.pontos[cavebotIndice]
+  local pos = player:getPosition()
+  if pos.z == alvo.z and math.max(math.abs(pos.x - alvo.x), math.abs(pos.y - alvo.y)) <= 1 then
+    cavebotIndice = cavebotIndice + 1
+    return
+  end
+  if not player:isAutoWalking() then
+    player:autoWalk({x = alvo.x, y = alvo.y, z = alvo.z})
+    proximo.andar = agora + 1500
+  end
+end
+
+local function passoOutros(player, agora)
+  local o = cfg.outros
+  if o.ocioso and agora >= proximo.ocioso then
+    g_game.turn((player:getDirection() + 1) % 4)
+    proximo.ocioso = agora + 5 * 60 * 1000
+  end
+  if tonumber(o.comer) and tonumber(o.comer) > 0 and agora >= proximo.comer then
+    g_game.useInventoryItem(tonumber(o.comer))
+    proximo.comer = agora + 60 * 1000
+  end
+end
+
+local function rodar()
+  if not cfg or not cfg.geral or not g_game.isOnline() then return end
+  local player = g_game.getLocalPlayer()
+  if not player or player:getHealth() <= 0 then return end
+  local agora = g_clock.millis()
+  local L = cfg.ligado
+  if L.cura then passoCura(player, agora) end
+  if L.suporte then passoSuporte(player, agora) end
+  if L.equip then passoEquip(player, agora) end
+  if L.combate then passoCombate(player, agora) end
+  if L.cavebot then passoCavebot(player, agora) end
+  if L.outros then passoOutros(player, agora) end
+end
+
+-- ===== janela =====
+local desenhar
+
+local function nomeFonte(regra)
+  if regra.tipo == 'magia' then
+    local spell = Spells and Spells.getSpellByWords and Spells.getSpellByWords(tostring(regra.fonte))
+    return spell and spell.name or tostring(regra.fonte), tostring(regra.fonte), spell
+  end
+  local id = tonumber(regra.fonte) or 0
+  return NOMES_ITENS[id] or ('Item ' .. id), textoDe(abaInfo(abaAtual).tipos or {}, regra.tipo), nil
+end
+
+local function condTexto(aba, regra)
+  local t = textoDe(aba.conds, regra.cond)
+  if regra.cond == 'hp' or regra.cond == 'mp' or regra.cond == 'monstros' or regra.cond == 'alvohp' or regra.cond == 'intervalo' then
+    t = t .. ' ' .. tostring(regra.valor)
+  end
+  return t
+end
+
+local function abrirEditor(indice)
+  local aba = abaInfo(abaAtual)
+  local lista = cfg[abaAtual]
+  local regra = indice and lista[indice] or {tipo = aba.tipos[1][1], fonte = '', cond = aba.conds[1][1], valor = 50}
+  local ok, ed = pcall(g_ui.createWidget, 'AssistEditor', rootWidget)
+  if not ok or not ed then
+    g_logger.error('Assistente: editor ' .. tostring(ed))
+    return
+  end
+  ed:setText(indice and 'Editar regra' or 'Nova regra')
+  local function campo(rotulo)
+    local c = g_ui.createWidget('AssistCampo', ed.campos)
+    c.rotulo:setText(rotulo)
+    return c
+  end
+  local function combo(c, opcoes, atual)
+    local cb = g_ui.createWidget('ComboBox', c)
+    cb:setWidth(200)
+    cb:addAnchor(AnchorLeft, 'rotulo', AnchorRight)
+    cb:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
+    for _, o in ipairs(opcoes) do cb:addOption(o[2], o[1]) end
+    cb:setCurrentOptionByData(atual, true)
+    return cb
+  end
+  local function texto(c, atual)
+    local te = g_ui.createWidget('TextEdit', c)
+    te:setWidth(200)
+    te:addAnchor(AnchorLeft, 'rotulo', AnchorRight)
+    te:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
+    te:setText(tostring(atual or ''))
+    return te
+  end
+  local cTipo = combo(campo('Tipo'), aba.tipos, regra.tipo)
+  local cFonte = texto(campo('Magia ou id do item'), regra.fonte)
+  local cCond = combo(campo('Condição'), aba.conds, regra.cond)
+  local cValor = texto(campo('Valor'), regra.valor)
+  local cSoSe, cSoSeValor
+  if aba.soSe then
+    cSoSe = combo(campo('Só se'), SO_SE, regra.soSe or '')
+    cSoSeValor = texto(campo('Valor do "só se"'), regra.soSeValor or '')
+  end
+  local dica = g_ui.createWidget('Label', ed.campos)
+  dica:setTextWrap(true)
+  dica:setHeight(42)
+  dica:setColor('#a89a88')
+  dica:setText('Magia: escreva as palavras (ex.: exura gran). Poção, runa ou item: o id do item no cliente (olhe o item com Ctrl+Shift e veja o id).')
+  ed.botoes.cancelar.onClick = function() ed:destroy() end
+  ed.botoes.salvar.onClick = function()
+    local nova = {
+      tipo = cTipo:getCurrentOption().data,
+      fonte = cFonte:getText():trim(),
+      cond = cCond:getCurrentOption().data,
+      valor = tonumber(cValor:getText()) or 0,
+    }
+    if nova.tipo ~= 'magia' then nova.fonte = tonumber(nova.fonte) or 0 end
+    if cSoSe then
+      nova.soSe = cSoSe:getCurrentOption().data
+      nova.soSeValor = tonumber(cSoSeValor:getText()) or 0
+    end
+    if nova.fonte == '' or nova.fonte == 0 then
+      dica:setColor('#ff7a6a')
+      dica:setText('Escreva a magia ou o id do item.')
+      return
+    end
+    if indice then lista[indice] = nova else table.insert(lista, nova) end
+    salvar()
+    ed:destroy()
+    desenhar()
+  end
+  ed:raise()
+  ed:focus()
+end
+
+local function desenharLista(aba)
+  local lista = cfg[aba.id]
+  janela.lista:destroyChildren()
+  for i, r in ipairs(lista) do
+    local w = g_ui.createWidget('AssistLinha', janela.lista)
+    local nome, sub, spell = nomeFonte(r)
+    w.nome:setText(nome)
+    w.sub:setText(sub)
+    if spell then
+      w.item:setVisible(false)
+      w.icone:setImageSource(SpelllistSettings['Default'].iconFile)
+      w.icone:setImageClip(Spells.getImageClip(tonumber(spell.clientId) or 0, 'Default'))
+    else
+      w.icone:setVisible(false)
+      if tonumber(r.fonte) then w.item:setItemId(tonumber(r.fonte)) end
+    end
+    w.cond:setText(condTexto(aba, r))
+    w.soSe:setText(aba.soSe and r.soSe and r.soSe ~= '' and (textoDe(SO_SE, r.soSe) .. ' ' .. tostring(r.soSeValor)) or '-')
+    w.prio:setText(tostring(i))
+    w.subir.onClick = function()
+      if i > 1 then lista[i], lista[i - 1] = lista[i - 1], lista[i]; salvar(); desenhar() end
+    end
+    w.descer.onClick = function()
+      if i < #lista then lista[i], lista[i + 1] = lista[i + 1], lista[i]; salvar(); desenhar() end
+    end
+    w.editar.onClick = function() abrirEditor(i) end
+    w.apagar.onClick = function() table.remove(lista, i); salvar(); desenhar() end
+  end
+  if #lista == 0 then
+    local l = g_ui.createWidget('Label', janela.lista)
+    l:setText('Nenhuma regra. Clique em "+ Adicionar".')
+    l:setColor('#a89a88')
+  end
+end
+
+local function linhaOpcao(texto)
+  local l = g_ui.createWidget('Label', janela.opcoes)
+  l:setText(texto)
+  l:setTextWrap(true)
+  l:setHeight(30)
+  l:setColor('#c8bba8')
+  return l
+end
+
+local function campoOpcao(rotulo, valor, aoMudar)
+  local c = g_ui.createWidget('AssistCampo', janela.opcoes)
+  c.rotulo:setText(rotulo)
+  c.rotulo:setWidth(220)
+  local te = g_ui.createWidget('TextEdit', c)
+  te:setWidth(220)
+  te:addAnchor(AnchorLeft, 'rotulo', AnchorRight)
+  te:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
+  te:setText(tostring(valor or ''))
+  te.onTextChange = function(_, t) aoMudar(t); salvar() end
+  return te
+end
+
+local function checkOpcao(texto, valor, aoMudar)
+  local cb = g_ui.createWidget('CheckBox', janela.opcoes)
+  cb:setText(texto)
+  cb:setHeight(20)
+  cb:setChecked(valor and true or false)
+  cb.onCheckChange = function(_, v) aoMudar(v); salvar() end
+end
+
+local function desenharCavebot()
+  local cb = cfg.cavebot
+  linhaOpcao(string.format('Pontos gravados: %d. Ande até cada lugar e clique em "Gravar ponto aqui". O cavebot anda de ponto em ponto e ataca os monstros perto; o loot fica com o !autoloot do servidor.', #cb.pontos))
+  local linha = g_ui.createWidget('Panel', janela.opcoes)
+  linha:setHeight(26)
+  linha:setLayout(UIHorizontalLayout.create(linha))
+  local function bt(txt, fn)
+    local b = g_ui.createWidget('Button', linha)
+    b:setText(txt)
+    b:setWidth(150)
+    b:setHeight(22)
+    b:setMarginRight(6)
+    b.onClick = fn
+  end
+  bt('Gravar ponto aqui', function()
+    local p = g_game.getLocalPlayer():getPosition()
+    table.insert(cb.pontos, {x = p.x, y = p.y, z = p.z})
+    salvar(); desenhar()
+  end)
+  bt('Apagar último ponto', function() table.remove(cb.pontos); salvar(); desenhar() end)
+  bt('Apagar todos', function() cb.pontos = {}; cavebotIndice = 1; salvar(); desenhar() end)
+  checkOpcao('Atacar monstros perto', cb.atacar, function(v) cb.atacar = v end)
+  campoOpcao('Só estes monstros (separe por vírgula; vazio = todos)', cb.alvos, function(t) cb.alvos = t end)
+  campoOpcao('Distância máxima para atacar', cb.distancia, function(t) cb.distancia = tonumber(t) or 7 end)
+  for i, p in ipairs(cb.pontos) do
+    if i > 8 then linhaOpcao('...') break end
+    linhaOpcao(string.format('%d) %d, %d, %d', i, p.x, p.y, p.z)):setHeight(16)
+  end
+end
+
+local function desenharOutros()
+  local o = cfg.outros
+  checkOpcao('Anti-ocioso (vira o personagem a cada 5 minutos para não ser desconectado)', o.ocioso, function(v) o.ocioso = v end)
+  campoOpcao('Comer a cada minuto (id da comida; 0 = não)', o.comer, function(t) o.comer = tonumber(t) or 0 end)
+  linhaOpcao('O Assistente usa as mesmas ações que você faria no teclado: magias, poções, runas e equipamentos que estiverem na mochila.')
+end
+
+desenhar = function()
+  if not janela or not cfg then return end
+  local aba = abaInfo(abaAtual)
+  for _, a in ipairs(ABAS) do
+    local b = janela.abas:getChildById('aba_' .. a.id)
+    if b then
+      b:setColor(a.id == abaAtual and '#ffd98a' or (cfg.ligado[a.id] and '#7fd67f' or '#a89a88'))
+      b:setOn(a.id == abaAtual)
+    end
+  end
+  janela.titulo:setText(aba.titulo)
+  local ligado = cfg.ligado[aba.id]
+  janela.ligado:setText(ligado and 'Ligado' or 'Desligado')
+  janela.ligado:setColor(ligado and '#7fd67f' or '#ff7a6a')
+  local temLista = aba.tipos ~= nil
+  janela.adicionar:setVisible(temLista)
+  janela.cabecalho:setVisible(temLista)
+  janela.lista:setVisible(temLista)
+  janela.listaBarra:setVisible(temLista)
+  janela.opcoes:setVisible(not temLista)
+  janela.cabecalho.hSoSe:setVisible(aba.soSe and true or false)
+  if temLista then
+    desenharLista(aba)
+  else
+    janela.opcoes:destroyChildren()
+    if aba.id == 'cavebot' then desenharCavebot() else desenharOutros() end
+  end
+  janela.rodape.geral:setText(cfg.geral and 'Assistente: ON' or 'Assistente: OFF')
+  janela.rodape.geral:setColor(cfg.geral and '#7fd67f' or '#ff7a6a')
+  janela.rodape.status:setText(cfg.geral and 'Rodando as abas em verde.' or 'Tudo parado. Clique em ON para ligar.')
+end
+
+function fechar()
+  if janela then
+    janela:destroy()
+    janela = nil
+  end
+  if botao then botao:setOn(false) end
+end
+
+local function abrir()
+  if janela then fechar() return end
+  if not cfg then carregar() end
+  janela = g_ui.displayUI('folgaot_assistente')
+  for _, a in ipairs(ABAS) do
+    local b = g_ui.createWidget('AssistAba', janela.abas)
+    b:setId('aba_' .. a.id)
+    b:setText(a.nome)
+    b.onClick = function() abaAtual = a.id; desenhar() end
+  end
+  janela.ligado.onClick = function()
+    cfg.ligado[abaAtual] = not cfg.ligado[abaAtual]; salvar(); desenhar()
+  end
+  janela.adicionar.onClick = function() abrirEditor(nil) end
+  janela.rodape.geral.onClick = function() cfg.geral = not cfg.geral; salvar(); desenhar() end
+  janela:show()
+  janela:raise()
+  janela:focus()
+  if botao then botao:setOn(true) end
+  desenhar()
+end
+alternar = abrir
+
+local function aoEntrar()
+  carregar()
+  cavebotIndice = 1
+end
+
+local function aoSair()
+  fechar()
+  cfg = nil
+end
+
+function init()
+  connect(g_game, {onGameStart = aoEntrar, onGameEnd = aoSair})
+  if modules.game_mainpanel and modules.game_mainpanel.addToggleButton then
+    botao = modules.game_mainpanel.addToggleButton('assistenteButton', tr('Assistente'), '/images/options/button_spells', abrir, false, 99995)
+  end
+  ciclo = cycleEvent(rodar, 150)
+  if g_game.isOnline() then aoEntrar() end
+  g_keyboard.bindKeyDown('Ctrl+J', abrir)
+end
+
+function terminate()
+  disconnect(g_game, {onGameStart = aoEntrar, onGameEnd = aoSair})
+  if ciclo then removeEvent(ciclo) ciclo = nil end
+  g_keyboard.unbindKeyDown('Ctrl+J')
+  fechar()
+  if botao then botao:destroy() botao = nil end
+end

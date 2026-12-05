@@ -99,12 +99,12 @@ end
 function createDefaultConfigs()''')
 	open(p, 'w', encoding='latin-1').write(s)
 PYBOT
-	# o bot ja vem ligado e, uma vez por personagem, troca para a config FolgaOt quem estava em outra
-	# (sem isso o painel abre "desligado", sem as abas, e quem tinha escolhido vBot_4.8/cavebot nunca ve o FolgaBot)
-	sed -i 's/^      enabled=false,$/      enabled=true,/' "$BOT/bot.lua"
-	sed -i 's#^  configList:setCurrentOption(settings\[index\].config ~= "" and settings\[index\].config or "FolgaOt")#  if not settings[index].folgaot2 then settings[index].folgaot2 = true; settings[index].config = "FolgaOt"; settings[index].enabled = true; g_settings.setNode("bot", settings) end\n&#' "$BOT/bot.lua"
-	grep -q "folgaot2" "$BOT/bot.lua" || echo "   AVISO: nao consegui ajustar o bot.lua (o FolgaBot pode abrir desligado)"
-	echo "   bot do cliente: config FolgaOt (vBot) selecionada por padrao"
+	# O Assistente FolgaOt (mods/folgaot_assistente) faz cura, combate, suporte e cavebot no lugar do bot:
+	# o bot continua no cliente (botao Bot), mas vem desligado e fechado; uma vez por personagem quem estava
+	# com ele ligado tambem fica desligado (para os dois nao agirem ao mesmo tempo). Config FolgaOt ja selecionada.
+	sed -i 's#^  configList:setCurrentOption(settings\[index\].config ~= "" and settings\[index\].config or "FolgaOt")#  if not settings[index].folgaot3 then settings[index].folgaot3 = true; settings[index].folgaot2 = true; settings[index].config = "FolgaOt"; settings[index].enabled = false; g_settings.setNode("bot", settings); scheduleEvent(function() if botWindow then botWindow:close() end if botButton then botButton:setOn(false) end end, 1000) end\n&#' "$BOT/bot.lua"
+	grep -q "folgaot3" "$BOT/bot.lua" || echo "   AVISO: nao consegui ajustar o bot.lua"
+	echo "   bot do cliente: desligado por padrao (o Assistente FolgaOt faz o trabalho)"
 fi
 
 echo ">> [5/5] Pacote de sprites estendido (com montarias, ~51 MB)..."

@@ -1,0 +1,11 @@
+Module
+  name: folgaot_assistente
+  description: FolgaOt - Assistente (cura, combate, suporte, equipamento, cavebot) no lugar do bot
+  author: FolgaOt
+  website: https://github.com/fellipelima-ti/otserver-860
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1007
+  scripts: [ folgaot_assistente ]
+  @onLoad: init()
+  @onUnload: terminate()
