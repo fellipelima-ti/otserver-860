@@ -584,6 +584,22 @@ com anúncio para o servidor. Só para VIP. Etapas no quest log (`data/XML/quest
 `tools/gerar_quest_log.py` junta no `quests.xml`) e em `!lenda`. Script: `data/scripts/helblazer/lenda_rhyves.lua`;
 NPC: `data/npc/Anciao Rhyvaldo.xml` (o NPC só marca o pedido no storage 47205; storages 47200 a 47205).
 
+## Quests das cidades do FolgaOt (Trekolt, Varak e Saund)
+
+`data/scripts/helblazer/quests_cidades.lua` (tabela `QUESTS_CIDADES`, fácil de acrescentar quests): cada quest tem um NPC
+criado pelo servidor perto do templo (NPC genérico `data/npc/scripts/quest_cidade.lua`, parâmetro `quest_storage`) e etapas
+dos tipos **matar** (N monstros), **marcos** (objetos criados pelo servidor nas hunts, que o jogador usa), **entregar**
+(itens para o NPC) e **boss** (altar perto da hunt que chama o boss da quest; conta para todos que bateram). Depois o
+altar continua chamando o boss para quem já passou dessa etapa, uma vez a cada 20 horas.
+- **O Rei dos Trolls** (Trekolt, Velho Brunor, nível 8): 40 trolls, 3 totens de ossos nas cavernas a oeste, boss
+  **Gruk o Rei Troll**. Recompensa: 2 FOC, 60.000 de exp, 10.000 gold, dwarven shield e poções.
+- **A Horda de Varak** (Varak, Capita Hilde, nível 30): 80 orcs, 3 totens de guerra nos acampamentos, 3 orcish axe, boss
+  **Chefe Gorzag**. Recompensa: 3 FOC, 250.000 de exp, 30.000 gold, warrior helmet e poções.
+- **O Ninho de Saund** (Saund, Cacadora Ysolde, nível 60): 50 dragões, 10 dragon ham, 3 selos do ninho nas montanhas,
+  boss **Vermithrax**. Recompensa: 5 FOC, 900.000 de exp, 80.000 gold, um equipamento Épico e poções.
+Bosses novos em `data/scripts/monsters/folgaot/` (entram no Bosstiary como Archfoe). Storages 47280 a 47294; action ids 47975
+(marcos) e 47976 (altares). Etapas no quest log (`data/XML/quests_folgaot.xml`). `!quests` mostra o andamento de todas.
+
 ## Quests (baús do Tibia atual)
 
 Os baús de quest do Tibia atual (Annihilator, Demon Helmet, Queen of the Banshees, Pits of Inferno, Behemoth, Secret Library,

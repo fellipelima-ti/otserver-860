@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Cacadora Ysolde" script="quest_cidade.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100" />
+	<look type="137" head="57" body="57" legs="57" feet="114" addons="3" />
+	<parameters>
+		<parameter key="quest_storage" value="47290" />
+		<parameter key="message_greet" value="Psiu, |PLAYERNAME|... os dragoes ouvem tudo. Quer saber da {missao}?" />
+		<parameter key="message_farewell" value="Cuidado com o fogo, |PLAYERNAME|." />
+		<parameter key="message_walkaway" value="Ate mais." />
+	</parameters>
+</npc>

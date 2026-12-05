@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Capita Hilde" script="quest_cidade.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100" />
+	<look type="142" head="77" body="94" legs="95" feet="114" addons="3" />
+	<parameters>
+		<parameter key="quest_storage" value="47285" />
+		<parameter key="message_greet" value="Soldado |PLAYERNAME|! A guarda de Varak precisa de voce. Pergunte sobre a {missao}." />
+		<parameter key="message_farewell" value="Varak conta com voce, |PLAYERNAME|." />
+		<parameter key="message_walkaway" value="Ate mais." />
+	</parameters>
+</npc>

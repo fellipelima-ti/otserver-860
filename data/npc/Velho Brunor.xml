@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<npc name="Velho Brunor" script="quest_cidade.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100" />
+	<look type="130" head="78" body="58" legs="58" feet="114" addons="1" />
+	<parameters>
+		<parameter key="quest_storage" value="47280" />
+		<parameter key="message_greet" value="Ola, |PLAYERNAME|. Trekolt anda com problemas... Quer ouvir sobre a {missao}?" />
+		<parameter key="message_farewell" value="Cuide-se, |PLAYERNAME|." />
+		<parameter key="message_walkaway" value="Ate mais." />
+	</parameters>
+</npc>

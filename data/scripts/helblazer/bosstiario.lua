@@ -35,6 +35,11 @@ for _, b in ipairs(HELBLAZER_BOSSES or {}) do
 	end
 end
 
+-- bosses de outras quests do FolgaOt (quests_cidades.lua)
+function folgaotBosstiaryAdicionar(nome, c)
+	lista[nome:lower()] = lista[nome:lower()] or c
+end
+
 -- o bestiario nao conta estes (bestiario.lua)
 function folgaotEhBossBosstiary(nome)
 	return lista[nome:lower()] ~= nil

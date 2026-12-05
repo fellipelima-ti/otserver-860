@@ -19,4 +19,66 @@
 			<missionstate id="5" description="Voce completou A Lenda de Rhyves e recebeu FOC, experiencia e um equipamento Lendario." />
 		</mission>
 	</quest>
+	<quest name="O Rei dos Trolls" startstorageid="47280" startstoragevalue="1">
+		<mission name="Os trolls de Trekolt" storageid="47280" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Derrote 40 trolls nas cavernas a oeste de Trekolt (progresso com !quests)." />
+			<missionstate id="2" description="Voce derrotou os 40 trolls." />
+		</mission>
+		<mission name="Os totens de ossos" storageid="47280" startvalue="2" endvalue="3">
+			<missionstate id="2" description="Ache e quebre os 3 totens de ossos nas cavernas dos trolls (em andares diferentes)." />
+			<missionstate id="3" description="Os totens cairam." />
+		</mission>
+		<mission name="O Rei Troll" storageid="47280" startvalue="3" endvalue="4">
+			<missionstate id="3" description="Use o altar troll no fundo das cavernas para chamar Gruk, o Rei Troll, e derrote-o." />
+			<missionstate id="4" description="Gruk, o Rei Troll, caiu." />
+		</mission>
+		<mission name="A recompensa" storageid="47280" startvalue="4" endvalue="5">
+			<missionstate id="4" description="Volte ao Velho Brunor em Trekolt e diga: recompensa." />
+			<missionstate id="5" description="Voce completou O Rei dos Trolls." />
+		</mission>
+	</quest>
+	<quest name="A Horda de Varak" startstorageid="47285" startstoragevalue="1">
+		<mission name="A horda" storageid="47285" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Derrote 80 orcs nos acampamentos acima de Varak (progresso com !quests)." />
+			<missionstate id="2" description="Voce derrotou 80 orcs da horda." />
+		</mission>
+		<mission name="Os totens de guerra" storageid="47285" startvalue="2" endvalue="3">
+			<missionstate id="2" description="Derrube os 3 totens de guerra orc nos acampamentos acima de Varak." />
+			<missionstate id="3" description="Os totens de guerra cairam." />
+		</mission>
+		<mission name="A prova" storageid="47285" startvalue="3" endvalue="4">
+			<missionstate id="3" description="Leve 3 machados orcs (orcish axe) para a Capita Hilde." />
+			<missionstate id="4" description="Voce entregou as provas." />
+		</mission>
+		<mission name="O Chefe Gorzag" storageid="47285" startvalue="4" endvalue="5">
+			<missionstate id="4" description="Use a pedra de sacrificio no acampamento principal para provocar o Chefe Gorzag e derrote-o." />
+			<missionstate id="5" description="O Chefe Gorzag caiu." />
+		</mission>
+		<mission name="A recompensa" storageid="47285" startvalue="5" endvalue="6">
+			<missionstate id="5" description="Volte a Capita Hilde em Varak e diga: recompensa." />
+			<missionstate id="6" description="Voce completou A Horda de Varak." />
+		</mission>
+	</quest>
+	<quest name="O Ninho de Saund" startstorageid="47290" startstoragevalue="1">
+		<mission name="Os dragoes" storageid="47290" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Derrote 50 dragoes nas montanhas a oeste de Saund (progresso com !quests)." />
+			<missionstate id="2" description="Voce derrotou 50 dragoes." />
+		</mission>
+		<mission name="O rastro" storageid="47290" startvalue="2" endvalue="3">
+			<missionstate id="2" description="Leve 10 presuntos de dragao (dragon ham) para a Cacadora Ysolde." />
+			<missionstate id="3" description="Voce entregou os presuntos." />
+		</mission>
+		<mission name="Os selos do ninho" storageid="47290" startvalue="3" endvalue="4">
+			<missionstate id="3" description="Quebre os 3 selos antigos nas montanhas a oeste de Saund." />
+			<missionstate id="4" description="Os selos se partiram." />
+		</mission>
+		<mission name="A Matriarca" storageid="47290" startvalue="4" endvalue="5">
+			<missionstate id="4" description="Use o altar do ninho para acordar Vermithrax, a Matriarca, e derrote-a." />
+			<missionstate id="5" description="Vermithrax caiu." />
+		</mission>
+		<mission name="A recompensa" storageid="47290" startvalue="5" endvalue="6">
+			<missionstate id="5" description="Volte a Cacadora Ysolde em Saund e diga: recompensa." />
+			<missionstate id="6" description="Voce completou O Ninho de Saund." />
+		</mission>
+	</quest>
 </quests>
