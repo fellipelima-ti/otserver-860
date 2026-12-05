@@ -1,6 +1,6 @@
 AssistAba < Button
   height: 24
-  width: 92
+  width: 80
   margin-right: 3
   font: verdana-11px-antialised
 
@@ -122,7 +122,7 @@ AssistCampo < Panel
 MainWindow
   id: assistWindow
   text: Assistente FolgaOt
-  size: 640 470
+  size: 700 500
   @onEscape: modules.folgaot_assistente.fechar()
 
   Panel
@@ -268,7 +268,7 @@ MainWindow
 
 AssistEditor < MainWindow
   text: Regra
-  size: 380 290
+  size: 380 320
   @onEscape: self:destroy()
 
   Panel

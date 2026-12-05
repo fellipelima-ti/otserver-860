@@ -3,7 +3,7 @@
 local janela, botao, ciclo = nil, nil, nil
 local abaAtual = 'cura'
 local cfg = nil
-local proximo = {magia = 0, pocao = 0, ataque = 0, suporte = 0, equip = 0, andar = 0, ocioso = 0, comer = 0}
+local proximo = {magia = 0, pocao = 0, ataque = 0, suporte = 0, equip = 0, andar = 0, ocioso = 0, comer = 0, alarme = 0, runa = 0, seguir = 0}
 local inicioSuporte = {}
 
 local ABAS = {
@@ -19,6 +19,9 @@ local ABAS = {
   {id = 'equip', nome = 'Equipamento', titulo = 'Equipamento - anel e amuleto',
     tipos = {{'anel', 'Anel'}, {'amuleto', 'Amuleto'}},
     conds = {{'sempre', 'Sempre'}, {'hp', 'HP% <='}, {'mp', 'MP% <='}}, soSe = false},
+  {id = 'amigos', nome = 'Amigos', titulo = 'Amigos - curar quem está com você',
+    tipos = {{'magia', 'Magia (use %s para o nome)'}, {'runa', 'Runa no amigo'}, {'pocao', 'Poção no amigo'}},
+    conds = {{'amigohp', 'Vida do amigo% <='}}, soSe = true, amigo = true},
   {id = 'cavebot', nome = 'Cavebot', titulo = 'Cavebot - anda pelos pontos e ataca'},
   {id = 'outros', nome = 'Outros', titulo = 'Outros'},
 }
@@ -51,7 +54,7 @@ end
 local function padrao()
   return {
     geral = true,
-    ligado = {cura = true, combate = false, suporte = false, equip = false, cavebot = false, outros = true},
+    ligado = {cura = true, combate = false, suporte = false, equip = false, amigos = false, cavebot = false, outros = true},
     cura = {
       {tipo = 'magia', fonte = 'exura gran', cond = 'hp', valor = 45},
       {tipo = 'pocao', fonte = 239, cond = 'hp', valor = 50},
@@ -61,8 +64,9 @@ local function padrao()
     combate = {},
     suporte = {{tipo = 'magia', fonte = 'utani hur', cond = 'semhaste', valor = 0}},
     equip = {},
+    amigos = {},
     cavebot = {pontos = {}, atacar = true, alvos = '', distancia = 7, explorar = false, raio = 50},
-    outros = {ocioso = true, comer = 0},
+    outros = {ocioso = true, comer = 0, alarmePlayer = false, pausarPlayer = false, alarmeVida = 0, seguir = '', runaMagia = '', runaMana = 90},
   }
 end
 
@@ -83,6 +87,9 @@ local function carregar()
   end
   for k, v in pairs(p.cavebot) do
     if cfg.cavebot[k] == nil then cfg.cavebot[k] = v end
+  end
+  for k, v in pairs(p.outros) do
+    if cfg.outros[k] == nil then cfg.outros[k] = v end
   end
 end
 
@@ -115,6 +122,9 @@ local function condOk(regra, player)
     local chave = tostring(regra)
     ok = (inicioSuporte[chave] or 0) <= g_clock.millis()
     if ok then inicioSuporte[chave] = g_clock.millis() + math.max(1, v) * 1000 end
+  elseif c == 'amigohp' then
+    local amigo = regra.criatura
+    ok = amigo and amigo:getHealthPercent() <= v
   elseif c == 'alvo' then ok = g_game.isAttacking()
   elseif c == 'alvohp' then
     local alvo = g_game.getAttackingCreature()
@@ -306,6 +316,10 @@ local cavebotIndice = 1
 local ignorados, ataqueAtual = {}, {id = 0, desde = 0, vida = 100}
 local function passoCavebot(player, agora)
   local cb = cfg.cavebot
+  if cfg.outros.pausarPlayer and jogadorEstranho(player) then
+    if player:isAutoWalking() then player:stopAutoWalk() end
+    return
+  end
   -- alvo que nao da para alcancar (atras de parede, em outro lado do rio...) fica ignorado por 1 minuto
   if g_game.isAttacking() then
     local atual = g_game.getAttackingCreature()
@@ -362,8 +376,74 @@ local function passoCavebot(player, agora)
   end
 end
 
+-- curar amigos: acha o amigo pelo nome na tela
+local function acharCriatura(nome)
+  if not nome or nome == '' then return nil end
+  nome = nome:lower()
+  local player = g_game.getLocalPlayer()
+  for _, cr in ipairs(g_map.getSpectators(player:getPosition(), false)) do
+    if cr:isPlayer() and cr:getName():lower() == nome then return cr end
+  end
+end
+
+local function passoAmigos(player, agora)
+  for _, r in ipairs(cfg.amigos) do
+    local amigo = acharCriatura(r.amigo)
+    if amigo and amigo ~= player then
+      r.criatura = amigo
+      local ok = condOk(r, player)
+      r.criatura = nil
+      if ok then
+        if r.tipo == 'magia' and agora >= proximo.magia then
+          usarMagia((tostring(r.fonte):gsub('%%s', amigo:getName())))
+          proximo.magia = agora + 1000
+          return
+        elseif (r.tipo == 'runa' or r.tipo == 'pocao') and agora >= proximo.pocao and tonumber(r.fonte) then
+          g_game.useInventoryItemWith(tonumber(r.fonte), amigo)
+          proximo.pocao = agora + 1000
+          return
+        end
+      end
+    end
+  end
+end
+
+-- jogador que nao e voce nem do seu grupo
+local function jogadorEstranho(player)
+  for _, cr in ipairs(g_map.getSpectators(player:getPosition(), false)) do
+    if cr:isPlayer() and cr ~= player and (not cr.getShield or cr:getShield() == ShieldNone) then
+      return cr
+    end
+  end
+end
+
+local function aviso(texto)
+  pcall(function() modules.game_textmessage.displayGameMessage(texto) end)
+end
+
 local function passoOutros(player, agora)
   local o = cfg.outros
+  if (o.alarmePlayer or o.pausarPlayer) and agora >= proximo.alarme then
+    local estranho = jogadorEstranho(player)
+    if estranho then
+      if o.alarmePlayer then aviso('[Assistente] Jogador na tela: ' .. estranho:getName()) end
+      proximo.alarme = agora + 5000
+    end
+  end
+  if (tonumber(o.alarmeVida) or 0) > 0 and agora >= proximo.alarme and pct(player:getHealth(), player:getMaxHealth()) <= tonumber(o.alarmeVida) then
+    aviso(string.format('[Assistente] Vida baixa: %d%%', math.floor(pct(player:getHealth(), player:getMaxHealth()))))
+    proximo.alarme = agora + 3000
+  end
+  if o.seguir and o.seguir ~= '' and not g_game.isAttacking() and agora >= proximo.seguir then
+    local alvo = acharCriatura(o.seguir)
+    if alvo and g_game.getFollowingCreature() ~= alvo then g_game.follow(alvo) end
+    proximo.seguir = agora + 2000
+  end
+  if o.runaMagia and o.runaMagia ~= '' and agora >= proximo.runa and agora >= proximo.magia
+      and pct(player:getMana(), player:getMaxMana()) >= (tonumber(o.runaMana) or 90) then
+    usarMagia(o.runaMagia)
+    proximo.runa, proximo.magia = agora + 2000, agora + 1000
+  end
   if o.ocioso and agora >= proximo.ocioso then
     g_game.turn((player:getDirection() + 1) % 4)
     proximo.ocioso = agora + 5 * 60 * 1000
@@ -384,6 +464,7 @@ local function rodar()
   if L.suporte then passoSuporte(player, agora) end
   if L.equip then passoEquip(player, agora) end
   if L.combate then passoCombate(player, agora) end
+  if L.amigos then passoAmigos(player, agora) end
   if L.cavebot then passoCavebot(player, agora) end
   if L.outros then passoOutros(player, agora) end
 end
@@ -402,9 +483,10 @@ end
 
 local function condTexto(aba, regra)
   local t = textoDe(aba.conds, regra.cond)
-  if regra.cond == 'hp' or regra.cond == 'mp' or regra.cond == 'monstros' or regra.cond == 'alvohp' or regra.cond == 'intervalo' then
+  if regra.cond == 'hp' or regra.cond == 'mp' or regra.cond == 'monstros' or regra.cond == 'alvohp' or regra.cond == 'intervalo' or regra.cond == 'amigohp' then
     t = t .. ' ' .. tostring(regra.valor)
   end
+  if regra.amigo then t = regra.amigo .. ': ' .. t end
   return t
 end
 
@@ -442,6 +524,10 @@ local function abrirEditor(indice)
   end
   local cTipo = combo(campo('Tipo'), aba.tipos, regra.tipo)
   local cFonte = texto(campo('Magia ou id do item'), regra.fonte)
+  local cAmigo
+  if aba.amigo then
+    cAmigo = texto(campo('Nome do amigo'), regra.amigo or '')
+  end
   local cCond = combo(campo('Condição'), aba.conds, regra.cond)
   local cValor = texto(campo('Valor'), regra.valor)
   local cSoSe, cSoSeValor
@@ -453,7 +539,8 @@ local function abrirEditor(indice)
   dica:setTextWrap(true)
   dica:setHeight(42)
   dica:setColor('#a89a88')
-  dica:setText('Magia: escreva as palavras (ex.: exura gran). Poção, runa ou item: o id do item no cliente (olhe o item com Ctrl+Shift e veja o id).')
+  dica:setText(aba.amigo and 'Magia: use %s no lugar do nome (ex.: exura sio "%s"). Runa ou poção: o id do item no cliente (ex.: 3160 = UH).'
+    or 'Magia: escreva as palavras (ex.: exura gran). Poção, runa ou item: o id do item no cliente (olhe o item com Ctrl+Shift e veja o id).')
   ed.botoes.cancelar.onClick = function() ed:destroy() end
   ed.botoes.salvar.onClick = function()
     local nova = {
@@ -463,6 +550,14 @@ local function abrirEditor(indice)
       valor = tonumber(cValor:getText()) or 0,
     }
     if nova.tipo ~= 'magia' then nova.fonte = tonumber(nova.fonte) or 0 end
+    if cAmigo then
+      nova.amigo = cAmigo:getText():trim()
+      if nova.amigo == '' then
+        dica:setColor('#ff7a6a')
+        dica:setText('Escreva o nome do amigo.')
+        return
+      end
+    end
     if cSoSe then
       nova.soSe = cSoSe:getCurrentOption().data
       nova.soSeValor = tonumber(cSoSeValor:getText()) or 0
@@ -528,9 +623,9 @@ end
 local function campoOpcao(rotulo, valor, aoMudar)
   local c = g_ui.createWidget('AssistCampo', janela.opcoes)
   c.rotulo:setText(rotulo)
-  c.rotulo:setWidth(220)
+  c.rotulo:setWidth(360)
   local te = g_ui.createWidget('TextEdit', c)
-  te:setWidth(220)
+  te:setWidth(200)
   te:addAnchor(AnchorLeft, 'rotulo', AnchorRight)
   te:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
   te:setText(tostring(valor or ''))
@@ -583,6 +678,12 @@ local function desenharOutros()
   local o = cfg.outros
   checkOpcao('Anti-ocioso (vira o personagem a cada 5 minutos para não ser desconectado)', o.ocioso, function(v) o.ocioso = v end)
   campoOpcao('Comer a cada minuto (id da comida; 0 = não)', o.comer, function(t) o.comer = tonumber(t) or 0 end)
+  checkOpcao('Alarme: avisa quando aparece jogador na tela (que não é do seu grupo)', o.alarmePlayer, function(v) o.alarmePlayer = v end)
+  checkOpcao('Pausar o cavebot enquanto tiver jogador estranho na tela', o.pausarPlayer, function(v) o.pausarPlayer = v end)
+  campoOpcao('Alarme de vida baixa (HP%; 0 = não)', o.alarmeVida, function(t) o.alarmeVida = tonumber(t) or 0 end)
+  campoOpcao('Seguir este jogador (nome; vazio = não)', o.seguir, function(t) o.seguir = t:trim() end)
+  campoOpcao('Fazer runa: magia (ex.: adori vita vis; vazio = não)', o.runaMagia, function(t) o.runaMagia = t:trim() end)
+  campoOpcao('Fazer runa com mana a partir de (MP%)', o.runaMana, function(t) o.runaMana = tonumber(t) or 90 end)
   linhaOpcao('O Assistente usa as mesmas ações que você faria no teclado: magias, poções, runas e equipamentos que estiverem na mochila.')
 end
 

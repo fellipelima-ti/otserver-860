@@ -512,7 +512,7 @@ runas no alvo: tem alvo, monstros perto, vida do alvo), **Suporte** (haste, magi
 (anel e amuleto por condição), **Cavebot** (grava pontos, anda entre eles e ataca os monstros perto; ou **auto explore**: sem
 pontos, anda sozinho pelos lugares da cave que ainda não visitou, dentro de um raio a partir de onde foi ligado, mata o que
 achar e roda a cave de novo; ignora monstro que não dá para alcançar; não troca de andar; o loot fica com o
-`!autoloot` do servidor) e **Outros** (anti-ocioso, comer). Cada aba liga/desliga sozinha e há um ON/OFF geral. As regras
+`!autoloot` do servidor) **Amigos** (curar amigo pelo nome: magia com `%s` no lugar do nome, ex. `exura sio "%s"`, runa ou poção no amigo, com % de vida) e **Outros** (anti-ocioso, comer, alarme de jogador na tela, pausar o cavebot com jogador estranho, alarme de vida baixa, seguir jogador e fazer runa com mana a partir de X%). Cada aba liga/desliga sozinha e há um ON/OFF geral. As regras
 ficam salvas por personagem (`g_settings`, nó `folgaot_assistente`). Itens usam o id do cliente (ex.: 239 great health
 potion, 238 great mana potion). O FolgaBot continua no cliente (botão Bot), mas vem desligado e fechado
 (`montar-cliente.sh`, marcador `folgaot3`), para os dois não agirem ao mesmo tempo.
