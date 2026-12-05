@@ -37,6 +37,7 @@ LIBS = ['the_queen_of_the_banshees.lua', 'demon_oak.lua', 'svargrond_arena.lua',
 # fora: soul_war, cradle_of_monsters, threatened_dreams, the_hunt_for_the_sea_serpent e primal_ordeal_quest (dependem de zonas, KV e taints do Canary)
 PULAR = {'actions_rewards.lua', 'globalevents_the_dream_courts.lua', 'actions_portal_brain_head.lua', 'movements_vortex.lua'}  # baus da Inquisition no sistema de baus; os outros dependem de mapa extra, zonas ou config do Canary
 SAIDA = 'data/scripts/quests_canary'
+START = 0xFE
 # ajustes a mao depois da conversao: ids que o regex nao pega, alavancas que no nosso mapa sao outras
 # e pre-requisitos que dependem de conversas com NPC que nao temos (ficam liberados)
 AJUSTES = {
@@ -117,6 +118,43 @@ def carregar_posicoes(canary):
 				if isinstance(p, dict) and 'x' in p:
 					idx.setdefault('%s:%d' % (kind, int(k)), []).append(((p['x'], p['y'], p['z']), e.get('itemId') or 0))
 	return idx
+
+
+def ids_no_mapa(caminho, procurados):
+	"""Posicoes dos itens com action/unique id do mapa do Canary (ids que nao estao nas tabelas de inicializacao)."""
+	import struct
+	import auditar_mapa as A
+	d = open(caminho, 'rb').read()
+	achados = {}
+	p = 6
+	_, p = A.props(d, p)
+	p += 2
+	_, p = A.props(d, p)
+	while d[p] == START:
+		tipo = d[p + 1]
+		if tipo != 4:
+			p = A.pular(d, p)
+			continue
+		p += 2
+		pr, p = A.props(d, p)
+		bx, by, bz = struct.unpack('<HHB', pr[:5])
+		while d[p] == START:
+			ttipo = d[p + 1]
+			p += 2
+			pr, p = A.props(d, p)
+			x, y = bx + pr[0], by + pr[1]
+			while d[p] == START:
+				if d[p + 1] == 6:
+					ipr, _ = A.props(d, p + 2)
+					at = A.attrs_item(ipr, 2)
+					for kind in ('aid', 'uid'):
+						k = '%s:%d' % (kind, at[kind]) if kind in at else None
+						if k and k in procurados:
+							achados.setdefault(k, []).append(((x, y, bz), struct.unpack('<H', ipr[:2])[0]))
+				p = A.pular(d, p)
+			p += 1
+		p += 1
+	return achados
 
 
 def main():
@@ -200,6 +238,16 @@ def main():
 		for n in re.findall(r'(?<![\w.])(\d{4,5})(?![\w.])', s):
 			if 1000 <= int(n) < 30000 and int(n) in c2s and c2s[int(n)] != int(n):
 				relatorio.append('%s/%s: %s' % (quest, nome, n))
+
+	# ids que o Canary grava direto no mapa (nao nas tabelas): procura no otservbr.otbm
+	faltando = {k for k in usados if k not in idx}
+	mapa = os.environ.get('CANARY_MAPA') or canary + '/data-otservbr-global/world/otservbr.otbm'
+	if faltando and os.path.exists(mapa):
+		achados = ids_no_mapa(mapa, faltando)
+		idx.update(achados)
+		print('ids achados no mapa do Canary: %d de %d' % (len(achados), len(faltando)))
+	elif faltando:
+		print('%d ids sem posicao (defina CANARY_MAPA com o otservbr.otbm do Canary para procurar no mapa)' % len(faltando))
 
 	linhas_pos = []
 	aids = {}

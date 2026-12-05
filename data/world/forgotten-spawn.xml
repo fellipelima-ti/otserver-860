@@ -78946,8 +78946,6 @@
 	<spawn centerx="32866" centery="32837" centerz="2" radius="1">
 		<monster name="Serpent Spawn" x="0" y="0" z="2" spawntime="90" />
 	</spawn>
-	<spawn centerx="12026" centery="12156" centerz="3" radius="1">
-	</spawn>
 	<spawn centerx="33510" centery="31169" centerz="3" radius="1">
 		<monster name="Kollos" x="0" y="0" z="3" spawntime="90" />
 	</spawn>
@@ -80934,14 +80932,6 @@
 	<spawn centerx="1788" centery="3560" centerz="5" radius="1">
 		<monster name="Bandit" x="0" y="0" z="5" spawntime="90" />
 	</spawn>
-	<spawn centerx="10234" centery="10041" centerz="5" radius="1">
-	</spawn>
-	<spawn centerx="14043" centery="13928" centerz="5" radius="1">
-	</spawn>
-	<spawn centerx="13882" centery="14063" centerz="5" radius="1">
-	</spawn>
-	<spawn centerx="13892" centery="14074" centerz="5" radius="1">
-	</spawn>
 	<spawn centerx="32082" centery="31018" centerz="5" radius="1">
 		<monster name="Wyvern" x="0" y="0" z="5" spawntime="90" />
 	</spawn>
@@ -82193,8 +82183,6 @@
 	<spawn centerx="33140" centery="32363" centerz="5" radius="1">
 		<monster name="Cobra" x="0" y="0" z="5" spawntime="90" />
 	</spawn>
-	<spawn centerx="32988" centery="32391" centerz="5" radius="1">
-	</spawn>
 	<spawn centerx="33000" centery="32409" centerz="5" radius="1">
 		<monster name="Ghoul" x="0" y="0" z="5" spawntime="90" />
 	</spawn>
@@ -82638,10 +82626,6 @@
 	</spawn>
 	<spawn centerx="32163" centery="32866" centerz="5" radius="1">
 		<monster name="Crawler" x="0" y="0" z="5" spawntime="90" />
-	</spawn>
-	<spawn centerx="14044" centery="13923" centerz="6" radius="1">
-	</spawn>
-	<spawn centerx="13992" centery="14087" centerz="6" radius="1">
 	</spawn>
 	<spawn centerx="33543" centery="31013" centerz="6" radius="1">
 		<monster name="Old Giant Spider" x="0" y="0" z="6" spawntime="60" />
@@ -84985,80 +84969,6 @@
 	</spawn>
 	<spawn centerx="32165" centery="32868" centerz="6" radius="1">
 		<monster name="Waspoid" x="0" y="0" z="6" spawntime="90" />
-	</spawn>
-	<spawn centerx="10241" centery="10019" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="10346" centery="10238" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="10358" centery="10297" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="12120" centery="11879" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="11957" centery="11952" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="11851" centery="11970" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="11995" centery="11973" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="12009" centery="12011" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="12019" centery="12018" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="12012" centery="12022" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="12002" centery="12033" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="11997" centery="12037" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="11986" centery="12081" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="11975" centery="12086" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="11963" centery="12089" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="11784" centery="12113" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="12030" centery="12114" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="12028" centery="12118" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="12033" centery="12119" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="12028" centery="12123" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="11795" centery="12127" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="11783" centery="12136" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="11841" centery="12141" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="11791" centery="12147" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="11852" centery="12151" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="11802" centery="12157" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="11787" centery="12158" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="13965" centery="13923" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="13878" centery="13939" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="13899" centery="13943" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="13889" centery="13944" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="13890" centery="14031" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="13873" centery="14043" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="14028" centery="14046" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="14036" centery="14051" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="14031" centery="14055" centerz="7" radius="1">
-	</spawn>
-	<spawn centerx="13914" centery="14082" centerz="7" radius="1">
 	</spawn>
 	<spawn centerx="33608" centery="30994" centerz="7" radius="1">
 		<monster name="Old Wasp" x="0" y="0" z="7" spawntime="60" />
@@ -91723,8 +91633,6 @@
 	<spawn centerx="33536" centery="32213" centerz="7" radius="1">
 		<monster name="Faun" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
-	<spawn centerx="33538" centery="32207" centerz="7" radius="1">
-	</spawn>
 	<spawn centerx="33571" centery="32211" centerz="7" radius="1">
 		<monster name="Butterfly" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
@@ -94943,106 +94851,6 @@
 	</spawn>
 	<spawn centerx="33787" centery="32884" centerz="7" radius="1">
 		<monster name="Butterfly" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="10287" centery="10188" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="10282" centery="10224" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="10351" centery="10312" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="10368" centery="10323" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="10376" centery="10324" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="10351" centery="10325" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="10345" centery="10326" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="12002" centery="11917" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="12091" centery="11927" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="12024" centery="12059" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="12026" centery="12070" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="12035" centery="12070" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="12025" centery="12072" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="12025" centery="12084" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11974" centery="12090" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="12017" centery="12092" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="12013" centery="12093" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="12039" centery="12096" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11956" centery="12099" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11987" centery="12099" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="12014" centery="12099" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11958" centery="12100" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11973" centery="12100" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11980" centery="12100" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="12038" centery="12101" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11952" centery="12108" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11945" centery="12110" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11954" centery="12111" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11979" centery="12122" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="12093" centery="12125" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11949" centery="12130" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="12000" centery="12134" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11943" centery="12136" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11951" centery="12136" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11963" centery="12136" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11989" centery="12136" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11998" centery="12140" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11809" centery="12143" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11814" centery="12143" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11947" centery="12143" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11887" centery="12146" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11979" centery="12147" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11851" centery="12150" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11886" centery="12152" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11856" centery="12153" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11794" centery="12155" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="11886" centery="12159" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="13928" centery="14005" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="14010" centery="14012" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="14010" centery="14030" centerz="8" radius="1">
 	</spawn>
 	<spawn centerx="32087" centery="30987" centerz="8" radius="1">
 		<monster name="Wyvern" x="0" y="0" z="8" spawntime="90" />
@@ -110620,14 +110428,6 @@
 	<spawn centerx="31186" centery="32738" centerz="8" radius="1">
 		<monster name="Minotaur Amazon" x="0" y="0" z="8" spawntime="90" />
 	</spawn>
-	<spawn centerx="33638" centery="32738" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33644" centery="32738" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33647" centery="32738" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33642" centery="32739" centerz="8" radius="1">
-	</spawn>
 	<spawn centerx="33742" centery="32736" centerz="8" radius="1">
 		<monster name="Foam Stalker" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
@@ -110688,8 +110488,6 @@
 	<spawn centerx="33372" centery="32739" centerz="8" radius="1">
 		<monster name="Cobra Assassin" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="33645" centery="32743" centerz="8" radius="1">
-	</spawn>
 	<spawn centerx="33611" centery="32742" centerz="8" radius="1">
 		<monster name="Makara" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
@@ -110708,37 +110506,11 @@
 	<spawn centerx="33611" centery="32744" centerz="8" radius="1">
 		<monster name="Makara" x="2" y="0" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="33612" centery="32745" centerz="8" radius="1">
-	</spawn>
 	<spawn centerx="33610" centery="32746" centerz="8" radius="1">
 		<monster name="Naga Warrior" x="-2" y="-1" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="33612" centery="32746" centerz="8" radius="1">
-	</spawn>
 	<spawn centerx="33614" centery="32746" centerz="8" radius="1">
 		<monster name="Naga Warrior" x="2" y="-3" z="8" spawntime="60" />
-	</spawn>
-	<spawn centerx="33626" centery="32743" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33628" centery="32743" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33625" centery="32744" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33627" centery="32744" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33630" centery="32744" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33626" centery="32745" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33627" centery="32746" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33625" centery="32747" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33627" centery="32747" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33629" centery="32747" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33637" centery="32744" centerz="8" radius="1">
 	</spawn>
 	<spawn centerx="33662" centery="32742" centerz="8" radius="1">
 		<monster name="Makara" x="1" y="0" z="8" spawntime="60" />
@@ -110854,12 +110626,6 @@
 	<spawn centerx="33735" centery="32751" centerz="8" radius="1">
 		<monster name="Two-Headed Turtle" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="33615" centery="32753" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33622" centery="32753" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33631" centery="32753" centerz="8" radius="1">
-	</spawn>
 	<spawn centerx="33654" centery="32751" centerz="8" radius="1">
 		<monster name="Makara" x="2" y="1" z="8" spawntime="60" />
 	</spawn>
@@ -110875,16 +110641,8 @@
 	<spawn centerx="33658" centery="32752" centerz="8" radius="1">
 		<monster name="Naga Archer" x="-1" y="1" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="33654" centery="32753" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33655" centery="32754" centerz="8" radius="1">
-	</spawn>
 	<spawn centerx="33653" centery="32755" centerz="8" radius="1">
 		<monster name="Naga Warrior" x="-3" y="-3" z="8" spawntime="60" />
-	</spawn>
-	<spawn centerx="33655" centery="32755" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33657" centery="32755" centerz="8" radius="1">
 	</spawn>
 	<spawn centerx="32987" centery="32755" centerz="8" radius="1">
 		<monster name="Tomb Servant" x="0" y="0" z="8" spawntime="90" />
@@ -110930,8 +110688,6 @@
 	</spawn>
 	<spawn centerx="33349" centery="32756" centerz="8" radius="1">
 		<monster name="Cobra Assassin" x="0" y="0" z="8" spawntime="60" />
-	</spawn>
-	<spawn centerx="33605" centery="32756" centerz="8" radius="1">
 	</spawn>
 	<spawn centerx="33752" centery="32754" centerz="8" radius="1">
 		<monster name="Foam Stalker" x="0" y="0" z="8" spawntime="60" />
@@ -110996,26 +110752,6 @@
 	<spawn centerx="33366" centery="32765" centerz="8" radius="1">
 		<monster name="Cobra Assassin" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="33624" centery="32760" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33626" centery="32760" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33623" centery="32761" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33625" centery="32761" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33628" centery="32761" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33624" centery="32762" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33625" centery="32763" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33623" centery="32764" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33625" centery="32764" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33627" centery="32764" centerz="8" radius="1">
-	</spawn>
 	<spawn centerx="32989" centery="32763" centerz="8" radius="1">
 		<monster name="Tomb Servant" x="0" y="0" z="8" spawntime="90" />
 	</spawn>
@@ -111037,38 +110773,8 @@
 	<spawn centerx="33674" centery="32762" centerz="8" radius="1">
 		<monster name="Naga Warrior" x="-2" y="-2" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="33677" centery="32762" centerz="8" radius="1">
-	</spawn>
 	<spawn centerx="33673" centery="32763" centerz="8" radius="1">
 		<monster name="Makara" x="-2" y="-1" z="8" spawntime="60" />
-	</spawn>
-	<spawn centerx="33674" centery="32764" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33672" centery="32765" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33674" centery="32765" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33676" centery="32765" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33612" centery="32763" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33614" centery="32763" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33611" centery="32764" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33613" centery="32764" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33616" centery="32764" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33612" centery="32765" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33613" centery="32766" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33611" centery="32767" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33613" centery="32767" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33615" centery="32767" centerz="8" radius="1">
 	</spawn>
 	<spawn centerx="33003" centery="32766" centerz="8" radius="1">
 		<monster name="Tomb Servant" x="0" y="0" z="8" spawntime="90" />
@@ -111088,8 +110794,6 @@
 	<spawn centerx="33646" centery="32766" centerz="8" radius="1">
 		<monster name="Naga Warrior" x="-3" y="1" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="33649" centery="32766" centerz="8" radius="1">
-	</spawn>
 	<spawn centerx="33645" centery="32767" centerz="8" radius="1">
 		<monster name="Makara" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
@@ -111098,8 +110802,6 @@
 	</spawn>
 	<spawn centerx="33644" centery="32769" centerz="8" radius="1">
 		<monster name="Naga Warrior" x="-1" y="-1" z="8" spawntime="60" />
-	</spawn>
-	<spawn centerx="33646" centery="32769" centerz="8" radius="1">
 	</spawn>
 	<spawn centerx="33648" centery="32769" centerz="8" radius="1">
 		<monster name="Naga Warrior" x="2" y="3" z="8" spawntime="60" />
@@ -111113,23 +110815,11 @@
 	<spawn centerx="33659" centery="32766" centerz="8" radius="1">
 		<monster name="Naga Archer" x="3" y="2" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="33661" centery="32766" centerz="8" radius="1">
-	</spawn>
 	<spawn centerx="33664" centery="32766" centerz="8" radius="1">
 		<monster name="Naga Archer" x="1" y="-1" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="33660" centery="32767" centerz="8" radius="1">
-	</spawn>
 	<spawn centerx="33661" centery="32768" centerz="8" radius="1">
 		<monster name="Naga Warrior" x="0" y="0" z="8" spawntime="60" />
-	</spawn>
-	<spawn centerx="33659" centery="32769" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33661" centery="32769" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33663" centery="32769" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33606" centery="32768" centerz="8" radius="1">
 	</spawn>
 	<spawn centerx="33754" centery="32769" centerz="8" radius="1">
 		<monster name="Two-Headed Turtle" x="0" y="0" z="8" spawntime="60" />
@@ -111182,8 +110872,6 @@
 	<spawn centerx="33627" centery="32772" centerz="8" radius="1">
 		<monster name="Naga Warrior" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="33625" centery="32773" centerz="8" radius="1">
-	</spawn>
 	<spawn centerx="33627" centery="32773" centerz="8" radius="1">
 		<monster name="Naga Warrior" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
@@ -111199,12 +110887,8 @@
 	<spawn centerx="33654" centery="32773" centerz="8" radius="1">
 		<monster name="Makara" x="0" y="1" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="33606" centery="32774" centerz="8" radius="1">
-	</spawn>
 	<spawn centerx="33700" centery="32774" centerz="8" radius="1">
 		<monster name="Two-Headed Turtle" x="0" y="0" z="8" spawntime="60" />
-	</spawn>
-	<spawn centerx="33614" centery="32775" centerz="8" radius="1">
 	</spawn>
 	<spawn centerx="33665" centery="32775" centerz="8" radius="1">
 		<monster name="Naga Archer" x="0" y="-1" z="8" spawntime="60" />
@@ -111332,12 +111016,6 @@
 	<spawn centerx="33765" centery="32780" centerz="8" radius="1">
 		<monster name="Foam Stalker" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="33620" centery="32779" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33632" centery="32779" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33639" centery="32779" centerz="8" radius="1">
-	</spawn>
 	<spawn centerx="33490" centery="32780" centerz="8" radius="1">
 		<monster name="Spectre" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
@@ -111356,27 +111034,11 @@
 	<spawn centerx="33743" centery="32780" centerz="8" radius="1">
 		<monster name="Two-Headed Turtle" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="33657" centery="32779" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33652" centery="32780" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33654" centery="32780" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33655" centery="32780" centerz="8" radius="1">
-	</spawn>
 	<spawn centerx="33653" centery="32781" centerz="8" radius="1">
 		<monster name="Naga Archer" x="0" y="3" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="33657" centery="32781" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33653" centery="32782" centerz="8" radius="1">
-	</spawn>
 	<spawn centerx="33654" centery="32783" centerz="8" radius="1">
 		<monster name="Naga Warrior" x="0" y="0" z="8" spawntime="60" />
-	</spawn>
-	<spawn centerx="33655" centery="32783" centerz="8" radius="1">
-	</spawn>
-	<spawn centerx="33657" centery="32783" centerz="8" radius="1">
 	</spawn>
 	<spawn centerx="32086" centery="32782" centerz="8" radius="1">
 		<monster name="Bonelord" x="0" y="0" z="8" spawntime="90" />
@@ -112580,164 +112242,6 @@
 	</spawn>
 	<spawn centerx="32604" centery="33015" centerz="8" radius="1">
 		<monster name="Quara Pincher Scout" x="0" y="0" z="8" spawntime="60" />
-	</spawn>
-	<spawn centerx="10196" centery="10022" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="10265" centery="10029" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="10259" centery="10033" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="10082" centery="10108" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="10263" centery="10118" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="10078" centery="10119" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="10334" centery="10164" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="10258" centery="10195" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="10271" centery="10206" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="10346" centery="10303" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12175" centery="11956" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12178" centery="11959" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12076" centery="11999" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12039" centery="12005" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12086" centery="12007" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12055" centery="12008" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12047" centery="12014" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12051" centery="12014" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12068" centery="12015" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12037" centery="12018" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12088" centery="12018" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12076" centery="12019" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12082" centery="12024" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12043" centery="12033" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12048" centery="12035" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12051" centery="12035" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12058" centery="12035" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12043" centery="12037" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12054" centery="12039" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12043" centery="12040" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12050" centery="12042" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12055" centery="12042" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12057" centery="12042" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12047" centery="12049" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12056" centery="12057" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12045" centery="12061" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12056" centery="12061" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12048" centery="12062" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12048" centery="12068" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12058" centery="12071" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11894" centery="12101" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11872" centery="12102" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11888" centery="12102" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11870" centery="12104" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11998" centery="12104" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12012" centery="12104" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12019" centery="12104" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11991" centery="12105" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12036" centery="12106" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11898" centery="12107" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11905" centery="12109" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11902" centery="12110" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11994" centery="12111" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11908" centery="12117" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11945" centery="12118" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11968" centery="12118" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12016" centery="12119" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11855" centery="12121" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11994" centery="12121" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11858" centery="12122" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11905" centery="12124" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11863" centery="12127" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11995" centery="12128" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11863" centery="12130" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11901" centery="12132" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11976" centery="12136" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11990" centery="12137" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11996" centery="12139" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11955" centery="12142" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11862" centery="12148" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11952" centery="12149" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11864" centery="12152" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="11872" centery="12156" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12965" centery="12990" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12976" centery="12997" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12971" centery="13015" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12980" centery="13029" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="12971" centery="13036" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="14026" centery="14068" centerz="9" radius="1">
 	</spawn>
 	<spawn centerx="32144" centery="30987" centerz="9" radius="1">
 		<monster name="Lancer Beetle" x="0" y="0" z="9" spawntime="90" />
@@ -121115,8 +120619,6 @@
 	<spawn centerx="33611" centery="32162" centerz="9" radius="1">
 		<monster name="Dark Faun" x="0" y="0" z="9" spawntime="60" />
 	</spawn>
-	<spawn centerx="32097" centery="32162" centerz="9" radius="1">
-	</spawn>
 	<spawn centerx="32003" centery="32166" centerz="9" radius="1">
 		<monster name="Rat" x="0" y="0" z="9" spawntime="90" />
 	</spawn>
@@ -125929,8 +125431,6 @@
 	<spawn centerx="33660" centery="32757" centerz="9" radius="1">
 		<monster name="Naga Archer" x="3" y="-1" z="9" spawntime="60" />
 	</spawn>
-	<spawn centerx="33659" centery="32760" centerz="9" radius="1">
-	</spawn>
 	<spawn centerx="32084" centery="32758" centerz="9" radius="1">
 		<monster name="Elder Bonelord" x="0" y="0" z="9" spawntime="90" />
 	</spawn>
@@ -125969,10 +125469,6 @@
 	</spawn>
 	<spawn centerx="33651" centery="32758" centerz="9" radius="1">
 		<monster name="Makara" x="-1" y="-3" z="9" spawntime="60" />
-	</spawn>
-	<spawn centerx="33649" centery="32760" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="33648" centery="32762" centerz="9" radius="1">
 	</spawn>
 	<spawn centerx="32878" centery="32761" centerz="9" radius="1">
 		<monster name="Frost Flower Asura" x="0" y="0" z="9" spawntime="60" />
@@ -126130,12 +125626,6 @@
 	<spawn centerx="33661" centery="32763" centerz="9" radius="1">
 		<monster name="Makara" x="2" y="3" z="9" spawntime="60" />
 	</spawn>
-	<spawn centerx="33658" centery="32764" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="33656" centery="32766" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="33661" centery="32767" centerz="9" radius="1">
-	</spawn>
 	<spawn centerx="32987" centery="32766" centerz="9" radius="1">
 		<monster name="Tomb Servant" x="0" y="0" z="9" spawntime="90" />
 	</spawn>
@@ -126144,10 +125634,6 @@
 	</spawn>
 	<spawn centerx="32967" centery="32767" centerz="9" radius="1">
 		<monster name="Scorpion" x="0" y="0" z="9" spawntime="90" />
-	</spawn>
-	<spawn centerx="33655" centery="32763" centerz="9" radius="1">
-	</spawn>
-	<spawn centerx="33651" centery="32766" centerz="9" radius="1">
 	</spawn>
 	<spawn centerx="33648" centery="32768" centerz="9" radius="1">
 		<monster name="Naga Archer" x="-2" y="-1" z="9" spawntime="60" />
@@ -127819,48 +127305,6 @@
 	</spawn>
 	<spawn centerx="32622" centery="33007" centerz="9" radius="1">
 		<monster name="Massive Water Elemental" x="0" y="0" z="9" spawntime="60" />
-	</spawn>
-	<spawn centerx="10273" centery="10150" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="10343" centery="10316" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="10442" centery="10327" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="11960" centery="11987" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12153" centery="12092" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12147" centery="12093" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12058" centery="12098" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12980" centery="12991" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12987" centery="12997" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12985" centery="13002" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12987" centery="13008" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12981" centery="13010" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12982" centery="13012" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12978" centery="13015" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12981" centery="13016" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12981" centery="13019" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12966" centery="13020" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12983" centery="13021" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12986" centery="13032" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12981" centery="13033" centerz="10" radius="1">
-	</spawn>
-	<spawn centerx="12984" centery="13035" centerz="10" radius="1">
 	</spawn>
 	<spawn centerx="32190" centery="30985" centerz="10" radius="1">
 		<monster name="Lancer Beetle" x="0" y="0" z="10" spawntime="90" />
@@ -142772,10 +142216,6 @@
 	<spawn centerx="31950" centery="32950" centerz="10" radius="1">
 		<monster name="Wyvern" x="0" y="0" z="10" spawntime="90" />
 	</spawn>
-	<spawn centerx="13936" centery="14029" centerz="11" radius="1">
-	</spawn>
-	<spawn centerx="14038" centery="14061" centerz="11" radius="1">
-	</spawn>
 	<spawn centerx="32105" centery="30988" centerz="11" radius="1">
 		<monster name="Brimstone Bug" x="0" y="0" z="11" spawntime="90" />
 	</spawn>
@@ -144791,10 +144231,6 @@
 	</spawn>
 	<spawn centerx="32887" centery="31344" centerz="11" radius="1">
 		<monster name="War Golem" x="0" y="0" z="11" spawntime="90" />
-	</spawn>
-	<spawn centerx="33459" centery="31342" centerz="11" radius="1">
-	</spawn>
-	<spawn centerx="33455" centery="31345" centerz="11" radius="1">
 	</spawn>
 	<spawn centerx="31970" centery="31352" centerz="11" radius="1">
 		<monster name="Stabilizing Dread Intruder" x="0" y="0" z="11" spawntime="60" />
@@ -153288,28 +152724,6 @@
 	</spawn>
 	<spawn centerx="31955" centery="32926" centerz="11" radius="1">
 		<monster name="Crystalcrusher" x="0" y="0" z="11" spawntime="90" />
-	</spawn>
-	<spawn centerx="10201" centery="10145" centerz="12" radius="1">
-	</spawn>
-	<spawn centerx="10253" centery="10201" centerz="12" radius="1">
-	</spawn>
-	<spawn centerx="10271" centery="10204" centerz="12" radius="1">
-	</spawn>
-	<spawn centerx="10313" centery="10206" centerz="12" radius="1">
-	</spawn>
-	<spawn centerx="10319" centery="10210" centerz="12" radius="1">
-	</spawn>
-	<spawn centerx="10301" centery="10212" centerz="12" radius="1">
-	</spawn>
-	<spawn centerx="10263" centery="10217" centerz="12" radius="1">
-	</spawn>
-	<spawn centerx="10316" centery="10222" centerz="12" radius="1">
-	</spawn>
-	<spawn centerx="10318" centery="10226" centerz="12" radius="1">
-	</spawn>
-	<spawn centerx="12118" centery="12015" centerz="12" radius="1">
-	</spawn>
-	<spawn centerx="11900" centery="12155" centerz="12" radius="1">
 	</spawn>
 	<spawn centerx="32168" centery="30988" centerz="12" radius="1">
 		<monster name="Giant Spider" x="0" y="0" z="12" spawntime="90" />
@@ -162311,90 +161725,6 @@
 	<spawn centerx="33493" centery="32873" centerz="12" radius="1">
 		<monster name="Guilt" x="0" y="0" z="12" spawntime="90" />
 	</spawn>
-	<spawn centerx="12225" centery="11936" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12156" centery="11951" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12213" centery="11953" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12141" centery="11954" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12140" centery="11957" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12144" centery="11957" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12168" centery="11959" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12216" centery="11960" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12146" centery="11962" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12165" centery="11962" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12192" centery="11964" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12154" centery="11965" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12156" centery="11966" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12149" centery="11976" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12213" centery="11986" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12210" centery="11987" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12222" centery="11990" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12143" centery="11996" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12182" centery="11996" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12145" centery="11999" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12151" centery="11999" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12143" centery="12001" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12179" centery="12001" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12173" centery="12005" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12171" centery="12006" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12156" centery="12008" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12165" centery="12008" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12183" centery="12008" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12135" centery="12010" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12161" centery="12010" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12156" centery="12012" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12135" centery="12013" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12175" centery="12015" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12136" centery="12017" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12177" centery="12017" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12174" centery="12019" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12142" centery="12020" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12172" centery="12021" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12141" centery="12023" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12157" centery="12027" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12163" centery="12027" centerz="13" radius="1">
-	</spawn>
-	<spawn centerx="12148" centery="12028" centerz="13" radius="1">
-	</spawn>
 	<spawn centerx="33965" centery="30991" centerz="13" radius="1">
 		<monster name="Mould Phantom" x="0" y="0" z="13" spawntime="60" />
 	</spawn>
@@ -167513,8 +166843,6 @@
 	<spawn centerx="33536" centery="32053" centerz="13" radius="1">
 		<monster name="Glooth Battery" x="3" y="0" z="13" spawntime="60" />
 	</spawn>
-	<spawn centerx="33535" centery="32054" centerz="13" radius="1">
-	</spawn>
 	<spawn centerx="33546" centery="32054" centerz="13" radius="1">
 		<monster name="Glooth Golem" x="0" y="0" z="13" spawntime="60" />
 	</spawn>
@@ -170428,8 +169756,6 @@
 	<spawn centerx="33694" centery="32700" centerz="13" radius="1">
 		<monster name="Vexclaw" x="-1" y="-1" z="13" spawntime="90" />
 	</spawn>
-	<spawn centerx="33697" centery="32701" centerz="13" radius="1">
-	</spawn>
 	<spawn centerx="33662" centery="32702" centerz="13" radius="1">
 		<monster name="Hellflayer" x="0" y="0" z="13" spawntime="90" />
 	</spawn>
@@ -171440,30 +170766,6 @@
 	</spawn>
 	<spawn centerx="32963" centery="32936" centerz="13" radius="1">
 		<monster name="Twisted Shaper" x="0" y="0" z="13" spawntime="60" />
-	</spawn>
-	<spawn centerx="12141" centery="11936" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="12172" centery="11940" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="12176" centery="11940" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="12139" centery="11944" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="12171" centery="11948" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="12153" centery="11958" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="12172" centery="11968" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="12197" centery="11975" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="12152" centery="11993" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="12150" centery="12001" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="11805" centery="12034" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="12061" centery="12142" centerz="14" radius="1">
 	</spawn>
 	<spawn centerx="33394" centery="31004" centerz="14" radius="1">
 		<monster name="Memory of a Wolf" x="0" y="0" z="14" spawntime="60" />
@@ -175156,7 +174458,7 @@
 		<monster name="Lost Gnome" x="0" y="0" z="14" spawntime="60" />
 	</spawn>
 	<spawn centerx="33996" centery="32203" centerz="14" radius="1">
-		<monster name="Lost Gnome" x="0" y="0" z="14" spawntime="5" />
+		<monster name="Lost Gnome" x="0" y="0" z="14" spawntime="10" />
 	</spawn>
 	<spawn centerx="33998" centery="32203" centerz="14" radius="1">
 		<monster name="Gnome Pack Crawler" x="0" y="0" z="14" spawntime="60" />
@@ -175165,13 +174467,13 @@
 		<monster name="Gnome Pack Crawler" x="0" y="0" z="14" spawntime="60" />
 	</spawn>
 	<spawn centerx="33997" centery="32205" centerz="14" radius="1">
-		<monster name="Lost Gnome" x="0" y="0" z="14" spawntime="5" />
+		<monster name="Lost Gnome" x="0" y="0" z="14" spawntime="10" />
 	</spawn>
 	<spawn centerx="33993" centery="32208" centerz="14" radius="1">
-		<monster name="Lost Gnome" x="0" y="0" z="14" spawntime="5" />
+		<monster name="Lost Gnome" x="0" y="0" z="14" spawntime="10" />
 	</spawn>
 	<spawn centerx="33998" centery="32208" centerz="14" radius="1">
-		<monster name="Lost Gnome" x="0" y="0" z="14" spawntime="5" />
+		<monster name="Lost Gnome" x="0" y="0" z="14" spawntime="10" />
 	</spawn>
 	<spawn centerx="33994" centery="32209" centerz="14" radius="1">
 		<monster name="Gnome Pack Crawler" x="0" y="0" z="14" spawntime="60" />
@@ -178182,10 +177484,6 @@
 	<spawn centerx="33648" centery="32665" centerz="14" radius="1">
 		<monster name="Grimeleech" x="0" y="0" z="14" spawntime="90" />
 	</spawn>
-	<spawn centerx="33417" centery="32672" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="33421" centery="32670" centerz="14" radius="1">
-	</spawn>
 	<spawn centerx="33661" centery="32671" centerz="14" radius="1">
 		<monster name="Fury" x="0" y="0" z="14" spawntime="90" />
 	</spawn>
@@ -178245,8 +177543,6 @@
 	</spawn>
 	<spawn centerx="33468" centery="32675" centerz="14" radius="1">
 		<monster name="Dark Torturer" x="-3" y="3" z="14" spawntime="90" />
-	</spawn>
-	<spawn centerx="33476" centery="32674" centerz="14" radius="1">
 	</spawn>
 	<spawn centerx="33484" centery="32675" centerz="14" radius="1">
 		<monster name="Vexclaw" x="-3" y="3" z="14" spawntime="90" />
@@ -178325,8 +177621,6 @@
 	</spawn>
 	<spawn centerx="33421" centery="32682" centerz="14" radius="1">
 		<monster name="Vexclaw" x="0" y="0" z="14" spawntime="60" />
-	</spawn>
-	<spawn centerx="33432" centery="32682" centerz="14" radius="1">
 	</spawn>
 	<spawn centerx="32195" centery="32684" centerz="14" radius="1">
 		<monster name="Lost Basher" x="0" y="0" z="14" spawntime="90" />
@@ -178489,14 +177783,6 @@
 	</spawn>
 	<spawn centerx="33421" centery="32698" centerz="14" radius="1">
 		<monster name="Dark Torturer" x="1" y="-1" z="14" spawntime="60" />
-	</spawn>
-	<spawn centerx="33429" centery="32700" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="33430" centery="32702" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="33435" centery="32701" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="33434" centery="32702" centerz="14" radius="1">
 	</spawn>
 	<spawn centerx="33631" centery="32699" centerz="14" radius="1">
 		<monster name="Hellfire Fighter" x="0" y="0" z="14" spawntime="90" />
@@ -178714,8 +178000,6 @@
 	<spawn centerx="33672" centery="32717" centerz="14" radius="1">
 		<monster name="Fury" x="0" y="0" z="14" spawntime="90" />
 	</spawn>
-	<spawn centerx="33680" centery="32717" centerz="14" radius="1">
-	</spawn>
 	<spawn centerx="32769" centery="32718" centerz="14" radius="1">
 		<monster name="Broken Shaper" x="0" y="0" z="14" spawntime="60" />
 	</spawn>
@@ -178733,8 +178017,6 @@
 	</spawn>
 	<spawn centerx="33618" centery="32719" centerz="14" radius="1">
 		<monster name="Grimeleech" x="0" y="0" z="14" spawntime="90" />
-	</spawn>
-	<spawn centerx="33680" centery="32719" centerz="14" radius="1">
 	</spawn>
 	<spawn centerx="32794" centery="32721" centerz="14" radius="1">
 		<monster name="Broken Shaper" x="0" y="0" z="14" spawntime="60" />
@@ -178954,8 +178236,6 @@
 	</spawn>
 	<spawn centerx="33424" centery="32746" centerz="14" radius="1">
 		<monster name="Vexclaw" x="-3" y="-3" z="14" spawntime="60" />
-	</spawn>
-	<spawn centerx="33424" centery="32749" centerz="14" radius="1">
 	</spawn>
 	<spawn centerx="32826" centery="32745" centerz="14" radius="1">
 		<monster name="Broken Shaper" x="0" y="0" z="14" spawntime="60" />
@@ -180106,8 +179386,6 @@
 	<spawn centerx="33692" centery="32867" centerz="14" radius="1">
 		<monster name="Sulphur Spouter" x="-1" y="-1" z="14" spawntime="60" />
 	</spawn>
-	<spawn centerx="33698" centery="32867" centerz="14" radius="1">
-	</spawn>
 	<spawn centerx="33766" centery="32862" centerz="14" radius="1">
 		<monster name="Mantosaurus" x="0" y="0" z="14" spawntime="60" />
 	</spawn>
@@ -180884,22 +180162,6 @@
 	</spawn>
 	<spawn centerx="33554" centery="32916" centerz="14" radius="1">
 		<monster name="Sabretooth" x="-1" y="0" z="14" spawntime="60" />
-	</spawn>
-	<spawn centerx="33675" centery="32911" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="33677" centery="32912" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="33678" centery="32912" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="33682" centery="32913" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="33679" centery="32914" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="33677" centery="32916" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="33680" centery="32916" centerz="14" radius="1">
-	</spawn>
-	<spawn centerx="33682" centery="32917" centerz="14" radius="1">
 	</spawn>
 	<spawn centerx="33572" centery="32910" centerz="14" radius="1">
 		<monster name="Hulking Prehemoth" x="0" y="0" z="14" spawntime="60" />
@@ -189399,12 +188661,6 @@
 	<spawn centerx="33613" centery="31895" centerz="5" radius="1">
 		<npc name="Christine" x="0" y="0" z="5" spawntime="60" />
 	</spawn>
-	<spawn centerx="33794" centery="32756" centerz="5" radius="1">
-		<npc name="Sessek" x="0" y="0" z="5" spawntime="60" />
-	</spawn>
-	<spawn centerx="33800" centery="32756" centerz="5" radius="1">
-		<npc name="Amra" x="0" y="0" z="5" spawntime="60" />
-	</spawn>
 	<spawn centerx="33741" centery="32769" centerz="5" radius="1">
 		<npc name="Sessek" x="-2" y="-2" z="5" spawntime="60" />
 	</spawn>
@@ -189422,12 +188678,6 @@
 	</spawn>
 	<spawn centerx="32105" centery="32207" centerz="6" radius="1">
 		<npc name="Dixi" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
-	<spawn centerx="33773" centery="32840" centerz="6" radius="1">
-		<npc name="Isika" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
-	<spawn centerx="33777" centery="32844" centerz="6" radius="1">
-		<npc name="Asphota" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="12064" centery="12040" centerz="7" radius="1">
 		<npc name="Azil" x="0" y="0" z="7" spawntime="60" />
