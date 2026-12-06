@@ -148,7 +148,7 @@ function bueiros.onStartup()
 			end
 		end
 		-- volta: o portal de volta da hunt (ao lado da chegada) vira um rope spot (bueiro) ou uma escada de subir
-		if c and c.destino and b.volta then
+		if c and c.destino and b.volta and not b.voltaManual then
 			for dx = -6, 6 do
 				for dy = -6, 6 do
 					local p2 = Position(c.destino.x + dx, c.destino.y + dy, c.destino.z)

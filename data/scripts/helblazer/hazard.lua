@@ -509,6 +509,18 @@ end
 local iniciar = GlobalEvent("FolgaOtHazardPortais")
 function iniciar.onStartup()
 	local c = FOLGARIA_CAVERNAS[H.hunt]
+	local bueiro = FOLGARIA_BUEIROS and FOLGARIA_BUEIROS[H.hunt]
+	if bueiro then
+		-- entrada pelo bueiro (cavernas.lua); a volta e corda ou exani tera no lugar do antigo portal de volta
+		local tile = Tile(H.portalVolta)
+		local chao = tile and tile:getGround()
+		if chao then
+			chao:transform(384)
+			chao:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Use uma corda ou exani tera para voltar ao bueiro de Rhyves.")
+			FOLGARIA_SAIDAS_CORDA[H.portalVolta.x .. "," .. H.portalVolta.y .. "," .. H.portalVolta.z] = bueiro.volta
+		end
+		return true
+	end
 	portal(H.portalRhyves, 47900 + H.hunt, string.format("Portal VIP para %s (level %d+).", c.nome, c.level))
 	portal(H.portalVolta, H.voltaAid, "Portal de volta para Rhyves (cidade VIP).")
 	return true

@@ -34,7 +34,7 @@ FOLGARIA_PORTAIS_POS = {
 	[9] = Position(193, 391, 7),
 	[10] = Position(169, 364, 7),
 	[11] = Position(116, 539, 7), -- escada (FOLGARIA_BUEIROS)
-	[12] = Position(183, 380, 7),
+	[12] = Position(102, 497, 7), -- bueiro (FOLGARIA_BUEIROS)
 }
 
 -- hunts que se entra por um bueiro (sewer grate) ou por uma escada (tipo = "escada") em vez de portal.
@@ -47,6 +47,10 @@ FOLGARIA_BUEIROS = {
 		placa = Position(148, 556, 7), direcao = "ao lado desta placa"},
 	[11] = {tipo = "escada", pos = Position(116, 539, 7), portalAntigo = Position(166, 413, 7), volta = Position(117, 539, 7),
 		placa = Position(118, 537, 7), direcao = "logo a sudoeste desta placa"},
+	-- Hazard: o portal e a volta eram criados por data/scripts/helblazer/hazard.lua; com o bueiro, o hazard.lua poe o
+	-- rope spot no lugar do portal de volta (voltaManual: cavernas.lua nao procura portal perto da chegada)
+	[12] = {pos = Position(102, 497, 7), volta = Position(103, 497, 7), voltaManual = true,
+		placa = Position(103, 496, 7), direcao = "logo a sudoeste desta placa"},
 }
 
 -- saidas por corda/exani tera: num piso marcado (rope spot), usar corda ou exani tera leva para "destino"
@@ -70,7 +74,7 @@ FOLGARIA_PORTAIS_ONDE = {
 	[9] = "no leste de Rhyves, perto da saida da cidade",
 	[10] = "ao norte do templo de Rhyves",
 	[11] = "na escada de pedra ao sudoeste de Rhyves (116, 539)",
-	[12] = "na sala do portal da Fortaleza dos Falcoes, a leste do templo",
+	[12] = "no bueiro a sudoeste de Rhyves (102, 497)",
 }
 
 -- texto com a situacao de cada hunt 
