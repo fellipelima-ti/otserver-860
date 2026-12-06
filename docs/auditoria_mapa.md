@@ -1,6 +1,6 @@
 # Auditoria do mapa (tools/auditar_mapa.py)
 
-20400398 pisos, 31 cidades.
+20400311 pisos, 31 cidades.
 
 | Problema | Quantidade |
 |---|---|
@@ -10,8 +10,8 @@
 | Buracos/escadas de descer sem piso embaixo | 724 |
 | Templos de cidade sem piso andavel | 0 |
 | Monstros nascendo fora do mapa ou em lugar bloqueado | 0 |
-| Monstros nascendo em protection zone | 0 |
-| NPCs fora do mapa ou em lugar bloqueado | 6 |
+| Monstros nascendo em protection zone | 1 |
+| NPCs fora do mapa ou em lugar bloqueado | 2 |
 | Unique ids repetidos | 3 |
 | Itens que o servidor nao conhece | 0 |
 | Itens sem desenho no cliente | 0 |
@@ -100,9 +100,12 @@
 - **Svargrond** (2): 32029,30831,3 grass (293) -> (32029, 30831, 4); 31943,31046,2 stairs (459) -> (31943, 31046, 3)
 - **Gengia** (1): 31291,31262,4 trapdoor (369) -> (31291, 31262, 5)
 
-## NPCs fora do mapa ou em lugar bloqueado (6)
+## Monstros nascendo em protection zone (1)
 
-- **Gnomprona** (4): 33794,32756,5 Sessek; 33800,32756,5 Amra; 33773,32840,6 Isika; 33777,32844,6 Asphota
+- **Yalahar** (1): 33067,31103,2 Lizard Zaogun
+
+## NPCs fora do mapa ou em lugar bloqueado (2)
+
 - **longe de cidades** (1): 12064,12040,7 Azil
 - **Rookgaard** (1): 32070,32335,7 Elgar
 
