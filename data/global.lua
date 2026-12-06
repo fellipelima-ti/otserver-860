@@ -2,8 +2,13 @@ math.randomseed(os.time())
 dofile('data/lib/lib.lua')
 
 ropeSpots = {
-	384, 418, 8278, 8592
+	384, 418, 8278, 8592,
+	-- FolgaOt: pontos de corda do Tibia atual (ids do Canary + 20000)
+	32202, 32936, 34238, 37238, 41965, 41966, 41967, 41968, 43363
 }
+
+-- ponto de corda que e um item em cima do chao (Canary: specialRopeSpots)
+specialRopeSpots = {32935}
 
 keys = {
 	2086, 2087, 2088, 2089, 2090, 2091, 2092, 10032

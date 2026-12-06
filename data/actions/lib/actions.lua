@@ -135,8 +135,15 @@ function onUseRope(player, item, fromPosition, target, toPosition, isHotkey)
 	end
 
 	local ground = tile:getGround()
+	local especial = false
+	for _, it in ipairs(tile:getItems() or {}) do
+		if specialRopeSpots and table.contains(specialRopeSpots, it:getId()) then
+			especial = true
+			break
+		end
+	end
 
-	if ground and table.contains(ropeSpots, ground:getId()) then
+	if ground and (table.contains(ropeSpots, ground:getId()) or especial) then
 		tile = Tile(toPosition:moveUpstairs())
 		if not tile then
 			return false
