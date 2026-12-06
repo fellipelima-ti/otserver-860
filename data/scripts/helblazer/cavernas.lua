@@ -11,7 +11,8 @@
 local AID = 47900
 
 -- entra na hunt n (portal ou bueiro). recusar(texto): o que fazer quando nao pode entrar
-local function entrar(player, n, recusar)
+-- semEfeito: escada (sem fumaca nem brilho de teleporte, como uma escada de verdade)
+local function entrar(player, n, recusar, semEfeito)
 	local c = FOLGARIA_CAVERNAS[n]
 	if not c or not c.destino then
 		recusar(string.format("[Hunt] %s: em breve! Novos monstros estao chegando.", c and c.nome or ("Hunt " .. n)))
@@ -25,9 +26,13 @@ local function entrar(player, n, recusar)
 		recusar(string.format("[Hunt] %s: precisa de level %d.", c.nome, c.level))
 		return
 	end
-	player:getPosition():sendMagicEffect(CONST_ME_POFF)
+	if not semEfeito then
+		player:getPosition():sendMagicEffect(CONST_ME_POFF)
+	end
 	player:teleportTo(c.destino)
-	c.destino:sendMagicEffect(CONST_ME_TELEPORT)
+	if not semEfeito then
+		c.destino:sendMagicEffect(CONST_ME_TELEPORT)
+	end
 	player:sendTextMessage(MESSAGE_INFO_DESCR, "[Hunt] Bem-vindo a " .. c.nome .. ".")
 end
 
@@ -38,11 +43,16 @@ function portal.onStepIn(creature, item, position, fromPosition)
 	if not player then
 		return true
 	end
-	entrar(player, item:getActionId() - AID, function(texto)
+	local n = item:getActionId() - AID
+	local b = FOLGARIA_BUEIROS and FOLGARIA_BUEIROS[n]
+	local escada = b and b.tipo == "escada"
+	entrar(player, n, function(texto)
 		player:teleportTo(fromPosition, true)
-		fromPosition:sendMagicEffect(CONST_ME_POFF)
+		if not escada then
+			fromPosition:sendMagicEffect(CONST_ME_POFF)
+		end
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, texto)
-	end)
+	end, escada)
 	return true
 end
 for i = 1, #FOLGARIA_CAVERNAS do
@@ -107,7 +117,6 @@ function escadaVolta.onStepIn(creature, item, position, fromPosition)
 		return true
 	end
 	player:teleportTo(b.volta)
-	b.volta:sendMagicEffect(CONST_ME_TELEPORT)
 	return true
 end
 local temEscada = false
