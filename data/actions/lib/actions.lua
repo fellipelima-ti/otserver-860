@@ -1,7 +1,8 @@
-local wildGrowth = {1499, 11099} -- wild growth destroyable by machete
+local wildGrowth = {1499, 11099, 2721, 50224} -- wild growth destroyable by machete (FolgaOt: + Tibia atual)
 local jungleGrass = { -- grass destroyable by machete
 	[2782] = 2781,
-	[3985] = 3984
+	[3985] = 3984,
+	[37153] = 37151 -- FolgaOt: Tibia atual
 }
 local groundIds = {354, 355} -- pick usable ground
 local sandIds = {231, 9059} -- desert sand
@@ -9,9 +10,11 @@ local holeId = { -- usable rope holes, for rope spots see global.lua
 	294, 369, 370, 383, 392, 408, 409, 410, 427, 428, 429, 430, 462, 469, 470, 482,
 	484, 485, 489, 924, 1369, 3135, 3136, 4835, 4837, 7933, 7938, 8170, 8249, 8250,
 	8251, 8252, 8254, 8255, 8256, 8276, 8277, 8279, 8281, 8284, 8285, 8286, 8323,
-	8567, 8585, 8595, 8596, 8972, 9606, 9625
+	8567, 8585, 8595, 8596, 8972, 9606, 9625,
+	-- FolgaOt: buracos de corda do Tibia atual (do Canary)
+	8253, 8280, 8592, 32203, 32961, 37239, 39220, 43364
 }
-local holes = {468, 481, 483, 7932} -- holes opened by shovel
+local holes = {468, 481, 483, 7932, 41341} -- holes opened by shovel (FolgaOt: + Tibia atual)
 local fruits = {2673, 2674, 2675, 2676, 2677, 2678, 2679, 2680, 2681, 2682, 2684, 2685, 5097, 8839, 8840, 8841} -- fruits to make decorated cake with knife
 
 function destroyItem(player, target, toPosition)
