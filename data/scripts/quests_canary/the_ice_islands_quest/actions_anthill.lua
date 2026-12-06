@@ -10,6 +10,7 @@ function iceAntHill.onUse(player, item, fromPosition, target, toPosition, isHotk
 			player:setStorageValue(QS["Storage.Quest.U8_0.TheIceIslands.Mission03"], 2) -- Questlog The Ice Islands Quest, Nibelor 2: Ecological Terrorism
 			player:say("You fill the jug with ants.", TALKTYPE_MONSTER_SAY)
 			item:transform(7244)
+			return true
 		end
 	elseif target.itemid == 4942 and item.itemid == 7244 and toPosition.x == mast.x and toPosition.y == mast.y and toPosition.z == mast.z then
 		if player:getStorageValue(QS["Storage.Quest.U8_0.TheIceIslands.Questline"]) == 6 then
@@ -18,11 +19,14 @@ function iceAntHill.onUse(player, item, fromPosition, target, toPosition, isHotk
 			player:setStorageValue(QS["Storage.Quest.U8_0.TheIceIslands.Mission03"], 3) -- Questlog The Ice Islands Quest, Nibelor 2: Ecological Terrorism
 			player:say("You released ants on the hill.", TALKTYPE_MONSTER_SAY)
 			player:removeItem(2014, 1)
+			return true
 		end
 	end
 
-	return true
+	return item.itemid == 7244
 end
 
-iceAntHill:id(2014, 7244)
+-- FolgaOt: a jarra (2014) ja tem script (fluids): a quest roda antes dele (data/scripts/lib/acoes_quest.lua)
+folgaotAcaoQuest({2014}, iceAntHill.onUse)
+iceAntHill:id(7244)
 iceAntHill:register()

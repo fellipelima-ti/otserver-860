@@ -64,7 +64,7 @@ end
 Storage = proxy("Storage")
 setmetatable(_G, {__index = function(t, k) return proxy(k) end})
 local base = arg[1]
-for _, f in ipairs({"lever", "tile", "teleport", "item", "teleport_item", "door_quest", "door_key", "door_level", "corpse"}) do
+for _, f in ipairs({"lever", "tile", "teleport", "item", "teleport_item", "door_quest", "door_key", "door_level", "corpse", "chest"}) do
 	dofile(base .. "/" .. f .. ".lua")
 end
 local function ser(v)
@@ -82,7 +82,7 @@ local function ser(v)
 	return "null"
 end
 local out = {}
-for _, n in ipairs({"LeverAction", "LeverUnique", "TileAction", "TileUnique", "TeleportAction", "TeleportUnique", "ItemAction", "ItemUnique", "TeleportItemAction", "TeleportItemUnique", "QuestDoorAction", "QuestDoorUnique", "KeyDoorAction", "LevelDoorAction", "CorpseAction", "CorpseUnique"}) do
+for _, n in ipairs({"LeverAction", "LeverUnique", "TileAction", "TileUnique", "TeleportAction", "TeleportUnique", "ItemAction", "ItemUnique", "TeleportItemAction", "TeleportItemUnique", "QuestDoorAction", "QuestDoorUnique", "KeyDoorAction", "LevelDoorAction", "CorpseAction", "CorpseUnique", "ChestUnique"}) do
 	local v = rawget(_G, n)
 	if type(v) == "table" and not getmetatable(v) then out[#out + 1] = string.format("%q", n) .. ":" .. ser(v) end
 end

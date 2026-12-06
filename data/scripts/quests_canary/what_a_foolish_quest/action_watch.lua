@@ -26,5 +26,5 @@ function whatFoolishWatch.onUse(player, item, fromPosition, target, toPosition, 
 	return true
 end
 
-whatFoolishWatch:id(2036)
-whatFoolishWatch:register()
+-- FolgaOt: o relogio ja tem script: a quest roda antes dele (data/scripts/lib/acoes_quest.lua)
+folgaotAcaoQuest({2036}, whatFoolishWatch.onUse)

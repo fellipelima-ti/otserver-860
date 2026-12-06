@@ -14,8 +14,41 @@ local function chave(p)
 	return p.x .. "," .. p.y .. "," .. p.z
 end
 
+-- id do Canary que nao tem objeto nem no mapa do Canary (a acao ja vinha quebrada la). Se o evento ficar sem nenhum
+-- objeto, ganha ao registrar um action id que nenhum item usa (para o TFS nao reclamar) e entra na lista QC.semObjeto,
+-- mostrada uma vez ao ligar
+QC.semObjeto = QC.semObjeto or {}
+QC.aidVazio = QC.aidVazio or 46900
+local faltando, ligados = setmetatable({}, {__mode = "k"}), setmetatable({}, {__mode = "k"})
+local function vazio(ev)
+	if faltando[ev] and not ligados[ev] then
+		QC.aidVazio = QC.aidVazio + 1
+		ev:aid(QC.aidVazio)
+		QC.semObjeto[#QC.semObjeto + 1] = faltando[ev]
+		faltando[ev] = nil
+	end
+end
+for _, classe in ipairs(QC.registroTrocado and {} or {Action, MoveEvent}) do
+	QC.registroTrocado = true
+	local original = classe.register
+	classe.register = function(self, ...)
+		vazio(self)
+		return original(self, ...)
+	end
+end
 -- registra um evento pelo id do Canary
 local function ligar(ev, tipo, kind, ...)
+	local algum = false
+	for _, id in ipairs({...}) do
+		if QC_POS and QC_POS[kind .. ":" .. tostring(id)] then
+			algum = true
+		end
+	end
+	if algum then
+		ligados[ev] = true
+	elseif not faltando[ev] then
+		faltando[ev] = kind .. ":" .. table.concat({...}, "/")
+	end
 	for _, id in ipairs({...}) do
 		local k = kind .. ":" .. tostring(id)
 		local e = QC_POS and QC_POS[k]
@@ -121,6 +154,9 @@ function QC.ligarPontos()
 		else
 			faltou[#faltou + 1] = p.kind .. ":" .. tostring(p.id)
 		end
+	end
+	if #QC.semObjeto > 0 then
+		print(string.format(">> [Quests do Canary] %d acoes sem objeto nem no mapa do Canary (ja quebradas la): %s", #QC.semObjeto, table.concat(QC.semObjeto, ", ")))
 	end
 	print(string.format(">> [Quests do Canary] %d pontos de quest ligados%s", ok, #faltou > 0 and (" (sem piso: " .. table.concat(faltou, ", ") .. ")") or ""))
 	if #diferentes > 0 then

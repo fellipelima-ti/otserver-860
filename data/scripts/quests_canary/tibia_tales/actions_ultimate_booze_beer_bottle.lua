@@ -15,5 +15,5 @@ function ultimateBoozer.onUse(player, item, fromPosition, target, toPosition, is
 	return true
 end
 
-ultimateBoozer:id(2007)
-ultimateBoozer:register()
+-- FolgaOt: a garrafa ja tem script (fluids): a quest roda antes dele (data/scripts/lib/acoes_quest.lua)
+folgaotAcaoQuest({2007}, ultimateBoozer.onUse)

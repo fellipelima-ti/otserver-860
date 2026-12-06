@@ -111,6 +111,9 @@ local function portaCanary(player, item, itemId, toPosition)
 end
 
 function door.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if folgaotTentarAcaoQuest(player, item, fromPosition, target, toPosition, isHotkey) then
+		return true
+	end
 	local itemId = item:getId()
 	local canary = portaCanary(player, item, itemId, toPosition)
 	if canary ~= nil then

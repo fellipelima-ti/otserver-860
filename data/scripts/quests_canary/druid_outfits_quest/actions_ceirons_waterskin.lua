@@ -7,10 +7,11 @@ function actions_ceirons_waterskin.onUse(player, item, fromPosition, target, toP
 		item:transform(9109)
 		player:setStorageValue(QS["Storage.Quest.U7_8.DruidOutfits.CeironsWaterskin"], 1)
 		player:say("You have successfully collected a special water sample from the hydra cave.", TALKTYPE_MONSTER_SAY)
+		return true
 	end
 
-	return true
+	return false
 end
 
-actions_ceirons_waterskin:id(2031)
-actions_ceirons_waterskin:register()
+-- FolgaOt: a waterskin ja tem script (fluids): a quest roda antes dele (data/scripts/lib/acoes_quest.lua)
+folgaotAcaoQuest({2031}, actions_ceirons_waterskin.onUse)
