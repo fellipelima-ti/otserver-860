@@ -151,7 +151,7 @@ function bueiros.onStartup()
 				print(">> [Hunts] tumulo da hunt " .. i .. " nao encontrado em " .. b.pos.x .. "," .. b.pos.y .. "," .. b.pos.z)
 			end
 		elseif tile then
-			local id = escada and ESCADA_DESCE or BUEIRO
+			local id = escada and (b.escadaDesce or ESCADA_DESCE) or BUEIRO
 			local entrada = tile:getItemById(id) or Game.createItem(id, 1, b.pos)
 			if entrada then
 				entrada:setActionId(AID + i)
@@ -182,7 +182,7 @@ function bueiros.onStartup()
 					if tp2 then
 						tp2:remove()
 						if escada then
-							local sobe = Game.createItem(ESCADA_SOBE, 1, p2)
+							local sobe = Game.createItem(b.escadaSobe or ESCADA_SOBE, 1, p2)
 							if sobe then
 								sobe:setActionId(AID_VOLTA + i)
 								sobe:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Suba para voltar a Rhyves.")

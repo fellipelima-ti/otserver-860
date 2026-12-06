@@ -25,7 +25,7 @@ FOLGARIA_CAVERNAS = {
 FOLGARIA_PORTAIS_POS = {
 	[1] = Position(204, 517, 7), -- bueiro (data/scripts/helblazer/cavernas.lua, FOLGARIA_BUEIROS)
 	[2] = Position(108, 448, 7), -- tumulo (FOLGARIA_BUEIROS)
-	[3] = Position(302, 449, 7),
+	[3] = Position(302, 449, 7), -- escada (FOLGARIA_BUEIROS)
 	[4] = Position(279, 416, 7),
 	[5] = Position(149, 557, 7), -- escada (FOLGARIA_BUEIROS)
 	[6] = Position(307, 338, 7),
@@ -47,6 +47,9 @@ FOLGARIA_BUEIROS = {
 		placa = Position(148, 556, 7), direcao = "ao lado desta placa"},
 	[11] = {tipo = "escada", pos = Position(116, 539, 7), portalAntigo = Position(166, 413, 7), volta = Position(117, 539, 7),
 		placa = Position(118, 537, 7), direcao = "logo a sudoeste desta placa"},
+	-- escada no lugar do portal (escadaDesce/escadaSobe: ids das escadas; sem eles usa as de pedra)
+	[3] = {tipo = "escada", pos = Position(302, 449, 7), portalAntigo = Position(302, 449, 7), volta = Position(303, 449, 7),
+		escadaDesce = 432, escadaSobe = 1385},
 	-- tumulo: o tumulo que ja existe no cemiterio (item 1406); clicar nele leva para a hunt (pisar nao)
 	[2] = {tipo = "tumulo", item = 1406, pos = Position(108, 448, 7), portalAntigo = Position(170, 481, 5),
 		volta = Position(108, 449, 7), placa = Position(109, 447, 7), direcao = "logo a sudoeste desta placa"},
@@ -68,7 +71,7 @@ end
 FOLGARIA_PORTAIS_ONDE = {
 	[1] = "no bueiro ao sul de Rhyves (204, 517)",
 	[2] = "no tumulo do cemiterio a oeste de Rhyves (108, 448): clique nele",
-	[3] = "na casinha de madeira da ilha dos elfos, a leste",
+	[3] = "na escada da casinha de madeira da ilha dos elfos, a leste",
 	[4] = "na praia de areia branca, a leste, ao lado da pedra grande",
 	[5] = "na escada de pedra ao sul de Rhyves (149, 557)",
 	[6] = "na casinha de madeira na beira do lago, a nordeste",
