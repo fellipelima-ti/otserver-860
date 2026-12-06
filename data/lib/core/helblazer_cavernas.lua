@@ -29,7 +29,7 @@ FOLGARIA_PORTAIS_POS = {
 	[4] = Position(279, 416, 7),
 	[5] = Position(149, 557, 7), -- escada (FOLGARIA_BUEIROS)
 	[6] = Position(307, 338, 7),
-	[7] = Position(177, 375, 7),
+	[7] = Position(280, 478, 7), -- bau (FOLGARIA_BUEIROS)
 	[8] = Position(181, 381, 7),
 	[9] = Position(193, 391, 7),
 	[10] = Position(169, 364, 7),
@@ -37,7 +37,8 @@ FOLGARIA_PORTAIS_POS = {
 	[12] = Position(102, 497, 7), -- bueiro (FOLGARIA_BUEIROS)
 }
 
--- hunts que se entra por um bueiro (sewer grate), uma escada (tipo = "escada") ou um tumulo (tipo = "tumulo") em vez de portal.
+-- hunts que se entra por um bueiro (sewer grate), uma escada (tipo = "escada") ou um tumulo (tipo = "tumulo") ou
+-- um bau (tipo = "bau") em vez de portal.
 -- portalAntigo: portal que existia antes no mapa (o servidor tira ao ligar); volta: onde o portal de volta da hunt deixa;
 -- placa: placa (street sign) que indica o bueiro; direcao: de onde a placa esta, para que lado fica o bueiro
 FOLGARIA_BUEIROS = {
@@ -50,6 +51,10 @@ FOLGARIA_BUEIROS = {
 	-- escada no lugar do portal (escadaDesce/escadaSobe: ids das escadas; sem eles usa as de pedra)
 	[3] = {tipo = "escada", pos = Position(302, 449, 7), portalAntigo = Position(302, 449, 7), volta = Position(303, 449, 7),
 		escadaDesce = 432, escadaSobe = 1385},
+	-- bau: o bau que ja esta no mapa (large trunk 1753); clicar leva para a hunt. A saida e um bau igual no lugar do
+	-- portal de volta (perto de onde o jogador cai); clicar nele volta
+	[7] = {tipo = "bau", item = 1753, pos = Position(280, 478, 7), portalAntigo = Position(177, 375, 7),
+		volta = Position(279, 478, 7)},
 	-- tumulo: o tumulo que ja existe no cemiterio (item 1406); clicar nele leva para a hunt (pisar nao)
 	[2] = {tipo = "tumulo", item = 1406, pos = Position(108, 448, 7), portalAntigo = Position(170, 481, 5),
 		volta = Position(108, 449, 7), placa = Position(109, 447, 7), direcao = "logo a sudoeste desta placa"},
@@ -75,7 +80,7 @@ FOLGARIA_PORTAIS_ONDE = {
 	[4] = "na praia de areia branca, a leste, ao lado da pedra grande",
 	[5] = "na escada de pedra ao sul de Rhyves (149, 557)",
 	[6] = "na casinha de madeira na beira do lago, a nordeste",
-	[7] = "na praca a leste do templo de Rhyves",
+	[7] = "no bau grande da cabana a sudeste de Rhyves (280, 478): clique nele",
 	[8] = "na praca a leste do templo, perto do portal das cobras",
 	[9] = "no leste de Rhyves, perto da saida da cidade",
 	[10] = "ao norte do templo de Rhyves",

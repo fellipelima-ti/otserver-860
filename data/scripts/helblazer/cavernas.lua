@@ -76,6 +76,10 @@ local function tipoDe(b)
 	return b.tipo or "bueiro"
 end
 
+-- objetos que ja estao no mapa e se usa clicando (pisar nao leva)
+local OBJETO = {tumulo = true, bau = true}
+local AID_BAU_VOLTA = 47980 -- + numero da hunt: bau de saida dentro da hunt
+
 -- bueiro (usar ou pisar) e tumulo (so usar): action id AID + n (bueiro) ou AID_TUMULO + n (tumulo, para pisar
 -- nao levar)
 local AID_TUMULO = 47970
@@ -98,7 +102,7 @@ for i, b in pairs(FOLGARIA_BUEIROS or {}) do
 	if tipoDe(b) == "bueiro" then
 		usarEntrada:aid(AID + i)
 		temUsar = true
-	elseif tipoDe(b) == "tumulo" then
+	elseif OBJETO[tipoDe(b)] then
 		usarEntrada:aid(AID_TUMULO + i)
 		temUsar = true
 	end
@@ -130,6 +134,50 @@ if temEscada then
 	escadaVolta:register()
 end
 
+-- bau de saida (dentro da hunt): clicar volta para o lado do bau de entrada
+local bauSaida = Action()
+function bauSaida.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	local p, q = player:getPosition(), item:getPosition()
+	if p.z ~= q.z or math.abs(p.x - q.x) > 1 or math.abs(p.y - q.y) > 1 then
+		player:sendCancelMessage("Chegue mais perto.")
+		return true
+	end
+	local b = FOLGARIA_BUEIROS and FOLGARIA_BUEIROS[item:getActionId() - AID_BAU_VOLTA]
+	if b and b.volta then
+		p:sendMagicEffect(CONST_ME_POFF)
+		player:teleportTo(b.volta)
+		b.volta:sendMagicEffect(CONST_ME_TELEPORT)
+	end
+	return true
+end
+local temBau = false
+for i, b in pairs(FOLGARIA_BUEIROS or {}) do
+	if tipoDe(b) == "bau" then
+		bauSaida:aid(AID_BAU_VOLTA + i)
+		temBau = true
+	end
+end
+if temBau then
+	bauSaida:register()
+end
+
+-- ninguem empurra nem leva os objetos de entrada/saida das hunts (o bau de entrada se move no Tibia)
+local travados = {}
+for i in pairs(FOLGARIA_CAVERNAS) do
+	for _, base in ipairs({AID, AID_TUMULO, AID_VOLTA, AID_BAU_VOLTA}) do
+		travados[base + i] = true
+	end
+end
+local naoMover = EventCallback
+naoMover.onMoveItem = function(player, item, count, fromPosition, toPosition, fromCylinder, toCylinder)
+	if travados[item:getActionId()] and not player:getGroup():getAccess() then
+		player:sendCancelMessage(RETURNVALUE_NOTMOVEABLE)
+		return false
+	end
+	return true
+end
+naoMover:register()
+
 local bueiros = GlobalEvent("FolgaOtBueirosHunts")
 function bueiros.onStartup()
 	for i, b in pairs(FOLGARIA_BUEIROS or {}) do
@@ -143,7 +191,7 @@ function bueiros.onStartup()
 		end
 		-- poe o bueiro ou a escada (o tumulo ja esta no mapa)
 		local tile = Tile(b.pos)
-		if tile and tipoDe(b) == "tumulo" then
+		if tile and OBJETO[tipoDe(b)] then
 			local tumulo = tile:getItemById(b.item or 1406)
 			if tumulo then
 				-- objetos soltos em cima (flores) pegariam o clique no lugar do tumulo
@@ -154,10 +202,10 @@ function bueiros.onStartup()
 				end
 				tumulo:setActionId(AID_TUMULO + i)
 				if c then
-					tumulo:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, string.format("Algo range embaixo deste tumulo... (clique para descer: %s, hunt VIP, level %d+).", c.nome, c.level))
+					tumulo:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, string.format(tipoDe(b) == "bau" and "Este bau esconde uma passagem... (clique para entrar: %s, hunt VIP, level %d+)." or "Algo range embaixo deste tumulo... (clique para descer: %s, hunt VIP, level %d+).", c.nome, c.level))
 				end
 			else
-				print(">> [Hunts] tumulo da hunt " .. i .. " nao encontrado em " .. b.pos.x .. "," .. b.pos.y .. "," .. b.pos.z)
+				print(">> [Hunts] objeto de entrada da hunt " .. i .. " nao encontrado em " .. b.pos.x .. "," .. b.pos.y .. "," .. b.pos.z)
 			end
 		elseif tile then
 			local id = escada and (b.escadaDesce or ESCADA_DESCE) or BUEIRO
@@ -190,7 +238,13 @@ function bueiros.onStartup()
 					local tp2 = t2 and t2:getItemById(1387)
 					if tp2 then
 						tp2:remove()
-						if escada then
+						if tipoDe(b) == "bau" then
+							local saida = Game.createItem(b.itemVolta or b.item or 1753, 1, p2)
+							if saida then
+								saida:setActionId(AID_BAU_VOLTA + i)
+								saida:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Clique para voltar a Rhyves.")
+							end
+						elseif escada then
 							local sobe = Game.createItem(b.escadaSobe or ESCADA_SOBE, 1, p2)
 							if sobe then
 								sobe:setActionId(AID_VOLTA + i)
