@@ -491,7 +491,7 @@ Tabela `folgaot_bosstiario` (criada sozinha).
 
 `data/scripts/helblazer/mapa_gm.lua`: `/itens` mostra os itens do piso à frente e do seu piso (id e nome);
 `/tiraritem <id>` tira o item do piso à frente (ou do seu); `/tiraritem <id> <raio>` tira esse item num raio (até 10) no
-mesmo andar. Cada remoção é anotada em `data/world/forgotten-remover.txt` (x,y,z,id; fora do git, então a atualização não
+mesmo andar. `/escada` (olhando para uma escada, rampa, buraco ou alçapão) diz para onde ela leva e por que não deixa passar (sem piso no destino, destino bloqueado e por qual item, alguém parado); cada uso fica em `data/logs/escadas.txt`. Cada remoção é anotada em `data/world/forgotten-remover.txt` (x,y,z,id; fora do git, então a atualização não
 apaga) e refeita toda vez que o servidor liga. Serve para peças de parede/montanha do Tibia atual que ficaram soltas no mapa
 e aparecem como "sombras".
 

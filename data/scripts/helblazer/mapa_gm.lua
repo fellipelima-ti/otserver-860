@@ -139,3 +139,70 @@ function iniciar.onStartup()
 	return true
 end
 iniciar:register()
+
+-- /escada: olhando para uma escada, rampa, buraco ou alcapao, diz para onde leva e por que nao deixa passar
+local function destinoEscada(pos)
+	local t = Tile(pos)
+	if not t then
+		return nil, "nao ha piso nesse lugar"
+	end
+	local d = Position(pos.x, pos.y, pos.z)
+	if t:hasFlag(TILESTATE_FLOORCHANGE_DOWN) then
+		d.z = d.z + 1
+		local baixo = Tile(d)
+		if baixo then
+			if baixo:hasFlag(TILESTATE_FLOORCHANGE_NORTH) then d.y = d.y + 1 end
+			if baixo:hasFlag(TILESTATE_FLOORCHANGE_SOUTH) then d.y = d.y - 1 end
+			if baixo:hasFlag(TILESTATE_FLOORCHANGE_SOUTH_ALT) then d.y = d.y - 2 end
+			if baixo:hasFlag(TILESTATE_FLOORCHANGE_EAST) then d.x = d.x - 1 end
+			if baixo:hasFlag(TILESTATE_FLOORCHANGE_EAST_ALT) then d.x = d.x - 2 end
+			if baixo:hasFlag(TILESTATE_FLOORCHANGE_WEST) then d.x = d.x + 1 end
+		end
+		return d, "desce"
+	end
+	local sobe = false
+	if t:hasFlag(TILESTATE_FLOORCHANGE_NORTH) then d.y = d.y - 1 sobe = true end
+	if t:hasFlag(TILESTATE_FLOORCHANGE_SOUTH) then d.y = d.y + 1 sobe = true end
+	if t:hasFlag(TILESTATE_FLOORCHANGE_SOUTH_ALT) then d.y = d.y + 2 sobe = true end
+	if t:hasFlag(TILESTATE_FLOORCHANGE_EAST) then d.x = d.x + 1 sobe = true end
+	if t:hasFlag(TILESTATE_FLOORCHANGE_EAST_ALT) then d.x = d.x + 2 sobe = true end
+	if t:hasFlag(TILESTATE_FLOORCHANGE_WEST) then d.x = d.x - 1 sobe = true end
+	if not sobe then
+		return nil, "esse piso nao e escada, rampa nem buraco"
+	end
+	d.z = d.z - 1
+	return d, "sobe"
+end
+
+local cmdEscada = TalkAction("/escada")
+function cmdEscada.onSay(player, words, param)
+	if not player:getGroup():getAccess() then
+		return true
+	end
+	local pos = frente(player)
+	local d, tipo = destinoEscada(pos)
+	local texto
+	if not d then
+		texto = string.format("(%d,%d,%d): %s.", pos.x, pos.y, pos.z, tipo)
+	else
+		local t = Tile(d)
+		local motivo
+		if not t or not t:getGround() then
+			motivo = "NAO TEM PISO no destino (o mapa nao tem esse lugar)"
+		elseif t:hasFlag(TILESTATE_BLOCKSOLID) then
+			local l = {}
+			for _, it in ipairs(t:getItems() or {}) do l[#l + 1] = it:getId() .. " " .. it:getName() end
+			motivo = "destino BLOQUEADO por: " .. table.concat(l, ", ") .. " (tire com /tiraritem <id> estando la)"
+		elseif t:getTopCreature() then
+			motivo = "tem alguem parado no destino (" .. t:getTopCreature():getName() .. ")"
+		else
+			motivo = "destino livre: a escada deve funcionar"
+		end
+		texto = string.format("(%d,%d,%d) %s para (%d,%d,%d): %s.", pos.x, pos.y, pos.z, tipo, d.x, d.y, d.z, motivo)
+	end
+	player:sendTextMessage(MESSAGE_INFO_DESCR, "[Escada] " .. texto)
+	local f = io.open("data/logs/escadas.txt", "a")
+	if f then f:write(os.date("%d/%m %H:%M ") .. player:getName() .. " " .. texto .. "\n") f:close() end
+	return false
+end
+cmdEscada:register()
