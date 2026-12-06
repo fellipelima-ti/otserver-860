@@ -92,6 +92,29 @@ local potions = {
 		flask = 7635,
 		description = "Only knights of level 130 or above may drink this fluid."
 	},
+	-- FolgaOt: pocoes do Tibia atual (id do Canary + 20000)
+	[43373] = { -- ultimate mana potion
+		mana = {425, 575},
+		vocations = {1, 2, 5, 6, 9, 10},
+		level = 130,
+		flask = 7635,
+		description = "Only druids and sorcerers of level 130 or above may drink this fluid."
+	},
+	[43374] = { -- ultimate spirit potion
+		health = {420, 580},
+		mana = {250, 350},
+		vocations = {3, 7, 11},
+		level = 130,
+		flask = 7635,
+		description = "Only paladins of level 130 or above may drink this fluid."
+	},
+	[43375] = { -- supreme health potion
+		health = {875, 1125},
+		vocations = {4, 8, 12},
+		level = 200,
+		flask = 7635,
+		description = "Only knights of level 200 or above may drink this fluid."
+	},
 	[8474] = { -- antidote potion
 		antidote = true,
 		flask = 7636,

@@ -111,6 +111,7 @@
 	<action itemid="7620" script="other/potions.lua" />
 	<action fromid="8472" toid="8474" script="other/potions.lua" />
 	<action itemid="8704" script="other/potions.lua" />
+	<action fromid="43373" toid="43375" script="other/potions.lua" />
 
 	<!-- Other -->
 	<action itemid="430" script="other/teleport.lua" />
