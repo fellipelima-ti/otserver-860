@@ -3,7 +3,11 @@
 FolgaOt - traz do mapa do Canary as hunts que ficaram "no ar" (andares de cima sem o terreo embaixo).
 
 Uso (na pasta do servidor, com o servidor desligado):
-  python3 tools/importar_hunts_canary.py <otservbr.otbm do Canary> <mapa original antes do Canary> [margem]
+  python3 tools/importar_hunts_canary.py <otservbr.otbm do Canary> <mapa original antes do Canary> [margem] [--caixas x0,y0,x1,y1;...] [--spawns <pasta do canary>]
+
+Sem --caixas as regioes sao os grupos de spawns sem piso; com --caixas, as caixas dadas (mais a margem).
+Com --spawns, poe no forgotten-spawn.xml (entre os marcadores "SPAWNS CANARY REGIOES") os monstros do Canary dessas
+regioes cujo piso agora existe e que nao tem monstro nosso a ate 2 sqm.
 
 O nosso terreo (andar 7) em varias regioes ainda e o do mapa original (mar ou terreno generico), onde o Tibia atual
 tem ilha, montanha ou construcao (Falcon Bastion, Asura Palace, Okolnir...). Os andares de cima do Canary nessas
@@ -91,20 +95,84 @@ def casas(caminho, caixas):
 START = 0xFE
 
 
+def opcao(nome):
+	if nome in sys.argv:
+		i = sys.argv.index(nome)
+		v = sys.argv[i + 1]
+		del sys.argv[i:i + 2]
+		return v
+	return None
+
+
+def nomes_monstros():
+	nomes = set()
+	for m in re.finditer(r'<monster name="([^"]+)"', open('data/monster/monsters.xml', encoding='latin-1').read()):
+		nomes.add(m.group(1).lower())
+	import os
+	for raiz, _, fs in os.walk('data/scripts/monsters'):
+		for f in fs:
+			if f.endswith('.lua'):
+				for m in re.finditer(r'createMonsterType\("([^"]+)"', open(os.path.join(raiz, f), encoding='latin-1', errors='replace').read()):
+					nomes.add(m.group(1).lower())
+	return nomes
+
+
+def por_spawns(canary, caixas, flags):
+	t = open(canary + '/data-otservbr-global/world/otservbr-monster.xml', encoding='utf-8').read()
+	conhecidos = nomes_monstros()
+	mons = []
+	for m in re.finditer(r'<monster centerx="(\d+)" centery="(\d+)" centerz="(\d+)"[^>]*>(.*?)</monster>', t, re.S):
+		cx, cy = int(m.group(1)), int(m.group(2))
+		for mm in re.finditer(r'name="([^"]+)" x="(-?\d+)" y="(-?\d+)" z="(\d+)"(?: spawntime="(\d+)")?', m.group(4)):
+			p = (cx + int(mm.group(2)), cy + int(mm.group(3)), int(mm.group(4)))
+			if any(c[0] <= p[0] <= c[2] and c[1] <= p[1] <= c[3] for c in caixas) and mm.group(1).lower() in conhecidos:
+				mons.append((mm.group(1), p, int(mm.group(5) or 60)))
+	sp = open(SPAWN, encoding='latin-1').read()
+	sp = re.sub(r'\n?\t<!-- SPAWNS CANARY REGIOES INICIO -->.*?<!-- SPAWNS CANARY REGIOES FIM -->', '', sp, flags=re.S)
+	nossos = set()
+	for m in re.finditer(r'<spawn centerx="(\d+)" centery="(\d+)" centerz="(\d+)"[^>]*>(.*?)</spawn>', sp, re.S):
+		cx, cy = int(m.group(1)), int(m.group(2))
+		for mm in re.finditer(r'<monster [^>]*?x="(-?\d+)" y="(-?\d+)" z="(\d+)"', m.group(4)):
+			nossos.add((cx + int(mm.group(1)), cy + int(mm.group(2)), int(mm.group(3))))
+	tiles = ler_tiles(MAPA, {p for _, p, _ in mons})
+	from consultar_tiles import andavel
+	linhas = []
+	for nome, p, tempo in mons:
+		if p not in tiles or not andavel(tiles[p], flags):
+			continue
+		if any((p[0] + dx, p[1] + dy, p[2]) in nossos for dx in range(-2, 3) for dy in range(-2, 3)):
+			continue
+		nossos.add(p)
+		linhas.append('\t<spawn centerx="%d" centery="%d" centerz="%d" radius="1">\n\t\t<monster name="%s" x="0" y="0" z="%d" spawntime="%d" />\n\t</spawn>'
+			% (p[0], p[1], p[2], nome, p[2], tempo))
+	i = sp.rfind('</spawns>')
+	sp = sp[:i].rstrip() + '\n\t<!-- SPAWNS CANARY REGIOES INICIO -->\n' + '\n'.join(linhas) + '\n\t<!-- SPAWNS CANARY REGIOES FIM -->\n' + sp[i:]
+	open(SPAWN, 'w', encoding='latin-1').write(sp)
+	print('spawns do Canary acrescentados: %d' % len(linhas))
+
+
 def main():
+	caixas_arg = opcao('--caixas')
+	canary_dir = opcao('--spawns')
 	canary_mapa, original = sys.argv[1], sys.argv[2]
 	margem = int(sys.argv[3]) if len(sys.argv) > 3 else 30
 	_, _, c2s, _ = ler_otb('data/items/items.otb')
 	flags = carregar_flags('data/items/items.otb')
 
-	faltam = spawns_sem_piso()
 	caixas = []
-	for g in grupos(faltam):
-		if len(g) < 3:
-			continue
-		xs, ys = [a for a, b in g], [b for a, b in g]
-		caixas.append((min(xs) - margem, min(ys) - margem, max(xs) + margem, max(ys) + margem))
-	print('spawns sem piso: %d; regioes: %d' % (len(faltam), len(caixas)), flush=True)
+	if caixas_arg:
+		for c in caixas_arg.split(';'):
+			x0, y0, x1, y1 = map(int, c.split(','))
+			caixas.append((x0 - margem, y0 - margem, x1 + margem, y1 + margem))
+	else:
+		faltam = spawns_sem_piso()
+		for g in grupos(faltam):
+			if len(g) < 3:
+				continue
+			xs, ys = [a for a, b in g], [b for a, b in g]
+			caixas.append((min(xs) - margem, min(ys) - margem, max(xs) + margem, max(ys) + margem))
+		print('spawns sem piso: %d' % len(faltam))
+	print('regioes: %d' % len(caixas), flush=True)
 
 	pos = set()
 	for x0, y0, x1, y1 in caixas:
@@ -171,6 +239,8 @@ def main():
 			editar_mapa(MAPA, remover_pisos=trocar7)
 		acrescentar(MAPA, area)
 		print('mapa gravado')
+	if canary_dir:
+		por_spawns(canary_dir, caixas, flags)
 
 
 if __name__ == '__main__':

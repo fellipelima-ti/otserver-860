@@ -1,24 +1,24 @@
 # Auditoria do mapa (tools/auditar_mapa.py)
 
-20393661 pisos, 31 cidades.
+20417388 pisos, 31 cidades.
 
 | Problema | Quantidade |
 |---|---|
-| Teleportes com destino sem piso | 40 |
-| Teleportes sem destino | 887 |
-| Escadas/rampas de subir sem saida em cima | 124 |
-| Buracos/escadas de descer sem piso embaixo | 565 |
+| Teleportes com destino sem piso | 39 |
+| Teleportes sem destino | 866 |
+| Escadas/rampas de subir sem saida em cima | 123 |
+| Buracos/escadas de descer sem piso embaixo | 566 |
 | Templos de cidade sem piso andavel | 0 |
 | Monstros nascendo fora do mapa ou em lugar bloqueado | 18 |
 | Monstros nascendo em protection zone | 1 |
-| NPCs fora do mapa ou em lugar bloqueado | 0 |
+| NPCs fora do mapa ou em lugar bloqueado | 1 |
 | Unique ids repetidos | 3 |
 | Itens que o servidor nao conhece | 0 |
 | Itens sem desenho no cliente | 0 |
 
-## Teleportes com destino sem piso (40)
+## Teleportes com destino sem piso (39)
 
-- **longe de cidades** (17): 17066,16897,7 magic forcefield (1387) -> (990, 1033, 6); 17068,16897,7 magic forcefield (1387) -> (31880, 33083, 7); 17070,16897,7 magic forcefield (1387) -> (1063, 1011, 7); 17072,16897,7 magic forcefield (1387) -> (1116, 1094, 7); 17074,16897,7 magic forcefield (1387) -> (32209, 32300, 6); 30880,32520,8 magic forcefield (1387) -> (30910, 32517, 7); 30948,32592,8 magic forcefield (1387) -> (30976, 32633, 7); 31353,30441,6 magic forcefield (1387) -> (1145, 1152, 6) ...
+- **longe de cidades** (16): 17066,16897,7 magic forcefield (1387) -> (990, 1033, 6); 17068,16897,7 magic forcefield (1387) -> (31880, 33083, 7); 17070,16897,7 magic forcefield (1387) -> (1063, 1011, 7); 17072,16897,7 magic forcefield (1387) -> (1116, 1094, 7); 30880,32520,8 magic forcefield (1387) -> (30910, 32517, 7); 30948,32592,8 magic forcefield (1387) -> (30976, 32633, 7); 31353,30441,6 magic forcefield (1387) -> (1145, 1152, 6); 31271,30509,11 magic forcefield (1387) -> (488, 576, 9) ...
 - **Oken** (14): 32104,30443,8 magic forcefield (1387) -> (20081, 20119, 8); 32292,30403,8 magic forcefield (1387) -> (20272, 20077, 9); 31949,30606,2 magic forcefield (1387) -> (1230, 1160, 6); 31950,30606,2 magic forcefield (1387) -> (1230, 1160, 6); 31957,30652,9 magic forcefield (1387) -> (19983, 20317, 9); 31958,30652,9 magic forcefield (1387) -> (19943, 20332, 9); 31959,30652,9 magic forcefield (1387) -> (19983, 20317, 9); 32069,30536,9 magic forcefield (1387) -> (20082, 20175, 9) ...
 - **Gnomprona** (3): 33656,32755,7 water vortex (41739) -> (33656, 32754, 8); 33739,32779,8 hot geyser (41741) -> (33739, 32780, 7); 33883,32739,8 hot geyser (41741) -> (33883, 32739, 7)
 - **Bounac** (3): 32533,32364,7 magic forcefield (1387) -> (4466, 4585, 6); 32533,32368,7 magic forcefield (1387) -> (4466, 4585, 6); 32725,32387,15 magic forcefield (1387) -> (32745, 32386, 15)
@@ -26,12 +26,12 @@
 - **Varak** (1): 455,446,8 magic forcefield (1387) -> (491, 368, 8)
 - **Svargrond** (1): 32109,30770,2 magic forcefield (1387) -> (1407, 1017, 9)
 
-## Teleportes sem destino (887)
+## Teleportes sem destino (866)
 
 - **Issavi** (128): 33788,31389,6 small boat (3588); 33788,31390,6 small boat (3589); 33788,31391,6 small boat (3590); 33789,31389,6 small boat (3590); 33789,31390,6 small boat (3589); 33789,31391,6 small boat (3588); 33759,31275,7 small boat (3590); 33759,31276,7 small boat (3590) ...
 - **Edron** (93): 33167,31977,8 earth portal (45049); 33055,31910,9 earth portal (45049); 33128,31971,9 earth portal (45049); 33154,31834,10 large crystal teleporter (35320); 33072,31871,15 magic forcefield (1387); 33178,31845,15 magic forcefield (1387); 33114,31887,15 magic forcefield (1387); 33176,31894,15 magic forcefield (1387) ...
 - **Gray Beach** (92): 33240,31249,10 magic forcefield (1387); 33265,31415,15 fire portal (45054); 33492,31060,7 small boat (3594); 33493,31060,7 small boat (3593); 33494,31060,7 small boat (3594); 33495,31060,7 small boat (3595); 33465,31039,9 magic portal (55502); 33526,31014,9 magic portal (55502) ...
-- **Rookgaard** (70): 31977,32166,9 mystic flame (8058); 31929,32171,10 mystic flame (8058); 31945,32174,10 mystic flame (8058); 31948,32174,10 mystic flame (8058); 31952,32174,10 energy portal (32796); 31962,32174,10 energy portal (32796); 31974,32174,10 energy portal (32796); 31953,32187,10 energy portal (32796) ...
+- **Rookgaard** (54): 31977,32166,9 mystic flame (8058); 31929,32171,10 mystic flame (8058); 31945,32174,10 mystic flame (8058); 31948,32174,10 mystic flame (8058); 31952,32174,10 energy portal (32796); 31962,32174,10 energy portal (32796); 31974,32174,10 energy portal (32796); 31953,32187,10 energy portal (32796) ...
 - **Svargrond** (51): 32250,31225,7 small boat (3588); 32162,31327,11 vortex (43483); 32232,31359,11 vortex (43483); 32106,31329,12 vortex (43483); 32089,31319,13 vortex (43483); 32179,31238,14 vortex (43483); 32199,31248,14 vortex (43483); 32244,31254,14 vortex (43483) ...
 - **Venore** (48): 32720,32270,8 vortex (42761); 32986,31861,9 large crystal teleporter (35320); 33013,31880,9 large crystal teleporter (35320); 33019,31886,9 large crystal teleporter (35320); 33022,31902,9 large crystal teleporter (35320); 32980,31907,9 large crystal teleporter (35320); 33001,31916,9 large crystal teleporter (35320); 32959,31952,9 large crystal teleporter (35320) ...
 - **Ab'Dendriel** (45): 32675,31734,11 magic forcefield (54111); 32680,31732,11 magic forcefield (54111); 32678,31738,11 magic forcefield (54111); 32690,31732,11 magic forcefield (54111); 32688,31738,11 magic forcefield (54111); 32693,31736,11 magic forcefield (54111); 32608,31753,9 magic forcefield (1387); 32687,31744,11 magic forcefield (54111) ...
@@ -43,11 +43,11 @@
 - **Feyrist** (25): 33479,31990,7 small boat (3593); 33469,31965,15 strange machine (41743); 33442,31981,15 strange machine (41743); 33446,32040,9 earth portal (45050); 33442,32051,9 earth portal (45049); 33286,32106,9 magic forcefield (1387); 33286,32107,9 magic forcefield (1387); 33287,32106,9 magic forcefield (1387) ...
 - **Farmine** (23): 32885,31503,10 gate of deathstruction (12510); 32885,31504,10 gate of deathstruction (12510); 32896,31508,10 gate of deathstruction (12509); 32897,31508,10 gate of deathstruction (12509); 33023,31520,13 magic forcefield (1387); 32915,31637,14 magic forcefield (1387); 33201,31425,11 magic forcefield (1387); 33199,31439,13 magic forcefield (1387) ...
 - **Gnomprona** (23): 33482,32775,12 magic forcefield (1387); 33662,32682,10 magic forcefield (1387); 33637,32650,12 magic forcefield (1387); 33629,32739,12 magic forcefield (1387); 33677,32689,13 magic forcefield (1387); 33558,32754,14 magic forcefield (1387); 33567,32758,15 magic forcefield (1387); 33714,32797,14 magic forcefield (56973) ...
-- **Thais** (19): 32339,32266,11 mystic flame (1397); 32339,32272,11 mystic flame (1397); 32346,32272,11 mystic flame (1397); 32239,32199,5 magic forcefield (1387); 32238,32200,6 magic forcefield (1387); 32239,32200,6 magic forcefield (1387); 32238,32200,7 magic forcefield (1387); 32239,32200,7 magic forcefield (1387) ...
 - **Kazordoon** (18): 32695,31782,10 magic forcefield (54111); 32760,31813,10 large crystal teleporter (35320); 32628,31863,11 large crystal teleporter (35320); 32708,31859,11 mystic flame (8058); 32864,31845,11 large crystal teleporter (35320); 32481,31905,1 magic forcefield (1387); 32481,31904,4 magic forcefield (1387); 32450,31988,9 magic forcefield (1387) ...
 - **Darashia** (18): 33022,32335,10 magic forcefield (1387); 33022,32337,10 magic forcefield (1387); 33128,32308,8 mystic flame (8058); 33187,32384,8 large crystal teleporter (35320); 33275,32388,8 magic forcefield (1387); 33317,32315,13 magic forcefield (1387); 33046,32439,11 magic forcefield (1387); 33221,32406,5 magic forcefield (1387) ...
 - **Carlin** (16): 32441,31854,12 mystic flame (8058); 32441,31856,12 mystic flame (8058); 32176,31869,15 magic forcefield (1387); 32177,31869,15 magic forcefield (1387); 32219,31913,15 magic forcefield (1387); 32360,31784,8 magic forcefield (1387); 32259,31847,15 magic forcefield (1387); 32267,31847,15 magic forcefield (1387) ...
 - **Ankrahmun** (16): 32970,32983,6 small boat (3588); 33004,32959,7 small boat (3588); 33109,32803,13 magic forcefield (1387); 33116,32656,15 magic forcefield (1387); 33174,32694,14 magic forcefield (1387); 33212,32699,14 magic forcefield (1387); 33211,32701,13 magic forcefield (1387); 32920,32883,8 magic forcefield (1387) ...
+- **Thais** (14): 32339,32266,11 mystic flame (1397); 32339,32272,11 mystic flame (1397); 32346,32272,11 mystic flame (1397); 32239,32199,5 magic forcefield (1387); 32238,32200,6 magic forcefield (1387); 32239,32200,6 magic forcefield (1387); 32240,32199,5 magic forcefield (1387); 32251,32200,5 magic forcefield (1387) ...
 - **Bounac** (10): 32422,32446,7 small boat (3595); 32405,32498,10 mystic flame (1397); 32424,32500,10 mystic flame (1397); 32393,32514,7 small boat (3590); 32480,32601,15 magic forcefield (1387); 32616,32529,13 magic forcefield (1387); 32208,32433,10 magic forcefield (1387); 32212,32433,10 magic forcefield (1387) ...
 - **Varak** (8): 319,345,7 small boat (3595); 320,345,7 small boat (3595); 455,445,8 small boat (3590); 455,446,8 small boat (3588); 455,447,8 small boat (3590); 321,471,7 small boat (3595); 322,471,7 small boat (3593); 323,471,7 small boat (3595)
 - **Roshamuul** (7): 33669,32268,8 ruined stairs (40142); 33665,32279,8 ruined stairs (40143); 33659,32287,9 ruined stairs (40143); 33668,32273,10 ruined stairs (40143); 33676,32279,10 ruined stairs (40142); 33672,32295,10 ruined stairs (40142); 33700,32292,10 ruined stairs (40143)
@@ -57,7 +57,7 @@
 - **Trekolt** (2): 122,86,10 magic forcefield (1387); 304,74,3 magic forcefield (1387)
 - **Saund** (2): 136,553,3 magic forcefield (1387); 182,669,13 magic forcefield (1387)
 
-## Escadas/rampas de subir sem saida em cima (124)
+## Escadas/rampas de subir sem saida em cima (123)
 
 - **Gray Beach** (52): 33579,31066,9 ramp (1557) -> (33579, 31067, 8); 33579,31067,9 ramp (1398) -> (33580, 31067, 8); 33580,31066,9 ramp (1402) -> (33580, 31067, 8); 33581,31066,9 ramp (1402) -> (33581, 31067, 8); 33582,31066,9 ramp (1402) -> (33582, 31067, 8); 33583,31066,9 ramp (1559) -> (33583, 31067, 8); 33583,31067,9 ramp (1400) -> (33582, 31067, 8); 33579,31068,9 ramp (1398) -> (33580, 31068, 8) ...
 - **Cobra Bastion** (32): 33317,32653,11 ramp (1404) -> (33317, 32652, 10); 33320,32653,11 ramp (1404) -> (33320, 32652, 10); 33325,32653,11 ramp (1404) -> (33325, 32652, 10); 33328,32653,11 ramp (1404) -> (33328, 32652, 10); 33333,32653,11 ramp (1404) -> (33333, 32652, 10); 33336,32653,11 ramp (1404) -> (33336, 32652, 10); 33318,32666,11 ramp (1555) -> (33318, 32665, 10); 33318,32667,11 ramp (1555) -> (33318, 32666, 10) ...
@@ -68,9 +68,8 @@
 - **Gnomprona** (2): 33445,32801,9 ramp (1392) -> (33445, 32802, 8); 33424,32842,11 ramp (1392) -> (33424, 32843, 10)
 - **Ankrahmun** (2): 33229,32829,7 ramp (1557) -> (33229, 32830, 6); 33240,32829,7 ramp (1559) -> (33240, 32830, 6)
 - **Krailos** (1): 33603,31902,5 stairs (40755) -> (33604, 31902, 4)
-- **Liberty Bay** (1): 32041,32933,7 ramp (1390) -> (32040, 32933, 6)
 
-## Buracos/escadas de descer sem piso embaixo (565)
+## Buracos/escadas de descer sem piso embaixo (566)
 
 - **Farmine** (107): 33151,31484,8 hole (8250) -> (33151, 31484, 9); 33114,31495,8 hole (8249) -> (33114, 31495, 9); 33113,31500,8 hole (8250) -> (33113, 31500, 9); 33126,31491,8 hole (8250) -> (33126, 31491, 9); 33125,31494,8 hole (8249) -> (33125, 31494, 9); 33135,31493,8 hole (8249) -> (33135, 31493, 9); 33127,31499,8 hole (8250) -> (33127, 31499, 9); 33151,31491,8 hole (8250) -> (33151, 31491, 9) ...
 - **Roshamuul** (85): 33380,32383,15 insectoid hive (32961) -> (33380, 32383, 16); 33385,32381,15 insectoid hive (32961) -> (33385, 32381, 16); 33394,32383,15 insectoid hive (32961) -> (33394, 32383, 16); 33398,32380,15 insectoid hive (32961) -> (33398, 32380, 16); 33411,32382,15 insectoid hive (32961) -> (33411, 32382, 16); 33431,32381,15 insectoid hive (32961) -> (33431, 32381, 16); 33374,32386,15 insectoid hive (32961) -> (33374, 32386, 16); 33398,32406,15 insectoid hive (32961) -> (33398, 32406, 16) ...
@@ -96,22 +95,27 @@
 - **Gnomprona** (3): 33775,32782,5 stairs (459) -> (33775, 32782, 6); 33637,32838,15 cave entrance (8203) -> (33637, 32838, 16); 33765,32906,15 cave entrance (8203) -> (33765, 32906, 16)
 - **Cobra Bastion** (2): 33385,32664,7 cave entrance (8212) -> (33385, 32664, 8); 33480,32623,9 stairs (459) -> (33480, 32623, 10)
 - **Svargrond** (2): 32029,30831,3 grass (293) -> (32029, 30831, 4); 31943,31046,2 stairs (459) -> (31943, 31046, 3)
+- **gm** (1): 32365,31608,7 stairs (3219) -> (32365, 31608, 8)
 - **Issavi** (1): 33740,31334,7 open trapdoor (9625) -> (33740, 31334, 8)
 - **Gengia** (1): 31291,31262,4 trapdoor (369) -> (31291, 31262, 5)
 
 ## Monstros nascendo fora do mapa ou em lugar bloqueado (18)
 
-- **Darashia** (7): 33026,32435,7 Ghoul; 33153,32360,5 Larva; 33140,32363,5 Cobra; 33018,32457,6 Skeleton; 33004,32460,6 Demon Skeleton; 33084,32531,6 Bat; 33085,32532,6 Bat
-- **Ankrahmun** (3): 32948,32669,7 Cave Rat; 32940,32689,7 Spider; 32962,32693,7 Snake
-- **Venore** (2): 32846,32163,5 Scorpion; 33016,32136,6 Rat
-- **Farmine** (2): 32948,31577,6 Vampire; 32944,31580,6 Vampire
-- **Edron** (2): 33219,31649,6 Wyvern; 33221,31651,6 Wyvern
+- **Darashia** (6): 33026,32435,7 Ghoul; 32890,32514,7 Bug; 33153,32360,5 Larva; 33140,32363,5 Cobra; 33018,32457,6 Skeleton; 33004,32460,6 Demon Skeleton
+- **Ankrahmun** (5): 32948,32669,7 Cave Rat; 32940,32689,7 Spider; 32962,32693,7 Snake; 32964,32776,7 Poison Spider; 32953,32784,7 Lizard Templar
+- **Venore** (3): 32959,32236,7 Swamp Troll; 32846,32163,5 Scorpion; 33016,32136,6 Rat
+- **Svargrond** (1): 32066,31086,7 Penguin
+- **Gray Beach** (1): 33333,31555,7 Lizard Sentinel
 - **Carlin** (1): 32441,31726,7 Deer
-- **Gray Beach** (1): 33384,31282,6 Grand Canon Dominus
+- **Port Hope** (1): 32855,32510,7 Kongra
 
 ## Monstros nascendo em protection zone (1)
 
 - **Yalahar** (1): 33067,31103,2 Lizard Zaogun
+
+## NPCs fora do mapa ou em lugar bloqueado (1)
+
+- **Thais** (1): 32273,32212,7 Rashid
 
 ## Unique ids repetidos (3)
 
