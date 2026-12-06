@@ -38,9 +38,11 @@ FOLGARIA_PORTAIS_POS = {
 }
 
 -- hunts que se entra por um bueiro (sewer grate) em vez de portal: pisar ou usar o bueiro leva para a hunt.
--- portalAntigo: portal que existia antes no mapa (o servidor tira ao ligar); volta: onde o portal de volta da hunt deixa
+-- portalAntigo: portal que existia antes no mapa (o servidor tira ao ligar); volta: onde o portal de volta da hunt deixa;
+-- placa: placa (street sign) que indica o bueiro; direcao: de onde a placa esta, para que lado fica o bueiro
 FOLGARIA_BUEIROS = {
-	[1] = {pos = Position(204, 517, 7), portalAntigo = Position(115, 476, 11), volta = Position(205, 517, 7)},
+	[1] = {pos = Position(204, 517, 7), portalAntigo = Position(115, 476, 11), volta = Position(205, 517, 7),
+		placa = Position(210, 509, 7), direcao = "logo a sudoeste daqui"},
 }
 
 -- saidas por corda/exani tera: num piso marcado (rope spot), usar corda ou exani tera leva para "destino"

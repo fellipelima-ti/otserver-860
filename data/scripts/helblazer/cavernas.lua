@@ -53,6 +53,7 @@ portal:register()
 -- bueiro: tambem entra clicando em "usar" (de perto)
 local BUEIRO = 430
 local ROPE_SPOT = 384
+local PLACA = 1438 -- street sign (de pe, da para ler de longe)
 local usarBueiro = Action()
 function usarBueiro.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local p, b = player:getPosition(), item:getPosition()
@@ -89,6 +90,15 @@ function bueiros.onStartup()
 				if c then
 					grade:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, string.format("Bueiro para %s (hunt VIP, level %d+).", c.nome, c.level))
 				end
+			end
+		end
+		-- placa indicando o bueiro
+		local tp = b.placa and Tile(b.placa)
+		if tp and c then
+			local placa = tp:getItemById(PLACA) or Game.createItem(PLACA, 1, b.placa)
+			if placa then
+				placa:setAttribute(ITEM_ATTRIBUTE_TEXT, string.format("Hunt %d: %s\nLevel %d+ (VIP)\n\nEntrada pelo bueiro %s.\nPara voltar: corda ou exani tera no ponto marcado, perto da chegada.",
+					i, c.nome, c.level, b.direcao or "aqui perto"))
 			end
 		end
 		-- volta: o portal de volta da hunt (ao lado da chegada) vira um rope spot; corda ou exani tera ali leva
