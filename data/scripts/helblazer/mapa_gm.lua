@@ -174,6 +174,18 @@ local function destinoEscada(pos)
 	return d, "sobe"
 end
 
+local LADDERS = {[1386] = true, [3678] = true, [5543] = true, [8599] = true, [10035] = true, [48656] = true, [51129] = true,
+	[51130] = true, [51262] = true, [53770] = true, [54243] = true}
+
+local function temLadder(pos)
+	local t = Tile(pos)
+	for _, it in ipairs(t and t:getItems() or {}) do
+		if LADDERS[it:getId()] then
+			return it
+		end
+	end
+end
+
 local cmdEscada = TalkAction("/escada")
 function cmdEscada.onSay(player, words, param)
 	if not player:getGroup():getAccess() then
@@ -182,8 +194,25 @@ function cmdEscada.onSay(player, words, param)
 	local pos = frente(player)
 	local d, tipo = destinoEscada(pos)
 	local texto
-	if not d then
-		texto = string.format("(%d,%d,%d): %s.", pos.x, pos.y, pos.z, tipo)
+	local ladder = temLadder(pos)
+	if not d and ladder then
+		local up = Position(pos.x, pos.y, pos.z)
+		up:moveUpstairs()
+		local t = Tile(up)
+		texto = string.format("(%d,%d,%d): e uma ladder (%d): clique nela para subir; leva para (%d,%d,%d)%s.", pos.x, pos.y, pos.z, ladder:getId(), up.x, up.y, up.z,
+			(t and t:getGround()) and "" or " - NAO TEM PISO la em cima")
+	elseif not d then
+		-- procura escada/ladder nos pisos vizinhos (as vezes o jogador olha para o piso do lado)
+		local perto = {}
+		for dx = -1, 1 do
+			for dy = -1, 1 do
+				local p2 = Position(pos.x + dx, pos.y + dy, pos.z)
+				if (dx ~= 0 or dy ~= 0) and (destinoEscada(p2) or temLadder(p2)) then
+					perto[#perto + 1] = string.format("%d,%d,%d", p2.x, p2.y, p2.z)
+				end
+			end
+		end
+		texto = string.format("(%d,%d,%d): %s.%s", pos.x, pos.y, pos.z, tipo, #perto > 0 and (" Tem escada/ladder ao lado em " .. table.concat(perto, " / ") .. ": olhe para ela e use /escada de novo.") or "")
 	else
 		local t = Tile(d)
 		local motivo

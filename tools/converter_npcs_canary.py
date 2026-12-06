@@ -5,7 +5,8 @@ FolgaOt - converte NPCs do Canary (opentibiabr) para o nosso TFS 1.5.
 Uso (na pasta do servidor, depois de tools/portar_quests_canary.py):
   python3 tools/converter_npcs_canary.py <pasta do canary> <Tibia.dat do cliente> [roupas_vazias.pkl]
 
-- Pega os NPCs do Canary que nao temos (pelo nome) e cujo lugar no mapa do Canary existe no nosso mapa;
+- Pega os NPCs do Canary que nao temos (pelo nome e pelo lugar: a ate 3 sqm de um NPC nosso e o mesmo, so com o nome
+  traduzido) e cujo lugar no mapa do Canary existe no nosso mapa;
 - grava data/npc/<Nome>.xml e data/npc/scripts/canary/<arquivo>.lua: o script do Canary roda pela camada
   data/npc/lib/canary_compat.lua (biblioteca de NPC do Canary num ambiente proprio);
 - Storage.X do Canary vira numero: o mesmo das quests portadas (QS em data/scripts/lib/quests_canary_dados.lua) ou um
@@ -90,13 +91,35 @@ def main():
 			posicoes.setdefault(nome, []).append(pos)
 
 	ja = nossos_npcs()
+	# os nossos NPCs foram renomeados (portugues): o mesmo NPC do Canary nasce a ate 3 sqm de um nosso -> fica de fora
+	sp_txt = open(SPAWN, encoding='latin-1').read()
+	sp_txt = re.sub(r'<!-- NPCS CANARY INICIO -->.*?<!-- NPCS CANARY FIM -->', '', sp_txt, flags=re.S)
+	perto_nosso = {}
+	for m in re.finditer(r'<spawn centerx="(\d+)" centery="(\d+)" centerz="(\d+)"[^>]*>(.*?)</spawn>', sp_txt, re.S):
+		cx, cy = int(m.group(1)), int(m.group(2))
+		for linha in re.findall(r'[ \t]*<npc [^>]*/>\n?', m.group(4)):
+			nx = cx + int(re.search(r' x="(-?\d+)"', linha).group(1))
+			ny = cy + int(re.search(r' y="(-?\d+)"', linha).group(1))
+			nz = int(re.search(r' z="(\d+)"', linha).group(1))
+			for dx in range(-3, 4):
+				for dy in range(-3, 4):
+					perto_nosso.setdefault((nx + dx, ny + dy, nz), linha)
+	# NPC de quest portada (usa as mesmas storages dos scripts da quest): o do Canary substitui o nosso naquele lugar,
+	# senao a quest nao reconhece o que o jogador fez
+	qs_nomes = set(qs)
+	trocados = set()
 	candidatos = {k: v for k, v in arquivos.items() if k not in ja and k in posicoes and k not in PULAR}
 	tiles = ler_tiles(MAPA, {p for k in candidatos for p in posicoes[k]})
 	flags = carregar_flags('data/items/items.otb')
 	os.makedirs('data/npc/scripts/canary', exist_ok=True)
 	feitos, sem_visual, spawns = [], [], []
 	for k, (nome, arq, t) in sorted(candidatos.items()):
-		lugares = [p for p in posicoes[k] if p in tiles and andavel(tiles[p], flags)]
+		de_quest = bool(set(re.findall(r'(?:Storage|GlobalStorage)\.[A-Za-z0-9_.]+', t)) & qs_nomes)
+		lugares = [p for p in posicoes[k] if p in tiles and andavel(tiles[p], flags) and (de_quest or p not in perto_nosso)]
+		if de_quest:
+			for p in lugares:
+				if p in perto_nosso:
+					trocados.add(perto_nosso[p])
 		if not lugares:
 			continue
 		lt = re.search(r'lookType\s*=\s*(\d+)', t)
@@ -141,10 +164,12 @@ def main():
 	json.dump(novos, open(STORAGES, 'w'), indent=0, sort_keys=True)
 	sp = open(SPAWN, encoding='latin-1').read()
 	sp = re.sub(r'\n?\t<!-- NPCS CANARY INICIO -->.*?<!-- NPCS CANARY FIM -->', '', sp, flags=re.S)
+	for bloco in trocados:
+		sp = sp.replace(bloco, '', 1)
 	i = sp.rfind('</spawns>')
 	sp = sp[:i].rstrip() + '\n\t<!-- NPCS CANARY INICIO -->\n' + '\n'.join(spawns) + '\n\t<!-- NPCS CANARY FIM -->\n' + sp[i:]
 	open(SPAWN, 'w', encoding='latin-1').write(sp)
-	print('NPCs convertidos: %d (spawns %d); sem aparencia no cliente: %d; storages novos: %d' % (len(feitos), len(spawns), len(sem_visual), len(novos)))
+	print('NPCs convertidos: %d (spawns %d); NPCs nossos trocados pelo de quest do Canary: %d; sem aparencia no cliente: %d; storages novos: %d' % (len(feitos), len(spawns), len(trocados), len(sem_visual), len(novos)))
 
 
 if __name__ == '__main__':

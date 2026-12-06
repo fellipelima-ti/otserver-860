@@ -491,7 +491,7 @@ Tabela `folgaot_bosstiario` (criada sozinha).
 
 `data/scripts/helblazer/mapa_gm.lua`: `/itens` mostra os itens do piso à frente e do seu piso (id e nome);
 `/tiraritem <id>` tira o item do piso à frente (ou do seu); `/tiraritem <id> <raio>` tira esse item num raio (até 10) no
-mesmo andar. `/escada` (olhando para uma escada, rampa, buraco ou alçapão) diz para onde ela leva e por que não deixa passar (sem piso no destino, destino bloqueado e por qual item, alguém parado); cada uso fica em `data/logs/escadas.txt`. Cada remoção é anotada em `data/world/forgotten-remover.txt` (x,y,z,id; fora do git, então a atualização não
+mesmo andar. `/escada` (olhando para uma escada, rampa, buraco ou alçapão) diz para onde ela leva e por que não deixa passar (sem piso no destino, destino bloqueado e por qual item, alguém parado); cada uso fica em `data/logs/escadas.txt`. Reconhece ladders e aponta escada no piso vizinho. Ladders do Tibia atual (e 8599/10035 do 8.60) sobem com um clique: `data/scripts/helblazer/escadas_novas.lua`. Cada remoção é anotada em `data/world/forgotten-remover.txt` (x,y,z,id; fora do git, então a atualização não
 apaga) e refeita toda vez que o servidor liga. Serve para peças de parede/montanha do Tibia atual que ficaram soltas no mapa
 e aparecem como "sombras".
 
@@ -639,7 +639,7 @@ ambiente próprio (os nossos NPCs continuam com a biblioteca deles) e as funçõ
 imitadas (interação com vários jogadores, `Game.createNpcType`, loja do `npcConfig.shop` na janela de trade, `\z` do Lua 5.2...).
 Storage do Canary vira o mesmo número das quests portadas (QS) ou um número novo a partir de 62000
 (`tools/npcs_canary_storages.json`, estável entre conversões); ids de item do cliente viram ids do servidor.
-Ficam de fora os que dependem de coisas que não temos (lista `PULAR` no conversor).
+Ficam de fora os que dependem de coisas que não temos (lista `PULAR` no conversor) e os que repetem um NPC nosso (os nossos foram renomeados para português: NPC do Canary a até 3 sqm de um nosso é o mesmo). Exceção: NPC de quest portada (usa as mesmas storages dos scripts da quest) substitui o nosso naquele lugar, senão a quest não reconhece o que o jogador fez (ex.: The Queen of the Banshees).
 
 ## Quests (baús do Tibia atual)
 

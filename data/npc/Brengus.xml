@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- FolgaOt: NPC do Canary (tools/converter_npcs_canary.py) -->
-<npc name="Brengus" script="canary/brengus.lua" walkinterval="2000" floorchange="0">
-	<health now="100" max="100" />
-	<look type="132" head="79" body="76" legs="76" feet="114" addons="0" />
-</npc>

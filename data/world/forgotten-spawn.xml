@@ -3134,7 +3134,6 @@
 		<monster name="Demon Skeleton" x="0" y="2" z="2" spawntime="60" />
 	</spawn>
 	<spawn centerx="33104" centery="32520" centerz="2" radius="1">
-		<npc name="Joalheiro Nabor" x="-1" y="0" z="2" spawntime="60" />
 	</spawn>
 	<spawn centerx="33096" centery="32528" centerz="2" radius="4">
 		<monster name="Blue Djinn" x="3" y="-3" z="2" spawntime="59" />
@@ -3153,7 +3152,6 @@
 		<monster name="Energy Elemental" x="1" y="0" z="2" spawntime="60" />
 	</spawn>
 	<spawn centerx="33045" centery="32621" centerz="2" radius="1">
-		<npc name="Mercador Iago" x="0" y="-1" z="2" spawntime="60" />
 	</spawn>
 	<spawn centerx="33037" centery="32628" centerz="2" radius="4">
 		<monster name="Stalker" x="2" y="-3" z="2" spawntime="59" />
@@ -11152,7 +11150,6 @@
 		<monster name="Orc Warrior" x="0" y="4" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="33213" centery="31792" centerz="6" radius="2">
-		<npc name="Ferreiro Vilardo" x="1" y="1" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32615" centery="31793" centerz="6" radius="1">
 		<monster name="Goblin" x="0" y="1" z="6" spawntime="60" />
@@ -11636,7 +11633,6 @@
 		<monster name="Elf Scout" x="-1" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32311" centery="32172" centerz="6" radius="2">
-		<npc name="Guarda Real Stutch" x="-1" y="-2" z="6" spawntime="60" />
 		<npc name="Guarda Real Harsky" x="1" y="-2" z="6" spawntime="60" />
 		<npc name="Rei Tiberio" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
@@ -14445,7 +14441,6 @@
 		<monster name="Slime" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32895" centery="31139" centerz="7" radius="1">
-		<npc name="Mercador Iago" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32059" centery="31140" centerz="7" radius="3">
 		<monster name="Ice Golem" x="3" y="0" z="7" spawntime="59" />
@@ -23253,7 +23248,6 @@
 		<monster name="Bug" x="2" y="2" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32359" centery="32198" centerz="7" radius="2">
-		<npc name="Ferreiro Samuel" x="2" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32441" centery="32198" centerz="7" radius="5">
 		<monster name="Snake" x="2" y="-4" z="7" spawntime="60" />
@@ -72707,7 +72701,6 @@
 	<spawn centerx="32260" centery="31864" centerz="14" radius="3">
 		<monster name="Banshee" x="-1" y="-2" z="14" spawntime="60" />
 		<monster name="Ghost" x="1" y="-2" z="14" spawntime="60" />
-		<npc name="Banshee Queen" x="-3" y="1" z="14" spawntime="60" />
 		<monster name="Mummy" x="2" y="1" z="14" spawntime="120" />
 		<monster name="Mummy" x="-2" y="2" z="14" spawntime="60" />
 	</spawn>
@@ -77983,7 +77976,6 @@
 	</spawn>
 	<!-- CIDADE RATHLETON INICIO -->
 	<spawn centerx="33641" centery="31957" centerz="6" radius="1">
-		<npc name="Marinheiro Folga" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="33593" centery="31899" centerz="6" radius="1">
 		<npc name="Sacerdotisa Celeste" x="0" y="0" z="6" spawntime="60" />
@@ -188644,7 +188636,6 @@
 		<npc name="Marinheiro Folga" x="0" y="0" z="11" spawntime="60" />
 	</spawn>
 	<spawn centerx="33517" centery="32854" centerz="14" radius="1">
-		<npc name="Marinheiro Folga" x="0" y="0" z="14" spawntime="60" />
 	</spawn>
 	<spawn centerx="33490" centery="32223" centerz="7" radius="1">
 		<npc name="Marinheiro Folga" x="0" y="0" z="7" spawntime="60" />
@@ -229548,12 +229539,6 @@
 	<spawn centerx="33619" centery="31884" centerz="4" radius="2">
 		<npc name="Alaistar" x="0" y="0" z="4" spawntime="60" />
 	</spawn>
-	<spawn centerx="33256" centery="31839" centerz="3" radius="2">
-		<npc name="Alexander" x="0" y="0" z="3" spawntime="60" />
-	</spawn>
-	<spawn centerx="32361" centery="31782" centerz="7" radius="2">
-		<npc name="Alia" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="32091" centery="32447" centerz="7" radius="2">
 		<npc name="Alissa" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
@@ -229568,9 +229553,6 @@
 	</spawn>
 	<spawn centerx="33941" centery="31465" centerz="7" radius="2">
 		<npc name="Alyxo" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="33217" centery="31813" centerz="8" radius="2">
-		<npc name="Amanda" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="32693" centery="31658" centerz="6" radius="2">
 		<npc name="Amarie" x="0" y="0" z="6" spawntime="60" />
@@ -229596,26 +229578,14 @@
 	<spawn centerx="32852" centery="32124" centerz="7" radius="2">
 		<npc name="Appaloosa" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
-	<spawn centerx="33149" centery="32842" centerz="4" radius="2">
-		<npc name="Arkhothep" x="0" y="0" z="4" spawntime="60" />
-	</spawn>
-	<spawn centerx="33220" centery="32403" centerz="7" radius="2">
-		<npc name="Asima" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="32096" centery="32219" centerz="5" radius="2">
 		<npc name="Asralius" x="0" y="0" z="5" spawntime="60" />
-	</spawn>
-	<spawn centerx="33948" centery="31506" centerz="7" radius="2">
-		<npc name="Atur" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33422" centery="32262" centerz="7" radius="2">
 		<npc name="Aurita" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33062" centery="31153" centerz="15" radius="2">
 		<npc name="Awarness Of The Emperor" x="0" y="0" z="15" spawntime="60" />
-	</spawn>
-	<spawn centerx="33593" centery="31899" centerz="6" radius="2">
-		<npc name="Azalea" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="33652" centery="31883" centerz="5" radius="2">
 		<npc name="Barazbaz" x="0" y="0" z="5" spawntime="60" />
@@ -229628,9 +229598,6 @@
 	</spawn>
 	<spawn centerx="32596" centery="31745" centerz="7" radius="2">
 		<npc name="Benevola" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="32349" centery="32219" centerz="7" radius="2">
-		<npc name="Benjamin" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32657" centery="31909" centerz="9" radius="2">
 		<npc name="Bezil" x="0" y="0" z="9" spawntime="60" />
@@ -229653,12 +229620,6 @@
 	<spawn centerx="33274" centery="32388" centerz="7" radius="2">
 		<npc name="Bozarn" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
-	<spawn centerx="32634" centery="32747" centerz="6" radius="2">
-		<npc name="Brengus" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
-	<spawn centerx="32595" centery="32745" centerz="7" radius="2">
-		<npc name="Brewster" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="33890" centery="31021" centerz="7" radius="2">
 		<npc name="Bright Percht Sleigh" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
@@ -229677,17 +229638,8 @@
 	<spawn centerx="32317" centery="31751" centerz="5" radius="2">
 		<npc name="Bunny Bonecrusher" x="0" y="0" z="5" spawntime="60" />
 	</spawn>
-	<spawn centerx="33494" centery="32568" centerz="7" radius="2">
-		<npc name="Captain Chelop" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="33479" centery="31986" centerz="7" radius="2">
 		<npc name="Captain Gulliver" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="33902" centery="31462" centerz="6" radius="2">
-		<npc name="Captain Harava" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
-	<spawn centerx="32190" centery="31957" centerz="6" radius="2">
-		<npc name="Captain Jack" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="33791" centery="31383" centerz="6" radius="2">
 		<npc name="Captain Jack Rat" x="0" y="0" z="6" spawntime="60" />
@@ -229695,14 +229647,8 @@
 	<spawn centerx="32097" centery="31964" centerz="6" radius="2">
 		<npc name="Captain Kurt" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
-	<spawn centerx="33491" centery="31710" centerz="6" radius="2">
-		<npc name="Captain Pelagia" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
 	<spawn centerx="32056" centery="32368" centerz="6" radius="2">
 		<npc name="Captain Tiberius" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
-	<spawn centerx="32292" centery="32818" centerz="7" radius="2">
-		<npc name="Cedrik" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32301" centery="31815" centerz="6" radius="2">
 		<npc name="Cerdras" x="0" y="0" z="6" spawntime="60" />
@@ -229712,9 +229658,6 @@
 	</spawn>
 	<spawn centerx="33078" centery="31022" centerz="2" radius="2">
 		<npc name="Chrak" x="0" y="0" z="2" spawntime="60" />
-	</spawn>
-	<spawn centerx="32790" centery="31236" centerz="5" radius="2">
-		<npc name="Chuckles" x="0" y="0" z="5" spawntime="60" />
 	</spawn>
 	<spawn centerx="32097" centery="32218" centerz="7" radius="2">
 		<npc name="Cipfried" x="0" y="0" z="7" spawntime="60" />
@@ -229782,9 +229725,6 @@
 	<spawn centerx="32768" centery="31771" centerz="10" radius="2">
 		<npc name="Doctor Gnomedix" x="0" y="0" z="10" spawntime="60" />
 	</spawn>
-	<spawn centerx="32389" centery="32229" centerz="7" radius="2">
-		<npc name="Donald McRonald" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="33641" centery="31957" centerz="6" radius="2">
 		<npc name="Doubleday" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
@@ -229805,9 +229745,6 @@
 	</spawn>
 	<spawn centerx="32618" centery="31938" centerz="8" radius="2">
 		<npc name="Duria" x="0" y="0" z="8" spawntime="60" />
-	</spawn>
-	<spawn centerx="33173" centery="31801" centerz="7" radius="2">
-		<npc name="Ebenizer" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32291" centery="32292" centerz="7" radius="2">
 		<npc name="Eclesius" x="0" y="0" z="7" spawntime="60" />
@@ -229857,9 +229794,6 @@
 	<spawn centerx="32626" centery="31916" centerz="5" radius="2">
 		<npc name="Etzel" x="0" y="0" z="5" spawntime="60" />
 	</spawn>
-	<spawn centerx="32326" centery="31780" centerz="7" radius="2">
-		<npc name="Eva" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="33223" centery="31059" centerz="9" radius="2">
 		<npc name="Ezean" x="0" y="0" z="9" spawntime="60" />
 	</spawn>
@@ -229875,17 +229809,8 @@
 	<spawn centerx="32238" centery="32048" centerz="13" radius="2">
 		<npc name="Farhilorn Of The Winter Court" x="0" y="0" z="13" spawntime="60" />
 	</spawn>
-	<spawn centerx="33131" centery="32820" centerz="5" radius="2">
-		<npc name="Fenech" x="0" y="0" z="5" spawntime="60" />
-	</spawn>
-	<spawn centerx="32634" centery="32739" centerz="6" radius="2">
-		<npc name="Ferks" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
 	<spawn centerx="33570" centery="31926" centerz="7" radius="2">
 		<npc name="Fillias" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="32686" centery="31687" centerz="8" radius="2">
-		<npc name="Finarfin" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="33621" centery="31419" centerz="10" radius="2">
 		<npc name="Flickering Soul" x="0" y="0" z="10" spawntime="60" />
@@ -229895,12 +229820,6 @@
 	</spawn>
 	<spawn centerx="32585" centery="31500" centerz="14" radius="2">
 		<npc name="Frafnar" x="0" y="0" z="14" spawntime="60" />
-	</spawn>
-	<spawn centerx="32970" centery="32080" centerz="6" radius="2">
-		<npc name="Frans" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
-	<spawn centerx="32345" centery="32808" centerz="7" radius="2">
-		<npc name="Frederik" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32358" centery="32209" centerz="7" radius="2">
 		<npc name="Frodo" x="0" y="0" z="7" spawntime="60" />
@@ -229931,9 +229850,6 @@
 	</spawn>
 	<spawn centerx="32588" centery="31942" centerz="0" radius="2">
 		<npc name="Gewen" x="0" y="0" z="0" spawntime="60" />
-	</spawn>
-	<spawn centerx="33627" centery="31655" centerz="7" radius="2">
-		<npc name="Ghorza" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32996" centery="31919" centerz="10" radius="2">
 		<npc name="Gnomad" x="0" y="0" z="10" spawntime="60" />
@@ -230013,15 +229929,6 @@
 	<spawn centerx="32803" centery="31190" centerz="7" radius="2">
 		<npc name="Golem Guardian" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
-	<spawn centerx="32377" centery="32200" centerz="7" radius="2">
-		<npc name="Gorn" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="33611" centery="31886" centerz="6" radius="2">
-		<npc name="Graham" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
-	<spawn centerx="32372" centery="32182" centerz="7" radius="2">
-		<npc name="Grof, The Guard" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="32609" centery="31515" centerz="14" radius="2">
 		<npc name="Grombur" x="0" y="0" z="14" spawntime="60" />
 	</spawn>
@@ -230043,26 +229950,8 @@
 	<spawn centerx="32381" centery="31812" centerz="7" radius="2">
 		<npc name="Guide Alexena" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
-	<spawn centerx="32275" centery="32894" centerz="6" radius="2">
-		<npc name="Guide Davina" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
-	<spawn centerx="32804" centery="31269" centerz="6" radius="2">
-		<npc name="Guide Edna" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
-	<spawn centerx="32952" centery="32030" centerz="6" radius="2">
-		<npc name="Guide Elena" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
-	<spawn centerx="33181" centery="31771" centerz="6" radius="2">
-		<npc name="Guide Jonathan" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
-	<spawn centerx="32319" centery="32208" centerz="6" radius="2">
-		<npc name="Guide Luke" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
 	<spawn centerx="33891" centery="31474" centerz="7" radius="2">
 		<npc name="Guide Meruka" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="32726" centery="31663" centerz="6" radius="2">
-		<npc name="Guide Thelandil" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32543" centery="32787" centerz="6" radius="2">
 		<npc name="Guide Tiko" x="0" y="0" z="6" spawntime="60" />
@@ -230081,12 +229970,6 @@
 	</spawn>
 	<spawn centerx="32592" centery="31445" centerz="9" radius="2">
 		<npc name="Harog" x="0" y="0" z="9" spawntime="60" />
-	</spawn>
-	<spawn centerx="33109" centery="32525" centerz="4" radius="2">
-		<npc name="Haroun" x="0" y="0" z="4" spawntime="60" />
-	</spawn>
-	<spawn centerx="32312" centery="32170" centerz="6" radius="2">
-		<npc name="Harsky" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="33356" centery="31982" centerz="7" radius="2">
 		<npc name="Hawkhurst" x="0" y="0" z="7" spawntime="60" />
@@ -230108,9 +229991,6 @@
 	</spawn>
 	<spawn centerx="32070" centery="31900" centerz="5" radius="2">
 		<npc name="Inigo" x="0" y="0" z="5" spawntime="60" />
-	</spawn>
-	<spawn centerx="33924" centery="31476" centerz="5" radius="2">
-		<npc name="Iptar-Sin" x="0" y="0" z="5" spawntime="60" />
 	</spawn>
 	<spawn centerx="32653" centery="31926" centerz="11" radius="2">
 		<npc name="Isimov" x="0" y="0" z="11" spawntime="60" />
@@ -230136,9 +230016,6 @@
 	<spawn centerx="31939" centery="32502" centerz="8" radius="2">
 		<npc name="Jamesfrancis" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="32338" centery="32834" centerz="7" radius="2">
-		<npc name="Jefrey" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="32638" centery="31888" centerz="9" radius="2">
 		<npc name="Jimbin" x="0" y="0" z="9" spawntime="60" />
 	</spawn>
@@ -230148,17 +230025,11 @@
 	<spawn centerx="33935" centery="31484" centerz="5" radius="2">
 		<npc name="Kallimae" x="0" y="0" z="5" spawntime="60" />
 	</spawn>
-	<spawn centerx="33213" centery="32453" centerz="1" radius="2">
-		<npc name="Kasmir" x="0" y="0" z="1" spawntime="60" />
-	</spawn>
 	<spawn centerx="33636" centery="31679" centerz="8" radius="2">
 		<npc name="Kaya" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
 	<spawn centerx="33494" centery="31057" centerz="7" radius="2">
 		<npc name="Kendra" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="33916" centery="31506" centerz="7" radius="2">
-		<npc name="Khanna" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32581" centery="31401" centerz="8" radius="2">
 		<npc name="Kihil, The Guard" x="0" y="0" z="8" spawntime="60" />
@@ -230168,9 +230039,6 @@
 	</spawn>
 	<spawn centerx="33596" centery="30991" centerz="14" radius="2">
 		<npc name="Kizar" x="0" y="0" z="14" spawntime="60" />
-	</spawn>
-	<spawn centerx="32211" centery="31132" centerz="7" radius="2">
-		<npc name="Kjesse" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33773" centery="32200" centerz="14" radius="2">
 		<npc name="Klom Stonecutter" x="0" y="0" z="14" spawntime="60" />
@@ -230183,9 +230051,6 @@
 	</spawn>
 	<spawn centerx="32651" centery="31887" centerz="9" radius="2">
 		<npc name="Kroox" x="0" y="0" z="9" spawntime="60" />
-	</spawn>
-	<spawn centerx="32287" centery="32264" centerz="7" radius="2">
-		<npc name="Kulag, The Guard" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33836" centery="32125" centerz="14" radius="2">
 		<npc name="Lardoc Bashsmite" x="0" y="0" z="14" spawntime="60" />
@@ -230223,9 +230088,6 @@
 	<spawn centerx="33469" centery="31027" centerz="7" radius="2">
 		<npc name="Lora" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
-	<spawn centerx="32787" centery="31277" centerz="7" radius="2">
-		<npc name="Lorietta" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="32440" centery="31851" centerz="12" radius="2">
 		<npc name="Lucius" x="0" y="0" z="12" spawntime="60" />
 	</spawn>
@@ -230234,9 +230096,6 @@
 	</spawn>
 	<spawn centerx="32527" centery="32029" centerz="14" radius="2">
 		<npc name="Lunch" x="0" y="0" z="14" spawntime="60" />
-	</spawn>
-	<spawn centerx="32731" centery="31634" centerz="7" radius="2">
-		<npc name="Maealil" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33485" centery="32236" centerz="7" radius="2">
 		<npc name="Maelyrra" x="0" y="0" z="7" spawntime="60" />
@@ -230259,12 +230118,6 @@
 	<spawn centerx="32522" centery="31966" centerz="7" radius="2">
 		<npc name="Melfar" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
-	<spawn centerx="32983" centery="31539" centerz="1" radius="2">
-		<npc name="Melian" x="0" y="0" z="1" spawntime="60" />
-	</spawn>
-	<spawn centerx="33135" centery="32810" centerz="6" radius="2">
-		<npc name="Memech" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
 	<spawn centerx="32807" centery="31246" centerz="7" radius="2">
 		<npc name="Menacing Mummy" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
@@ -230283,9 +230136,6 @@
 	<spawn centerx="32207" centery="31377" centerz="14" radius="2">
 		<npc name="Messenger of Heaven" x="0" y="0" z="14" spawntime="60" />
 	</spawn>
-	<spawn centerx="32429" centery="32173" centerz="5" radius="2">
-		<npc name="Miles, The Guard" x="0" y="0" z="5" spawntime="60" />
-	</spawn>
 	<spawn centerx="33909" centery="31495" centerz="5" radius="2">
 		<npc name="Moe" x="0" y="0" z="5" spawntime="60" />
 	</spawn>
@@ -230295,17 +230145,11 @@
 	<spawn centerx="33618" centery="31884" centerz="5" radius="2">
 		<npc name="Mordecai" x="0" y="0" z="5" spawntime="60" />
 	</spawn>
-	<spawn centerx="32821" centery="31240" centerz="7" radius="2">
-		<npc name="Morpel" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="33536" centery="32503" centerz="5" radius="2">
 		<npc name="Mortis" x="0" y="0" z="5" spawntime="60" />
 	</spawn>
 	<spawn centerx="32071" centery="31897" centerz="4" radius="2">
 		<npc name="Mr Morris" x="0" y="0" z="4" spawntime="60" />
-	</spawn>
-	<spawn centerx="33222" centery="32389" centerz="7" radius="2">
-		<npc name="Muzir" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33272" centery="31722" centerz="7" radius="2">
 		<npc name="Myzzi" x="0" y="0" z="7" spawntime="60" />
@@ -230343,9 +230187,6 @@
 	<spawn centerx="31941" centery="31305" centerz="6" radius="2">
 		<npc name="Nomad" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
-	<spawn centerx="32952" centery="32103" centerz="6" radius="2">
-		<npc name="Norbert" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
 	<spawn centerx="32931" centery="32071" centerz="8" radius="2">
 		<npc name="Nurik" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
@@ -230363,9 +230204,6 @@
 	</spawn>
 	<spawn centerx="33023" centery="32313" centerz="10" radius="2">
 		<npc name="Oblivion" x="0" y="0" z="10" spawntime="60" />
-	</spawn>
-	<spawn centerx="33457" centery="31321" centerz="7" radius="2">
-		<npc name="Old Rock Boy" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32777" centery="31237" centerz="7" radius="2">
 		<npc name="Orc Berserker" x="0" y="0" z="7" spawntime="60" />
@@ -230412,20 +230250,8 @@
 	<spawn centerx="33447" centery="32036" centerz="8" radius="2">
 		<npc name="Quandons Ghost" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="32314" centery="31754" centerz="7" radius="2">
-		<npc name="Queen Eloise" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="32368" centery="32240" centerz="7" radius="2">
-		<npc name="Quentin" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="32343" centery="31828" centerz="7" radius="2">
-		<npc name="Rachel" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="32096" centery="31989" centerz="7" radius="2">
 		<npc name="Raffael" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="33197" centery="32851" centerz="7" radius="2">
-		<npc name="Rahkem" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33198" centery="31060" centerz="8" radius="2">
 		<npc name="Rebel" x="0" y="0" z="8" spawntime="60" />
@@ -230457,17 +230283,11 @@
 	<spawn centerx="33453" centery="31330" centerz="7" radius="2">
 		<npc name="Rock Steady" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
-	<spawn centerx="33021" centery="32052" centerz="6" radius="2">
-		<npc name="Rokyn" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
 	<spawn centerx="33584" centery="31942" centerz="7" radius="2">
 		<npc name="Roswitha" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33535" centery="31832" centerz="9" radius="2">
 		<npc name="Roughington" x="0" y="0" z="9" spawntime="60" />
-	</spawn>
-	<spawn centerx="32324" centery="31794" centerz="7" radius="2">
-		<npc name="Rowenna" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33844" centery="31638" centerz="7" radius="2">
 		<npc name="Saideh" x="0" y="0" z="7" spawntime="60" />
@@ -230505,14 +230325,8 @@
 	<spawn centerx="32085" centery="32011" centerz="7" radius="2">
 		<npc name="Shanoya" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
-	<spawn centerx="32391" centery="32237" centerz="7" radius="2">
-		<npc name="Sherry McRonald" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="33758" centery="31494" centerz="7" radius="2">
 		<npc name="Shimun" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="32669" centery="31657" centerz="6" radius="2">
-		<npc name="Shiriel" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="32179" centery="32048" centerz="13" radius="2">
 		<npc name="Shirtalis Of The Summer Court" x="0" y="0" z="13" spawntime="60" />
@@ -230522,9 +230336,6 @@
 	</spawn>
 	<spawn centerx="33652" centery="31883" centerz="3" radius="2">
 		<npc name="Sholley" x="0" y="0" z="3" spawntime="60" />
-	</spawn>
-	<spawn centerx="33559" centery="32388" centerz="7" radius="2">
-		<npc name="Siestaar" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32630" centery="31919" centerz="5" radius="2">
 		<npc name="Sigurd" x="0" y="0" z="5" spawntime="60" />
@@ -230556,12 +230367,6 @@
 	<spawn centerx="32699" centery="32247" centerz="8" radius="2">
 		<npc name="Stricken Soul" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
-	<spawn centerx="32310" centery="32170" centerz="6" radius="2">
-		<npc name="Stutch" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
-	<spawn centerx="32321" centery="32258" centerz="7" radius="2">
-		<npc name="Suzy" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="32564" centery="31895" centerz="12" radius="2">
 		<npc name="Talphion" x="0" y="0" z="12" spawntime="60" />
 	</spawn>
@@ -230573,9 +230378,6 @@
 	</spawn>
 	<spawn centerx="32082" centery="32438" centerz="7" radius="2">
 		<npc name="Tanaro" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="32621" centery="32740" centerz="5" radius="2">
-		<npc name="Tandros" x="0" y="0" z="5" spawntime="60" />
 	</spawn>
 	<spawn centerx="33957" centery="31513" centerz="0" radius="2">
 		<npc name="Tanyt" x="0" y="0" z="0" spawntime="60" />
@@ -230598,9 +230400,6 @@
 	<spawn centerx="33645" centery="31951" centerz="7" radius="2">
 		<npc name="Terrence" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
-	<spawn centerx="33135" centery="32821" centerz="6" radius="2">
-		<npc name="Tesha" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
 	<spawn centerx="32656" centery="31923" centerz="9" radius="2">
 		<npc name="Tezila" x="0" y="0" z="9" spawntime="60" />
 	</spawn>
@@ -230622,9 +230421,6 @@
 	<spawn centerx="32695" centery="31544" centerz="9" radius="2">
 		<npc name="Tigo" x="0" y="0" z="9" spawntime="60" />
 	</spawn>
-	<spawn centerx="32425" centery="32223" centerz="6" radius="2">
-		<npc name="Tim, The Guard" x="0" y="0" z="6" spawntime="60" />
-	</spawn>
 	<spawn centerx="32307" centery="31645" centerz="7" radius="2">
 		<npc name="Tired Tree" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
@@ -230642,9 +230438,6 @@
 	</spawn>
 	<spawn centerx="32071" centery="32011" centerz="7" radius="2">
 		<npc name="Tylius" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="32316" centery="32823" centerz="7" radius="2">
-		<npc name="Tyrias" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32067" centery="32013" centerz="7" radius="2">
 		<npc name="Ula" x="0" y="0" z="7" spawntime="60" />
@@ -230673,14 +230466,8 @@
 	<spawn centerx="33627" centery="31894" centerz="5" radius="2">
 		<npc name="Virgil" x="0" y="0" z="5" spawntime="60" />
 	</spawn>
-	<spawn centerx="33638" centery="31661" centerz="7" radius="2">
-		<npc name="Vuzrog" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="32379" centery="32207" centerz="7" radius="2">
 		<npc name="Walter Jaeger" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="32338" centery="32277" centerz="7" radius="2">
-		<npc name="Walter, The Guard" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32085" centery="31977" centerz="8" radius="2">
 		<npc name="Weaponmaster" x="0" y="0" z="8" spawntime="60" />
@@ -230706,9 +230493,6 @@
 	<spawn centerx="33266" centery="31835" centerz="6" radius="2">
 		<npc name="Wyrdin" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
-	<spawn centerx="32398" centery="32222" centerz="7" radius="2">
-		<npc name="Xodet" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
 	<spawn centerx="32251" centery="32207" centerz="11" radius="2">
 		<npc name="Xodet" x="0" y="0" z="11" spawntime="60" />
 	</spawn>
@@ -230723,9 +230507,6 @@
 	</spawn>
 	<spawn centerx="32614" centery="32651" centerz="7" radius="2">
 		<npc name="Yawno" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="32959" centery="32077" centerz="7" radius="2">
-		<npc name="Yberius" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33515" centery="32363" centerz="6" radius="2">
 		<npc name="Zedrulon The Fallen" x="0" y="0" z="6" spawntime="60" />
@@ -230747,9 +230528,6 @@
 	</spawn>
 	<spawn centerx="33082" centery="31220" centerz="7" radius="2">
 		<npc name="Zlak" x="0" y="0" z="7" spawntime="60" />
-	</spawn>
-	<spawn centerx="32822" centery="31249" centerz="7" radius="2">
-		<npc name="Znozel" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33170" centery="31231" centerz="11" radius="2">
 		<npc name="Ztiss" x="0" y="0" z="11" spawntime="60" />
