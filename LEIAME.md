@@ -440,6 +440,7 @@ do cliente que faltava: id do servidor = id do cliente + 20000, nome e atributos
   o nosso cliente não tem a aparência deles (Inferniarchs, Carnivostrich, Boar Man, doces...).
 - **Equipamentos do Tibia atual:** os itens novos vêm com slot, level e vocação do Canary (ex.: falcon plate = level 300, knight) e os bônus de skill/proteção funcionam ao equipar (`data/scripts/movements/folgaot_itens_novos.lua`, gerado pelo `estender_itens.py`). Varinhas e cajados novos atacam com o dano, a mana, o level e a vocação do Canary (`data/scripts/weapons/folgaot_varinhas_novas.lua`, também gerado).
 - Os equipamentos do Tibia atual não são vendidos na store: saem nos baús dos bosses e no loot dos monstros.
+- **Portas do Tibia atual:** `tools/gerar_portas_canary.py <canary>` traduz as tabelas de portas do Canary (comuns, com chave, de quest e de nível) para `data/lib/core/helblazer_portas_canary.lua`; o `data/scripts/actions/others/doors.lua` abre/fecha essas portas (chave tranca/destranca) e `data/scripts/movements/portas_canary.lua` fecha as de quest/nível quando o jogador sai.
 - Os NPCs, quests e action/unique ids do Canary não vêm junto (scripts diferentes); portais que levam para fora da área são tirados.
 
 ## Preços da store pela planilha

@@ -55,8 +55,67 @@ end
 
 local door = Action()
 
+-- FolgaOt: portas do Tibia atual (mapa do Canary), com os pares fechada/aberta de data/lib/core/helblazer_portas_canary.lua
+local PC = PORTAS_CANARY or {abrir = {}, fechar = {}, trancada = {}, trancar = {}, quest = {}, questAberta = {}, nivel = {}, nivelAberta = {}}
+
+local function empurrarECriaturas(toPosition, player)
+	local lista = {}
+	local doorCreatures = Tile(toPosition):getCreatures()
+	if doorCreatures and #doorCreatures > 0 then
+		for _, doorCreature in pairs(doorCreatures) do
+			local pushPosition = findPushPosition(doorCreature, 1)
+			if not pushPosition then
+				player:sendCancelMessage(RETURNVALUE_NOTENOUGHROOM)
+				return false
+			end
+			table.insert(lista, {creature = doorCreature, position = pushPosition})
+		end
+		for _, t in ipairs(lista) do
+			t.creature:teleportTo(t.position, true)
+		end
+	end
+	return true
+end
+
+local function portaCanary(player, item, itemId, toPosition)
+	if PC.quest[itemId] then
+		local p = item:getPosition()
+		if item.actionid == 0 or p.x >= 30000 or player:getStorageValue(item.actionid) ~= -1 or player:getGroup():getAccess() then
+			item:transform(PC.quest[itemId])
+			player:teleportTo(toPosition, true)
+		else
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The door seems to be sealed against unwanted intruders.")
+		end
+		return true
+	elseif PC.nivel[itemId] then
+		if item.actionid == 0 or player:getLevel() >= item.actionid - actionIds.levelDoor or player:getGroup():getAccess() then
+			item:transform(PC.nivel[itemId])
+			player:teleportTo(toPosition, true)
+		else
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Only the worthy may pass.")
+		end
+		return true
+	elseif PC.trancada[itemId] then
+		player:sendTextMessage(MESSAGE_INFO_DESCR, "It is locked.")
+		return true
+	elseif PC.fechar[itemId] or PC.questAberta[itemId] or PC.nivelAberta[itemId] then
+		if empurrarECriaturas(toPosition, player) then
+			item:transform(PC.fechar[itemId] or PC.questAberta[itemId] or PC.nivelAberta[itemId])
+		end
+		return true
+	elseif PC.abrir[itemId] then
+		item:transform(PC.abrir[itemId])
+		return true
+	end
+	return nil
+end
+
 function door.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local itemId = item:getId()
+	local canary = portaCanary(player, item, itemId, toPosition)
+	if canary ~= nil then
+		return canary
+	end
 	if table.contains(closedQuestDoors, itemId) then
 		-- FolgaOt: no Tibia atual (mapa do Canary) as portas de quest nao tem action id no mapa
 		-- (o Canary poe por script); la elas abrem para todos (os baus ja contam uma vez por personagem)
@@ -88,6 +147,22 @@ function door.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 		end
 		if table.contains(keys, target.itemid) then
 			return false
+		end
+		-- chave em porta do Tibia atual: trancada -> fechada; fechada ou aberta -> trancada
+		local alvo = target.itemid
+		if PC.trancada[alvo] or PC.trancar[alvo] or (PC.fechar[alvo] and PC.trancar[PC.fechar[alvo]]) then
+			if item.actionid ~= target.actionid then
+				player:sendTextMessage(MESSAGE_STATUS_SMALL, "The key does not match.")
+				return true
+			end
+			if PC.trancada[alvo] then
+				target:transform(PC.trancada[alvo])
+			elseif PC.trancar[alvo] then
+				target:transform(PC.trancar[alvo])
+			else
+				target:transform(PC.trancar[PC.fechar[alvo]])
+			end
+			return true
 		end
 		if not table.contains(openDoors, target.itemid) and not table.contains(closedDoors, target.itemid) and not table.contains(lockedDoors, target.itemid) then
 			return false
@@ -134,9 +209,21 @@ function door.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 end
 
 local doorTables = {keys, openDoors, closedDoors, lockedDoors, openExtraDoors, closedExtraDoors, openHouseDoors, closedHouseDoors, closedQuestDoors, closedLevelDoors}
+local registrados = {}
 for _, doors in pairs(doorTables) do
 	for _, doorId in pairs(doors) do
-		door:id(doorId)
+		if not registrados[doorId] then
+			registrados[doorId] = true
+			door:id(doorId)
+		end
+	end
+end
+for _, mapa in pairs(PC) do
+	for doorId in pairs(mapa) do
+		if not registrados[doorId] then
+			registrados[doorId] = true
+			door:id(doorId)
+		end
 	end
 end
 door:register()
