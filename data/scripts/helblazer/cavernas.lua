@@ -10,6 +10,27 @@
 
 local AID = 47900
 
+-- entra na hunt n (portal ou bueiro). recusar(texto): o que fazer quando nao pode entrar
+local function entrar(player, n, recusar)
+	local c = FOLGARIA_CAVERNAS[n]
+	if not c or not c.destino then
+		recusar(string.format("[Hunt] %s: em breve! Novos monstros estao chegando.", c and c.nome or ("Hunt " .. n)))
+		return
+	end
+	if helblazerEhVip and not helblazerEhVip(player) and not player:getGroup():getAccess() then
+		recusar(string.format("[VIP] %s e uma hunt VIP. Compre VIP com FolgaCoins: !vip", c.nome))
+		return
+	end
+	if player:getLevel() < c.level and not player:getGroup():getAccess() then
+		recusar(string.format("[Hunt] %s: precisa de level %d.", c.nome, c.level))
+		return
+	end
+	player:getPosition():sendMagicEffect(CONST_ME_POFF)
+	player:teleportTo(c.destino)
+	c.destino:sendMagicEffect(CONST_ME_TELEPORT)
+	player:sendTextMessage(MESSAGE_INFO_DESCR, "[Hunt] Bem-vindo a " .. c.nome .. ".")
+end
+
 local portal = MoveEvent()
 portal:type("stepin")
 function portal.onStepIn(creature, item, position, fromPosition)
@@ -17,34 +38,83 @@ function portal.onStepIn(creature, item, position, fromPosition)
 	if not player then
 		return true
 	end
-	local n = item:getActionId() - AID
-	local c = FOLGARIA_CAVERNAS[n]
-	local function voltar(texto)
+	entrar(player, item:getActionId() - AID, function(texto)
 		player:teleportTo(fromPosition, true)
 		fromPosition:sendMagicEffect(CONST_ME_POFF)
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, texto)
-	end
-	if not c or not c.destino then
-		voltar(string.format("[Hunt] %s: em breve! Novos monstros estao chegando.", c and c.nome or ("Hunt " .. n)))
-		return true
-	end
-	if helblazerEhVip and not helblazerEhVip(player) and not player:getGroup():getAccess() then
-		voltar(string.format("[VIP] %s e uma hunt VIP. Compre VIP com FolgaCoins: !vip", c.nome))
-		return true
-	end
-	if player:getLevel() < c.level and not player:getGroup():getAccess() then
-		voltar(string.format("[Hunt] %s: precisa de level %d.", c.nome, c.level))
-		return true
-	end
-	player:teleportTo(c.destino)
-	c.destino:sendMagicEffect(CONST_ME_TELEPORT)
-	player:sendTextMessage(MESSAGE_INFO_DESCR, "[Hunt] Bem-vindo a " .. c.nome .. ".")
+	end)
 	return true
 end
 for i = 1, #FOLGARIA_CAVERNAS do
 	portal:aid(AID + i)
 end
 portal:register()
+
+-- bueiro: tambem entra clicando em "usar" (de perto)
+local BUEIRO = 430
+local ROPE_SPOT = 384
+local usarBueiro = Action()
+function usarBueiro.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	local p, b = player:getPosition(), item:getPosition()
+	if p.z ~= b.z or math.abs(p.x - b.x) > 1 or math.abs(p.y - b.y) > 1 then
+		player:sendCancelMessage("Chegue mais perto do bueiro.")
+		return true
+	end
+	entrar(player, item:getActionId() - AID, function(texto)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, texto)
+	end)
+	return true
+end
+for i in pairs(FOLGARIA_BUEIROS or {}) do
+	usarBueiro:aid(AID + i)
+end
+usarBueiro:register()
+
+local bueiros = GlobalEvent("FolgaOtBueirosHunts")
+function bueiros.onStartup()
+	for i, b in pairs(FOLGARIA_BUEIROS or {}) do
+		local c = FOLGARIA_CAVERNAS[i]
+		-- tira o portal antigo
+		local t = b.portalAntigo and Tile(b.portalAntigo)
+		local velho = t and t:getItemById(1387)
+		if velho then
+			velho:remove()
+		end
+		-- poe o bueiro
+		local tile = Tile(b.pos)
+		if tile then
+			local grade = tile:getItemById(BUEIRO) or Game.createItem(BUEIRO, 1, b.pos)
+			if grade then
+				grade:setActionId(AID + i)
+				if c then
+					grade:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, string.format("Bueiro para %s (hunt VIP, level %d+).", c.nome, c.level))
+				end
+			end
+		end
+		-- volta: o portal de volta da hunt (ao lado da chegada) vira um rope spot; corda ou exani tera ali leva
+		-- para o lado do bueiro
+		if c and c.destino and b.volta then
+			for dx = -6, 6 do
+				for dy = -6, 6 do
+					local p2 = Position(c.destino.x + dx, c.destino.y + dy, c.destino.z)
+					local t2 = Tile(p2)
+					local tp = t2 and t2:getItemById(1387)
+					if tp then
+						tp:remove()
+						local chao = t2:getGround()
+						if chao then
+							chao:transform(ROPE_SPOT)
+							chao:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Use uma corda ou exani tera para voltar ao bueiro de Rhyves.")
+						end
+						FOLGARIA_SAIDAS_CORDA[p2.x .. "," .. p2.y .. "," .. p2.z] = b.volta
+					end
+				end
+			end
+		end
+	end
+	return true
+end
+bueiros:register()
 
 -- ao ligar: a descricao de cada portal diz a hunt e o level (no look)
 local descricao = GlobalEvent("FolgaOtPortaisHunts")

@@ -23,7 +23,7 @@ FOLGARIA_CAVERNAS = {
 
 -- posicao do portal de cada hunt (tools/vip_rhyves.py)
 FOLGARIA_PORTAIS_POS = {
-	[1] = Position(115, 476, 11),
+	[1] = Position(204, 517, 7), -- bueiro (data/scripts/helblazer/cavernas.lua, FOLGARIA_BUEIROS)
 	[2] = Position(170, 481, 5),
 	[3] = Position(302, 449, 7),
 	[4] = Position(279, 416, 7),
@@ -37,9 +37,23 @@ FOLGARIA_PORTAIS_POS = {
 	[12] = Position(183, 380, 7),
 }
 
+-- hunts que se entra por um bueiro (sewer grate) em vez de portal: pisar ou usar o bueiro leva para a hunt.
+-- portalAntigo: portal que existia antes no mapa (o servidor tira ao ligar); volta: onde o portal de volta da hunt deixa
+FOLGARIA_BUEIROS = {
+	[1] = {pos = Position(204, 517, 7), portalAntigo = Position(115, 476, 11), volta = Position(205, 517, 7)},
+}
+
+-- saidas por corda/exani tera: num piso marcado (rope spot), usar corda ou exani tera leva para "destino"
+-- (preenchido ao ligar por data/scripts/helblazer/cavernas.lua; usado em magic_rope.lua e onUseRope)
+FOLGARIA_SAIDAS_CORDA = FOLGARIA_SAIDAS_CORDA or {}
+
+function folgaotSaidaCorda(pos)
+	return pos and FOLGARIA_SAIDAS_CORDA[pos.x .. "," .. pos.y .. "," .. pos.z]
+end
+
 -- onde fica o portal de cada hunt (tools/vip_rhyves.py, PORTAIS)
 FOLGARIA_PORTAIS_ONDE = {
-	[1] = "na caverna das mumias, ao sul de Rhyves, bem la embaixo",
+	[1] = "no bueiro ao sul de Rhyves (204, 517)",
 	[2] = "no alto da montanha dos Cyclops, ao sul de Rhyves",
 	[3] = "na casinha de madeira da ilha dos elfos, a leste",
 	[4] = "na praia de areia branca, a leste, ao lado da pedra grande",

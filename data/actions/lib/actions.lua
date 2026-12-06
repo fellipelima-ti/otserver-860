@@ -137,6 +137,14 @@ function onUseRope(player, item, fromPosition, target, toPosition, isHotkey)
 		return false
 	end
 
+	-- FolgaOt: saida de hunt por corda (data/lib/core/helblazer_cavernas.lua)
+	local saida = folgaotSaidaCorda and folgaotSaidaCorda(toPosition)
+	if saida then
+		player:teleportTo(saida, false)
+		saida:sendMagicEffect(CONST_ME_TELEPORT)
+		return true
+	end
+
 	local ground = tile:getGround()
 	local especial = false
 	for _, it in ipairs(tile:getItems() or {}) do
