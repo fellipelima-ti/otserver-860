@@ -79,7 +79,9 @@ FOLGARIA_BUEIROS = {
 }
 
 -- portais que saem do mapa ao ligar (os dois do barco da direita, ao norte de Rhyves, deram lugar aos portais das hunts)
-FOLGARIA_REMOVER_PORTAIS = {Position(159, 335, 6), Position(159, 340, 6)}
+FOLGARIA_REMOVER_PORTAIS = {Position(159, 335, 6), Position(159, 340, 6),
+	-- portais do mapa antigo na regiao VIP sem destino (ou com destino que nao existe): nao levavam a lugar nenhum
+	Position(122, 86, 10), Position(304, 74, 3), Position(136, 553, 3), Position(182, 669, 13), Position(455, 446, 8)}
 
 -- saidas por corda/exani tera: num piso marcado (rope spot), usar corda ou exani tera leva para "destino"
 -- (preenchido ao ligar por data/scripts/helblazer/cavernas.lua; usado em magic_rope.lua e onUseRope)
