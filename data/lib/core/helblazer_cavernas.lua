@@ -27,7 +27,7 @@ FOLGARIA_PORTAIS_POS = {
 	[2] = Position(170, 481, 5),
 	[3] = Position(302, 449, 7),
 	[4] = Position(279, 416, 7),
-	[5] = Position(213, 387, 9),
+	[5] = Position(149, 557, 7), -- escada (FOLGARIA_BUEIROS)
 	[6] = Position(307, 338, 7),
 	[7] = Position(177, 375, 7),
 	[8] = Position(181, 381, 7),
@@ -37,12 +37,14 @@ FOLGARIA_PORTAIS_POS = {
 	[12] = Position(183, 380, 7),
 }
 
--- hunts que se entra por um bueiro (sewer grate) em vez de portal: pisar ou usar o bueiro leva para a hunt.
+-- hunts que se entra por um bueiro (sewer grate) ou por uma escada (tipo = "escada") em vez de portal.
 -- portalAntigo: portal que existia antes no mapa (o servidor tira ao ligar); volta: onde o portal de volta da hunt deixa;
 -- placa: placa (street sign) que indica o bueiro; direcao: de onde a placa esta, para que lado fica o bueiro
 FOLGARIA_BUEIROS = {
 	[1] = {pos = Position(204, 517, 7), portalAntigo = Position(115, 476, 11), volta = Position(205, 517, 7),
 		placa = Position(210, 509, 7), direcao = "logo a sudoeste daqui"},
+	[5] = {tipo = "escada", pos = Position(149, 557, 7), portalAntigo = Position(213, 387, 9), volta = Position(150, 557, 7),
+		placa = Position(148, 556, 7), direcao = "ao lado desta placa"},
 }
 
 -- saidas por corda/exani tera: num piso marcado (rope spot), usar corda ou exani tera leva para "destino"
@@ -59,7 +61,7 @@ FOLGARIA_PORTAIS_ONDE = {
 	[2] = "no alto da montanha dos Cyclops, ao sul de Rhyves",
 	[3] = "na casinha de madeira da ilha dos elfos, a leste",
 	[4] = "na praia de areia branca, a leste, ao lado da pedra grande",
-	[5] = "na caverna dos rotworms, logo a leste da cidade",
+	[5] = "na escada de pedra ao sul de Rhyves (149, 557)",
 	[6] = "na casinha de madeira na beira do lago, a nordeste",
 	[7] = "na praca a leste do templo de Rhyves",
 	[8] = "na praca a leste do templo, perto do portal das cobras",

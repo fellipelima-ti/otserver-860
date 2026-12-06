@@ -50,10 +50,22 @@ for i = 1, #FOLGARIA_CAVERNAS do
 end
 portal:register()
 
--- bueiro: tambem entra clicando em "usar" (de perto)
+-- entradas por bueiro ou escada (FOLGARIA_BUEIROS em data/lib/core/helblazer_cavernas.lua)
+--   bueiro: pisar ou usar leva para a hunt; volta com corda ou exani tera num rope spot perto da chegada
+--   escada: descer a escada leva para a hunt; volta subindo uma escada perto da chegada
+-- As escadas funcionam porque nao ha piso no andar de destino: o jogador fica em cima da escada e o
+-- script dela leva para a hunt (ou de volta).
 local BUEIRO = 430
+local ESCADA_DESCE = 4834 -- escada de pedra (descer)
+local ESCADA_SOBE = 1394 -- escada de pedra de caverna (subir)
 local ROPE_SPOT = 384
 local PLACA = 1438 -- street sign (de pe, da para ler de longe)
+local AID_VOLTA = 47950 -- + numero da hunt: escada de volta
+
+local function tipoDe(b)
+	return b.tipo or "bueiro"
+end
+
 local usarBueiro = Action()
 function usarBueiro.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local p, b = player:getPosition(), item:getPosition()
@@ -66,57 +78,98 @@ function usarBueiro.onUse(player, item, fromPosition, target, toPosition, isHotk
 	end)
 	return true
 end
-for i in pairs(FOLGARIA_BUEIROS or {}) do
-	usarBueiro:aid(AID + i)
+local temBueiro = false
+for i, b in pairs(FOLGARIA_BUEIROS or {}) do
+	if tipoDe(b) == "bueiro" then
+		usarBueiro:aid(AID + i)
+		temBueiro = true
+	end
 end
-usarBueiro:register()
+if temBueiro then
+	usarBueiro:register()
+end
+
+-- escada de volta: leva para o lado da entrada
+local escadaVolta = MoveEvent()
+escadaVolta:type("stepin")
+function escadaVolta.onStepIn(creature, item, position, fromPosition)
+	local player = creature:getPlayer()
+	local b = FOLGARIA_BUEIROS and FOLGARIA_BUEIROS[item:getActionId() - AID_VOLTA]
+	if not player or not b or not b.volta then
+		return true
+	end
+	player:teleportTo(b.volta)
+	b.volta:sendMagicEffect(CONST_ME_TELEPORT)
+	return true
+end
+local temEscada = false
+for i, b in pairs(FOLGARIA_BUEIROS or {}) do
+	if tipoDe(b) == "escada" then
+		escadaVolta:aid(AID_VOLTA + i)
+		temEscada = true
+	end
+end
+if temEscada then
+	escadaVolta:register()
+end
 
 local bueiros = GlobalEvent("FolgaOtBueirosHunts")
 function bueiros.onStartup()
 	for i, b in pairs(FOLGARIA_BUEIROS or {}) do
 		local c = FOLGARIA_CAVERNAS[i]
+		local escada = tipoDe(b) == "escada"
 		-- tira o portal antigo
 		local t = b.portalAntigo and Tile(b.portalAntigo)
 		local velho = t and t:getItemById(1387)
 		if velho then
 			velho:remove()
 		end
-		-- poe o bueiro
+		-- poe o bueiro ou a escada
 		local tile = Tile(b.pos)
 		if tile then
-			local grade = tile:getItemById(BUEIRO) or Game.createItem(BUEIRO, 1, b.pos)
-			if grade then
-				grade:setActionId(AID + i)
+			local id = escada and ESCADA_DESCE or BUEIRO
+			local entrada = tile:getItemById(id) or Game.createItem(id, 1, b.pos)
+			if entrada then
+				entrada:setActionId(AID + i)
 				if c then
-					grade:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, string.format("Bueiro para %s (hunt VIP, level %d+).", c.nome, c.level))
+					entrada:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, string.format("%s para %s (hunt VIP, level %d+).",
+						escada and "Escada" or "Bueiro", c.nome, c.level))
 				end
 			end
 		end
-		-- placa indicando o bueiro
+		-- placa indicando a entrada
 		local tp = b.placa and Tile(b.placa)
 		if tp and c then
 			local placa = tp:getItemById(PLACA) or Game.createItem(PLACA, 1, b.placa)
 			if placa then
-				placa:setAttribute(ITEM_ATTRIBUTE_TEXT, string.format("Hunt %d: %s\nLevel %d+ (VIP)\n\nEntrada pelo bueiro %s.\nPara voltar: corda ou exani tera no ponto marcado, perto da chegada.",
-					i, c.nome, c.level, b.direcao or "aqui perto"))
+				placa:setAttribute(ITEM_ATTRIBUTE_TEXT, string.format("Hunt %d: %s\nLevel %d+ (VIP)\n\nEntrada pel%s %s.\nPara voltar: %s.",
+					i, c.nome, c.level, escada and "a escada" or "o bueiro", b.direcao or "aqui perto",
+					escada and "suba a escada perto da chegada" or "corda ou exani tera no ponto marcado, perto da chegada"))
 			end
 		end
-		-- volta: o portal de volta da hunt (ao lado da chegada) vira um rope spot; corda ou exani tera ali leva
-		-- para o lado do bueiro
+		-- volta: o portal de volta da hunt (ao lado da chegada) vira um rope spot (bueiro) ou uma escada de subir
 		if c and c.destino and b.volta then
 			for dx = -6, 6 do
 				for dy = -6, 6 do
 					local p2 = Position(c.destino.x + dx, c.destino.y + dy, c.destino.z)
 					local t2 = Tile(p2)
-					local tp = t2 and t2:getItemById(1387)
-					if tp then
-						tp:remove()
-						local chao = t2:getGround()
-						if chao then
-							chao:transform(ROPE_SPOT)
-							chao:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Use uma corda ou exani tera para voltar ao bueiro de Rhyves.")
+					local tp2 = t2 and t2:getItemById(1387)
+					if tp2 then
+						tp2:remove()
+						if escada then
+							local sobe = Game.createItem(ESCADA_SOBE, 1, p2)
+							if sobe then
+								sobe:setActionId(AID_VOLTA + i)
+								sobe:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Suba para voltar a Rhyves.")
+							end
+						else
+							local chao = t2:getGround()
+							if chao then
+								chao:transform(ROPE_SPOT)
+								chao:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Use uma corda ou exani tera para voltar ao bueiro de Rhyves.")
+							end
+							FOLGARIA_SAIDAS_CORDA[p2.x .. "," .. p2.y .. "," .. p2.z] = b.volta
 						end
-						FOLGARIA_SAIDAS_CORDA[p2.x .. "," .. p2.y .. "," .. p2.z] = b.volta
 					end
 				end
 			end
