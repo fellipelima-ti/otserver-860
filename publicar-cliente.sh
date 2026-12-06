@@ -4,6 +4,9 @@
 #   cd /opt/helblazer && ./publicar-cliente.sh [IP_OU_DOMINIO_DO_JOGO]
 # Sem parametro usa o IP do config.lua. O arquivo fica em https://SEU_SITE/downloads/FolgaOt.zip
 # Rode de novo sempre que mudar algo do cliente (o zip antigo e trocado).
+# Atualizacao automatica: tambem publica os arquivos soltos em /cliente_atual e a lista em /atualizar_cliente.php.
+# Quem ja tem o cliente (montado por este script) baixa so o que mudou ao abrir e o cliente reinicia sozinho.
+# Com dominio e HTTPS: SITE_URL=https://seu.dominio ./publicar-cliente.sh IP_OU_DOMINIO
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -34,8 +37,44 @@ apt-get install -y -qq zip > /dev/null
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-echo ">> Montando o cliente apontado para $HOST..."
-"$DIR/cliente/montar-cliente.sh" "$TMP/FolgaOt" "$HOST" "$PORTA"
+# endereco do site para a atualizacao automatica (padrao: http://HOST; com dominio e HTTPS: SITE_URL=https://seu.dominio)
+SITE_URL="${SITE_URL:-http://$HOST}"
+SITE_URL="${SITE_URL%/}"
+echo ">> Montando o cliente apontado para $HOST (atualizacao automatica por $SITE_URL)..."
+FOLGAOT_ATUALIZADOR="$SITE_URL/atualizar_cliente.php" "$DIR/cliente/montar-cliente.sh" "$TMP/FolgaOt" "$HOST" "$PORTA"
+
+echo ">> Publicando os arquivos para a atualizacao automatica (quem ja tem o cliente so baixa o que mudou)..."
+apt-get install -y -qq rsync > /dev/null
+mkdir -p "$SITE/cliente_atual"
+rsync -a --delete "$TMP/FolgaOt/" "$SITE/cliente_atual/"
+python3 - "$SITE/cliente_atual" "$SITE/cliente_atual.json.novo" <<'PYLISTA'
+import json, os, sys, zlib
+raiz, saida = sys.argv[1], sys.argv[2]
+def crc(caminho):
+	c = 0
+	with open(caminho, 'rb') as f:
+		for bloco in iter(lambda: f.read(1 << 20), b''):
+			c = zlib.crc32(bloco, c)
+	return format(c & 0xFFFFFFFF, 'x')
+arquivos = {}
+for base in ('init.lua', 'data', 'modules', 'mods'):
+	p = os.path.join(raiz, base)
+	if os.path.isfile(p):
+		arquivos['/' + base] = crc(p)
+	for d, _, fs in os.walk(p):
+		for f in fs:
+			c = os.path.join(d, f)
+			arquivos['/' + os.path.relpath(c, raiz).replace(os.sep, '/')] = crc(c)
+m = {'files': arquivos}
+exe = os.path.join(raiz, 'otclient_gl_x64.exe')
+if os.path.isfile(exe):
+	m['binary'] = {'file': '/otclient_gl_x64.exe', 'checksum': crc(exe)}
+json.dump(m, open(saida, 'w'))
+print('   %d arquivos na lista de atualizacao' % len(arquivos))
+PYLISTA
+mv -f "$SITE/cliente_atual.json.novo" "$SITE/cliente_atual.json"
+cp "$DIR/site/atualizar_cliente.php" "$SITE/atualizar_cliente.php"
+chown -R www-data:www-data "$SITE/cliente_atual" "$SITE/cliente_atual.json" "$SITE/atualizar_cliente.php"
 
 echo ">> Compactando..."
 (cd "$TMP" && zip -qr -9 FolgaOt.zip FolgaOt)

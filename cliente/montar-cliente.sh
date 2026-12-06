@@ -56,6 +56,11 @@ cp -r "$DIR/init.lua" "$DIR/mods" "$DIR/data" "$DIR/modules" "$DEST/"
 sed -i "s/\[\"127\.0\.0\.1\"\] = {/[\"$SERVIDOR_IP\"] = {/" "$DEST/init.lua"
 sed -i -E "s/port = [0-9]+,/port = $SERVIDOR_PORTA,/" "$DEST/init.lua"
 echo "   cliente apontado para o servidor: $SERVIDOR_IP (porta $SERVIDOR_PORTA)"
+# atualizacao automatica (o publicar-cliente.sh passa o endereco do site): ao abrir, o cliente baixa so o que mudou
+if [ -n "${FOLGAOT_ATUALIZADOR:-}" ]; then
+	sed -i -E "s#^([[:space:]]*)--folgaotAtualizacao = \"[^\"]*\",#\1folgaotAtualizacao = \"$FOLGAOT_ATUALIZADOR\",#" "$DEST/init.lua"
+	grep -q "^[[:space:]]*folgaotAtualizacao = \"$FOLGAOT_ATUALIZADOR\"" "$DEST/init.lua" && echo "   atualizacao automatica: $FOLGAOT_ATUALIZADOR"
+fi
 # sem a vocacao Monk: tira as magias so de monk da lista de magias do cliente e o monk das outras
 MAGIAS="$DEST/modules/gamelib/spells.lua"
 if [ -f "$MAGIAS" ]; then

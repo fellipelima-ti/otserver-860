@@ -4,6 +4,7 @@
 -- updater
 Services = {
     --updater = "http://localhost/api/updater.php", --./updater
+    --folgaotAtualizacao = "", -- FolgaOt: atualizacao automatica (o publicar-cliente.sh poe o endereco do site)
     --status = "http://localhost/login.php", --./client_entergame | ./client_topmenu
     --websites = "http://localhost/?subtopic=accountmanagement", --./client_entergame "Forgot password and/or email"
     --createAccount = "http://localhost/clientcreateaccount.php", --./client_entergame -- createAccount.lua
@@ -164,10 +165,194 @@ local function loadModules()
     -- g_modules.enableAutoReload()
 end
 
--- run updater, must use data.zip
-if g_app.hasUpdater() then
-    g_modules.ensureModuleLoaded("updater")
-    return Updater.init(loadModules)
+-- FolgaOt: abertura com o logo e atualizacao automatica.
+-- Os modulos carregam aqui mesmo, antes do cliente comecar a desenhar (carregar depois, com o desenho rodando,
+-- corrompe a interface deste OTClient). A abertura nasce por cima de tudo ja no primeiro quadro e some devagar
+-- (o efeito muda o alfa das cores; setOpacity em sequencia tambem corrompe o desenho).
+-- Atualizacao (Services.folgaotAtualizacao, posto pelo publicar-cliente.sh): enquanto o logo aparece o cliente pergunta
+-- ao site quais arquivos mudaram; se houver, o logo fica com o progresso, baixa so esses arquivos e o cliente reinicia
+-- sozinho (os arquivos novos carregam no comeco). Se o site nao responder, o cliente abre normalmente.
+loadModules()
+
+local abertura, aberturaLogo, aberturaTexto
+local aberturaAtualizando = false
+local aberturaPodeSumir = false
+
+local function aberturaAlfa(alfa)
+    if not abertura then
+        return
+    end
+    abertura:setBackgroundColor(string.format('#0b0204%02x', math.floor(alfa * 255)))
+    aberturaLogo:setImageColor(string.format('#ffffff%02x', math.floor(alfa * 255)))
+    aberturaTexto:setColor(string.format('#e8d7b0%02x', math.floor(alfa * 255)))
 end
 
-loadModules()
+local function aberturaSumir()
+    if not abertura or aberturaAtualizando then
+        return
+    end
+    local passo = 0
+    local function sumir()
+        passo = passo + 1
+        if not abertura or aberturaAtualizando then
+            aberturaAlfa(1)
+            return
+        end
+        if passo >= 15 then
+            abertura:destroy()
+            abertura, aberturaLogo, aberturaTexto = nil, nil, nil
+            return
+        end
+        aberturaAlfa(1 - passo / 15)
+        scheduleEvent(sumir, 40)
+    end
+    sumir()
+end
+
+pcall(function()
+    local root = g_ui.getRootWidget()
+    abertura = g_ui.createWidget('UIWidget', root)
+    abertura:fill('parent')
+    aberturaLogo = g_ui.createWidget('UIWidget', abertura)
+    local largura = math.min(900, math.floor(root:getWidth() * 0.7))
+    aberturaLogo:setSize({width = largura, height = math.floor(largura * 303 / 900)})
+    aberturaLogo:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+    aberturaLogo:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
+    aberturaLogo:setImageSource('/images/folgaot_logo')
+    aberturaTexto = g_ui.createWidget('UILabel', abertura)
+    aberturaTexto:setTextAlign(AlignCenter)
+    aberturaTexto:setHeight(20)
+    aberturaTexto:addAnchor(AnchorLeft, 'parent', AnchorLeft)
+    aberturaTexto:addAnchor(AnchorRight, 'parent', AnchorRight)
+    aberturaTexto:addAnchor(AnchorTop, 'prev', AnchorBottom)
+    aberturaTexto:setMarginTop(16)
+    aberturaTexto:setText('')
+    aberturaAlfa(1)
+    abertura:raise()
+    -- janelas que aparecem depois (login) sobem sozinhas: o logo volta para cima enquanto estiver na tela
+    local function manterEmCima()
+        if abertura then
+            abertura:raise()
+            scheduleEvent(manterEmCima, 50)
+        end
+    end
+    manterEmCima()
+end)
+
+local function atualizacaoTexto(t)
+    if aberturaTexto then
+        aberturaTexto:setText(t)
+    end
+end
+
+local function atualizacaoFim()
+    aberturaAtualizando = false
+    if aberturaPodeSumir then
+        aberturaSumir()
+    end
+end
+
+local function atualizacaoErro(msg)
+    g_logger.warning('[FolgaOt] atualizacao automatica: ' .. tostring(msg))
+    atualizacaoFim()
+end
+
+local function atualizar(dados)
+    if type(dados) ~= 'table' or type(dados.files) ~= 'table' or type(dados.url) ~= 'string' then
+        return atualizacaoErro(type(dados) == 'table' and dados.error or 'resposta invalida')
+    end
+    local lista = {}
+    for arquivo in pairs(dados.files) do
+        lista[#lista + 1] = arquivo
+    end
+    local locais = #lista > 0 and g_resources.filesChecksums(lista) or {}
+    local baixar, nomes = {}, {}
+    for arquivo, crc in pairs(dados.files) do
+        if locais[arquivo] ~= crc then
+            baixar[#baixar + 1] = {arquivo, crc}
+            nomes[#nomes + 1] = arquivo
+        end
+    end
+    local binario
+    if type(dados.binary) == 'table' and type(dados.binary.file) == 'string' and type(dados.binary.checksum) == 'string' then
+        local meu = g_resources.selfChecksum()
+        if meu ~= '' and meu ~= dados.binary.checksum then
+            binario = dados.binary.file
+            baixar[#baixar + 1] = {binario, dados.binary.checksum}
+        end
+    end
+    if #baixar == 0 then
+        return atualizacaoFim()
+    end
+    aberturaAtualizando = true
+    aberturaAlfa(1)
+    if abertura then
+        abertura:raise()
+    end
+    local base = dados.url:gsub('/+$', '')
+    local function baixarArquivo(i, tentativas)
+        local item = baixar[i]
+        if not item then
+            atualizacaoTexto('Atualizacao baixada. Reiniciando o cliente...')
+            scheduleEvent(function()
+                if #nomes > 0 then
+                    g_resources.updateFiles(nomes)
+                end
+                if binario then
+                    g_resources.updateExecutable(binario)
+                end
+                g_app.restart()
+            end, 300)
+            return
+        end
+        atualizacaoTexto(string.format('Atualizando o cliente: arquivo %d de %d', i, #baixar))
+        HTTP.download(base .. '/' .. item[1]:gsub('^/+', ''), item[1], function(arquivo, crc, err)
+            if not err and crc ~= item[2] then
+                err = 'crc diferente em ' .. item[1]
+            end
+            if err then
+                if tentativas >= 3 then
+                    atualizacaoTexto('')
+                    return atualizacaoErro(err)
+                end
+                return scheduleEvent(function() baixarArquivo(i, tentativas + 1) end, 500)
+            end
+            baixarArquivo(i + 1, 0)
+        end)
+    end
+    baixarArquivo(1, 0)
+end
+
+if Services.folgaotAtualizacao and Services.folgaotAtualizacao ~= '' and HTTP and g_http then
+    aberturaAtualizando = true
+    local respondeu = false
+    pcall(function()
+        HTTP.postJSON(Services.folgaotAtualizacao, {
+            version = g_app.getBuildRevision(),
+            build = g_app.getVersion(),
+            os = g_app.getOs(),
+            platform = g_window.getPlatformType()
+        }, function(dados, err)
+            if respondeu then
+                return
+            end
+            respondeu = true
+            if err then
+                return atualizacaoErro(err)
+            end
+            atualizar(dados)
+        end)
+    end)
+    -- o site nao respondeu em 5 s: abre o cliente assim mesmo
+    scheduleEvent(function()
+        if not respondeu then
+            respondeu = true
+            atualizacaoErro('o site nao respondeu')
+        end
+    end, 5000)
+end
+
+scheduleEvent(function()
+    aberturaPodeSumir = true
+    aberturaSumir()
+end, 3800)
