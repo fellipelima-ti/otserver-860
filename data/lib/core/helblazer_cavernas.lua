@@ -24,7 +24,7 @@ FOLGARIA_CAVERNAS = {
 -- posicao do portal de cada hunt (tools/vip_rhyves.py)
 FOLGARIA_PORTAIS_POS = {
 	[1] = Position(204, 517, 7), -- bueiro (data/scripts/helblazer/cavernas.lua, FOLGARIA_BUEIROS)
-	[2] = Position(170, 481, 5),
+	[2] = Position(108, 448, 7), -- tumulo (FOLGARIA_BUEIROS)
 	[3] = Position(302, 449, 7),
 	[4] = Position(279, 416, 7),
 	[5] = Position(149, 557, 7), -- escada (FOLGARIA_BUEIROS)
@@ -37,7 +37,7 @@ FOLGARIA_PORTAIS_POS = {
 	[12] = Position(102, 497, 7), -- bueiro (FOLGARIA_BUEIROS)
 }
 
--- hunts que se entra por um bueiro (sewer grate) ou por uma escada (tipo = "escada") em vez de portal.
+-- hunts que se entra por um bueiro (sewer grate), uma escada (tipo = "escada") ou um tumulo (tipo = "tumulo") em vez de portal.
 -- portalAntigo: portal que existia antes no mapa (o servidor tira ao ligar); volta: onde o portal de volta da hunt deixa;
 -- placa: placa (street sign) que indica o bueiro; direcao: de onde a placa esta, para que lado fica o bueiro
 FOLGARIA_BUEIROS = {
@@ -47,6 +47,9 @@ FOLGARIA_BUEIROS = {
 		placa = Position(148, 556, 7), direcao = "ao lado desta placa"},
 	[11] = {tipo = "escada", pos = Position(116, 539, 7), portalAntigo = Position(166, 413, 7), volta = Position(117, 539, 7),
 		placa = Position(118, 537, 7), direcao = "logo a sudoeste desta placa"},
+	-- tumulo: o tumulo que ja existe no cemiterio (item 1406); clicar nele leva para a hunt (pisar nao)
+	[2] = {tipo = "tumulo", item = 1406, pos = Position(108, 448, 7), portalAntigo = Position(170, 481, 5),
+		volta = Position(108, 449, 7), placa = Position(109, 447, 7), direcao = "logo a sudoeste desta placa"},
 	-- Hazard: o portal e a volta eram criados por data/scripts/helblazer/hazard.lua; com o bueiro, o hazard.lua poe o
 	-- rope spot no lugar do portal de volta (voltaManual: cavernas.lua nao procura portal perto da chegada)
 	[12] = {pos = Position(102, 497, 7), volta = Position(103, 497, 7), voltaManual = true,
@@ -64,7 +67,7 @@ end
 -- onde fica o portal de cada hunt (tools/vip_rhyves.py, PORTAIS)
 FOLGARIA_PORTAIS_ONDE = {
 	[1] = "no bueiro ao sul de Rhyves (204, 517)",
-	[2] = "no alto da montanha dos Cyclops, ao sul de Rhyves",
+	[2] = "no tumulo do cemiterio a oeste de Rhyves (108, 448): clique nele",
 	[3] = "na casinha de madeira da ilha dos elfos, a leste",
 	[4] = "na praia de areia branca, a leste, ao lado da pedra grande",
 	[5] = "na escada de pedra ao sul de Rhyves (149, 557)",

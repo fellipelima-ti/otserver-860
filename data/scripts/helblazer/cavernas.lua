@@ -66,27 +66,35 @@ local function tipoDe(b)
 	return b.tipo or "bueiro"
 end
 
-local usarBueiro = Action()
-function usarBueiro.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+-- bueiro (usar ou pisar) e tumulo (so usar): action id AID + n (bueiro) ou AID_TUMULO + n (tumulo, para pisar
+-- nao levar)
+local AID_TUMULO = 47970
+local usarEntrada = Action()
+function usarEntrada.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	local p, b = player:getPosition(), item:getPosition()
 	if p.z ~= b.z or math.abs(p.x - b.x) > 1 or math.abs(p.y - b.y) > 1 then
-		player:sendCancelMessage("Chegue mais perto do bueiro.")
+		player:sendCancelMessage("Chegue mais perto.")
 		return true
 	end
-	entrar(player, item:getActionId() - AID, function(texto)
+	local aid = item:getActionId()
+	local n = aid >= AID_TUMULO and aid - AID_TUMULO or aid - AID
+	entrar(player, n, function(texto)
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, texto)
 	end)
 	return true
 end
-local temBueiro = false
+local temUsar = false
 for i, b in pairs(FOLGARIA_BUEIROS or {}) do
 	if tipoDe(b) == "bueiro" then
-		usarBueiro:aid(AID + i)
-		temBueiro = true
+		usarEntrada:aid(AID + i)
+		temUsar = true
+	elseif tipoDe(b) == "tumulo" then
+		usarEntrada:aid(AID_TUMULO + i)
+		temUsar = true
 	end
 end
-if temBueiro then
-	usarBueiro:register()
+if temUsar then
+	usarEntrada:register()
 end
 
 -- escada de volta: leva para o lado da entrada
@@ -124,9 +132,25 @@ function bueiros.onStartup()
 		if velho then
 			velho:remove()
 		end
-		-- poe o bueiro ou a escada
+		-- poe o bueiro ou a escada (o tumulo ja esta no mapa)
 		local tile = Tile(b.pos)
-		if tile then
+		if tile and tipoDe(b) == "tumulo" then
+			local tumulo = tile:getItemById(b.item or 1406)
+			if tumulo then
+				-- objetos soltos em cima (flores) pegariam o clique no lugar do tumulo
+				for _, it in ipairs(tile:getItems() or {}) do
+					if it:getId() ~= tumulo:getId() and it:getType():isMovable() then
+						it:remove()
+					end
+				end
+				tumulo:setActionId(AID_TUMULO + i)
+				if c then
+					tumulo:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, string.format("Algo range embaixo deste tumulo... (clique para descer: %s, hunt VIP, level %d+).", c.nome, c.level))
+				end
+			else
+				print(">> [Hunts] tumulo da hunt " .. i .. " nao encontrado em " .. b.pos.x .. "," .. b.pos.y .. "," .. b.pos.z)
+			end
+		elseif tile then
 			local id = escada and ESCADA_DESCE or BUEIRO
 			local entrada = tile:getItemById(id) or Game.createItem(id, 1, b.pos)
 			if entrada then
@@ -142,8 +166,9 @@ function bueiros.onStartup()
 		if tp and c then
 			local placa = tp:getItemById(PLACA) or Game.createItem(PLACA, 1, b.placa)
 			if placa then
-				placa:setAttribute(ITEM_ATTRIBUTE_TEXT, string.format("Hunt %d: %s\nLevel %d+ (VIP)\n\nEntrada pel%s %s.\nPara voltar: %s.",
-					i, c.nome, c.level, escada and "a escada" or "o bueiro", b.direcao or "aqui perto",
+				local entradaTxt = escada and "pela escada" or (tipoDe(b) == "tumulo" and "clicando no tumulo" or "pelo bueiro")
+				placa:setAttribute(ITEM_ATTRIBUTE_TEXT, string.format("Hunt %d: %s\nLevel %d+ (VIP)\n\nEntrada %s %s.\nPara voltar: %s.",
+					i, c.nome, c.level, entradaTxt, b.direcao or "aqui perto",
 					escada and "suba a escada perto da chegada" or "corda ou exani tera no ponto marcado, perto da chegada"))
 			end
 		end
@@ -166,7 +191,7 @@ function bueiros.onStartup()
 							local chao = t2:getGround()
 							if chao then
 								chao:transform(ROPE_SPOT)
-								chao:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Use uma corda ou exani tera para voltar ao bueiro de Rhyves.")
+								chao:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Use uma corda ou exani tera para voltar a Rhyves.")
 							end
 							FOLGARIA_SAIDAS_CORDA[p2.x .. "," .. p2.y .. "," .. p2.z] = b.volta
 						end
