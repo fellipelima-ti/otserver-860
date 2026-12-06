@@ -77,8 +77,8 @@ local function tipoDe(b)
 end
 
 -- objetos que ja estao no mapa e se usa clicando (pisar nao leva)
-local OBJETO = {tumulo = true, bau = true}
-local AID_BAU_VOLTA = 47980 -- + numero da hunt: bau de saida dentro da hunt
+local OBJETO = {tumulo = true, bau = true, trono = true}
+local AID_BAU_VOLTA = 48600 -- + numero da hunt: bau de saida dentro da hunt (faixa livre; 47990+ e dos baus de quest)
 
 -- bueiro (usar ou pisar) e tumulo (so usar): action id AID + n (bueiro) ou AID_TUMULO + n (tumulo, para pisar
 -- nao levar)
@@ -192,20 +192,27 @@ function bueiros.onStartup()
 		-- poe o bueiro ou a escada (o tumulo ja esta no mapa)
 		local tile = Tile(b.pos)
 		if tile and OBJETO[tipoDe(b)] then
-			local tumulo = tile:getItemById(b.item or 1406)
-			if tumulo then
-				-- objetos soltos em cima (flores) pegariam o clique no lugar do tumulo
-				for _, it in ipairs(tile:getItems() or {}) do
-					if it:getId() ~= tumulo:getId() and it:getType():isMovable() then
-						it:remove()
+			for _, pos in ipairs({b.pos, b.pos2}) do
+				local tl = Tile(pos)
+				local obj = tl and tl:getItemById(b.item or 1406)
+				if obj then
+					-- objetos soltos em cima (flores) pegariam o clique no lugar do objeto
+					for _, it in ipairs(tl:getItems() or {}) do
+						if it:getId() ~= obj:getId() and it:getType():isMovable() then
+							it:remove()
+						end
 					end
+					obj:setActionId(AID_TUMULO + i)
+					if c then
+						local txt = ({
+							bau = "Este bau esconde uma passagem... (clique para entrar: %s, hunt VIP, level %d+).",
+							trono = "Quem se senta neste trono desce para outro lugar... (clique para entrar: %s, hunt VIP, level %d+).",
+						})[tipoDe(b)] or "Algo range embaixo deste tumulo... (clique para descer: %s, hunt VIP, level %d+)."
+						obj:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, string.format(txt, c.nome, c.level))
+					end
+				else
+					print(">> [Hunts] objeto de entrada da hunt " .. i .. " nao encontrado em " .. pos.x .. "," .. pos.y .. "," .. pos.z)
 				end
-				tumulo:setActionId(AID_TUMULO + i)
-				if c then
-					tumulo:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, string.format(tipoDe(b) == "bau" and "Este bau esconde uma passagem... (clique para entrar: %s, hunt VIP, level %d+)." or "Algo range embaixo deste tumulo... (clique para descer: %s, hunt VIP, level %d+).", c.nome, c.level))
-				end
-			else
-				print(">> [Hunts] objeto de entrada da hunt " .. i .. " nao encontrado em " .. b.pos.x .. "," .. b.pos.y .. "," .. b.pos.z)
 			end
 		elseif tile then
 			local id = escada and (b.escadaDesce or ESCADA_DESCE) or BUEIRO
@@ -236,7 +243,12 @@ function bueiros.onStartup()
 					local p2 = Position(c.destino.x + dx, c.destino.y + dy, c.destino.z)
 					local t2 = Tile(p2)
 					local tp2 = t2 and t2:getItemById(1387)
-					if tp2 then
+					if tp2 and b.voltaPortal then
+						if tp2.setDestination then
+							tp2:setDestination(b.volta)
+							tp2:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Portal de volta para Rhyves.")
+						end
+					elseif tp2 then
 						tp2:remove()
 						if tipoDe(b) == "bau" then
 							local saida = Game.createItem(b.itemVolta or b.item or 1753, 1, p2)

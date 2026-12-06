@@ -32,13 +32,13 @@ FOLGARIA_PORTAIS_POS = {
 	[7] = Position(280, 478, 7), -- bau (FOLGARIA_BUEIROS)
 	[8] = Position(181, 381, 7),
 	[9] = Position(193, 391, 7),
-	[10] = Position(169, 364, 7),
+	[10] = Position(123, 317, 7), -- trono (FOLGARIA_BUEIROS)
 	[11] = Position(116, 539, 7), -- escada (FOLGARIA_BUEIROS)
 	[12] = Position(102, 497, 7), -- bueiro (FOLGARIA_BUEIROS)
 }
 
 -- hunts que se entra por um bueiro (sewer grate), uma escada (tipo = "escada") ou um tumulo (tipo = "tumulo") ou
--- um bau (tipo = "bau") em vez de portal.
+-- um bau (tipo = "bau") ou um trono (tipo = "trono") em vez de portal.
 -- portalAntigo: portal que existia antes no mapa (o servidor tira ao ligar); volta: onde o portal de volta da hunt deixa;
 -- placa: placa (street sign) que indica o bueiro; direcao: de onde a placa esta, para que lado fica o bueiro
 FOLGARIA_BUEIROS = {
@@ -55,6 +55,10 @@ FOLGARIA_BUEIROS = {
 	-- portal de volta (perto de onde o jogador cai); clicar nele volta
 	[7] = {tipo = "bau", item = 1753, pos = Position(280, 478, 7), portalAntigo = Position(177, 375, 7),
 		volta = Position(279, 478, 7)},
+	-- trono: o trono grande (2 pisos, item 5915) da sala ao noroeste; clicar leva para a hunt. A saida continua sendo o
+	-- portal de dentro da hunt, que passa a levar para a frente do trono (voltaPortal)
+	[10] = {tipo = "trono", item = 5915, pos = Position(123, 317, 7), pos2 = Position(122, 317, 7),
+		portalAntigo = Position(169, 364, 7), volta = Position(123, 318, 7), voltaPortal = true},
 	-- tumulo: o tumulo que ja existe no cemiterio (item 1406); clicar nele leva para a hunt (pisar nao)
 	[2] = {tipo = "tumulo", item = 1406, pos = Position(108, 448, 7), portalAntigo = Position(170, 481, 5),
 		volta = Position(108, 449, 7), placa = Position(109, 447, 7), direcao = "logo a sudoeste desta placa"},
@@ -83,7 +87,7 @@ FOLGARIA_PORTAIS_ONDE = {
 	[7] = "no bau grande da cabana a sudeste de Rhyves (280, 478): clique nele",
 	[8] = "na praca a leste do templo, perto do portal das cobras",
 	[9] = "no leste de Rhyves, perto da saida da cidade",
-	[10] = "ao norte do templo de Rhyves",
+	[10] = "no trono da sala real a noroeste de Rhyves (123, 317): clique nele",
 	[11] = "na escada de pedra ao sudoeste de Rhyves (116, 539)",
 	[12] = "no bueiro a sudoeste de Rhyves (102, 497)",
 }
