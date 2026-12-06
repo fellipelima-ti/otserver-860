@@ -26,19 +26,19 @@ FOLGARIA_PORTAIS_POS = {
 	[1] = Position(204, 517, 7), -- bueiro (data/scripts/helblazer/cavernas.lua, FOLGARIA_BUEIROS)
 	[2] = Position(108, 448, 7), -- tumulo (FOLGARIA_BUEIROS)
 	[3] = Position(302, 449, 7), -- escada (FOLGARIA_BUEIROS)
-	[4] = Position(279, 416, 7),
+	[4] = Position(156, 336, 6), -- portal no barco (FOLGARIA_BUEIROS)
 	[5] = Position(149, 557, 7), -- escada (FOLGARIA_BUEIROS)
-	[6] = Position(307, 338, 7),
+	[6] = Position(156, 338, 6), -- portal no barco (FOLGARIA_BUEIROS)
 	[7] = Position(280, 478, 7), -- bau (FOLGARIA_BUEIROS)
-	[8] = Position(181, 381, 7),
-	[9] = Position(193, 391, 7),
+	[8] = Position(162, 336, 6), -- portal no barco (FOLGARIA_BUEIROS)
+	[9] = Position(162, 338, 6), -- portal no barco (FOLGARIA_BUEIROS)
 	[10] = Position(123, 317, 7), -- trono (FOLGARIA_BUEIROS)
 	[11] = Position(116, 539, 7), -- escada (FOLGARIA_BUEIROS)
 	[12] = Position(102, 497, 7), -- bueiro (FOLGARIA_BUEIROS)
 }
 
 -- hunts que se entra por um bueiro (sewer grate), uma escada (tipo = "escada") ou um tumulo (tipo = "tumulo") ou
--- um bau (tipo = "bau") ou um trono (tipo = "trono") em vez de portal.
+-- um bau (tipo = "bau"), um trono (tipo = "trono") ou um portal noutro lugar (tipo = "portal").
 -- portalAntigo: portal que existia antes no mapa (o servidor tira ao ligar); volta: onde o portal de volta da hunt deixa;
 -- placa: placa (street sign) que indica o bueiro; direcao: de onde a placa esta, para que lado fica o bueiro
 FOLGARIA_BUEIROS = {
@@ -59,6 +59,16 @@ FOLGARIA_BUEIROS = {
 	-- portal de dentro da hunt, que passa a levar para a frente do trono (voltaPortal)
 	[10] = {tipo = "trono", item = 5915, pos = Position(123, 317, 7), pos2 = Position(122, 317, 7),
 		portalAntigo = Position(169, 364, 7), volta = Position(123, 318, 7), voltaPortal = true},
+	-- portais no barco da direita, ao norte de Rhyves (andar 6): cada um com a sua placa; a volta e o portal de dentro
+	-- da hunt, que passa a levar para o lado do portal no barco
+	[4] = {tipo = "portal", pos = Position(156, 336, 6), portalAntigo = Position(279, 416, 7), volta = Position(157, 336, 6),
+		voltaPortal = true, placa = Position(155, 336, 6), direcao = "ao lado desta placa"},
+	[6] = {tipo = "portal", pos = Position(156, 338, 6), portalAntigo = Position(307, 338, 7), volta = Position(157, 338, 6),
+		voltaPortal = true, placa = Position(155, 338, 6), direcao = "ao lado desta placa"},
+	[8] = {tipo = "portal", pos = Position(162, 336, 6), portalAntigo = Position(181, 381, 7), volta = Position(161, 336, 6),
+		voltaPortal = true, placa = Position(163, 336, 6), direcao = "ao lado desta placa"},
+	[9] = {tipo = "portal", pos = Position(162, 338, 6), portalAntigo = Position(193, 391, 7), volta = Position(161, 338, 6),
+		voltaPortal = true, placa = Position(163, 338, 6), direcao = "ao lado desta placa"},
 	-- tumulo: o tumulo que ja existe no cemiterio (item 1406); clicar nele leva para a hunt (pisar nao)
 	[2] = {tipo = "tumulo", item = 1406, pos = Position(108, 448, 7), portalAntigo = Position(170, 481, 5),
 		volta = Position(108, 449, 7), placa = Position(109, 447, 7), direcao = "logo a sudoeste desta placa"},
@@ -67,6 +77,9 @@ FOLGARIA_BUEIROS = {
 	[12] = {pos = Position(102, 497, 7), volta = Position(103, 497, 7), voltaManual = true,
 		placa = Position(103, 496, 7), direcao = "logo a sudoeste desta placa"},
 }
+
+-- portais que saem do mapa ao ligar (os dois do barco da direita, ao norte de Rhyves, deram lugar aos portais das hunts)
+FOLGARIA_REMOVER_PORTAIS = {Position(159, 335, 6), Position(159, 340, 6)}
 
 -- saidas por corda/exani tera: num piso marcado (rope spot), usar corda ou exani tera leva para "destino"
 -- (preenchido ao ligar por data/scripts/helblazer/cavernas.lua; usado em magic_rope.lua e onUseRope)
@@ -81,12 +94,12 @@ FOLGARIA_PORTAIS_ONDE = {
 	[1] = "no bueiro ao sul de Rhyves (204, 517)",
 	[2] = "no tumulo do cemiterio a oeste de Rhyves (108, 448): clique nele",
 	[3] = "na escada da casinha de madeira da ilha dos elfos, a leste",
-	[4] = "na praia de areia branca, a leste, ao lado da pedra grande",
+	[4] = "no barco da direita, ao norte de Rhyves (conves de cima)",
 	[5] = "na escada de pedra ao sul de Rhyves (149, 557)",
-	[6] = "na casinha de madeira na beira do lago, a nordeste",
+	[6] = "no barco da direita, ao norte de Rhyves (conves de cima)",
 	[7] = "no bau grande da cabana a sudeste de Rhyves (280, 478): clique nele",
-	[8] = "na praca a leste do templo, perto do portal das cobras",
-	[9] = "no leste de Rhyves, perto da saida da cidade",
+	[8] = "no barco da direita, ao norte de Rhyves (conves de cima)",
+	[9] = "no barco da direita, ao norte de Rhyves (conves de cima)",
 	[10] = "no trono da sala real a noroeste de Rhyves (123, 317): clique nele",
 	[11] = "na escada de pedra ao sudoeste de Rhyves (116, 539)",
 	[12] = "no bueiro a sudoeste de Rhyves (102, 497)",

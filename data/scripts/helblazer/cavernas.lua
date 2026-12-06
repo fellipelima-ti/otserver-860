@@ -180,6 +180,13 @@ naoMover:register()
 
 local bueiros = GlobalEvent("FolgaOtBueirosHunts")
 function bueiros.onStartup()
+	for _, pos in ipairs(FOLGARIA_REMOVER_PORTAIS or {}) do
+		local tl = Tile(pos)
+		local velho = tl and tl:getItemById(1387)
+		if velho then
+			velho:remove()
+		end
+	end
 	for i, b in pairs(FOLGARIA_BUEIROS or {}) do
 		local c = FOLGARIA_CAVERNAS[i]
 		local escada = tipoDe(b) == "escada"
@@ -214,6 +221,14 @@ function bueiros.onStartup()
 					print(">> [Hunts] objeto de entrada da hunt " .. i .. " nao encontrado em " .. pos.x .. "," .. pos.y .. "," .. pos.z)
 				end
 			end
+		elseif tile and tipoDe(b) == "portal" then
+			local portal = tile:getItemById(1387) or Game.createItem(1387, 1, b.pos)
+			if portal then
+				portal:setActionId(AID + i)
+				if c then
+					portal:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, string.format("Portal VIP para %s (level %d+).", c.nome, c.level))
+				end
+			end
 		elseif tile then
 			local id = escada and (b.escadaDesce or ESCADA_DESCE) or BUEIRO
 			local entrada = tile:getItemById(id) or Game.createItem(id, 1, b.pos)
@@ -230,10 +245,12 @@ function bueiros.onStartup()
 		if tp and c then
 			local placa = tp:getItemById(PLACA) or Game.createItem(PLACA, 1, b.placa)
 			if placa then
-				local entradaTxt = escada and "pela escada" or (tipoDe(b) == "tumulo" and "clicando no tumulo" or "pelo bueiro")
+				local entradaTxt = ({escada = "pela escada", tumulo = "clicando no tumulo", bau = "clicando no bau", trono = "clicando no trono",
+					portal = "pelo portal"})[tipoDe(b)] or "pelo bueiro"
 				placa:setAttribute(ITEM_ATTRIBUTE_TEXT, string.format("Hunt %d: %s\nLevel %d+ (VIP)\n\nEntrada %s %s.\nPara voltar: %s.",
 					i, c.nome, c.level, entradaTxt, b.direcao or "aqui perto",
-					escada and "suba a escada perto da chegada" or "corda ou exani tera no ponto marcado, perto da chegada"))
+					escada and "suba a escada perto da chegada" or (b.voltaPortal and "entre no portal perto da chegada")
+						or (tipoDe(b) == "bau" and "clique no bau perto da chegada") or "corda ou exani tera no ponto marcado, perto da chegada"))
 			end
 		end
 		-- volta: o portal de volta da hunt (ao lado da chegada) vira um rope spot (bueiro) ou uma escada de subir
