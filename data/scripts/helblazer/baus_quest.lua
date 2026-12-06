@@ -40,6 +40,16 @@ local function acharBau(tile, b)
 	return nil
 end
 
+-- baus que o mapa antigo ja tinha em dois lugares com o mesmo unique id: o TFS so liga o primeiro (o outro ficava
+-- vazio). A copia vira bau daqui, com o mesmo storage do unique id (quem ja pegou num nao pega no outro).
+local COPIAS_UID = {
+	{pos = Position(32007, 30700, 3), bau = 1740, storage = 2187, quest = "Wand of Inferno", premio = {{2187, 1}}},
+}
+for _, b in ipairs(HELBLAZER_BAUS.copiasUid and {} or COPIAS_UID) do
+	HELBLAZER_BAUS[#HELBLAZER_BAUS + 1] = b
+end
+HELBLAZER_BAUS.copiasUid = true
+
 local iniciar = GlobalEvent("FolgaOtBausQuest")
 function iniciar.onStartup()
 	local ok, criados, sem = 0, 0, 0
