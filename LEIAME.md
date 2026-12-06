@@ -629,6 +629,18 @@ altar continua chamando o boss para quem já passou dessa etapa, uma vez a cada 
 Bosses novos em `data/scripts/monsters/folgaot/` (entram no Bosstiary como Archfoe). Storages 47280 a 47294; action ids 47975
 (marcos) e 47976 (altares). Etapas no quest log (`data/XML/quests_folgaot.xml`). `!quests` mostra o andamento de todas.
 
+## NPCs do Canary (Tibia atual)
+
+`tools/converter_npcs_canary.py <canary> <Tibia.dat>` traz os NPCs do Canary que não temos e cujo lugar existe no nosso mapa
+(409 hoje: lojas, quests, guardas, moradores das cidades novas). Cada um vira `data/npc/<Nome>.xml` +
+`data/npc/scripts/canary/<arquivo>.lua` e entra no `forgotten-spawn.xml` (marcadores `NPCS CANARY`). O script original
+roda pela camada `data/npc/lib/canary_compat.lua`: a biblioteca de NPC do Canary (`data/npc/lib/canary/`) fica num
+ambiente próprio (os nossos NPCs continuam com a biblioteca deles) e as funções do Canary que o TFS 1.5 não tem são
+imitadas (interação com vários jogadores, `Game.createNpcType`, loja do `npcConfig.shop` na janela de trade, `\z` do Lua 5.2...).
+Storage do Canary vira o mesmo número das quests portadas (QS) ou um número novo a partir de 62000
+(`tools/npcs_canary_storages.json`, estável entre conversões); ids de item do cliente viram ids do servidor.
+Ficam de fora os que dependem de coisas que não temos (lista `PULAR` no conversor).
+
 ## Quests (baús do Tibia atual)
 
 Os baús de quest do Tibia atual (Annihilator, Demon Helmet, Queen of the Banshees, Pits of Inferno, Behemoth, Secret Library,
