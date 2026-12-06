@@ -1175,30 +1175,15 @@
 	<house name="Vanilla Beach" houseid="23689" entryx="33402" entryy="32166" entryz="7" rent="600000" townid="27" size="129" />
 	<!-- CIDADE ROSHAMUUL FIM -->
 	<!-- MAPA CANARY INICIO -->
-	<house name="Prima Arbor" houseid="22654" entryx="32687" entryy="31686" entryz="7" rent="400000" townid="10" size="200" />
 	<house name="Caretaker's Residence" houseid="22768" entryx="32407" entryy="31772" entryz="7" rent="600000" townid="9" size="298" />
 	<house name="Nordic Stronghold" houseid="22817" entryx="32297" entryy="31675" entryz="7" rent="250000" townid="9" size="536" />
 	<house name="Forge Master's Quarters" houseid="22821" entryx="32649" entryy="31889" entryz="8" rent="300000" townid="8" size="79" />
-	<house name="Harbour Place 3" houseid="22943" entryx="32331" entryy="32208" entryz="7" rent="800000" townid="7" size="88" />
 	<house name="Smuggler's Den" houseid="22956" entryx="32419" entryy="32262" entryz="9" rent="400000" townid="7" size="226" />
 	<house name="The Tibianic" houseid="23005" entryx="32277" entryy="32011" entryz="5" rent="500000" townid="7" size="809" />
 	<house name="The Lair" houseid="23015" entryx="32993" entryy="32152" entryz="7" rent="200000" townid="6" size="259" />
-	<house name="Stronghold" houseid="23159" entryx="33255" entryy="31867" entryz="6" rent="800000" townid="16" size="194" />
-	<house name="Aureate Court 5" houseid="23197" entryx="32774" entryy="31200" entryz="7" rent="600000" townid="18" size="138" />
-	<house name="Luminous Arc 5" houseid="23212" entryx="32858" entryy="31199" entryz="7" rent="800000" townid="18" size="145" />
-	<house name="Harbour Promenade 1" houseid="23217" entryx="32780" entryy="31259" entryz="6" rent="800000" townid="18" size="137" />
-	<house name="Haggler's Hangout 7" houseid="23220" entryx="32614" entryy="32728" entryz="7" rent="400000" townid="13" size="155" />
-	<house name="Big Game Hunter's Lodge" houseid="23221" entryx="32627" entryy="32731" entryz="7" rent="600000" townid="13" size="164" />
-	<house name="Pirate Shipwreck 1" houseid="23388" entryx="33278" entryy="32422" entryz="7" rent="800000" townid="15" size="187" />
-	<house name="Pirate Shipwreck 2" houseid="23389" entryx="33281" entryy="32431" entryz="7" rent="800000" townid="15" size="276" />
-	<house name="Ivory Mansion" houseid="23446" entryx="32345" entryy="32843" entryz="7" rent="800000" townid="12" size="319" />
-	<house name="The Yeah Beach Project" houseid="23461" entryx="32294" entryy="32555" entryz="6" rent="150000" townid="12" size="155" />
-	<house name="Low Waters Observatory" houseid="23599" entryx="33335" entryy="32763" entryz="6" rent="400000" townid="14" size="525" />
 	<house name="Lion's Head Reef" houseid="23660" entryx="32365" entryy="32501" entryz="7" rent="400000" townid="12" size="166" />
 	<house name="Hare's Den" houseid="23670" entryx="32687" entryy="32193" entryz="10" rent="150000" townid="8" size="304" />
 	<house name="Lost Cavern" houseid="23671" entryx="32559" entryy="31856" entryz="7" rent="200000" townid="8" size="705" />
-	<house name="Caveman Shelter" houseid="23673" entryx="33007" entryy="31426" entryz="6" rent="150000" townid="29" size="137" />
-	<house name="Eastern House of Tranquility" houseid="23674" entryx="33389" entryy="31453" entryz="4" rent="200000" townid="29" size="313" />
 	<house name="Lakeside Mansion" houseid="23675" entryx="32322" entryy="31147" entryz="6" rent="300000" townid="17" size="136" />
 	<house name="Mammoth House" houseid="23686" entryx="32234" entryy="31227" entryz="7" rent="300000" townid="17" size="280" />
 	<house name="Cherry Cake Tower" houseid="23687" entryx="33450" entryy="32103" entryz="7" rent="800000" townid="7" size="189" />

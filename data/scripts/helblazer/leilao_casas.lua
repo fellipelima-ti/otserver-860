@@ -65,6 +65,31 @@ local function fechar(casaId, vencedor, lance)
 	print(string.format(">> [Leilao] %s -> jogador %d por %d", nome, vencedor, lance))
 end
 
+-- casas que sairam do mapa (ex.: pedacos do mapa do Canary tirados) somem do banco, do site e do leilao
+local limpar = GlobalEvent("FolgaOtCasasSemMapa")
+function limpar.onStartup()
+	local r = db.storeQuery("SELECT `id`, `owner` FROM `houses`")
+	local fora = {}
+	if r then
+		repeat
+			local id = result.getNumber(r, "id")
+			if not House(id) then
+				fora[#fora + 1] = id
+			end
+		until not result.next(r)
+		result.free(r)
+	end
+	for _, id in ipairs(fora) do
+		db.query("DELETE FROM `house_lists` WHERE `house_id` = " .. id)
+		db.query("DELETE FROM `houses` WHERE `id` = " .. id)
+	end
+	if #fora > 0 then
+		print(string.format(">> [Casas] %d casas que nao existem mais no mapa tiradas do banco", #fora))
+	end
+	return true
+end
+limpar:register()
+
 local verificar = GlobalEvent("FolgaOtLeilaoCasas")
 function verificar.onThink(interval)
 	local r = db.storeQuery("SELECT `id`, `highest_bidder`, `bid` FROM `houses` WHERE `bid_end` > 0 AND `bid_end` <= " .. os.time())
