@@ -33,7 +33,7 @@ FOLGARIA_PORTAIS_POS = {
 	[8] = Position(181, 381, 7),
 	[9] = Position(193, 391, 7),
 	[10] = Position(169, 364, 7),
-	[11] = Position(166, 413, 7),
+	[11] = Position(116, 539, 7), -- escada (FOLGARIA_BUEIROS)
 	[12] = Position(183, 380, 7),
 }
 
@@ -45,6 +45,8 @@ FOLGARIA_BUEIROS = {
 		placa = Position(210, 509, 7), direcao = "logo a sudoeste daqui"},
 	[5] = {tipo = "escada", pos = Position(149, 557, 7), portalAntigo = Position(213, 387, 9), volta = Position(150, 557, 7),
 		placa = Position(148, 556, 7), direcao = "ao lado desta placa"},
+	[11] = {tipo = "escada", pos = Position(116, 539, 7), portalAntigo = Position(166, 413, 7), volta = Position(117, 539, 7),
+		placa = Position(118, 537, 7), direcao = "logo a sudoeste desta placa"},
 }
 
 -- saidas por corda/exani tera: num piso marcado (rope spot), usar corda ou exani tera leva para "destino"
@@ -67,7 +69,7 @@ FOLGARIA_PORTAIS_ONDE = {
 	[8] = "na praca a leste do templo, perto do portal das cobras",
 	[9] = "no leste de Rhyves, perto da saida da cidade",
 	[10] = "ao norte do templo de Rhyves",
-	[11] = "no sul de Rhyves",
+	[11] = "na escada de pedra ao sudoeste de Rhyves (116, 539)",
 	[12] = "na sala do portal da Fortaleza dos Falcoes, a leste do templo",
 }
 
