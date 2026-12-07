@@ -13816,7 +13816,7 @@
 		<monster name="Nightstalker" x="-1" y="2" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32066" centery="31085" centerz="7" radius="2">
-		<monster name="Penguin" x="0" y="1" z="7" spawntime="60" />
+		<monster name="Penguin" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32416" centery="31085" centerz="7" radius="1">
 		<monster name="Penguin" x="1" y="-1" z="7" spawntime="60" />
@@ -18574,7 +18574,7 @@
 		<monster name="Lizard Sentinel" x="2" y="3" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33335" centery="31553" centerz="7" radius="3">
-		<monster name="Lizard Sentinel" x="-2" y="2" z="7" spawntime="60" />
+		<monster name="Lizard Sentinel" x="-2" y="3" z="7" spawntime="60" />
 		<monster name="Lizard Templar" x="3" y="2" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32884" centery="31555" centerz="7" radius="3">
@@ -19728,7 +19728,7 @@
 		<monster name="Wolf" x="1" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32441" centery="31727" centerz="7" radius="3">
-		<monster name="Deer" x="0" y="-1" z="7" spawntime="120" />
+		<monster name="Deer" x="0" y="-2" z="7" spawntime="120" />
 	</spawn>
 	<spawn centerx="32596" centery="31727" centerz="7" radius="1">
 		<monster name="Poacher" x="1" y="0" z="7" spawntime="60" />
@@ -23567,7 +23567,7 @@
 		<monster name="Troll" x="2" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32959" centery="32237" centerz="7" radius="2">
-		<monster name="Swamp Troll" x="0" y="-1" z="7" spawntime="60" />
+		<monster name="Swamp Troll" x="-1" y="-1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32391" centery="32238" centerz="7" radius="3">
 		<npc name="Fazendeira Cheila" x="0" y="-1" z="7" spawntime="60" />
@@ -25086,7 +25086,7 @@
 		<monster name="Stalker" x="1" y="-1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33027" centery="32436" centerz="7" radius="1">
-		<monster name="Ghoul" x="-1" y="-1" z="7" spawntime="60" />
+		<monster name="Ghoul" x="-2" y="-1" z="7" spawntime="60" />
 		<monster name="Stalker" x="-1" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32165" centery="32437" centerz="7" radius="2">
@@ -25390,7 +25390,7 @@
 		<monster name="Sibang" x="1" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32855" centery="32511" centerz="7" radius="2">
-		<monster name="Kongra" x="0" y="-1" z="7" spawntime="60" />
+		<monster name="Kongra" x="-1" y="-1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33138" centery="32512" centerz="7" radius="2">
 		<monster name="Hyaena" x="0" y="1" z="7" spawntime="60" />
@@ -25404,7 +25404,7 @@
 	</spawn>
 	<spawn centerx="32892" centery="32514" centerz="7" radius="3">
 		<monster name="Bug" x="3" y="-1" z="7" spawntime="60" />
-		<monster name="Bug" x="-2" y="0" z="7" spawntime="60" />
+		<monster name="Bug" x="-3" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32936" centery="32514" centerz="7" radius="1">
 		<monster name="Carniphila" x="-1" y="0" z="7" spawntime="60" />
@@ -27493,7 +27493,7 @@
 	</spawn>
 	<spawn centerx="32949" centery="32667" centerz="7" radius="2">
 		<monster name="Cave Rat" x="2" y="0" z="7" spawntime="60" />
-		<monster name="Cave Rat" x="-1" y="2" z="7" spawntime="60" />
+		<monster name="Cave Rat" x="-1" y="1" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="31968" centery="32668" centerz="7" radius="2">
 		<monster name="Slime" x="-1" y="-1" z="7" spawntime="60" />
@@ -27727,7 +27727,7 @@
 	<spawn centerx="32939" centery="32687" centerz="7" radius="3">
 		<monster name="Spider" x="-3" y="-2" z="7" spawntime="60" />
 		<monster name="Spider" x="-1" y="0" z="7" spawntime="60" />
-		<monster name="Spider" x="1" y="2" z="7" spawntime="60" />
+		<monster name="Spider" x="0" y="2" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="33180" centery="32687" centerz="7" radius="4">
 		<monster name="Deer" x="2" y="-2" z="7" spawntime="59" />
@@ -27853,7 +27853,7 @@
 		<monster name="Carniphila" x="2" y="2" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32961" centery="32696" centerz="7" radius="3">
-		<monster name="Snake" x="1" y="-3" z="7" spawntime="60" />
+		<monster name="Snake" x="1" y="-4" z="7" spawntime="60" />
 		<monster name="Snake" x="1" y="-2" z="7" spawntime="60" />
 		<monster name="Snake" x="-3" y="0" z="7" spawntime="60" />
 		<monster name="Snake" x="2" y="3" z="7" spawntime="60" />
@@ -28779,7 +28779,7 @@
 		<monster name="Centipede" x="2" y="0" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32964" centery="32778" centerz="7" radius="3">
-		<monster name="Poison Spider" x="0" y="-2" z="7" spawntime="60" />
+		<monster name="Poison Spider" x="-1" y="-2" z="7" spawntime="60" />
 		<monster name="Spit Nettle" x="2" y="-2" z="7" spawntime="60" />
 		<monster name="Poison Spider" x="-2" y="1" z="7" spawntime="60" />
 	</spawn>
@@ -28796,7 +28796,7 @@
 	<spawn centerx="32950" centery="32781" centerz="7" radius="3">
 		<monster name="Lizard Templar" x="2" y="-3" z="7" spawntime="60" />
 		<monster name="Lizard Templar" x="-3" y="1" z="7" spawntime="60" />
-		<monster name="Lizard Templar" x="3" y="3" z="7" spawntime="60" />
+		<monster name="Lizard Templar" x="3" y="2" z="7" spawntime="60" />
 	</spawn>
 	<spawn centerx="32992" centery="32781" centerz="7" radius="3">
 		<monster name="Poison Spider" x="2" y="-1" z="7" spawntime="32768" />
@@ -82092,7 +82092,7 @@
 		<monster name="Orc Spearman" x="0" y="0" z="5" spawntime="90" />
 	</spawn>
 	<spawn centerx="32846" centery="32163" centerz="5" radius="1">
-		<monster name="Scorpion" x="0" y="0" z="5" spawntime="90" />
+		<monster name="Scorpion" x="1" y="0" z="5" spawntime="90" />
 	</spawn>
 	<spawn centerx="33329" centery="32172" centerz="5" radius="1">
 		<monster name="Ghoul" x="0" y="0" z="5" spawntime="90" />
@@ -82170,10 +82170,8 @@
 		<monster name="Faun" x="0" y="0" z="5" spawntime="60" />
 	</spawn>
 	<spawn centerx="33153" centery="32360" centerz="5" radius="1">
-		<monster name="Larva" x="0" y="0" z="5" spawntime="90" />
 	</spawn>
 	<spawn centerx="33140" centery="32363" centerz="5" radius="1">
-		<monster name="Cobra" x="0" y="0" z="5" spawntime="90" />
 	</spawn>
 	<spawn centerx="33000" centery="32409" centerz="5" radius="1">
 		<monster name="Ghoul" x="0" y="0" z="5" spawntime="90" />
@@ -84141,7 +84139,7 @@
 		<monster name="Arachnophobica" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="33016" centery="32136" centerz="6" radius="1">
-		<monster name="Rat" x="0" y="0" z="6" spawntime="90" />
+		<monster name="Rat" x="0" y="-2" z="6" spawntime="90" />
 	</spawn>
 	<spawn centerx="33712" centery="32135" centerz="6" radius="1">
 		<monster name="Crazed Winter Rearguard" x="0" y="0" z="6" spawntime="60" />
@@ -84360,7 +84358,6 @@
 		<monster name="Guzzlemaw" x="0" y="0" z="6" spawntime="90" />
 	</spawn>
 	<spawn centerx="33018" centery="32457" centerz="6" radius="1">
-		<monster name="Skeleton" x="0" y="0" z="6" spawntime="90" />
 	</spawn>
 	<spawn centerx="32376" centery="32460" centerz="6" radius="1">
 		<monster name="Usurper Knight" x="0" y="0" z="6" spawntime="60" />
@@ -84381,7 +84378,7 @@
 		<monster name="Usurper Knight" x="0" y="0" z="6" spawntime="60" />
 	</spawn>
 	<spawn centerx="33004" centery="32460" centerz="6" radius="1">
-		<monster name="Demon Skeleton" x="0" y="0" z="6" spawntime="90" />
+		<monster name="Demon Skeleton" x="-1" y="-4" z="6" spawntime="90" />
 	</spawn>
 	<spawn centerx="32371" centery="32463" centerz="6" radius="1">
 		<monster name="Lion Knight" x="0" y="0" z="6" spawntime="60" />
@@ -226220,7 +226217,6 @@
 		<monster name="Evil Mastermind" x="0" y="0" z="1" spawntime="90" />
 	</spawn>
 	<spawn centerx="33067" centery="31103" centerz="2" radius="1">
-		<monster name="Lizard Zaogun" x="0" y="0" z="2" spawntime="90" />
 	</spawn>
 	<spawn centerx="33067" centery="31108" centerz="2" radius="1">
 		<monster name="Lizard Zaogun" x="0" y="0" z="2" spawntime="90" />
