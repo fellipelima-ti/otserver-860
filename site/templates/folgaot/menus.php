@@ -28,6 +28,7 @@ return [
 		'Últimas mortes' => 'last-kills',
 		'Casas' => 'houses',
 		'Leilão de casas' => 'leilao',
+		'Bazar de personagens' => 'bazar',
 		'Guilds' => 'guilds',
 		'Guerras de guild' => 'guerras',
 		'Equipe' => 'team',
