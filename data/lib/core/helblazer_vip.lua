@@ -28,7 +28,7 @@ HELBLAZER_VIP = {
 		coinsExtra = 5,        -- ... mais 5 FolgaCoins
 	},
 
-	-- portal do templo de Thais (andar 6) e o piso onde quem nao e VIP volta
+	-- onde ficava o portal do templo de Thais (andar 6; o servidor tira o portal ao ligar) e o piso ao lado
 	portal = Position(32369, 32246, 6),
 	portalVolta = Position(32369, 32245, 6),
 	-- para onde quem nao e VIP e mandado se estiver numa cidade VIP

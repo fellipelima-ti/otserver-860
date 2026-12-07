@@ -15,7 +15,7 @@ $title = 'Sistemas do FolgaOt';
 	<div class="fo-card"><h3>&#10022; Magias exclusivas</h3>
 		<p>Duas magias novas por vocação, com efeitos visuais próprios: <code>exori lua</code>, <code>utito folga</code>, <code>exevo flecha</code>, <code>exura folga</code>, <code>exevo folga vis</code>, <code>exori folga flam</code>, <code>exevo folga tera</code> e <code>exura gran folga</code>.</p></div>
 	<div class="fo-card"><h3>&#9813; VIP e Rhyves</h3>
-		<p>Rhyves, a cidade VIP: lojas, casas, 11 hunts (level 200 a 1000+) e 2 bosses só para VIP. <a href="<?php echo getLink('vip'); ?>">Saiba mais</a></p></div>
+		<p>Cidades VIP: Rhyves (lojas, casas, 11 hunts de level 200 a 1000+ e 2 bosses), Gnomprona, Kazordoon, Farmine e Cormaya. Para entrar, fale com o Guia VIP Valentim no barco VIP do porto de Thais. <a href="<?php echo getLink('vip'); ?>">Saiba mais</a></p></div>
 	<div class="fo-card"><h3>&#9875; Mapa do Tibia atual</h3>
 		<p>Rathleton, Krailos, Issavi, Roshamuul, Gray Beach, Farmine, Cobra Bastion, Bounac, Feyrist e Gnomprona, com os monstros, NPCs de loja e equipamentos novos. Vá com o Marinheiro Folga.</p></div>
 	<div class="fo-card"><h3>&#9760; Bosses com baú</h3>
@@ -33,7 +33,7 @@ $title = 'Sistemas do FolgaOt';
 	<div class="fo-card"><h3>&#129302; Assistente no cliente</h3>
 		<p>O OTClient FolgaOt já vem com o <b>Assistente</b> (botão Assistente ou Ctrl+J): cura, combate, suporte, equipamento e cavebot com auto explore. É o único ajudante permitido; o bot foi tirado.</p></div>
 	<div class="fo-card"><h3>&#9878; Treino offline</h3>
-		<p>No andar de cima do templo de Thais, perto do portal da cidade VIP: use a estátua de treino e escolha a skill (espada, machado, clava, distância, escudo ou magia), saia do jogo e, ao voltar, ganhe a skill pelo tempo que ficou fora (10 minutos a 12 horas).</p></div>
+		<p>No andar de cima do templo de Thais: use a estátua de treino e escolha a skill (espada, machado, clava, distância, escudo ou magia), saia do jogo e, ao voltar, ganhe a skill pelo tempo que ficou fora (10 minutos a 12 horas).</p></div>
 	<div class="fo-card"><h3>&#128214; Bestiário e Charms</h3>
 		<p>Cada monstro que você mata conta no seu bestiário: libera informações, loot e, ao completar, pontos de charm. Use os pontos em charms como Chama, Esquiva, Golpe Baixo e Estripar contra o monstro que escolher.</p></div>
 	<div class="fo-card"><h3>&#129302; Assistente</h3>
@@ -47,7 +47,7 @@ $title = 'Sistemas do FolgaOt';
 	<div class="fo-card"><h3>&#128273; Quests clássicas</h3>
 		<p>Mais de 120 quests do Tibia com os baús e recompensas originais: Annihilator, Demon Helmet, Queen of the Banshees, Pits of Inferno, Behemoth, Paradox Tower, Secret Library e muitas outras. Paradox Tower, Banshee, Inquisition e Pits of Inferno com as alavancas, selos, tronos e salas de boss do Tibia. Tudo aparece no Quest Log do jogo; cada recompensa uma vez por personagem. Veja também <code>!quests</code>.</p></div>
 	<div class="fo-card"><h3>&#9762; Hazard nos Jardins Primais</h3>
-		<p>Portal VIP em Rhyves para os Jardins Primais. Escolha o nível de hazard (até 12): monstros mais fortes, mas mais experiência e loot. Derrote o The Primal Menace no seu nível máximo para liberar o próximo. Veja com <code>!hazard</code>.</p></div>
+		<p>Os Jardins Primais ficam em Gnomprona (cidade VIP: Guia VIP Valentim, no barco VIP do porto de Thais). Escolha o nível de hazard (até 12): monstros mais fortes, mas mais experiência e loot. Derrote o The Primal Menace no seu nível máximo para liberar o próximo. Veja com <code>!hazard</code>.</p></div>
 	<div class="fo-card"><h3>&#128293; Forja</h3>
 		<p>Na forja da cidade VIP, encante a sua arma com um elemento: +5%, +10% ou +15% de dano de fogo, gelo, terra, energia, morte ou sagrado por 24 horas de combate. O tempo só corre equipado, em combate e fora de PZ.</p></div>
 	<div class="fo-card"><h3>&#10024; Imbuements</h3>
