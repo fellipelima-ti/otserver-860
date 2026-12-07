@@ -1,0 +1,12 @@
+Module
+  name: folgaot_montarias
+  description: FolgaOt - efeitos das montarias e brilho VIP
+  author: FolgaOt
+  website: https://github.com/fellipelima-ti/otserver-860
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1011
+  dependencies: [ game_attachedeffects ]
+  scripts: [ folgaot_montarias ]
+  @onLoad: init()
+  @onUnload: terminate()
