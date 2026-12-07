@@ -35,6 +35,7 @@ local function textoGuia(player)
 		"  - Prey e Tarefas de caca: botao Prey no cliente. Mais experiencia e pontos para a loja.",
 		"  - Bestiario e Charms: !bestiario. Criatura e boss do dia: !boosted.",
 		"  - Recompensa diaria: !diario.",
+		"  - Missao do dia: !missao (experiencia, gold e coringa; 7 dias seguidos dao FolgaCoins).",
 		"",
 		"AJUDA NO CLIENTE",
 		"  - Assistente (Ctrl+J): cura, magias, alvo, cavebot e mais, sem precisar de bot.",
