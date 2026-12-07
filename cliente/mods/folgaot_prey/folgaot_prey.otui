@@ -179,15 +179,202 @@ PreyColuna < Panel
     visible: false
     !text: tr('Só para VIP')
 
+TarefaColuna < Panel
+  width: 236
+  height: 452
+  background-color: #1a1310
+  border-width: 1
+  border-color: #3d1d16
+  margin-right: 6
+  padding: 6
+
+  Label
+    id: titulo
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    text-align: center
+    color: #e0aa48
+    font: verdana-11px-rounded
+
+  Panel
+    id: ativo
+    anchors.top: titulo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 6
+
+    Creature
+      id: criatura
+      size: 120 120
+      anchors.top: parent.top
+      anchors.horizontalCenter: parent.horizontalCenter
+
+    Label
+      id: monstro
+      anchors.top: criatura.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+      text-align: center
+      color: #ffffff
+
+    ProgressBar
+      id: barra
+      anchors.top: monstro.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 16
+      margin-top: 8
+      background-color: #3fa04a
+
+    Label
+      id: pontos
+      anchors.top: barra.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 8
+      text-align: center
+      color: #7fd67f
+
+    Button
+      id: cancelar
+      !text: tr('Cancelar (lista nova)')
+      anchors.bottom: parent.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+
+    Button
+      id: coletar
+      !text: tr('Coletar pontos')
+      anchors.bottom: cancelar.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-bottom: 4
+
+  Panel
+    id: escolha
+    anchors.top: titulo.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 6
+    visible: false
+
+    Button
+      id: pequena
+      !text: tr('Pequena')
+      anchors.top: parent.top
+      anchors.left: parent.left
+      width: 108
+
+    Button
+      id: grande
+      !text: tr('Grande (x2, 2,5x pontos)')
+      anchors.top: parent.top
+      anchors.right: parent.right
+      anchors.left: pequena.right
+      margin-left: 4
+
+    Panel
+      id: opcoes
+      anchors.top: pequena.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      height: 306
+      margin-top: 6
+      layout:
+        type: verticalBox
+
+    Button
+      id: novaLista
+      anchors.top: opcoes.bottom
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-top: 4
+
+  Label
+    id: bloqueado
+    anchors.centerIn: parent
+    text-align: center
+    color: #a89a88
+    visible: false
+    !text: tr('Só para VIP')
+
+LojaLinha < Panel
+  height: 30
+  margin-bottom: 3
+  background-color: #2a221f
+
+  Item
+    id: item
+    size: 28 28
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 4
+    virtual: true
+
+  Label
+    id: nome
+    anchors.left: item.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 8
+    width: 360
+    color: #e8d8c0
+
+  Label
+    id: preco
+    anchors.right: comprar.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 10
+    text-auto-resize: true
+    color: #e0aa48
+
+  Button
+    id: comprar
+    !text: tr('Comprar')
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-right: 4
+    width: 80
+
 MainWindow
   id: preyWindow
   text: Prey
-  size: 760 552
+  size: 760 584
   @onEscape: modules.folgaot_prey.fechar()
+
+  Button
+    id: abaPrey
+    text: Prey
+    anchors.top: parent.top
+    anchors.left: parent.left
+    width: 110
+    @onClick: modules.folgaot_prey.mostrarAba('prey')
+
+  Button
+    id: abaTarefas
+    !text: tr('Tarefas de caça')
+    anchors.top: parent.top
+    anchors.left: abaPrey.right
+    margin-left: 4
+    width: 130
+    @onClick: modules.folgaot_prey.mostrarAba('tarefas')
+
+  Button
+    id: abaLoja
+    !text: tr('Loja de tarefas')
+    anchors.top: parent.top
+    anchors.left: abaTarefas.right
+    margin-left: 4
+    width: 130
+    @onClick: modules.folgaot_prey.mostrarAba('loja')
 
   Label
     id: info
-    anchors.top: parent.top
+    anchors.top: abaPrey.bottom
+    margin-top: 6
     anchors.left: parent.left
     anchors.right: parent.right
     text-wrap: true

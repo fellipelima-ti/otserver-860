@@ -40,7 +40,7 @@ local function montarCandidatos()
 	candidatos = {}
 	for nome in pairs(nascem) do
 		local mt = MonsterType(nome)
-		if mt and not mt:isBoss() and mt:experience() > 0 and mt:name() ~= "Saco de Pancada" then
+		if mt and not mt:isBoss() and mt:experience() > 0 and mt:name() ~= "Saco de Pancada" and (mt:outfit().lookType or 0) > 0 then
 			candidatos[#candidatos + 1] = {nome = mt:name(), exp = mt:experience()}
 		end
 	end
