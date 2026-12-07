@@ -61,8 +61,19 @@ def main():
 	nosso = ler_tiles(MAPA, caixa)
 	# acima do terreo, nada em cima do terreo do nosso mapa original (seria piso "fantasma" flutuando sobre a cidade)
 	original = set()
+	terreo_nosso, terreo_canary = {}, {}
 	if len(sys.argv) > 3:
-		original = set(ler_tiles(sys.argv[3], {(x, y, 7) for x, y, z in caixa if z < 7}))
+		chao7 = {(x, y, 7) for x, y, z in caixa if z < 7}
+		original = set(ler_tiles(sys.argv[3], chao7))
+		terreo_nosso = ler_tiles(MAPA, chao7)
+		terreo_canary = ler_tiles(canary_mapa, chao7)
+
+	def fantasma(x, y):
+		# acima do terreo: so e fantasma se embaixo ainda e o terreo do mapa original (diferente do terreo do Canary)
+		if (x, y, 7) not in original:
+			return False
+		n, c = terreo_nosso.get((x, y, 7)), terreo_canary.get((x, y, 7))
+		return not (n and c and n[0] == c2s.get(c[0]))
 
 	def traduzir(ids):
 		chao, itens = None, []
@@ -88,7 +99,7 @@ def main():
 			p = fila.popleft()
 			if p in nosso or p not in canary or p in area.tiles:
 				continue
-			if p[2] < 7 and (p[0], p[1], 7) in original:
+			if p[2] < 7 and fantasma(p[0], p[1]):
 				continue
 			chao, itens = traduzir(canary[p])
 			area.chao(*p, chao)
