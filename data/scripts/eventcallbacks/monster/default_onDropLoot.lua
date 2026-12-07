@@ -7,6 +7,10 @@ ec.onDropLoot = function(self, corpse)
 
 	local player = Player(corpse:getCorpseOwner())
 	local mType = self:getType()
+	-- FolgaOt: boss de recompensa nao solta loot no corpo; cada participante recebe o seu (recompensa_boss.lua)
+	if folgaotBossDeRecompensa and folgaotBossDeRecompensa(self) then
+		return
+	end
 	if not player or player:getStamina() > 840 then
 		local monsterLoot = mType:getLoot()
 		for i = 1, #monsterLoot do

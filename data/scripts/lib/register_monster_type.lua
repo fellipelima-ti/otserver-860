@@ -214,6 +214,15 @@ registerMonsterType.summons = function(mtype, mask)
 		end
 	end
 end
+-- FolgaOt: boss de recompensa (rewardBoss do Canary): o loot vai para cada participante (data/scripts/helblazer/recompensa_boss.lua)
+FOLGAOT_BOSS_RECOMPENSA = FOLGAOT_BOSS_RECOMPENSA or {}
+registerMonsterType.rewardBoss = function(mtype, mask)
+	if mask.rewardBoss or (type(mask.flags) == "table" and mask.flags.rewardBoss) then
+		FOLGAOT_BOSS_RECOMPENSA[mtype:name():lower()] = true
+		mtype:registerEvent("FolgaOtBossRecompensaDano")
+		mtype:registerEvent("FolgaOtBossRecompensaMorte")
+	end
+end
 registerMonsterType.events = function(mtype, mask)
 	if type(mask.events) == "table" then
 		for k, v in pairs(mask.events) do
