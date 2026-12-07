@@ -102,6 +102,24 @@ PreyColuna < Panel
       anchors.right: parent.right
       margin-bottom: 4
 
+    CheckBox
+      id: autoTravar
+      !text: tr('Travar prey ao acabar (5 coringas)')
+      !tooltip: tr('Quando as 2 horas acabam, gasta 5 coringas e renova com o mesmo monstro e o mesmo bonus.')
+      anchors.bottom: trocarMonstro.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-bottom: 6
+
+    CheckBox
+      id: autoBonus
+      !text: tr('Trocar bonus ao acabar (1 coringa)')
+      !tooltip: tr('Quando as 2 horas acabam, gasta 1 coringa, sorteia outro bonus (as estrelas nunca diminuem) e renova.')
+      anchors.bottom: autoTravar.top
+      anchors.left: parent.left
+      anchors.right: parent.right
+      margin-bottom: 2
+
   Panel
     id: escolha
     anchors.top: titulo.bottom

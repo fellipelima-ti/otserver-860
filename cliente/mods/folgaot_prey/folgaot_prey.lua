@@ -60,6 +60,15 @@ local function desenhar(d)
       end
       c.ativo.resta:setText('Resta ' .. tempo(s.resta))
       c.ativo.trocarBonus.onClick = function() enviar('bonus', {slot = slot}) end
+      -- ao acabar as 2 horas (como no Tibia atual): troca automatica de bonus ou prey travado
+      c.ativo.autoBonus:setChecked(s.auto == 1)
+      c.ativo.autoTravar:setChecked(s.auto == 2)
+      c.ativo.autoBonus.onCheckChange = function(w, marcado)
+        enviar('auto', {slot = slot, modo = marcado and 'bonus' or 'nada'})
+      end
+      c.ativo.autoTravar.onCheckChange = function(w, marcado)
+        enviar('auto', {slot = slot, modo = marcado and 'travar' or 'nada'})
+      end
       -- voltar para a escolha: lista nova (gratis a cada 20 horas, senao custa gold); o prey atual acaba
       c.ativo.trocarMonstro:setTooltip((s.gratisEm or 0) > 0 and string.format('Custa %s gold (gratis em %s). O prey atual acaba.', formatar(s.custoLista), tempo(s.gratisEm)) or 'Gratis. O prey atual acaba.')
       c.ativo.trocarMonstro.onClick = function()

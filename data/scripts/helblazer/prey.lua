@@ -6,9 +6,14 @@
 	  Dano (+%), Defesa (-% de dano recebido dele), Experiencia (+%) ou Loot (% de chance de loot dobrado),
 	  com 1 a 10 estrelas (8% a 40%).
 	  - Lista nova: gratis a cada 20 horas; antes disso custa gold (level x 150).
-	  - Coringas de prey (comprados na Store): 1 coringa troca o bonus (mantem o monstro); 5 coringas escolhem qualquer monstro.
+	  - Coringas de prey (comprados na Store): 1 coringa troca o bonus (mantem o monstro; as estrelas nunca diminuem);
+	    5 coringas escolhem qualquer monstro.
+	  - Ao acabar as 2 horas (como no Tibia atual), cada espaco pode:
+	      troca automatica de bonus: gasta 1 coringa, sorteia outro bonus (estrelas nunca diminuem) e renova 2 horas;
+	      prey travado: gasta 5 coringas e renova 2 horas com o mesmo monstro e o mesmo bonus.
 	No OTClient FolgaOt: janela do Prey (mod cliente/mods/folgaot_prey, opcode 206, botao no painel).
-	Comandos: !prey, !prey escolher <espaco> <numero>, !prey lista <espaco>, !prey bonus <espaco>, !prey monstro <espaco> <nome>.
+	Comandos: !prey, !prey escolher <espaco> <numero>, !prey lista <espaco>, !prey bonus <espaco>, !prey monstro <espaco> <nome>,
+	!prey auto <espaco> <nada|bonus|travar>.
 	Dados: tabela folgaot_prey; coringas no storage 48300.
 ]]
 
@@ -81,6 +86,12 @@ local function instalar()
 		`opcoes` varchar(1024) NOT NULL DEFAULT '', `gratis` bigint NOT NULL DEFAULT 0,
 		PRIMARY KEY (`player_id`, `slot`)
 	) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8]])
+	local r = db.storeQuery("SHOW COLUMNS FROM `folgaot_prey` LIKE 'auto'")
+	if r then
+		result.free(r)
+	else
+		db.query("ALTER TABLE `folgaot_prey` ADD COLUMN `auto` tinyint NOT NULL DEFAULT 0")
+	end
 end
 
 local function reindexar(guid)
@@ -94,8 +105,8 @@ end
 
 local function gravar(guid, slot)
 	local s = dados[guid][slot]
-	db.asyncQuery(string.format("INSERT INTO `folgaot_prey` (`player_id`, `slot`, `monstro`, `bonus`, `estrelas`, `fim`, `opcoes`, `gratis`) VALUES (%d, %d, %s, %s, %d, %d, %s, %d) ON DUPLICATE KEY UPDATE `monstro` = VALUES(`monstro`), `bonus` = VALUES(`bonus`), `estrelas` = VALUES(`estrelas`), `fim` = VALUES(`fim`), `opcoes` = VALUES(`opcoes`), `gratis` = VALUES(`gratis`)",
-		guid, slot, db.escapeString(s.monstro), db.escapeString(s.bonus), s.estrelas, s.fim, db.escapeString(table.concat(s.opcoes, ";")), s.gratis))
+	db.asyncQuery(string.format("INSERT INTO `folgaot_prey` (`player_id`, `slot`, `monstro`, `bonus`, `estrelas`, `fim`, `opcoes`, `gratis`, `auto`) VALUES (%d, %d, %s, %s, %d, %d, %s, %d, %d) ON DUPLICATE KEY UPDATE `monstro` = VALUES(`monstro`), `bonus` = VALUES(`bonus`), `estrelas` = VALUES(`estrelas`), `fim` = VALUES(`fim`), `opcoes` = VALUES(`opcoes`), `gratis` = VALUES(`gratis`), `auto` = VALUES(`auto`)",
+		guid, slot, db.escapeString(s.monstro), db.escapeString(s.bonus), s.estrelas, s.fim, db.escapeString(table.concat(s.opcoes, ";")), s.gratis, s.auto or 0))
 end
 
 local function slotLiberado(player, slot)
@@ -117,7 +128,7 @@ local function carregar(player)
 	local guid = player:getGuid()
 	dados[guid] = {}
 	for slot = 1, 3 do
-		dados[guid][slot] = {monstro = "", bonus = "", estrelas = 0, fim = 0, opcoes = {}, gratis = 0}
+		dados[guid][slot] = {monstro = "", bonus = "", estrelas = 0, fim = 0, opcoes = {}, gratis = 0, auto = 0}
 	end
 	local r = db.storeQuery("SELECT * FROM `folgaot_prey` WHERE `player_id` = " .. guid)
 	if r then
@@ -127,6 +138,7 @@ local function carregar(player)
 				local s = dados[guid][slot]
 				s.monstro, s.bonus = result.getString(r, "monstro"), result.getString(r, "bonus")
 				s.estrelas, s.fim, s.gratis = result.getNumber(r, "estrelas"), result.getNumber(r, "fim"), result.getNumber(r, "gratis")
+				s.auto = result.getNumber(r, "auto") or 0
 				s.opcoes = {}
 				for n in result.getString(r, "opcoes"):gmatch("[^;]+") do
 					s.opcoes[#s.opcoes + 1] = n
@@ -137,8 +149,8 @@ local function carregar(player)
 	end
 	for slot = 1, 3 do
 		local s = dados[guid][slot]
-		if s.fim <= os.time() then
-			s.monstro, s.bonus, s.estrelas = "", "", 0
+		if s.monstro ~= "" and s.fim <= os.time() then
+			folgaotPreyAcabou(player, slot, true)
 		end
 		if s.monstro == "" and #s.opcoes == 0 then
 			s.opcoes = sortearLista(player:getLevel(), emUso(guid))
@@ -157,9 +169,64 @@ function folgaotDarCoringas(player, n)
 end
 
 -- ------------------------------------------------------------------ acoes
-local function sortearBonus(s)
+-- manter: troca de bonus com coringa (como no Tibia atual, as estrelas nunca diminuem)
+local function sortearBonus(s, manter)
+	local minimo = manter and math.max(1, s.estrelas or 1) or 1
 	s.bonus = BONUS[math.random(#BONUS)]
-	s.estrelas = math.random(1, 10)
+	s.estrelas = math.random(minimo, 10)
+end
+
+local NOME_AUTO = {[0] = "nada", [1] = "troca automatica de bonus (1 coringa)", [2] = "prey travado (5 coringas)"}
+
+-- o prey de um espaco acabou: troca automatica, prey travado ou fim (lista nova)
+function folgaotPreyAcabou(player, slot, silencioso)
+	local guid = player:getGuid()
+	local s = dados[guid] and dados[guid][slot]
+	if not s or s.monstro == "" then
+		return
+	end
+	local custo = (s.auto == 2 and 5) or (s.auto == 1 and 1) or 0
+	if custo > 0 and coringas(player) >= custo then
+		folgaotDarCoringas(player, -custo)
+		if s.auto == 1 then
+			sortearBonus(s, true)
+		end
+		s.fim = os.time() + P.duracao
+		gravar(guid, slot)
+		reindexar(guid)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Prey] Espaco %d renovado (%s): %s com %s +%d%% (%d estrelas) por mais 2 horas. %d coringa(s) usado(s).",
+			slot, s.auto == 2 and "prey travado" or "troca automatica", s.monstro, NOME_BONUS[s.bonus], valor(s.estrelas), s.estrelas, custo))
+		return
+	end
+	if custo > 0 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Prey] Faltaram coringas para renovar o espaco %d automaticamente (precisa de %d).", slot, custo))
+	end
+	s.monstro, s.bonus, s.estrelas = "", "", 0
+	s.opcoes = sortearLista(player:getLevel(), emUso(guid))
+	gravar(guid, slot)
+	reindexar(guid)
+	if not silencioso or custo > 0 then
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[Prey] O prey do espaco " .. slot .. " acabou. Escolha outro: !prey")
+	end
+end
+
+local function definirAuto(player, slot, modo)
+	local guid = player:getGuid()
+	slot = tonumber(slot)
+	local s = slot and dados[guid][slot]
+	if not s then
+		return false, "Espaco invalido (1, 2 ou 3)."
+	end
+	if not slotLiberado(player, slot) then
+		return false, "O 3o espaco de prey e so para VIP (!vip)."
+	end
+	local m = ({nada = 0, ["0"] = 0, bonus = 1, ["1"] = 1, travar = 2, travado = 2, ["2"] = 2})[tostring(modo or ""):lower()]
+	if not m then
+		return false, "Use: !prey auto <espaco> nada | bonus | travar"
+	end
+	s.auto = m
+	gravar(guid, slot)
+	return true, "Espaco " .. slot .. " ao acabar: " .. NOME_AUTO[m] .. "."
 end
 
 local function escolher(player, slot, n)
@@ -224,7 +291,7 @@ local function trocarBonus(player, slot)
 		return false, "Voce precisa de 1 coringa de prey (compre na Store)."
 	end
 	folgaotDarCoringas(player, -1)
-	sortearBonus(s)
+	sortearBonus(s, true)
 	s.fim = os.time() + P.duracao
 	gravar(guid, slot)
 	return true, string.format("Novo bonus: %s +%d%% (%d estrelas), mais 2 horas.", NOME_BONUS[s.bonus], valor(s.estrelas), s.estrelas)
@@ -267,12 +334,10 @@ local function preyDe(player, monstro)
 	end
 	local s = dados[player:getGuid()][slot]
 	if s.fim <= os.time() then
-		s.monstro, s.bonus, s.estrelas = "", "", 0
-		s.opcoes = sortearLista(player:getLevel(), emUso(player:getGuid()))
-		gravar(player:getGuid(), slot)
-		reindexar(player:getGuid())
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[Prey] O prey do espaco " .. slot .. " acabou. Escolha outro: !prey")
-		return nil
+		folgaotPreyAcabou(player, slot)
+		if s.monstro == "" or s.fim <= os.time() then
+			return nil
+		end
 	end
 	return s.bonus, valor(s.estrelas) / 100
 end
@@ -358,7 +423,7 @@ local function estado(player)
 			nomeBonus = NOME_BONUS[s.bonus] or "", estrelas = s.estrelas, valor = ativo and valor(s.estrelas) or 0,
 			resta = ativo and (s.fim - os.time()) or 0, opcoes = ativo and {} or s.opcoes,
 			gratisEm = math.max(0, s.gratis - os.time()), custoLista = player:getLevel() * P.goldPorLevel, look = look,
-			looks = {},
+			looks = {}, auto = s.auto or 0,
 		}
 		if not ativo then
 			for i, nome in ipairs(s.opcoes) do
@@ -410,6 +475,8 @@ function evento.onExtendedOpcode(player, opcode, buffer)
 		responder(player, trocarBonus(player, d.slot))
 	elseif p.action == "monstro" then
 		responder(player, escolherQualquer(player, d.slot, d.nome))
+	elseif p.action == "auto" then
+		responder(player, definirAuto(player, d.slot, d.modo))
 	end
 	return true
 end
@@ -434,6 +501,25 @@ function logout.onLogout(player)
 end
 logout:register()
 
+-- a cada minuto: prey que acabou (troca automatica, prey travado ou fim)
+local vigiar = GlobalEvent("FolgaOtPreyVigiar")
+function vigiar.onThink(interval)
+	local agora = os.time()
+	for _, player in ipairs(Game.getPlayers()) do
+		local d = dados[player:getGuid()]
+		if d then
+			for slot = 1, 3 do
+				if d[slot].monstro ~= "" and d[slot].fim <= agora then
+					folgaotPreyAcabou(player, slot)
+				end
+			end
+		end
+	end
+	return true
+end
+vigiar:interval(60000)
+vigiar:register()
+
 local iniciar = GlobalEvent("FolgaOtPreyIniciar")
 function iniciar.onStartup()
 	instalar()
@@ -455,6 +541,8 @@ function cmd.onSay(player, words, param)
 		responder(player, trocarBonus(player, b))
 	elseif a == "monstro" then
 		responder(player, escolherQualquer(player, b, c))
+	elseif a == "auto" then
+		responder(player, definirAuto(player, b, c))
 	else
 		local e = estado(player)
 		local linhas = {}
@@ -462,7 +550,7 @@ function cmd.onSay(player, words, param)
 			if not s.liberado then
 				linhas[#linhas + 1] = slot .. ") so para VIP"
 			elseif s.ativo then
-				linhas[#linhas + 1] = string.format("%d) %s - %s +%d%% (%d estrelas), resta %d min", slot, s.monstro, s.nomeBonus, s.valor, s.estrelas, math.ceil(s.resta / 60))
+				linhas[#linhas + 1] = string.format("%d) %s - %s +%d%% (%d estrelas), resta %d min. Ao acabar: %s", slot, s.monstro, s.nomeBonus, s.valor, s.estrelas, math.ceil(s.resta / 60), NOME_AUTO[s.auto] or "nada")
 			else
 				local o = {}
 				for i, n in ipairs(s.opcoes) do
@@ -472,7 +560,7 @@ function cmd.onSay(player, words, param)
 			end
 		end
 		player:showTextDialog(10561, "Prey (" .. e.coringas .. " coringas)\n\n" .. table.concat(linhas, "\n\n") ..
-			"\n\n!prey escolher <espaco> <numero>\n!prey lista <espaco> (nova lista)\n!prey bonus <espaco> (1 coringa)\n!prey monstro <espaco> <nome> (5 coringas)")
+			"\n\n!prey escolher <espaco> <numero>\n!prey lista <espaco> (nova lista)\n!prey bonus <espaco> (1 coringa)\n!prey monstro <espaco> <nome> (5 coringas)\n!prey auto <espaco> nada|bonus|travar (ao acabar)")
 	end
 	return false
 end
