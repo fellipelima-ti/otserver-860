@@ -2,7 +2,8 @@
 	FolgaOt - VIP (comprado so com FolgaCoins)
 	O VIP fica na conta (coluna accounts.vip_ate, data de fim em segundos) e vale para todos os
 	personagens dela. Quem e VIP entra nas cidades VIP pelo portal do templo de Thais (andar de cima,
-	entre as pedras azuis). Elas nao estao nos barcos. Quem nao e VIP e devolvido para Thais.
+	entre as pedras azuis) ou com o Guia VIP Valentim, ao lado do portal. Rhyves nao esta nos barcos;
+	Gnomprona esta, mas o barco so leva VIP. Quem nao e VIP e devolvido para Thais.
 	Comandos: data/scripts/helblazer/vip.lua
 ]]
 
@@ -40,6 +41,10 @@ HELBLAZER_VIP = {
 		-- espalhados em volta e os portais deles tambem exigem VIP.
 		{nome = "Rhyves", ativa = true, cidadeId = 2, chegada = Position(159, 387, 6),
 			de = {x = 104, y = 350}, ate = {x = 206, y = 420}},
+		-- Gnomprona e tudo o que liga a ela (Jardins Primais/Hazard, vulcao do Magma Bubble, sala do The Primal Menace,
+		-- minas e carrinhos): subsolo (andares 10 a 15) da regiao. O andar 7 em cima e outra coisa (Cobra Bastion etc.).
+		{nome = "Gnomprona", ativa = true, chegada = Position(33518, 32854, 14),
+			de = {x = 33380, y = 32620}, ate = {x = 33920, y = 33000}, zDe = 10, zAte = 15},
 	},
 }
 
@@ -98,7 +103,8 @@ end
 -- Cidade VIP (tabela) em que a posicao esta, ou nil
 function helblazerCidadeVipEm(pos)
 	for _, c in ipairs(HELBLAZER_VIP.cidades) do
-		if c.ativa and pos.x >= c.de.x and pos.x <= c.ate.x and pos.y >= c.de.y and pos.y <= c.ate.y then
+		if c.ativa and pos.x >= c.de.x and pos.x <= c.ate.x and pos.y >= c.de.y and pos.y <= c.ate.y
+			and pos.z >= (c.zDe or 0) and pos.z <= (c.zAte or 15) then
 			return c
 		end
 	end
