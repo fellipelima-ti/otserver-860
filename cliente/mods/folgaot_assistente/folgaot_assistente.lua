@@ -66,7 +66,7 @@ local function padrao()
     equip = {},
     amigos = {},
     cavebot = {pontos = {}, atacar = true, alvos = '', distancia = 7, explorar = false, raio = 50},
-    outros = {ocioso = true, comer = 0, alarmePlayer = false, pausarPlayer = false, alarmeVida = 0, seguir = '', runaMagia = '', runaMana = 90},
+    outros = {ocioso = true, comer = 0, alarmePlayer = false, pausarPlayer = false, alarmeVida = 0, seguir = '', runaMagia = '', runaMana = 90, luzTotal = false},
   }
 end
 
@@ -90,6 +90,24 @@ local function carregar()
   end
   for k, v in pairs(p.outros) do
     if cfg.outros[k] == nil then cfg.outros[k] = v end
+  end
+end
+
+-- Luz total: desliga a escuridao do mapa (como se fosse sempre de dia, em qualquer cave)
+local function aplicarLuz()
+  local mapa = modules.game_interface and modules.game_interface.getMapPanel and modules.game_interface.getMapPanel()
+  if not mapa then return end
+  if cfg and cfg.outros and cfg.outros.luzTotal then
+    mapa:setDrawLights(false)
+  else
+    local op = modules.client_options
+    local ligar, minimo = true, 0
+    if op and op.getOption then
+      if op.getOption('enableLights') ~= nil then ligar = op.getOption('enableLights') end
+      minimo = tonumber(op.getOption('ambientLight')) or 0
+    end
+    mapa:setMinimumAmbientLight(minimo / 100)
+    mapa:setDrawLights(ligar and minimo < 100)
   end
 end
 
@@ -726,6 +744,7 @@ end
 
 local function desenharOutros()
   local o = cfg.outros
+  checkOpcao('Luz total: o mapa todo fica claro, sem escuridão (caves, noite e subsolo)', o.luzTotal, function(v) o.luzTotal = v; aplicarLuz() end)
   checkOpcao('Anti-ocioso (vira o personagem a cada 5 minutos para não ser desconectado)', o.ocioso, function(v) o.ocioso = v end)
   campoOpcao('Comer a cada minuto (id da comida; 0 = não)', o.comer, function(t) o.comer = tonumber(t) or 0 end)
   checkOpcao('Alarme: avisa quando aparece jogador na tela (que não é do seu grupo)', o.alarmePlayer, function(v) o.alarmePlayer = v end)
@@ -802,6 +821,8 @@ alternar = abrir
 
 local function aoEntrar()
   carregar()
+  aplicarLuz()
+  scheduleEvent(aplicarLuz, 1500) -- de novo depois que o modulo de opcoes termina de aplicar as dele
   cavebotIndice = 1
   reiniciarExplorar()
 end
