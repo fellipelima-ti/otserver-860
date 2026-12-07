@@ -305,3 +305,19 @@ function Creature:addAttributeCondition(parameters)
 
 	self:addCondition(condition)
 end
+
+-- FolgaOt: efeito extra no ponto onde a runa cai (pacote de efeitos estendido do Tibia atual).
+-- No cliente 8.60 original o servidor troca o efeito por um classico (ver data/scripts/spells/folgaot.lua).
+function folgaotEfeitoRuna(creature, variant, ...)
+	local pos = variant:getPosition()
+	if not pos or pos.x == 0 then
+		local alvo = Creature(variant:getNumber())
+		pos = alvo and alvo:getPosition()
+	end
+	if not pos then
+		return
+	end
+	for _, efeito in ipairs({...}) do
+		pos:sendMagicEffect(efeito)
+	end
+end

@@ -13,5 +13,9 @@ end
 combat:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "onGetFormulaValues")
 
 function onCastSpell(creature, variant, isHotkey)
-	return combat:execute(creature, variant)
+	local ok = combat:execute(creature, variant)
+	if ok then
+		folgaotEfeitoRuna(creature, variant, CONST_ME_ICETORNADO, 176)
+	end
+	return ok
 end
