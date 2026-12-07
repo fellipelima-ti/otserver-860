@@ -1,0 +1,11 @@
+Module
+  name: folgaot_clima
+  description: FolgaOt - clima (neve nas terras geladas e chuva que o servidor manda)
+  author: FolgaOt
+  website: https://github.com/fellipelima-ti/otserver-860
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1010
+  scripts: [ folgaot_clima ]
+  @onLoad: init()
+  @onUnload: terminate()

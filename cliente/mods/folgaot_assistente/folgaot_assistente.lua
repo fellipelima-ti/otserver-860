@@ -744,6 +744,8 @@ end
 
 local function desenharOutros()
   local o = cfg.outros
+  checkOpcao('Clima: neve nas terras geladas e chuva de vez em quando (só ao ar livre)', g_settings.getBoolean('folgaot_clima', true),
+    function(v) g_settings.set('folgaot_clima', v) end)
   checkOpcao('Luz total: o mapa todo fica claro, sem escuridão (caves, noite e subsolo)', o.luzTotal, function(v) o.luzTotal = v; aplicarLuz() end)
   checkOpcao('Anti-ocioso (vira o personagem a cada 5 minutos para não ser desconectado)', o.ocioso, function(v) o.ocioso = v end)
   campoOpcao('Comer a cada minuto (id da comida; 0 = não)', o.comer, function(t) o.comer = tonumber(t) or 0 end)
