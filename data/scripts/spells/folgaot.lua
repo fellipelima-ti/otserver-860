@@ -152,7 +152,7 @@ function s.onCastSpell(creature, variant)
 	creature:getPosition():sendMagicEffect(EF_TROVAO)
 	return tempestade:execute(creature, variant)
 end
-registrar(s, {nome = "Tempestade Eletrica", palavras = "exevo folga vis", id = 234, level = 450, mana = 1400, cooldown = 12000, vocacoes = SORCERER})
+registrar(s, {nome = "Tempestade Eletrica", palavras = "exevo folga vis", id = 234, level = 450, mana = 1400, cooldown = 30000, vocacoes = SORCERER})
 
 -- Explosao Rubra: golpe de fogo forte no alvo, que explode em volta dele (circulo 2)
 local explosao = Combat()
@@ -197,7 +197,7 @@ s = Spell(SPELL_INSTANT)
 function s.onCastSpell(creature, variant)
 	return raizes:execute(creature, variant)
 end
-registrar(s, {nome = "Raizes da Terra", palavras = "exevo folga tera", id = 236, level = 450, mana = 1300, cooldown = 12000, vocacoes = DRUID})
+registrar(s, {nome = "Raizes da Terra", palavras = "exevo folga tera", id = 236, level = 450, mana = 1300, cooldown = 30000, vocacoes = DRUID})
 
 -- Bencao da Floresta: cura forte em si mesmo e tira veneno/paralisia
 local bencao = Combat()
