@@ -523,7 +523,57 @@ local function abrirEditor(indice)
     return te
   end
   local cTipo = combo(campo('Tipo'), aba.tipos, regra.tipo)
-  local cFonte = texto(campo('Magia ou id do item'), regra.fonte)
+  local campoFonte = campo('Magia ou id do item')
+  local cFonte = texto(campoFonte, regra.fonte)
+  cFonte:setWidth(160)
+  -- previa do item (desenho) ao lado do id
+  local previa = g_ui.createWidget('Item', campoFonte)
+  previa:setSize({width = 24, height = 24})
+  previa:setVirtual(true)
+  previa:addAnchor(AnchorLeft, 'prev', AnchorRight)
+  previa:addAnchor(AnchorVerticalCenter, 'parent', AnchorVerticalCenter)
+  previa:setMarginLeft(6)
+  local function atualizarPrevia()
+    local id = tonumber(cFonte:getText())
+    if id and id > 0 then
+      previa:setItemId(id)
+      previa:setVisible(true)
+    else
+      previa:setVisible(false)
+    end
+  end
+  cFonte.onTextChange = atualizarPrevia
+  atualizarPrevia()
+  -- grade com os desenhos das pocoes, runas e aneis mais usados: clique para escolher
+  local temTipo = {}
+  for _, tp in ipairs(aba.tipos) do temTipo[tp[1]] = true end
+  local rotuloGrade = g_ui.createWidget('Label', ed.campos)
+  rotuloGrade:setText('Ou clique num item:')
+  rotuloGrade:setColor('#e0aa48')
+  rotuloGrade:setMarginTop(4)
+  local grade = g_ui.createWidget('AssistGrade', ed.campos)
+  local ids = {}
+  for id in pairs(NOMES_ITENS) do ids[#ids + 1] = id end
+  local function ordem(id)
+    local n = NOMES_ITENS[id]
+    return (n:find('Potion') and 1 or (n:find('Rune') and 2 or 3)) * 100000 + id
+  end
+  table.sort(ids, function(x, y) return ordem(x) < ordem(y) end)
+  for _, id in ipairs(ids) do
+    local b = g_ui.createWidget('AssistItemBotao', grade)
+    b:setItemId(id)
+    b:setTooltip(NOMES_ITENS[id] .. ' (id ' .. id .. ')')
+    b.onClick = function()
+      cFonte:setText(tostring(id))
+      local n = NOMES_ITENS[id]
+      if n:find('Potion') and temTipo.pocao then
+        cTipo:setCurrentOptionByData('pocao', true)
+      elseif n:find('Rune') and temTipo.runa then
+        cTipo:setCurrentOptionByData('runa', true)
+      end
+      atualizarPrevia()
+    end
+  end
   local cAmigo
   if aba.amigo then
     cAmigo = texto(campo('Nome do amigo'), regra.amigo or '')

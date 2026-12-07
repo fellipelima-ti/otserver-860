@@ -266,9 +266,27 @@ MainWindow
       size: 70 22
       @onClick: modules.folgaot_assistente.fechar()
 
+AssistItemBotao < Item
+  size: 34 34
+  virtual: true
+  margin: 1
+  border-width: 1
+  border-color: #3d2d26
+  $hover:
+    border-color: #e0aa48
+
+AssistGrade < Panel
+  height: 112
+  margin-top: 4
+  layout:
+    type: grid
+    cell-size: 36 36
+    cell-spacing: 1
+    flow: true
+
 AssistEditor < MainWindow
   text: Regra
-  size: 380 320
+  size: 400 460
   @onEscape: self:destroy()
 
   Panel
