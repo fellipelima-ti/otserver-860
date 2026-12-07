@@ -25,6 +25,17 @@ try {
 } catch (Throwable $e) {
 }
 
+// Hoje no FolgaOt (gravado pelo servidor: data/scripts/helblazer/agenda_eventos.lua)
+$folgaHoje = [];
+$folgaProximo = null;
+try {
+	foreach ($db->query('SELECT `chave`, `valor` FROM `folgaot_hoje`')->fetchAll() as $r) {
+		$folgaHoje[$r['chave']] = $r['valor'];
+	}
+	$folgaProximo = $db->query('SELECT `inicio`, `nome` FROM `folgaot_agenda` WHERE `inicio` > ' . time() . ' ORDER BY `inicio` LIMIT 1')->fetch();
+} catch (Throwable $e) {
+}
+
 $folgaVocacoes = config('vocations') ?? [];
 $folgaUri = trim(explode('?', URI)[0] ?? '', '/');
 ?>
@@ -158,11 +169,24 @@ $folgaUri = trim(explode('?', URI)[0] ?? '', '/');
 			<?php } ?>
 		</section>
 
+		<?php if ($folgaHoje || $folgaProximo) { ?>
+		<section class="fo-caixa">
+			<h3>Hoje no FolgaOt</h3>
+			<?php if (!empty($folgaHoje['criatura'])) { ?><p>&#9876; Criatura do dia: <b><?php echo htmlspecialchars($folgaHoje['criatura']); ?></b> <small>(+50% exp, loot em dobro)</small></p><?php } ?>
+			<?php if (!empty($folgaHoje['boss'])) { ?><p>&#9760; Boss do dia: <b><?php echo htmlspecialchars($folgaHoje['boss']); ?></b> <small>(recompensa em dobro)</small></p><?php } ?>
+			<?php if (!empty($folgaHoje['evento'])) { ?><p>&#9733; <b><?php echo htmlspecialchars($folgaHoje['evento']); ?></b></p><?php } ?>
+			<?php if ($folgaProximo) { ?><p>&#9200; Próximo evento: <b><?php echo htmlspecialchars($folgaProximo['nome']); ?></b> às <?php echo date('H:i', (int)$folgaProximo['inicio']); ?><?php echo date('Y-m-d', (int)$folgaProximo['inicio']) !== date('Y-m-d') ? ' (' . date('d/m', (int)$folgaProximo['inicio']) . ')' : ''; ?></p><?php } ?>
+			<a class="fo-link" href="<?php echo getLink('eventos'); ?>">Agenda de eventos</a>
+		</section>
+		<?php } ?>
+
 		<section class="fo-caixa fo-destaque">
 			<h3>Só no FolgaOt</h3>
-			<a class="fo-link" href="<?php echo getLink('vip'); ?>">&#9813; VIP e Store (FolgaCoins)</a>
+			<a class="fo-link" href="<?php echo getLink('vip'); ?>">&#9813; VIP e cidade VIP Rhyves</a>
+			<a class="fo-link" href="<?php echo getLink('bazar'); ?>">&#9878; Bazar de personagens</a>
+			<a class="fo-link" href="<?php echo getLink('eventos'); ?>">&#9790; Invasões e Lua Vermelha</a>
+			<a class="fo-link" href="<?php echo getLink('rankings'); ?>">&#9819; Rankings: bosses, arena, conquistas</a>
 			<a class="fo-link" href="<?php echo getLink('bosses'); ?>">&#9760; Bosses com baú de recompensa</a>
-			<a class="fo-link" href="<?php echo getLink('sistemas'); ?>">&#9790; Noite da Lua Vermelha</a>
 			<a class="fo-link" href="<?php echo getLink('sistemas'); ?>">&#9733; Itens Raros, Épicos e Lendários</a>
 			<a class="fo-link" href="<?php echo getLink('comandos'); ?>">&#10148; Todos os comandos</a>
 		</section>

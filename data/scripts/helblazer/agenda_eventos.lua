@@ -67,6 +67,18 @@ local function gravarSite()
 		`inicio` int NOT NULL, `nome` varchar(80) NOT NULL, `descricao` varchar(255) NOT NULL DEFAULT '',
 		KEY (`inicio`)) ENGINE=InnoDB DEFAULT CHARSET=utf8]])
 	db.query("DELETE FROM `folgaot_agenda`")
+	-- "hoje no FolgaOt" para a lateral do site: criatura e boss do dia, evento do dia
+	db.query([[CREATE TABLE IF NOT EXISTS `folgaot_hoje` (`chave` varchar(20) NOT NULL, `valor` varchar(120) NOT NULL DEFAULT '',
+		PRIMARY KEY (`chave`)) ENGINE=InnoDB DEFAULT CHARSET=utf8]])
+	local boss = HELBLAZER_BOSSES and helblazerBossDoDia and HELBLAZER_BOSSES[helblazerBossDoDia()]
+	local evento = folgaotEventoHoje and folgaotEventoHoje()
+	for chave, valor in pairs({
+		criatura = helblazerBoostedHoje and helblazerBoostedHoje() or "",
+		boss = boss and (boss.nome .. " (" .. boss.cidade .. ")") or "",
+		evento = evento and evento.nome or "",
+	}) do
+		db.query(string.format("REPLACE INTO `folgaot_hoje` (`chave`, `valor`) VALUES (%s, %s)", db.escapeString(chave), db.escapeString(valor)))
+	end
 	for _, p in ipairs(folgaotProximosEventos(7)) do
 		db.query(string.format("INSERT INTO `folgaot_agenda` (`inicio`, `nome`, `descricao`) VALUES (%d, %s, %s)",
 			p.quando, db.escapeString(p.evento.nome), db.escapeString(p.evento.descricao or "")))
