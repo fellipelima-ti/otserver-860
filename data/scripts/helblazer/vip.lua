@@ -4,6 +4,7 @@
 	!vip                         mostra seu VIP, as vantagens e os pacotes
 	!vip comprar 30              compra 30 dias (pacotes: 30 ou 90 dias)
 	!vip destino liberty bay     escolhe para qual cidade VIP o portal de Thais leva
+	!vip recompensa              recompensa VIP do dia (uma por dia por conta)
 	/vip Nome, 30                (GM) da 30 dias de VIP para a conta do jogador (online)
 
 	Portal: templo de Thais, andar de cima, entre as duas pedras azuis.
@@ -11,10 +12,66 @@
 
 local V = HELBLAZER_VIP
 
+-- recompensa VIP: uma por dia por conta (tabela folgaot_vip_recompensa: dia e quantas ja pegou)
+local function recompensaInstalar()
+	db.query([[CREATE TABLE IF NOT EXISTS `folgaot_vip_recompensa` (
+		`account_id` int NOT NULL, `dia` int NOT NULL DEFAULT 0, `total` int NOT NULL DEFAULT 0,
+		PRIMARY KEY (`account_id`)) ENGINE=InnoDB DEFAULT CHARSET=utf8]])
+end
+
+local function recompensaEstado(conta)
+	local r = db.storeQuery("SELECT `dia`, `total` FROM `folgaot_vip_recompensa` WHERE `account_id` = " .. conta)
+	if not r then
+		return 0, 0
+	end
+	local dia, total = result.getNumber(r, "dia"), result.getNumber(r, "total")
+	result.free(r)
+	return dia, total
+end
+
+local function recompensaDisponivel(player)
+	if not helblazerEhVip(player) then
+		return false
+	end
+	local dia = recompensaEstado(player:getAccountId())
+	return dia ~= helblazerDia()
+end
+
+local function pegarRecompensa(player)
+	if not helblazerEhVip(player) then
+		player:sendCancelMessage("A recompensa VIP e so para quem tem VIP ativo. Compre com FolgaCoins: !vip")
+		return
+	end
+	local conta = player:getAccountId()
+	local dia, total = recompensaEstado(conta)
+	if dia == helblazerDia() then
+		player:sendCancelMessage("Sua conta ja pegou a recompensa VIP de hoje. Volte amanha!")
+		return
+	end
+	local R = V.recompensa
+	total = total + 1
+	if not db.query(string.format("INSERT INTO `folgaot_vip_recompensa` (`account_id`, `dia`, `total`) VALUES (%d, %d, %d) ON DUPLICATE KEY UPDATE `dia` = VALUES(`dia`), `total` = VALUES(`total`)",
+		conta, helblazerDia(), total)) then
+		player:sendCancelMessage("Recompensa VIP indisponivel agora. Avise um GM.")
+		return
+	end
+	local coins = (R.cada > 0 and total % R.cada == 0) and R.coinsExtra or 0
+	local texto = player:helblazerRecompensa(0, R.gold, coins, R.pocoes)
+	if R.coringas > 0 and folgaotDarCoringas then
+		folgaotDarCoringas(player, R.coringas)
+		texto = texto .. string.format(", %d coringa(s) de prey", R.coringas)
+	end
+	player:getPosition():sendMagicEffect(CONST_ME_GIFT_WRAPS)
+	local falta = R.cada - (total % R.cada)
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[VIP] Recompensa VIP: %s.%s", texto,
+		coins > 0 and "" or string.format(" Faltam %d recompensa(s) para ganhar +%d FolgaCoins.", falta, R.coinsExtra)))
+end
+
 -- coluna no banco
 local instalar = GlobalEvent("FolgaOtVipInstalar")
 function instalar.onStartup()
 	helblazerVipInstalar()
+	recompensaInstalar()
 	return true
 end
 instalar:register()
@@ -41,6 +98,9 @@ function login.onLogin(player)
 	helblazerVipCarregar(player)
 	if helblazerEhVip(player) then
 		player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("[VIP] Voce tem %d dia(s) de VIP.", helblazerVipDiasRestantes(player)))
+		if recompensaDisponivel(player) then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[VIP] Sua recompensa VIP de hoje esta esperando: !vip recompensa")
+		end
 	elseif not ehStaff(player) and helblazerCidadeVipEm(player:getPosition()) then
 		if player:getStorageValue(HELBLAZER_STORAGE_VIP) > 0 then
 			expulsar(player, "[VIP] Seu VIP acabou e voce foi levado para Thais. Renove com !vip comprar.")
@@ -153,6 +213,9 @@ function cmd.onSay(player, words, param)
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[VIP] Voce comprou %d dias de VIP por %d FOC! Agora voce tem %d dia(s).",
 			p.dias, p.preco, helblazerVipDiasRestantes(player)))
 		return false
+	elseif acao == "recompensa" then
+		pegarRecompensa(player)
+		return false
 	elseif acao == "destino" then
 		local c, i = helblazerCidadeVipPorNome(resto)
 		if not c then
@@ -183,10 +246,14 @@ function cmd.onSay(player, words, param)
 		string.format("  - +%d%% de experiencia de monstros", V.bonusExp),
 		string.format("  - +%d%% de chance de item com raridade", math.floor((V.bonusRaridade - 1) * 100 + 0.5)),
 		V.viagemGratis and "  - Viagem de barco gratis" or "  - Viagem de barco pelo preco normal",
+		"  - 3o espaco do Prey",
+		string.format("  - Recompensa VIP todo dia (!vip recompensa): %d gold, %d pocoes e %d coringa de prey;", V.recompensa.gold, V.recompensa.pocoes, V.recompensa.coringas),
+		string.format("    a cada %d recompensas, mais %d FolgaCoins", V.recompensa.cada, V.recompensa.coinsExtra),
 		"",
 		"Pacotes: " .. textoPacotes(),
 		"Comprar: !vip comprar 30",
 		"Escolher a cidade do portal: !vip destino <cidade>",
+		"Recompensa do dia: !vip recompensa",
 		"O VIP vale para todos os personagens da conta.",
 	}, "\n"))
 	return false

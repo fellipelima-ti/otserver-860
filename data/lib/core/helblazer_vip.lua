@@ -18,6 +18,15 @@ HELBLAZER_VIP = {
 	bonusRaridade = 1.10,    -- chance de item com raridade x1.10 (+10%)
 	viagemGratis = true,     -- Marinheiro Folga nao cobra
 
+	-- recompensa VIP (!vip recompensa): uma por dia por conta, enquanto o VIP estiver ativo
+	recompensa = {
+		gold = 20000,          -- no banco
+		pocoes = 30,           -- health (knight) ou mana potion
+		coringas = 1,          -- coringa de prey
+		cada = 7,              -- a cada 7 recompensas pegas...
+		coinsExtra = 5,        -- ... mais 5 FolgaCoins
+	},
+
 	-- portal do templo de Thais (andar 6) e o piso onde quem nao e VIP volta
 	portal = Position(32369, 32246, 6),
 	portalVolta = Position(32369, 32245, 6),
