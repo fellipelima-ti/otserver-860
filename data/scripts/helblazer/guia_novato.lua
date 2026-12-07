@@ -101,7 +101,6 @@ cmd:register()
 -- !comandos: lista dos comandos do jogo (a mesma da pagina Comandos do site)
 local COMANDOS = {
 	"Comandos do FolgaOt:",
-	"  !guia - guia do jogador novo (viagens, hunts, sistemas e VIP)",
 	"  !tp - teleporte para as hunts (so em protection zone)",
 	"  !tarefa - tarefas de caca (ou o botao Prey, aba Tarefas)",
 	"  !diario - pega a recompensa diaria",
@@ -127,6 +126,11 @@ local COMANDOS = {
 	"  !eventos - mostra os eventos da semana (XP, loot e skills em dobro)",
 	"  !invasao - mostra se tem invasao acontecendo",
 	"  !mercado - abre o Mercado (no depot): compre e venda itens com outros jogadores",
+	"  !duelo <nome> - desafia um jogador para um duelo na arena (ninguem perde nada); !duelo aceitar / recusar",
+	"  !missao - a missao do dia (experiencia, gold e coringa de prey); !missao coletar / trocar",
+	"  !conquistas - suas conquistas e pontos",
+	"  !agenda - proximos eventos (invasoes e Lua Vermelha)",
+	"  !guia - guia do jogador novo",
 	"  !vip - seu VIP, as vantagens e os pacotes",
 	"  !vip comprar 30 - compra 30 dias de VIP (ou 90)",
 	"  !montarias - suas montarias",

@@ -2103,6 +2103,7 @@ void LuaScriptInterface::registerFunctions()
 
 	registerMethod("Tile", "hasProperty", LuaScriptInterface::luaTileHasProperty);
 	registerMethod("Tile", "hasFlag", LuaScriptInterface::luaTileHasFlag);
+	registerMethod("Tile", "setFlag", LuaScriptInterface::luaTileSetFlag); // FolgaOt (arena de PvP)
 
 	registerMethod("Tile", "queryAdd", LuaScriptInterface::luaTileQueryAdd);
 	registerMethod("Tile", "addItem", LuaScriptInterface::luaTileAddItem);
@@ -5453,6 +5454,19 @@ int LuaScriptInterface::luaTileHasFlag(lua_State* L)
 	if (tile) {
 		tileflags_t flag = getNumber<tileflags_t>(L, 2);
 		pushBoolean(L, tile->hasFlag(flag));
+	} else {
+		lua_pushnil(L);
+	}
+	return 1;
+}
+
+int LuaScriptInterface::luaTileSetFlag(lua_State* L)
+{
+	// tile:setFlag(flag) -- FolgaOt: usado pela arena de PvP (TILESTATE_PVPZONE)
+	Tile* tile = getUserdata<Tile>(L, 1);
+	if (tile) {
+		tile->setFlag(getNumber<uint32_t>(L, 2));
+		pushBoolean(L, true);
 	} else {
 		lua_pushnil(L);
 	}

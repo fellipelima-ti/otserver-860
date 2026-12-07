@@ -13,6 +13,7 @@ $TIPOS = [
 	'bestiario' => 'Bestiário',
 	'tarefas' => 'Tarefas de caça',
 	'conquistas' => 'Conquistas',
+	'arena' => 'Arena (duelos)',
 	'guilds' => 'Guilds',
 ];
 $tipo = (string)($_GET['tipo'] ?? 'bosses');
@@ -36,6 +37,11 @@ try {
 		$linhas = $db->query('SELECT p.`name`, p.`level`, p.`vocation`, s.`value` AS a
 			FROM `player_storage` s JOIN `players` p ON p.`id` = s.`player_id`
 			WHERE s.`key` = 48320 AND s.`value` > 0 AND p.`group_id` <= 1 ORDER BY a DESC LIMIT 50')->fetchAll();
+	} elseif ($tipo === 'arena') {
+		$colunas = ['Vitórias', 'Derrotas'];
+		$linhas = $db->query('SELECT p.`name`, p.`level`, p.`vocation`, d.`vitorias` AS a, d.`derrotas` AS b
+			FROM `folgaot_duelos` d JOIN `players` p ON p.`id` = d.`player_id`
+			WHERE p.`group_id` <= 1 AND (d.`vitorias` + d.`derrotas`) > 0 ORDER BY a DESC, b ASC LIMIT 50')->fetchAll();
 	} elseif ($tipo === 'conquistas') {
 		$colunas = ['Conquistas'];
 		$linhas = $db->query('SELECT p.`name`, p.`level`, p.`vocation`, COUNT(*) AS a
@@ -53,7 +59,7 @@ try {
 ?>
 <div class="fo-hero">
 	<h1>Rankings</h1>
-	<p>Quem mais caça bosses, completa o bestiário e faz tarefas de caça, e as guilds mais fortes. O ranking de level e skills fica em <a href="<?php echo getLink('highscores'); ?>">Ranking</a>.</p>
+	<p>Quem mais caça bosses, completa o bestiário, faz tarefas de caça e vence duelos na arena (<code>!duelo &lt;nome&gt;</code>), e as guilds mais fortes. O ranking de level e skills fica em <a href="<?php echo getLink('highscores'); ?>">Ranking</a>.</p>
 </div>
 
 <p class="fo-cidades">
