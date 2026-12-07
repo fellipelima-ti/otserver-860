@@ -44,7 +44,7 @@ if ($logged) {
 <table class="fo-tabela">
 	<tr><th>Vantagem do VIP</th><th>Como funciona</th></tr>
 	<tr><td>Hunts VIP</td><td>11 cavernas enormes de 4 andares (level 200 a 1000+), com portais em Rhyves e em volta da cidade. As 5 mais fortes têm monstros do Tibia atual: cobras, falcões, true asuras, demônios do Ferumbras e Soul War.</td></tr>
-	<tr><td>Cidades VIP</td><td>Rhyves (a cidade VIP do FolgaOt, com depot, banco, lojas VIP e 50 casas), Gnomprona (Jardins Primais, Magma Bubble e The Primal Menace), Kazordoon, Farmine e Cormaya. Não tem portal: quem leva é o NPC <b>Guia VIP Valentim</b>, no barco VIP do porto de Thais (só entra no barco quem tem VIP).</td></tr>
+	<tr><td>Cidades VIP</td><td>Rhyves (a cidade VIP do FolgaOt, com depot, banco, lojas VIP e 50 casas), Gnomprona (Jardins Primais, Magma Bubble e The Primal Menace), Kazordoon, Farmine e Cormaya. Não tem portal: quem leva é o NPC <b>Marinheiro VIP</b>, no barco VIP do porto de Thais (só entra no barco quem tem VIP).</td></tr>
 	<tr><td>Bosses VIP</td><td>Cavaleiro Caído e Capitão Maré Negra, perto de Rhyves, com baú de recompensa. <a href="<?php echo getLink('bosses'); ?>">Ver bosses</a></td></tr>
 	<tr><td>Experiência</td><td>+30% de experiência de monstros, e +20% a mais caçando nas cidades VIP e nas hunts VIP (até +50%)</td></tr>
 	<tr><td>Raridade</td><td>+10% de chance de item Raro, Épico ou Lendário</td></tr>

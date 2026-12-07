@@ -155,7 +155,7 @@ local function montar()
 		p.precoPadrao = p.precoPadrao or p.preco
 		p.preco = folgaotPreco(string.format("VIP %d dias", p.dias), p.precoPadrao)
 		oferta("VIP", CAT_VIP, string.format("VIP %d dias", p.dias), imagens[p.dias] or "vip30", p.precoPadrao, 1,
-			string.format("%d dias de VIP para todos os personagens da conta.\n\nEntrada nas cidades VIP (%s) pelo Guia VIP Valentim, no barco VIP do porto de Thais, +%d%% de experiência, +%d%% de chance de item com raridade e barco grátis.\n\nComprar com o VIP ativo soma os dias.",
+			string.format("%d dias de VIP para todos os personagens da conta.\n\nEntrada nas cidades VIP (%s) pelo Marinheiro VIP, no barco VIP do porto de Thais, +%d%% de experiência, +%d%% de chance de item com raridade e barco grátis.\n\nComprar com o VIP ativo soma os dias.",
 				p.dias, helblazerCidadesVipTexto(), HELBLAZER_VIP.bonusExp, math.floor((HELBLAZER_VIP.bonusRaridade - 1) * 100 + 0.5)),
 			function(player)
 				helblazerVipAdicionar(player:getAccountId(), p.dias)

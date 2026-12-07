@@ -3,11 +3,11 @@
 
 	!vip                         mostra seu VIP, as vantagens e os pacotes
 	!vip comprar 30              compra 30 dias (pacotes: 30 ou 90 dias)
-	!vip destino                 diz onde fica o Guia VIP Valentim
+	!vip destino                 diz onde fica o Marinheiro VIP
 	!vip recompensa              recompensa VIP do dia (uma por dia por conta)
 	/vip Nome, 30                (GM) da 30 dias de VIP para a conta do jogador (online)
 
-	Entrada nas cidades VIP: so pelo NPC Guia VIP Valentim (barco VIP do porto de Thais).
+	Entrada nas cidades VIP: so pelo NPC Marinheiro VIP (barco VIP do porto de Thais).
 ]]
 
 local V = HELBLAZER_VIP
@@ -133,7 +133,7 @@ end
 guarda:interval(3000)
 guarda:register()
 
--- o portal do templo de Thais saiu: agora se entra nas cidades VIP so pelo Guia VIP Valentim (NPC no barco VIP do
+-- o portal do templo de Thais saiu: agora se entra nas cidades VIP so pelo Marinheiro VIP (NPC no barco VIP do
 -- porto de Thais, data/scripts/helblazer/barco_vip.lua). Ao ligar, o portal do mapa e tirado.
 local tirarPortal = GlobalEvent("FolgaOtVipTirarPortal")
 function tirarPortal.onStartup()
@@ -213,7 +213,7 @@ function cmd.onSay(player, words, param)
 		return false
 	elseif acao == "destino" then
 		player:sendTextMessage(MESSAGE_INFO_DESCR, "[VIP] Para ir as cidades VIP (" .. helblazerCidadesVipTexto() ..
-			") fale com o Guia VIP Valentim, no barco VIP do porto de Thais.")
+			") fale com o Marinheiro VIP, no barco VIP do porto de Thais.")
 		return false
 	end
 
@@ -225,7 +225,7 @@ function cmd.onSay(player, words, param)
 		"",
 		"Vantagens:",
 		"  - Entrada nas cidades VIP: " .. helblazerCidadesVipTexto(),
-		"    (fale com o Guia VIP Valentim, no barco VIP do porto de Thais)",
+		"    (fale com o Marinheiro VIP, no barco VIP do porto de Thais)",
 		"  - Usar montarias (as compradas so andam com VIP ativo)",
 		"  - !autoloot: os itens da sua lista caem direto na LootFOC",
 		"  - Centro de Treino VIP (portal em Thais): 480 cabines, skills 50% mais rapido",
@@ -238,7 +238,7 @@ function cmd.onSay(player, words, param)
 		"",
 		"Pacotes: " .. textoPacotes(),
 		"Comprar: !vip comprar 30",
-		"Viajar para as cidades VIP: Guia VIP Valentim (barco VIP do porto de Thais)",
+		"Viajar para as cidades VIP: Marinheiro VIP (barco VIP do porto de Thais)",
 		"Recompensa do dia: !vip recompensa",
 		"O VIP vale para todos os personagens da conta.",
 	}, "\n"))

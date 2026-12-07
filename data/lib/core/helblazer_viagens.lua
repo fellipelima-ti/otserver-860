@@ -3,8 +3,8 @@
 	Em cada porto (e no templo das nossas 5 cidades) fica um Marinheiro Folga que leva a
 	qualquer cidade da lista. As posicoes de "barqueiro" sao onde o NPC fica (o spawn dele esta em
 	tools/spawns_extras.xml); "chegada" e onde o jogador aparece no destino.
-	A cidade VIP (Rhyves) nao fica aqui: so se entra nela pelo Guia VIP Valentim (barco VIP do porto de Thais).
-	vip = true numa linha: cidade VIP. Ela sai da lista do Marinheiro Folga; so se vai la pelo Guia VIP Valentim.
+	A cidade VIP (Rhyves) nao fica aqui: so se entra nela pelo Marinheiro VIP (barco VIP do porto de Thais).
+	vip = true numa linha: cidade VIP. Ela sai da lista do Marinheiro Folga; so se vai la pelo Marinheiro VIP.
 	Para tirar uma cidade da lista, apague a linha. Para cobrar outro valor, mude o preco.
 ]]
 

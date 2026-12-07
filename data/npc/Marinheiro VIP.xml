@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FolgaOt: copia do Marinheiro Folga no barco VIP do porto de Thais: leva so para as cidades VIP (so VIP entra no barco). -->
+<npc name="Marinheiro VIP" script="marinheiro_vip.lua" walkinterval="0" floorchange="0">
+	<health now="100" max="100" />
+	<look type="129" head="19" body="88" legs="88" feet="114" addons="0" />
+</npc>

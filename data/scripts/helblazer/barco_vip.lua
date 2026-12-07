@@ -2,7 +2,7 @@
 	FolgaOt - Barco VIP no porto de Thais (andar 6, em volta de 32310, 32218)
 
 	- Os portais antigos do barco saem ao ligar o servidor.
-	- O Guia VIP Valentim fica no meio do barco e leva quem tem VIP para as cidades VIP.
+	- O Marinheiro VIP fica no meio do barco e leva quem tem VIP para as cidades VIP.
 	- Entrada so para VIP: quem nao e VIP e tenta entrar no barco volta para onde estava (a equipe passa).
 ]]
 
