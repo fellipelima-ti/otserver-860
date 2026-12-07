@@ -99,11 +99,37 @@ local function zerarVocacao()
 	FolgaOtVocacao = 0
 end
 
+-- Cooldown das magias na barra de atalhos: o protocolo 8.60 nao manda o cooldown das magias (so do 8.70 em diante).
+-- Quando a magia sai de verdade, o servidor repete as palavras do jogador no chat; ai o cliente liga o cooldown da
+-- magia e do grupo dela (os tempos vem da lista de magias do cliente, a mesma do Tibia atual).
+local function cooldownDaFala(name, level, mode, text, channelId, pos)
+	local player = g_game.getLocalPlayer()
+	if not player or name ~= player:getName() or not text or not Spells or not Spells.getSpellDataByParamWords then
+		return
+	end
+	if mode ~= MessageModes.Say and mode ~= MessageModes.Spell and mode ~= MessageModes.MonsterSay then
+		return
+	end
+	local ok, spell = pcall(Spells.getSpellDataByParamWords, text:lower())
+	if not ok or not spell or not spell.id then
+		return
+	end
+	if spell.exhaustion and spell.exhaustion > 0 then
+		signalcall(g_game.onSpellCooldown, spell.id, spell.exhaustion)
+	end
+	for grupo, tempo in pairs(spell.group or {}) do
+		if tempo and tempo > 0 then
+			signalcall(g_game.onSpellGroupCooldown, grupo, tempo)
+		end
+	end
+end
+
 function init()
 	g_window.setTitle('FolgaOt')
 	trocarGetVocation()
 	ProtocolGame.registerExtendedOpcode(OPCODE_VOCACAO, receberVocacao)
 	connect(g_game, { onGameEnd = zerarVocacao })
+	connect(g_game, { onTalk = cooldownDaFala })
 	g_game.setCustomOs(CLIENTOS_FOLGAOT)
 	connect(g_game, { onClientVersionChange = ligarMontarias })
 	ligarMontarias(g_game.getClientVersion())
@@ -118,6 +144,7 @@ end
 function terminate()
 	disconnect(g_game, { onClientVersionChange = ligarMontarias })
 	disconnect(g_game, { onGameEnd = zerarVocacao })
+	disconnect(g_game, { onTalk = cooldownDaFala })
 	pcall(ProtocolGame.unregisterExtendedOpcode, OPCODE_VOCACAO)
 	if getVocacaoOriginal then
 		LocalPlayer.getVocation = getVocacaoOriginal
