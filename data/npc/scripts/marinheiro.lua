@@ -5,7 +5,14 @@ NpcSystem.parseParameters(npcHandler)
 
 function onCreatureAppear(cid)              npcHandler:onCreatureAppear(cid)            end
 function onCreatureDisappear(cid)           npcHandler:onCreatureDisappear(cid)         end
-function onCreatureSay(cid, type, msg)      npcHandler:onCreatureSay(cid, type, msg)    end
+-- depois do "hi" ele escuta tambem o chat normal (nao so o canal NPCs)
+function onCreatureSay(cid, msgtype, msg)
+	local id = type(cid) == "userdata" and cid:getId() or cid
+	if npcHandler:isFocused(id) then
+		msgtype = TALKTYPE_PRIVATE_PN
+	end
+	npcHandler:onCreatureSay(cid, msgtype, msg)
+end
 function onThink()                          npcHandler:onThink()                        end
 
 local destino = {} -- cid -> viagem escolhida
@@ -80,7 +87,7 @@ local function creatureSayCallback(cid, type, msg)
 			return true
 		end
 		destino[cid] = v
-		npcHandler:say(string.format("Quer viajar para {%s} %s? ({sim}/{nao})", v.nome, precoTexto(player)), cid)
+		npcHandler:say(string.format("Quer viajar para {%s} %s? Diga {sim} ou {nao}.", v.nome, precoTexto(player)), cid)
 		return true
 	end
 	return false

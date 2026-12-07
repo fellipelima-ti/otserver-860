@@ -2,10 +2,18 @@
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 NpcSystem.parseParameters(npcHandler)
+npcHandler.talkRadius = 5 -- o barco tem 7 sqm de largura: da para falar de qualquer canto
 
 function onCreatureAppear(cid)              npcHandler:onCreatureAppear(cid)            end
 function onCreatureDisappear(cid)           npcHandler:onCreatureDisappear(cid)         end
-function onCreatureSay(cid, type, msg)      npcHandler:onCreatureSay(cid, type, msg)    end
+-- depois do "hi" ele escuta tambem o chat normal (nao so o canal NPCs), para ninguem ficar sem resposta
+function onCreatureSay(cid, msgtype, msg)
+	local id = type(cid) == "userdata" and cid:getId() or cid
+	if npcHandler:isFocused(id) then
+		msgtype = TALKTYPE_PRIVATE_PN
+	end
+	npcHandler:onCreatureSay(cid, msgtype, msg)
+end
 function onThink()                          npcHandler:onThink()                        end
 
 local escolha = {} -- cid -> cidade VIP escolhida
@@ -87,7 +95,7 @@ local function creatureSayCallback(cid, type, msg)
 			return true
 		end
 		escolha[cid] = c
-		npcHandler:say(string.format("Quer ir para {%s}? E de graca para VIP. ({sim}/{nao})", c.nome), cid)
+		npcHandler:say(string.format("Quer ir para {%s}? E de graca para VIP. Diga {sim} ou {nao}.", c.nome), cid)
 		return true
 	end
 	return false
