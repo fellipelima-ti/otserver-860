@@ -37,7 +37,12 @@ apt-get install -y -qq zip > /dev/null
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-# endereco do site para a atualizacao automatica (padrao: http://HOST; com dominio e HTTPS: SITE_URL=https://seu.dominio)
+# endereco do site para a atualizacao automatica. Com HTTPS (certbot) o nginx so responde pelo dominio (pelo IP da 404):
+# entao usa https://dominio do certbot. Sem certbot: http://HOST. Para forcar outro: SITE_URL=https://seu.dominio
+if [ -z "${SITE_URL:-}" ] && grep -q "managed by Certbot" /etc/nginx/sites-available/folgaot 2> /dev/null; then
+	DOMINIO="$(grep -oP '^\s*server_name\s+\K[^;_ ][^; ]*' /etc/nginx/sites-available/folgaot | head -1)"
+	[ -n "$DOMINIO" ] && SITE_URL="https://$DOMINIO"
+fi
 SITE_URL="${SITE_URL:-http://$HOST}"
 SITE_URL="${SITE_URL%/}"
 echo ">> Montando o cliente apontado para $HOST (atualizacao automatica por $SITE_URL)..."
