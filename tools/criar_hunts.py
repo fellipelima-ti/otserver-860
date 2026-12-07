@@ -495,7 +495,7 @@ def gravar_spawns(n, spawns):
 	for (x, y, z, bichos) in spawns:
 		if not bichos:
 			continue
-		corpo = '\n'.join('\t\t<monster name="%s" x="%d" y="%d" z="%d" spawntime="60" />' % (nome, dx, dy, z) for nome, dx, dy in bichos)
+		corpo = '\n'.join('\t\t<monster name="%s" x="%d" y="%d" z="%d" spawntime="30" />' % (nome, dx, dy, z) for nome, dx, dy in bichos)
 		linhas.append('\t<spawn centerx="%d" centery="%d" centerz="%d" radius="3">\n%s\n\t</spawn>' % (x, y, z, corpo))
 	s = open(SPAWN, encoding='latin-1').read()
 	ini, fim = '<!-- HUNT %d INICIO -->' % n, '<!-- HUNT %d FIM -->' % n
