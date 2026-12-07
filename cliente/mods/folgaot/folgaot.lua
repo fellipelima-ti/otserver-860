@@ -124,12 +124,117 @@ local function cooldownDaFala(name, level, mode, text, channelId, pos)
 	end
 end
 
+-- As 8 magias do FolgaOt (data/scripts/spells/folgaot.lua) nao estao na lista de magias do cliente. A lista fica como
+-- esta (a janela de magias quebra se mudar), mas as buscas por palavras/id passam a conhece-las: assim o atalho com
+-- o texto da magia mostra o cooldown dela.
+local MAGIAS_FOLGAOT = {
+	{230, "Golpe da Lua Vermelha", "exori lua", 6000, 1, {4, 8}},
+	{231, "Grito do Guerreiro", "utito folga", 30000, 3, {4, 8}},
+	{232, "Chuva de Flechas", "exevo flecha", 8000, 1, {3, 7}},
+	{233, "Luz Divina", "exura folga", 10000, 2, {3, 7}},
+	{234, "Tempestade Eletrica", "exevo folga vis", 12000, 1, {1, 5}},
+	{235, "Explosao Rubra", "exori folga flam", 4000, 1, {1, 5}},
+	{236, "Raizes da Terra", "exevo folga tera", 12000, 1, {2, 6}},
+	{237, "Bencao da Floresta", "exura gran folga", 10000, 2, {2, 6}},
+}
+local magiaPorPalavras, magiaPorId = {}, {}
+for _, m in ipairs(MAGIAS_FOLGAOT) do
+	local d = {id = m[1], name = m[2], words = m[3], type = 'Instant', level = 450, mana = 0, soul = 0, maglevel = 0,
+		icon = '', clientId = 0, group = {[m[5]] = 2000}, needTarget = false, parameter = false, range = -1,
+		exhaustion = m[4], premium = false, vocations = m[6], special = false, source = 0}
+	magiaPorPalavras[m[3]] = d
+	magiaPorId[m[1]] = d
+end
+local buscasOriginais
+local function adicionarMagias()
+	if not Spells or buscasOriginais then
+		return
+	end
+	buscasOriginais = {Spells.getSpellDataByParamWords, Spells.getSpellDataByWords, Spells.getSpellDataById}
+	Spells.getSpellDataByParamWords = function(words, ...)
+		local m = words and magiaPorPalavras[words:lower():match("^%s*(.-)%s*$")]
+		if m then
+			return m, nil
+		end
+		return buscasOriginais[1](words, ...)
+	end
+	Spells.getSpellDataByWords = function(words, ...)
+		return (words and magiaPorPalavras[words:lower()]) or buscasOriginais[2](words, ...)
+	end
+	Spells.getSpellDataById = function(id, ...)
+		return magiaPorId[id] or buscasOriginais[3](id, ...)
+	end
+end
+local function tirarMagias()
+	if buscasOriginais then
+		Spells.getSpellDataByParamWords, Spells.getSpellDataByWords, Spells.getSpellDataById = unpack(buscasOriginais)
+		buscasOriginais = nil
+	end
+end
+
+-- Runas: o servidor nao avisa quando a runa e usada; o cliente liga o cooldown ao usar a runa, a nao ser que o
+-- servidor responda logo em seguida que nao deu (exhausted, sem alvo, etc.).
+local ultimoErro = 0
+local function guardarErro(mode, text)
+	if mode == MessageModes.Failure or mode == MessageModes.Warning then
+		ultimoErro = g_clock.millis()
+	end
+end
+
+local function cooldownRuna(itemId)
+	local runa = Spells and Spells.getRuneSpellByItem and Spells.getRuneSpellByItem(itemId)
+	if not runa then
+		return
+	end
+	local usou = g_clock.millis()
+	scheduleEvent(function()
+		if ultimoErro >= usou or not g_game.isOnline() then
+			return
+		end
+		signalcall(g_game.onSpellCooldown, runa.id, runa.exhaustion or 2000)
+		if runa.group then
+			signalcall(g_game.onSpellGroupCooldown, runa.group, runa.exhaustion or 2000)
+		end
+	end, 300)
+end
+
+local useWithOriginal, useInvWithOriginal
+local function ligarRunas()
+	if useWithOriginal then
+		return
+	end
+	useWithOriginal = g_game.useWith
+	useInvWithOriginal = g_game.useInventoryItemWith
+	g_game.useWith = function(item, alvo, ...)
+		local ok, id = pcall(function() return item:getId() end)
+		if ok and id then
+			cooldownRuna(id)
+		end
+		return useWithOriginal(item, alvo, ...)
+	end
+	g_game.useInventoryItemWith = function(itemId, alvo, ...)
+		cooldownRuna(itemId)
+		return useInvWithOriginal(itemId, alvo, ...)
+	end
+end
+
+local function desligarRunas()
+	if useWithOriginal then
+		g_game.useWith = useWithOriginal
+		g_game.useInventoryItemWith = useInvWithOriginal
+		useWithOriginal, useInvWithOriginal = nil, nil
+	end
+end
+
 function init()
 	g_window.setTitle('FolgaOt')
 	trocarGetVocation()
 	ProtocolGame.registerExtendedOpcode(OPCODE_VOCACAO, receberVocacao)
 	connect(g_game, { onGameEnd = zerarVocacao })
 	connect(g_game, { onTalk = cooldownDaFala })
+	connect(g_game, { onTextMessage = guardarErro })
+	adicionarMagias()
+	ligarRunas()
 	g_game.setCustomOs(CLIENTOS_FOLGAOT)
 	connect(g_game, { onClientVersionChange = ligarMontarias })
 	ligarMontarias(g_game.getClientVersion())
@@ -145,6 +250,9 @@ function terminate()
 	disconnect(g_game, { onClientVersionChange = ligarMontarias })
 	disconnect(g_game, { onGameEnd = zerarVocacao })
 	disconnect(g_game, { onTalk = cooldownDaFala })
+	disconnect(g_game, { onTextMessage = guardarErro })
+	desligarRunas()
+	tirarMagias()
 	pcall(ProtocolGame.unregisterExtendedOpcode, OPCODE_VOCACAO)
 	if getVocacaoOriginal then
 		LocalPlayer.getVocation = getVocacaoOriginal
