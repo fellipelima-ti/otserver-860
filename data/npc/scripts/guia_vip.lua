@@ -19,6 +19,11 @@ function onCreatureSay(cid, msgtype, msg)
 			npc and string.format("%d,%d,%d", npc:getPosition().x, npc:getPosition().y, npc:getPosition().z) or "?"))
 	end
 	if focado then
+		-- o cliente manda o "hi" de novo ao abrir o canal NPCs: um segundo "hi" cancelava a saudacao que ainda ia sair
+		local m = tostring(msg):lower():match("^%s*(.-)%s*$")
+		if m == "hi" or m == "hello" or m == "ola" or m == "oi" then
+			return
+		end
 		msgtype = TALKTYPE_PRIVATE_PN
 	end
 	local ok, erro = pcall(npcHandler.onCreatureSay, npcHandler, cid, msgtype, msg)
@@ -115,6 +120,9 @@ end
 
 local function saudacao(cid)
 	local player = Player(cid)
+	if LOG then
+		print(">> [Guia VIP] respondendo ao hi de " .. (player and player:getName() or tostring(cid)))
+	end
 	if player and helblazerEhVip(player) then
 		npcHandler:setMessage(MESSAGE_GREET, "Ola, |PLAYERNAME|! Sou o Valentim, guia das cidades VIP. Para onde vamos? " .. listaCidades() .. ".")
 	else

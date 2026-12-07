@@ -9,6 +9,11 @@ function onCreatureDisappear(cid)           npcHandler:onCreatureDisappear(cid) 
 function onCreatureSay(cid, msgtype, msg)
 	local id = type(cid) == "userdata" and cid:getId() or cid
 	if npcHandler:isFocused(id) then
+		-- o cliente manda o "hi" de novo ao abrir o canal NPCs: um segundo "hi" cancelava a saudacao que ainda ia sair
+		local m = tostring(msg):lower():match("^%s*(.-)%s*$")
+		if m == "hi" or m == "hello" or m == "ola" or m == "oi" then
+			return
+		end
 		msgtype = TALKTYPE_PRIVATE_PN
 	end
 	npcHandler:onCreatureSay(cid, msgtype, msg)
