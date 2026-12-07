@@ -439,12 +439,12 @@ end
 
 -- Avatares como no Canary (estagio maximo da Wheel): 15 s transformado, 15% menos dano recebido,
 -- todo ataque e critico (+15% de dano), level 300, recarga de 2 horas. Efeitos: data/scripts/helblazer/magias_efeitos.lua
--- (o cliente nao tem as roupas de avatar do Tibia atual: usa uma roupa parecida de cada vocacao)
+-- (o cliente nao tem as roupas de avatar do Tibia atual: vira um monstro epico do tema de cada vocacao)
 for _, a in ipairs({
-	{"Avatar of Nature", "uteta res dru", vocs("druid"), 301, 2200},
-	{"Avatar of Steel", "uteta res eq", vocs("knight"), 131, 800},
-	{"Avatar of Light", "uteta res sac", vocs("paladin"), 242, 1500},
-	{"Avatar of Storm", "uteta res ven", vocs("sorcerer"), 293, 2200},
+	{"Avatar of Nature", "uteta res dru", vocs("druid"), 1121, 2200},  -- Plagueroot
+	{"Avatar of Steel", "uteta res eq", vocs("knight"), 1213, 800},    -- Gore Horn
+	{"Avatar of Light", "uteta res sac", vocs("paladin"), 1197, 1500}, -- Urmahlullu the Immaculate
+	{"Avatar of Storm", "uteta res ven", vocs("sorcerer"), 290, 2200}, -- Energy Overlord
 }) do
 	local nome, palavras, vv, look, manaAvatar = unpack(a)
 	local s = Spell(SPELL_INSTANT)
@@ -453,6 +453,9 @@ for _, a in ipairs({
 		roupa:setTicks(15000)
 		local o = creature:getOutfit()
 		o.lookType = look
+		o.lookTypeEx = 0
+		o.lookAddons = 0
+		o.lookMount = 0
 		roupa:setOutfit(o)
 		creature:addCondition(roupa)
 		FolgaotAvatar(creature, 15)
