@@ -2,7 +2,7 @@
 	FolgaOt - Hazard dos Jardins Primais (Gnomprona Gardens do Tibia atual)
 
 	A area dos Jardins Primais (monstros primais: Gore Horn, Mantosaurus, Sabretooth...) ja esta no mapa.
-	Acesso: portal na cidade VIP (Rhyves), na sala do portal das hunts 8, ou pelo barco de Gnomprona.
+	Acesso: barco de Gnomprona (o lugar dele no Tibia atual).
 
 	Nivel de hazard (0 a 12, comeca no 1): quanto maior, mais perigoso e mais recompensa.
 	  Monstros: 7,5% de chance de critico (+50%, a cada 2 s no maximo), +2% de dano por nivel
@@ -11,7 +11,7 @@
 	  Ao matar: chance de aparecer um ovo primal (pise nele logo; se demorar ele explode e,
 	            se ninguem pisar, nasce um Fungosaurus) e, raramente, o Plunder Patriarch.
 	Em grupo vale o menor nivel entre os membros que estao na area.
-	Para subir o nivel maximo: derrote o boss The Primal Menace (portal no saguao de Gnomprona)
+	Para subir o nivel maximo: derrote o boss The Primal Menace (alavanca em Gnomprona; precisa ter derrotado o Magma Bubble)
 	jogando no seu nivel maximo. Durante a luta o boss chama feras primais que viram Fungosaurus.
 
 	!hazard            mostra o seu nivel
@@ -22,7 +22,7 @@ HAZARD = {
 	nome = "Jardins Primais",
 	areas = {
 		{de = Position(33502, 32740, 13), ate = Position(33796, 32996, 15)}, -- os jardins
-		{de = Position(1360, 1000, 7), ate = Position(1372, 1010, 7)},       -- sala do boss (bosses.lua)
+		{de = Position(33547, 32749, 15), ate = Position(33570, 32769, 15)}, -- sala do The Primal Menace (gnomprona.lua)
 	},
 	maxNivel = 12,
 	nivelInicial = 1,
@@ -471,7 +471,7 @@ function cmd.onSay(player, words, param)
 		"Em grupo vale o menor nivel dos membros na area.",
 		"",
 		"Acesso: portal na cidade VIP (Rhyves, na sala do portal da hunt 8) ou barco de Gnomprona.",
-		string.format("Para liberar o proximo nivel: derrote o %s (portal no saguao de Gnomprona) jogando no seu nivel maximo.", H.boss),
+		string.format("Para liberar o proximo nivel: derrote o %s (alavanca em Gnomprona, depois do Magma Bubble) jogando no seu nivel maximo.", H.boss),
 	}, "\n"))
 	return false
 end
@@ -506,26 +506,8 @@ local function portal(pos, aid, descricao)
 	end
 end
 
-local iniciar = GlobalEvent("FolgaOtHazardPortais")
-function iniciar.onStartup()
-	local c = FOLGARIA_CAVERNAS[H.hunt]
-	local bueiro = FOLGARIA_BUEIROS and FOLGARIA_BUEIROS[H.hunt]
-	if bueiro then
-		-- entrada pelo bueiro (cavernas.lua); a volta e corda ou exani tera no lugar do antigo portal de volta
-		local tile = Tile(H.portalVolta)
-		local chao = tile and tile:getGround()
-		if chao then
-			chao:transform(384)
-			chao:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Use uma corda ou exani tera para voltar ao bueiro de Rhyves.")
-			FOLGARIA_SAIDAS_CORDA[H.portalVolta.x .. "," .. H.portalVolta.y .. "," .. H.portalVolta.z] = bueiro.volta
-		end
-		return true
-	end
-	portal(H.portalRhyves, 47900 + H.hunt, string.format("Portal VIP para %s (level %d+).", c.nome, c.level))
-	portal(H.portalVolta, H.voltaAid, "Portal de volta para Rhyves (cidade VIP).")
-	return true
-end
-iniciar:register()
+-- os Jardins Primais voltaram para o lugar deles em Gnomprona (como no Tibia atual): sem portal da cidade VIP.
+-- Acesso: barco de Gnomprona. Boss: alavanca da sala do The Primal Menace (data/scripts/helblazer/gnomprona.lua).
 
 local volta = MoveEvent()
 volta:type("stepin")

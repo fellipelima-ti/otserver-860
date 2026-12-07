@@ -231215,4 +231215,141 @@
 		<monster name="Monk" x="0" y="0" z="14" spawntime="90" />
 	</spawn>
 	<!-- SPAWNS CANARY REGIOES FIM -->
+	<!-- SPAWNS CANARY GNOMPRONA INICIO -->
+	<spawn centerx="33638" centery="32738" centerz="8" radius="1">
+		<monster name="Naga Archer" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33644" centery="32738" centerz="8" radius="1">
+		<monster name="Makara" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33647" centery="32738" centerz="8" radius="1">
+		<monster name="Naga Archer" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33645" centery="32743" centerz="8" radius="1">
+		<monster name="Makara" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33626" centery="32743" centerz="8" radius="1">
+		<monster name="Makara" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33630" centery="32744" centerz="8" radius="1">
+		<monster name="Naga Archer" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33627" centery="32746" centerz="8" radius="1">
+		<monster name="Naga Warrior" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33637" centery="32744" centerz="8" radius="1">
+		<monster name="Naga Archer" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33615" centery="32753" centerz="8" radius="1">
+		<monster name="Naga Archer" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33622" centery="32753" centerz="8" radius="1">
+		<monster name="Makara" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33631" centery="32753" centerz="8" radius="1">
+		<monster name="Naga Archer" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33653" centery="32755" centerz="8" radius="1">
+		<monster name="Naga Warrior" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33605" centery="32756" centerz="8" radius="1">
+		<monster name="Makara" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33624" centery="32760" centerz="8" radius="1">
+		<monster name="Makara" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33628" centery="32761" centerz="8" radius="1">
+		<monster name="Naga Archer" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33625" centery="32763" centerz="8" radius="1">
+		<monster name="Naga Warrior" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33677" centery="32762" centerz="8" radius="1">
+		<monster name="Naga Archer" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33674" centery="32764" centerz="8" radius="1">
+		<monster name="Naga Warrior" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33612" centery="32763" centerz="8" radius="1">
+		<monster name="Makara" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33616" centery="32764" centerz="8" radius="1">
+		<monster name="Naga Archer" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33613" centery="32766" centerz="8" radius="1">
+		<monster name="Naga Warrior" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33649" centery="32766" centerz="8" radius="1">
+		<monster name="Naga Archer" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33606" centery="32768" centerz="8" radius="1">
+		<monster name="Naga Archer" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33606" centery="32774" centerz="8" radius="1">
+		<monster name="Makara" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33614" centery="32775" centerz="8" radius="1">
+		<monster name="Naga Archer" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33620" centery="32779" centerz="8" radius="1">
+		<monster name="Makara" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33632" centery="32779" centerz="8" radius="1">
+		<monster name="Naga Archer" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33639" centery="32779" centerz="8" radius="1">
+		<monster name="Makara" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33657" centery="32779" centerz="8" radius="1">
+		<monster name="Naga Warrior" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33652" centery="32780" centerz="8" radius="1">
+		<monster name="Makara" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33657" centery="32783" centerz="8" radius="1">
+		<monster name="Naga Warrior" x="0" y="0" z="8" spawntime="60" />
+	</spawn>
+	<spawn centerx="33660" centery="32757" centerz="9" radius="1">
+		<monster name="Naga Archer" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33659" centery="32760" centerz="9" radius="1">
+		<monster name="Makara" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33653" centery="32757" centerz="9" radius="1">
+		<monster name="Naga Archer" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33649" centery="32758" centerz="9" radius="1">
+		<monster name="Makara" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33648" centery="32762" centerz="9" radius="1">
+		<monster name="Naga Warrior" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33638" centery="32763" centerz="9" radius="1">
+		<monster name="Naga Warrior" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33661" centery="32763" centerz="9" radius="1">
+		<monster name="Makara" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33658" centery="32764" centerz="9" radius="1">
+		<monster name="Makara" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33655" centery="32763" centerz="9" radius="1">
+		<monster name="Naga Warrior" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33651" centery="32766" centerz="9" radius="1">
+		<monster name="Naga Warrior" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
+	<spawn centerx="33396" centery="32832" centerz="14" radius="1">
+		<monster name="Plaguethrower" x="0" y="0" z="14" spawntime="90" />
+	</spawn>
+	<spawn centerx="33677" centery="32912" centerz="14" radius="1">
+		<monster name="Mercurial Menace" x="0" y="0" z="14" spawntime="60" />
+	</spawn>
+	<spawn centerx="33677" centery="32916" centerz="14" radius="1">
+		<monster name="Shrieking Cry-Stal" x="0" y="0" z="14" spawntime="60" />
+	</spawn>
+	<spawn centerx="33680" centery="32916" centerz="14" radius="1">
+		<monster name="Mantosaurus" x="0" y="0" z="14" spawntime="60" />
+	</spawn>
+	<!-- SPAWNS CANARY GNOMPRONA FIM -->
 </spawns>

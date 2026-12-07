@@ -308,60 +308,8 @@ HELBLAZER_BOSSES = {
 			equipamentos = {"collar of blue plasma", "ring of blue plasma", "ornate locket", "abyss hammer", "chaos mace", "pair of nightmare boots"},
 		},
 	},
-	{
-		nome = "The Baron from Below",
-		cidade = "Gnomprona",
-		entrada = Position(33515, 32856, 14),   -- perto do templo de Gnomprona
-		saida = Position(33515, 32857, 14),
-		arena = {de = {x = 1330, y = 1000}, ate = {x = 1342, y = 1010}, z = 7},
-		piso = 407,
-		levelMin = 400,
-		maxJogadores = 5,
-		vip = false,
-		esperaHoras = 20,
-		tempoLimiteMin = 30,
-		recompensa = {
-			foc = 10,
-			itens = {
-				{"crystal coin", 20, 40, 100},
-				{"supreme health potion", 20, 50, 70},
-				{"ultimate mana potion", 20, 50, 70},
-				{"ultimate spirit potion", 20, 50, 50},
-				{"gold ingot", 2, 4, 40},
-			},
-			chanceEquipamento = 40,
-			chanceLendario = 20,
-			equipamentos = {"calopteryx cape", "badger boots", "spellbook of warding", "gnome sword", "gnome armor", "depth galea", "depth lorica"},
-		},
-	},
-	{
-		-- Jardins Primais: a luta usa o nivel de hazard (data/scripts/helblazer/hazard.lua) e libera o proximo nivel
-		nome = "The Primal Menace",
-		cidade = "Gnomprona",
-		entrada = Position(33519, 32854, 14),   -- saguao de Gnomprona (chegada do portal de Rhyves)
-		saida = Position(33518, 32856, 14),
-		arena = {de = {x = 1360, y = 1000}, ate = {x = 1372, y = 1010}, z = 7}, -- igual a HAZARD.areas[2]
-		piso = 407,
-		levelMin = 400,
-		maxJogadores = 5,
-		vip = false,
-		esperaHoras = 20,
-		tempoLimiteMin = 30,
-		recompensa = {
-			foc = 10,
-			itens = {
-				{"crystal coin", 20, 40, 100},
-				{"supreme health potion", 20, 50, 70},
-				{"ultimate mana potion", 20, 50, 70},
-				{"ultimate spirit potion", 20, 50, 50},
-				{"giant emerald", 1, 2, 30},
-				{"gold ingot", 2, 4, 40},
-			},
-			chanceEquipamento = 40,
-			chanceLendario = 20,
-			equipamentos = {"jungle bow", "jungle flail", "jungle quiver", "jungle rod", "jungle wand", "mortal mace", "throwing axe"},
-		},
-	},
+	-- The Baron from Below (Warzone IV, quest Dangerous Depth) e The Primal Menace (Gnomprona) ficam nos lugares deles
+	-- do Tibia atual: data/scripts/quests_canary/dangerous_depth e data/scripts/helblazer/gnomprona.lua
 }
 
 local AID_ENTRADA = 47700  -- + indice do boss

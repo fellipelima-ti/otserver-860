@@ -3,7 +3,7 @@
 FolgaOt - traz do mapa do Canary as hunts que ficaram "no ar" (andares de cima sem o terreo embaixo).
 
 Uso (na pasta do servidor, com o servidor desligado):
-  python3 tools/importar_hunts_canary.py <otservbr.otbm do Canary> <mapa original antes do Canary> [margem] [--caixas x0,y0,x1,y1;...] [--spawns <pasta do canary>]
+  python3 tools/importar_hunts_canary.py <otservbr.otbm do Canary> <mapa original antes do Canary> [margem] [--caixas x0,y0,x1,y1;...] [--spawns <pasta do canary>] [--andares 13-15]
 
 Sem --caixas as regioes sao os grupos de spawns sem piso; com --caixas, as caixas dadas (mais a margem).
 Com --spawns, poe no forgotten-spawn.xml (entre os marcadores "SPAWNS CANARY REGIOES") os monstros do Canary dessas
@@ -117,7 +117,7 @@ def nomes_monstros():
 	return nomes
 
 
-def por_spawns(canary, caixas, flags):
+def por_spawns(canary, caixas, flags, andares=range(16), marcador="SPAWNS CANARY REGIOES"):
 	t = open(canary + '/data-otservbr-global/world/otservbr-monster.xml', encoding='utf-8').read()
 	conhecidos = nomes_monstros()
 	mons = []
@@ -125,10 +125,10 @@ def por_spawns(canary, caixas, flags):
 		cx, cy = int(m.group(1)), int(m.group(2))
 		for mm in re.finditer(r'name="([^"]+)" x="(-?\d+)" y="(-?\d+)" z="(\d+)"(?: spawntime="(\d+)")?', m.group(4)):
 			p = (cx + int(mm.group(2)), cy + int(mm.group(3)), int(mm.group(4)))
-			if any(c[0] <= p[0] <= c[2] and c[1] <= p[1] <= c[3] for c in caixas) and mm.group(1).lower() in conhecidos:
+			if p[2] in andares and any(c[0] <= p[0] <= c[2] and c[1] <= p[1] <= c[3] for c in caixas) and mm.group(1).lower() in conhecidos:
 				mons.append((mm.group(1), p, int(mm.group(5) or 60)))
 	sp = open(SPAWN, encoding='latin-1').read()
-	sp = re.sub(r'\n?\t<!-- SPAWNS CANARY REGIOES INICIO -->.*?<!-- SPAWNS CANARY REGIOES FIM -->', '', sp, flags=re.S)
+	sp = re.sub(r'\n?\t<!-- ' + re.escape(marcador) + r' INICIO -->.*?<!-- ' + re.escape(marcador) + r' FIM -->', '', sp, flags=re.S)
 	nossos = set()
 	for m in re.finditer(r'<spawn centerx="(\d+)" centery="(\d+)" centerz="(\d+)"[^>]*>(.*?)</spawn>', sp, re.S):
 		cx, cy = int(m.group(1)), int(m.group(2))
@@ -146,7 +146,7 @@ def por_spawns(canary, caixas, flags):
 		linhas.append('\t<spawn centerx="%d" centery="%d" centerz="%d" radius="1">\n\t\t<monster name="%s" x="0" y="0" z="%d" spawntime="%d" />\n\t</spawn>'
 			% (p[0], p[1], p[2], nome, p[2], tempo))
 	i = sp.rfind('</spawns>')
-	sp = sp[:i].rstrip() + '\n\t<!-- SPAWNS CANARY REGIOES INICIO -->\n' + '\n'.join(linhas) + '\n\t<!-- SPAWNS CANARY REGIOES FIM -->\n' + sp[i:]
+	sp = sp[:i].rstrip() + '\n\t<!-- ' + marcador + ' INICIO -->\n' + '\n'.join(linhas) + '\n\t<!-- ' + marcador + ' FIM -->\n' + sp[i:]
 	open(SPAWN, 'w', encoding='latin-1').write(sp)
 	print('spawns do Canary acrescentados: %d' % len(linhas))
 
@@ -154,6 +154,10 @@ def por_spawns(canary, caixas, flags):
 def main():
 	caixas_arg = opcao('--caixas')
 	canary_dir = opcao('--spawns')
+	marcador = opcao('--marcador') or 'SPAWNS CANARY REGIOES'  # cada rodada com o seu (para nao apagar a anterior)
+	andares_arg = opcao('--andares')  # ex.: 13-15 (so esses andares; o terreo so muda se 7 estiver na faixa)
+	z_de, z_ate = (int(v) for v in andares_arg.split('-')) if andares_arg else (0, 15)
+	ANDARES = range(z_de, z_ate + 1)
 	canary_mapa, original = sys.argv[1], sys.argv[2]
 	margem = int(sys.argv[3]) if len(sys.argv) > 3 else 30
 	_, _, c2s, _ = ler_otb('data/items/items.otb')
@@ -178,7 +182,7 @@ def main():
 	for x0, y0, x1, y1 in caixas:
 		for x in range(x0, x1 + 1):
 			for y in range(y0, y1 + 1):
-				for z in range(16):
+				for z in ANDARES:
 					pos.add((x, y, z))
 	nosso = ler_tiles(MAPA, pos)
 	canary = ler_tiles(canary_mapa, pos)
@@ -200,7 +204,7 @@ def main():
 	area = Area()
 	trocar7 = set()
 	terreo_canary = set()
-	for x0, y0, x1, y1 in caixas:
+	for x0, y0, x1, y1 in (caixas if 7 in ANDARES else []):
 		for x in range(x0, x1 + 1):
 			for y in range(y0, y1 + 1):
 				p = (x, y, 7)
@@ -240,7 +244,7 @@ def main():
 		acrescentar(MAPA, area)
 		print('mapa gravado')
 	if canary_dir:
-		por_spawns(canary_dir, caixas, flags)
+		por_spawns(canary_dir, caixas, flags, ANDARES, marcador)
 
 
 if __name__ == '__main__':

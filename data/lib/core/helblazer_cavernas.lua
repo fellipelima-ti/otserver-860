@@ -17,8 +17,7 @@ FOLGARIA_CAVERNAS = {
 	[9]  = {nome = "Templo das Asuras", level = 600, destino = Position(1820, 1481, 8)},
 	[10] = {nome = "Forja do Ferumbras", level = 800, destino = Position(2047, 1480, 8)},
 	[11] = {nome = "Guerra das Almas", level = 1000, destino = Position(2290, 1489, 8)},
-	-- portal criado pelo servidor (data/scripts/helblazer/hazard.lua)
-	[12] = {nome = "Jardins Primais (Hazard)", level = 300, destino = Position(33517, 32858, 14)},
+	-- os Jardins Primais (Hazard) voltaram para o lugar deles em Gnomprona (barco de Gnomprona): nao sao mais hunt VIP
 }
 
 -- posicao do portal de cada hunt (tools/vip_rhyves.py)
@@ -34,7 +33,6 @@ FOLGARIA_PORTAIS_POS = {
 	[9] = Position(162, 338, 6), -- portal no barco (FOLGARIA_BUEIROS)
 	[10] = Position(123, 317, 7), -- trono (FOLGARIA_BUEIROS)
 	[11] = Position(116, 539, 7), -- escada (FOLGARIA_BUEIROS)
-	[12] = Position(102, 497, 7), -- bueiro (FOLGARIA_BUEIROS)
 }
 
 -- hunts que se entra por um bueiro (sewer grate), uma escada (tipo = "escada") ou um tumulo (tipo = "tumulo") ou
@@ -72,10 +70,6 @@ FOLGARIA_BUEIROS = {
 	-- tumulo: o tumulo que ja existe no cemiterio (item 1406); clicar nele leva para a hunt (pisar nao)
 	[2] = {tipo = "tumulo", item = 1406, pos = Position(108, 448, 7), portalAntigo = Position(170, 481, 5),
 		volta = Position(108, 449, 7), placa = Position(109, 447, 7), direcao = "logo a sudoeste desta placa"},
-	-- Hazard: o portal e a volta eram criados por data/scripts/helblazer/hazard.lua; com o bueiro, o hazard.lua poe o
-	-- rope spot no lugar do portal de volta (voltaManual: cavernas.lua nao procura portal perto da chegada)
-	[12] = {pos = Position(102, 497, 7), volta = Position(103, 497, 7), voltaManual = true,
-		placa = Position(103, 496, 7), direcao = "logo a sudoeste desta placa"},
 }
 
 -- portais que saem do mapa ao ligar (os dois do barco da direita, ao norte de Rhyves, deram lugar aos portais das hunts)
@@ -104,7 +98,6 @@ FOLGARIA_PORTAIS_ONDE = {
 	[9] = "no barco da direita, ao norte de Rhyves (conves de cima)",
 	[10] = "no trono da sala real a noroeste de Rhyves (123, 317): clique nele",
 	[11] = "na escada de pedra ao sudoeste de Rhyves (116, 539)",
-	[12] = "no bueiro a sudoeste de Rhyves (102, 497)",
 }
 
 -- texto com a situacao de cada hunt 
