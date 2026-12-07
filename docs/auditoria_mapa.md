@@ -1,6 +1,6 @@
 # Auditoria do mapa (tools/auditar_mapa.py)
 
-20417388 pisos, 31 cidades.
+20641761 pisos, 31 cidades.
 
 | Problema | Quantidade |
 |---|---|
