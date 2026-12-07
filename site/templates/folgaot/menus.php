@@ -10,6 +10,7 @@ return [
 		'Sistemas do FolgaOt' => 'sistemas',
 		'VIP e Store' => 'vip',
 		'Bosses' => 'bosses',
+		'Eventos' => 'eventos',
 		'Comandos' => 'comandos',
 	],
 	MENU_CATEGORY_ACCOUNT => [

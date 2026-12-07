@@ -54,6 +54,11 @@ local function iniciar()
 	return true
 end
 
+-- usado pela agenda de eventos (data/scripts/helblazer/agenda_eventos.lua)
+function folgaotIniciarLuaVermelha()
+	return iniciar()
+end
+
 local function terminar()
 	if not LUA_VERMELHA.ativa then
 		return false

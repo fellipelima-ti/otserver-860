@@ -10,7 +10,7 @@
 ]]
 
 INVASOES = {
-	intervaloMin = 120, intervaloMax = 240, -- minutos entre invasoes
+	intervaloMin = 180, intervaloMax = 360, -- minutos entre invasoes surpresa (as da agenda ficam em agenda_eventos.lua)
 	jogadoresMin = 1,                       -- precisa de pelo menos isso de jogadores online
 	duracao = 30,                           -- minutos ate os monstros que sobraram sumirem
 	focChefe = 10,                          -- FOC dividido entre quem bateu no chefe (minimo 1 para cada)
@@ -146,6 +146,11 @@ local function comecar(nomeCidade)
 		end
 	end, CFG.duracao * 60 * 1000)
 	return true, string.format("Invasao comecou: %s em %s.", h.nome, nomeCidade)
+end
+
+-- usado pela agenda de eventos (data/scripts/helblazer/agenda_eventos.lua)
+function folgaotComecarInvasao(cidade)
+	return comecar(cidade)
 end
 
 -- chefe morreu: FOC para quem causou dano

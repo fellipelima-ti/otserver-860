@@ -172,57 +172,33 @@ local function tirarMagias()
 	end
 end
 
--- Runas: o servidor nao avisa quando a runa e usada; o cliente liga o cooldown ao usar a runa, a nao ser que o
--- servidor responda logo em seguida que nao deu (exhausted, sem alvo, etc.).
-local ultimoErro = 0
-local function guardarErro(mode, text)
-	if mode == MessageModes.Failure or mode == MessageModes.Warning then
-		ultimoErro = g_clock.millis()
+-- Runas: o protocolo 8.60 nao manda o cooldown. Quando a runa e usada de verdade, o servidor manda
+-- "Using one of 5 ultimate healing runes..." (ou "Using the last ... rune..."); com essa mensagem o cliente liga o
+-- cooldown da runa e do grupo dela. Nao mexe nas funcoes de usar item (mouse e atalhos ficam como no cliente original).
+local runaPorNome = nil
+local function cooldownRunaDaMensagem(mode, text)
+	if not text or not Spells or not SpellRunesData then
+		return
 	end
-end
-
-local function cooldownRuna(itemId)
-	local runa = Spells and Spells.getRuneSpellByItem and Spells.getRuneSpellByItem(itemId)
+	local nome = text:match("^Using one of %d+ (.-)s%.%.%.") or text:match("^Using the last (.-)%.%.%.")
+	if not nome then
+		return
+	end
+	if not runaPorNome then
+		runaPorNome = {}
+		for _, r in pairs(SpellRunesData) do
+			if r.name then
+				runaPorNome[r.name:lower()] = r
+			end
+		end
+	end
+	local runa = runaPorNome[nome:lower()]
 	if not runa then
 		return
 	end
-	local usou = g_clock.millis()
-	scheduleEvent(function()
-		if ultimoErro >= usou or not g_game.isOnline() then
-			return
-		end
-		signalcall(g_game.onSpellCooldown, runa.id, runa.exhaustion or 2000)
-		if runa.group then
-			signalcall(g_game.onSpellGroupCooldown, runa.group, runa.exhaustion or 2000)
-		end
-	end, 300)
-end
-
-local useWithOriginal, useInvWithOriginal
-local function ligarRunas()
-	if useWithOriginal then
-		return
-	end
-	useWithOriginal = g_game.useWith
-	useInvWithOriginal = g_game.useInventoryItemWith
-	g_game.useWith = function(item, alvo, ...)
-		local ok, id = pcall(function() return item:getId() end)
-		if ok and id then
-			cooldownRuna(id)
-		end
-		return useWithOriginal(item, alvo, ...)
-	end
-	g_game.useInventoryItemWith = function(itemId, alvo, ...)
-		cooldownRuna(itemId)
-		return useInvWithOriginal(itemId, alvo, ...)
-	end
-end
-
-local function desligarRunas()
-	if useWithOriginal then
-		g_game.useWith = useWithOriginal
-		g_game.useInventoryItemWith = useInvWithOriginal
-		useWithOriginal, useInvWithOriginal = nil, nil
+	signalcall(g_game.onSpellCooldown, runa.id, runa.exhaustion or 2000)
+	if runa.group then
+		signalcall(g_game.onSpellGroupCooldown, runa.group, runa.exhaustion or 2000)
 	end
 end
 
@@ -232,9 +208,8 @@ function init()
 	ProtocolGame.registerExtendedOpcode(OPCODE_VOCACAO, receberVocacao)
 	connect(g_game, { onGameEnd = zerarVocacao })
 	connect(g_game, { onTalk = cooldownDaFala })
-	connect(g_game, { onTextMessage = guardarErro })
+	connect(g_game, { onTextMessage = cooldownRunaDaMensagem })
 	adicionarMagias()
-	ligarRunas()
 	g_game.setCustomOs(CLIENTOS_FOLGAOT)
 	connect(g_game, { onClientVersionChange = ligarMontarias })
 	ligarMontarias(g_game.getClientVersion())
@@ -250,8 +225,7 @@ function terminate()
 	disconnect(g_game, { onClientVersionChange = ligarMontarias })
 	disconnect(g_game, { onGameEnd = zerarVocacao })
 	disconnect(g_game, { onTalk = cooldownDaFala })
-	disconnect(g_game, { onTextMessage = guardarErro })
-	desligarRunas()
+	disconnect(g_game, { onTextMessage = cooldownRunaDaMensagem })
 	tirarMagias()
 	pcall(ProtocolGame.unregisterExtendedOpcode, OPCODE_VOCACAO)
 	if getVocacaoOriginal then
