@@ -22,6 +22,9 @@ case "$DIR" in
 		exit 1 ;;
 esac
 
+# horario de Brasilia (agenda de eventos, eventos da semana, server save e o site usam o relogio da VPS)
+timedatectl set-timezone America/Sao_Paulo 2> /dev/null || true
+
 echo ">> [1/6] Instalando dependencias..."
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
