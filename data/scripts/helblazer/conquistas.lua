@@ -19,6 +19,7 @@ local NOVAS = {
 	[510] = {name = "Defensor das Cidades", grade = 1, points = 2, description = "Ajudou a derrotar o chefe de uma invasao."},
 	[511] = {name = "Heroi da Lua Vermelha", grade = 2, points = 3, description = "Ajudou a derrotar o Senhor da Lua Vermelha."},
 	[512] = {name = "Bencao de Rhyves", grade = 1, points = 1, description = "Teve VIP no FolgaOt."},
+	[513] = {name = "Campeao da Arena", grade = 3, points = 6, description = "Venceu o torneio semanal da arena."},
 }
 for id, a in pairs(NOVAS) do
 	achievements[id] = a
@@ -144,7 +145,7 @@ function cmd.onSay(player, words, param)
 	if #tibia == 0 then linhas[#linhas + 1] = "  nenhuma ainda" end
 	linhas[#linhas + 1] = ""
 	linhas[#linhas + 1] = "Faltam do FolgaOt:"
-	for id = 501, 512 do
+	for id = 501, 513 do
 		if NOVAS[id] and player:getStorageValue(PlayerStorageKeys.achievementsBase + id) <= 0 then
 			linhas[#linhas + 1] = string.format("  %s - %s", NOVAS[id].name, NOVAS[id].description)
 		end

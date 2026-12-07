@@ -35,8 +35,26 @@ try {
 <h2>Eventos fixos</h2>
 <div class="fo-cards">
 	<div class="fo-card fo-card-dourado"><h3>Invasão nas cidades</h3><p>Todo dia às <b>15:00</b> e às <b>21:00</b>. Uma horda ataca uma cidade sorteada: 3 ondas de monstros em volta do templo e, no fim, o chefe da invasão. Quem ajudar a matar o chefe ganha FolgaCoins.</p></div>
+	<div class="fo-card fo-card-dourado"><h3>Torneio da arena</h3><p>Sábado às <b>20:00</b>. Mata-mata de duelos 1x1 entre os inscritos (<code>!torneio entrar</code> durante a semana; precisa estar online). Ninguém perde nada. Campeão ganha <b>50 FolgaCoins</b>, vice 20.</p></div>
 	<div class="fo-card fo-card-dourado"><h3>Noite da Lua Vermelha</h3><p>Sexta e sábado às <b>22:00</b>. O céu fica vermelho, os monstros ficam mais fortes, <b>+50% de experiência</b>, 3x mais itens raros e o Senhor da Lua Vermelha aparece numa hunt e dá FolgaCoins.</p></div>
 </div>
+
+<?php
+$campeoes = [];
+try {
+	$campeoes = $db->query('SELECT c.`quando`, c.`participantes`, p.`name` AS campeao, v.`name` AS vice FROM `folgaot_torneio_campeoes` c
+		JOIN `players` p ON p.`id` = c.`campeao` LEFT JOIN `players` v ON v.`id` = c.`vice` ORDER BY c.`quando` DESC LIMIT 10')->fetchAll();
+} catch (Throwable $e) {
+}
+if ($campeoes) { ?>
+<h2>Campeões do torneio da arena</h2>
+<table class="fo-tabela">
+	<tr><th>Data</th><th>Campeão</th><th>Vice</th><th>Lutadores</th></tr>
+	<?php foreach ($campeoes as $c) { ?>
+	<tr><td><?php echo date('d/m/Y', (int)$c['quando']); ?></td><td><b><?php echo fo_h($c['campeao']); ?></b></td><td><?php echo fo_h($c['vice'] ?? '-'); ?></td><td><?php echo (int)$c['participantes']; ?></td></tr>
+	<?php } ?>
+</table>
+<?php } ?>
 
 <h2>Eventos do dia</h2>
 <table class="fo-tabela">

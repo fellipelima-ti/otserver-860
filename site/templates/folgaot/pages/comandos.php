@@ -30,6 +30,7 @@ $grupos = [
 		['!eventos', 'mostra os eventos da semana (XP, loot e skills em dobro)'],
 		['!invasao', 'mostra se tem invasao acontecendo'],
 		['!mercado', 'abre o Mercado (no depot): compre e venda itens com outros jogadores'],
+		['!torneio entrar', 'inscreve no torneio semanal da arena (sábado 20:00); !torneio mostra a situação'],
 		['!duelo <nome>', 'desafia um jogador para um duelo na arena (ninguém perde nada); !duelo aceitar / recusar'],
 		['!missao', 'a missão do dia (experiência, gold e coringa de prey); !missao coletar / trocar'],
 		['!conquistas', 'suas conquistas e pontos'],

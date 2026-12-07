@@ -96,6 +96,12 @@ local function terminar(i, vencedor)
 	end
 	local pa, pb = Player(d.a), Player(d.b)
 	local na, nb = pa and pa:getName() or "?", pb and pb:getName() or "?"
+	if not vencedor and d.aoTerminar then
+		-- torneio nao tem empate: vence quem tiver mais vida (em %); quem saiu perde
+		local va = pa and pa:getHealth() / math.max(1, pa:getMaxHealth()) or -1
+		local vb = pb and pb:getHealth() / math.max(1, pb:getMaxHealth()) or -1
+		vencedor = va >= vb and d.a or d.b
+	end
 	if vencedor then
 		local perdedor = vencedor == d.a and d.b or d.a
 		contar(vencedor, "vitorias")
@@ -114,6 +120,9 @@ local function terminar(i, vencedor)
 	end
 	restaurar(pa, d.voltaA)
 	restaurar(pb, d.voltaB)
+	if d.aoTerminar then
+		d.aoTerminar(vencedor, vencedor == d.a and d.b or d.a)
+	end
 end
 
 -- ninguem morre na arena: a vida chegou a zero, o outro vence
@@ -157,14 +166,14 @@ local function podeDuelar(p)
 	return true
 end
 
-local function comecar(pa, pb)
+local function comecar(pa, pb, aoTerminar)
 	local i = salaLivre()
 	if not i then
 		return false, "Todas as salas da arena estao ocupadas. Tente daqui a pouco."
 	end
 	local s = sala(i)
 	local cy = math.floor((s.de.y + s.ate.y) / 2)
-	local d = {a = pa:getGuid(), b = pb:getGuid(), voltaA = pa:getPosition(), voltaB = pb:getPosition()}
+	local d = {a = pa:getGuid(), b = pb:getGuid(), voltaA = pa:getPosition(), voltaB = pb:getPosition(), aoTerminar = aoTerminar}
 	duelos[i] = d
 	emDuelo[d.a], emDuelo[d.b] = i, i
 	for _, p in ipairs({pa, pb}) do
@@ -182,6 +191,19 @@ local function comecar(pa, pb)
 	end
 	d.evento = addEvent(terminar, ARENA.duracao * 1000, i, nil)
 	return true
+end
+
+-- usado pelo torneio da arena (torneio_arena.lua): duelo sem convite; aoTerminar(vencedorGuid, perdedorGuid)
+function folgaotArenaDuelo(pa, pb, aoTerminar)
+	return comecar(pa, pb, aoTerminar)
+end
+
+function folgaotArenaSalaLivre()
+	return salaLivre() ~= nil
+end
+
+function folgaotEmDuelo(guid)
+	return emDuelo[guid] ~= nil
 end
 
 -- quem cair (deslogar) dentro da arena volta para o templo
