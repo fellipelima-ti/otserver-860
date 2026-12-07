@@ -26,6 +26,7 @@ return [
 		'Personagens' => 'characters',
 		'Quem está online' => 'online',
 		'Ranking' => 'highscores',
+		'Rankings do FolgaOt' => 'rankings',
 		'Últimas mortes' => 'last-kills',
 		'Casas' => 'houses',
 		'Leilão de casas' => 'leilao',

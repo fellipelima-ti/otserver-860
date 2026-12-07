@@ -271,6 +271,11 @@ INSERT INTO myaac_settings (name, \`key\`, value) VALUES ('core', 'template', 'f
 		mysql "$DB_NOME" -e "INSERT INTO myaac_menu (template, name, link, blank, color, category, ordering, enabled)
 			SELECT 'folgaot', 'Leilão de casas', 'leilao', 0, '', category, ordering, 1 FROM myaac_menu WHERE template = 'folgaot' AND link = 'houses' LIMIT 1;"
 	fi
+	# menu Comunidade: Rankings do FolgaOt (depois do Ranking)
+	if [ -z "$(mysql "$DB_NOME" -N -e "SELECT id FROM myaac_menu WHERE template = 'folgaot' AND link = 'rankings'")" ]; then
+		mysql "$DB_NOME" -e "INSERT INTO myaac_menu (template, name, link, blank, color, category, ordering, enabled)
+			SELECT 'folgaot', 'Rankings do FolgaOt', 'rankings', 0, '', category, ordering, 1 FROM myaac_menu WHERE template = 'folgaot' AND link = 'highscores' LIMIT 1;"
+	fi
 	# menu FolgaOt: Eventos (depois de Bosses)
 	if [ -z "$(mysql "$DB_NOME" -N -e "SELECT id FROM myaac_menu WHERE template = 'folgaot' AND link = 'eventos'")" ]; then
 		mysql "$DB_NOME" -e "INSERT INTO myaac_menu (template, name, link, blank, color, category, ordering, enabled)
