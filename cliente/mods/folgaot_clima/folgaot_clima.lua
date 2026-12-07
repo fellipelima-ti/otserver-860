@@ -1,13 +1,22 @@
 -- FolgaOt - clima no mapa (efeito grafico do OTClient, so ao ar livre: andares 0 a 7)
 --   neve: sempre nas terras geladas (Svargrond, ilhas de gelo, Folda, Vega e Senja);
---   chuva: quando o servidor manda (opcode 212, data/scripts/helblazer/clima.lua), em todo o mapa ao mesmo tempo.
+--   chuva: quando o servidor manda (opcode 212, data/scripts/helblazer/clima.lua), em todo o mapa ao mesmo tempo;
+--   calor: o ar treme nos desertos (Darashia, Ankrahmun);
+--   neblina: nos pantanos de Venore.
 -- Para desligar: Assistente -> Outros -> "Clima" (g_settings 'folgaot_clima').
 
 local OPCODE = 212
-local NEVE, CHUVA = 'FolgaOt - Neve', 'FolgaOt - Chuva'
+local NEVE, CHUVA, CALOR, NEBLINA = 'FolgaOt - Neve', 'FolgaOt - Chuva', 'FolgaOt - Calor', 'FolgaOt - Neblina'
 local REGIOES_NEVE = { -- x0, y0, x1, y1
 	{31850, 30750, 32600, 31450}, -- Svargrond e as ilhas de gelo
 	{31950, 31450, 32150, 31800}, -- Folda, Vega e Senja
+}
+local REGIOES_CALOR = {
+	{33000, 32300, 33450, 32650}, -- deserto de Darashia
+	{32950, 32650, 33320, 33000}, -- deserto de Ankrahmun
+}
+local REGIOES_NEBLINA = {
+	{32760, 32130, 33080, 32360}, -- pantanos de Venore
 }
 
 local chovendo = false
@@ -24,8 +33,21 @@ local function registrar()
 		g_shaders.setupMapShader(NEVE)
 		g_shaders.createFragmentShader(CHUVA, '/mods/folgaot_clima/shaders/chuva.frag', false)
 		g_shaders.setupMapShader(CHUVA)
+		g_shaders.createFragmentShader(CALOR, '/mods/folgaot_clima/shaders/calor.frag', false)
+		g_shaders.setupMapShader(CALOR)
+		g_shaders.createFragmentShader(NEBLINA, '/mods/folgaot_clima/shaders/neblina.frag', false)
+		g_shaders.setupMapShader(NEBLINA)
 	end)
 	registrados = ok
+end
+
+local function naRegiao(lista, pos)
+	for _, r in ipairs(lista) do
+		if pos.x >= r[1] and pos.x <= r[3] and pos.y >= r[2] and pos.y <= r[4] then
+			return true
+		end
+	end
+	return false
 end
 
 local function naNeve(pos)
@@ -54,6 +76,10 @@ local function aplicar()
 			quer = NEVE
 		elseif chovendo then
 			quer = CHUVA
+		elseif naRegiao(REGIOES_CALOR, pos) then
+			quer = CALOR
+		elseif naRegiao(REGIOES_NEBLINA, pos) then
+			quer = NEBLINA
 		end
 	end
 	if quer ~= atual then
