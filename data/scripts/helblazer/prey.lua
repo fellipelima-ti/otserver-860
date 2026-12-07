@@ -100,7 +100,7 @@ end
 
 local function slotLiberado(player, slot)
 	return slot <= 2 or player:getGroup():getAccess() or (helblazerEhVip and helblazerEhVip(player))
-		or player:getStorageValue(PREY.storageSlotPermanente) == 1 -- comprado na Store
+		or player:getStorageValue(PREY.storageSlotPermanente) == 1 -- comprado na Store antes de sair de la (continua valendo)
 end
 
 local function emUso(guid)
@@ -170,7 +170,7 @@ local function escolher(player, slot, n)
 		return false, "Espaco invalido (1, 2 ou 3)."
 	end
 	if not slotLiberado(player, slot) then
-		return false, "O 3o espaco de prey e so para VIP (!vip) ou com o espaco permanente da Store."
+		return false, "O 3o espaco de prey e so para VIP (!vip)."
 	end
 	if s.monstro ~= "" and s.fim > os.time() then
 		return false, "Esse espaco ja tem um prey ativo."
@@ -194,7 +194,7 @@ local function novaLista(player, slot)
 		return false, "Espaco invalido."
 	end
 	if not slotLiberado(player, slot) then
-		return false, "O 3o espaco de prey e so para VIP (!vip) ou com o espaco permanente da Store."
+		return false, "O 3o espaco de prey e so para VIP (!vip)."
 	end
 	local custo = 0
 	if s.gratis > os.time() then
@@ -238,7 +238,7 @@ local function escolherQualquer(player, slot, nome)
 		return false, "Espaco invalido."
 	end
 	if not slotLiberado(player, slot) then
-		return false, "O 3o espaco de prey e so para VIP (!vip) ou com o espaco permanente da Store."
+		return false, "O 3o espaco de prey e so para VIP (!vip)."
 	end
 	local mt = MonsterType(nome or "")
 	if not mt or mt:isBoss() or mt:experience() <= 0 then

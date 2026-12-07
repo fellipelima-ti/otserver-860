@@ -325,15 +325,7 @@ local function montar()
 			"Use para trocar o seu dinheiro: 100 gold viram 1 platinum, 100 platinum viram 1 crystal (e o contrario se usar numa pilha). 500 usos.",
 			darItemId(conv:getId(), math.max(1, conv:getCharges())))
 	end
-	oferta("Utilidades", CAT_EXTRA, "Espa\231o de prey permanente", "Prey_Wildcard", 300, 1,
-		"Libera para sempre o 3o espaco do Prey neste personagem, mesmo sem VIP.",
-		function(player)
-			if player:getStorageValue(PREY and PREY.storageSlotPermanente or 48310) == 1 then
-				return false, "Voce ja tem o espaco de prey permanente."
-			end
-			player:setStorageValue(PREY and PREY.storageSlotPermanente or 48310, 1)
-			return true
-		end)
+	-- "Espaco de prey permanente" saiu da Store: o 3o espaco do Prey e vantagem do VIP (quem ja comprou continua com ele)
 	oferta("Utilidades", CAT_EXTRA, "Troca de sexo", "Temple_Teleport", 40, 1,
 		"Troca o sexo do personagem (os outfits continuam seus).",
 		function(player)

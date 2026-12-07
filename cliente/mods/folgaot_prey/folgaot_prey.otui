@@ -1,11 +1,11 @@
 PreyOpcao < Button
-  height: 24
+  height: 34
   text-align: left
-  text-offset: 40 0
+  text-offset: 44 0
 
   UICreature
     id: criatura
-    size: 24 24
+    size: 32 32
     anchors.left: parent.left
     anchors.verticalCenter: parent.verticalCenter
     margin-left: 2
@@ -13,7 +13,7 @@ PreyOpcao < Button
 
 PreyColuna < Panel
   width: 236
-  height: 372
+  height: 452
   background-color: #1a1310
   border-width: 1
   border-color: #3d1d16
@@ -39,7 +39,7 @@ PreyColuna < Panel
 
     Creature
       id: criatura
-      size: 72 72
+      size: 120 120
       anchors.top: parent.top
       anchors.horizontalCenter: parent.horizontalCenter
 
@@ -125,7 +125,7 @@ PreyColuna < Panel
       anchors.top: dica.bottom
       anchors.left: parent.left
       anchors.right: parent.right
-      height: 216
+      height: 306
       margin-top: 4
       layout:
         type: verticalBox
@@ -164,7 +164,7 @@ PreyColuna < Panel
 MainWindow
   id: preyWindow
   text: Prey
-  size: 760 470
+  size: 760 552
   @onEscape: modules.folgaot_prey.fechar()
 
   Label
