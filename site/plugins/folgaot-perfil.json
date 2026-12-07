@@ -1,0 +1,17 @@
+{
+	"name": "FolgaOt - perfil do personagem",
+	"description": "Mostra na pagina do personagem as conquistas, bosses mortos, bestiario, duelos, torneios e tarefas do FolgaOt.",
+	"version": "1.0",
+	"author": "FolgaOt",
+	"contact": "",
+	"hooks": {
+		"folgaot-perfil-personagem": {
+			"type": "CHARACTERS_BEFORE_DEATHS",
+			"file": "plugins/folgaot-perfil/perfil.php"
+		}
+	},
+	"uninstall": [
+		"plugins/folgaot-perfil.json",
+		"plugins/folgaot-perfil"
+	]
+}
