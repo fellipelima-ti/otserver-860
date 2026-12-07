@@ -3,11 +3,11 @@
 
 	!vip                         mostra seu VIP, as vantagens e os pacotes
 	!vip comprar 30              compra 30 dias (pacotes: 30 ou 90 dias)
-	!vip destino liberty bay     escolhe para qual cidade VIP o portal de Thais leva
+	!vip destino                 diz onde fica o Guia VIP Valentim
 	!vip recompensa              recompensa VIP do dia (uma por dia por conta)
 	/vip Nome, 30                (GM) da 30 dias de VIP para a conta do jogador (online)
 
-	Portal: templo de Thais, andar de cima, entre as duas pedras azuis.
+	Entrada nas cidades VIP: so pelo NPC Guia VIP Valentim (barco VIP do porto de Thais).
 ]]
 
 local V = HELBLAZER_VIP
@@ -133,37 +133,19 @@ end
 guarda:interval(3000)
 guarda:register()
 
--- portal do templo de Thais
-local portal = MoveEvent()
-portal:type("stepin")
-function portal.onStepIn(creature, item, position, fromPosition)
-	local player = creature:getPlayer()
-	if not player then
-		return true
+-- o portal do templo de Thais saiu: agora se entra nas cidades VIP so pelo Guia VIP Valentim (NPC no barco VIP do
+-- porto de Thais, data/scripts/helblazer/barco_vip.lua). Ao ligar, o portal do mapa e tirado.
+local tirarPortal = GlobalEvent("FolgaOtVipTirarPortal")
+function tirarPortal.onStartup()
+	local tile = Tile(V.portal)
+	local item = tile and (tile:getItemByType(ITEM_TYPE_TELEPORT) or tile:getItemById(1387))
+	while item do
+		item:remove()
+		item = tile:getItemByType(ITEM_TYPE_TELEPORT) or tile:getItemById(1387)
 	end
-	if not helblazerEhVip(player) and not ehStaff(player) then
-		player:teleportTo(V.portalVolta)
-		V.portalVolta:sendMagicEffect(CONST_ME_POFF)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[VIP] Este portal leva as cidades VIP (" .. helblazerCidadesVipTexto() .. "). Compre VIP com FolgaCoins: !vip")
-		return true
-	end
-	local c = V.cidades[player:getStorageValue(HELBLAZER_STORAGE_VIP_DEST)]
-	if not c or not c.ativa then
-		c = V.cidades[1]
-	end
-	player:teleportTo(c.chegada)
-	c.chegada:sendMagicEffect(CONST_ME_TELEPORT)
-	local ativas = 0
-	for _, cc in ipairs(V.cidades) do
-		if cc.ativa then
-			ativas = ativas + 1
-		end
-	end
-	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("[VIP] Bem-vindo a %s!%s", c.nome, ativas > 1 and " Para ir a outra cidade VIP pelo portal: !vip destino <cidade>." or ""))
 	return true
 end
-portal:position(V.portal)
-portal:register()
+tirarPortal:register()
 
 -- bonus de experiencia
 local exp = EventCallback
@@ -217,17 +199,8 @@ function cmd.onSay(player, words, param)
 		pegarRecompensa(player)
 		return false
 	elseif acao == "destino" then
-		local c, i = helblazerCidadeVipPorNome(resto)
-		if not c then
-			player:sendCancelMessage("Cidades VIP: " .. helblazerCidadesVipTexto() .. ". Ex.: !vip destino edron")
-			return false
-		end
-		if not c.ativa then
-			player:sendCancelMessage(c.nome .. " ainda nao esta aberta.")
-			return false
-		end
-		player:setStorageValue(HELBLAZER_STORAGE_VIP_DEST, i)
-		player:sendTextMessage(MESSAGE_INFO_DESCR, "[VIP] O portal de Thais agora leva voce para " .. c.nome .. ".")
+		player:sendTextMessage(MESSAGE_INFO_DESCR, "[VIP] Para ir as cidades VIP (" .. helblazerCidadesVipTexto() ..
+			") fale com o Guia VIP Valentim, no barco VIP do porto de Thais.")
 		return false
 	end
 
@@ -239,10 +212,10 @@ function cmd.onSay(player, words, param)
 		"",
 		"Vantagens:",
 		"  - Entrada nas cidades VIP: " .. helblazerCidadesVipTexto(),
+		"    (fale com o Guia VIP Valentim, no barco VIP do porto de Thais)",
 		"  - Usar montarias (as compradas so andam com VIP ativo)",
 		"  - !autoloot: os itens da sua lista caem direto na LootFOC",
 		"  - Centro de Treino VIP (portal em Thais): 480 cabines, skills 50% mais rapido",
-		"    so pelo portal do templo de Thais (andar de cima)",
 		string.format("  - +%d%% de experiencia de monstros", V.bonusExp),
 		string.format("  - +%d%% de chance de item com raridade", math.floor((V.bonusRaridade - 1) * 100 + 0.5)),
 		V.viagemGratis and "  - Viagem de barco gratis" or "  - Viagem de barco pelo preco normal",
@@ -252,7 +225,7 @@ function cmd.onSay(player, words, param)
 		"",
 		"Pacotes: " .. textoPacotes(),
 		"Comprar: !vip comprar 30",
-		"Escolher a cidade do portal: !vip destino <cidade>",
+		"Viajar para as cidades VIP: Guia VIP Valentim (barco VIP do porto de Thais)",
 		"Recompensa do dia: !vip recompensa",
 		"O VIP vale para todos os personagens da conta.",
 	}, "\n"))

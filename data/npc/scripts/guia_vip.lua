@@ -1,4 +1,4 @@
--- FolgaOt - Guia VIP Valentim (templo de Thais, ao lado do portal VIP): leva quem tem VIP para as cidades VIP
+-- FolgaOt - Guia VIP Valentim (barco VIP do porto de Thais): leva quem tem VIP para as cidades VIP
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 NpcSystem.parseParameters(npcHandler)

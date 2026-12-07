@@ -77912,8 +77912,8 @@
 		<monster name="Flamethrower" x="2" y="6" z="15" spawntime="60" />
 	</spawn>
 	<!-- ===== Extras (spawns_extras.xml) ===== -->
-	<!-- Guia VIP Valentim: ao lado do portal VIP do templo de Thais (andar 6) -->
-	<spawn centerx="32367" centery="32243" centerz="6" radius="0">
+	<!-- Guia VIP Valentim: no barco VIP do porto de Thais (andar 6; data/scripts/helblazer/barco_vip.lua) -->
+	<spawn centerx="32310" centery="32218" centerz="6" radius="0">
 		<npc name="Guia VIP Valentim" x="0" y="0" z="6" spawntime="60" direction="2" />
 	</spawn>
 	<!-- Marinheiro Folga em cada porto e no templo das nossas cidades (lista em data/lib/core/helblazer_viagens.lua) -->

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- FolgaOt: ao lado do portal VIP do templo de Thais (andar 6). Leva quem tem VIP para as cidades VIP
+<!-- FolgaOt: no barco VIP do porto de Thais (andar 6). Leva quem tem VIP para as cidades VIP
      (lista HELBLAZER_VIP.cidades em data/lib/core/helblazer_vip.lua) e explica o VIP para quem nao tem. -->
 <npc name="Guia VIP Valentim" script="guia_vip.lua" walkinterval="0" floorchange="0">
 	<health now="100" max="100" />

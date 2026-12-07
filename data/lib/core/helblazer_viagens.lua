@@ -3,8 +3,8 @@
 	Em cada porto (e no templo das nossas 5 cidades) fica um Marinheiro Folga que leva a
 	qualquer cidade da lista. As posicoes de "barqueiro" sao onde o NPC fica (o spawn dele esta em
 	tools/spawns_extras.xml); "chegada" e onde o jogador aparece no destino.
-	A cidade VIP (Rhyves) nao fica aqui: so se entra nela pelo portal VIP de Thais.
-	vip = true numa linha: so quem tem VIP viaja para la.
+	A cidade VIP (Rhyves) nao fica aqui: so se entra nela pelo Guia VIP Valentim (barco VIP do porto de Thais).
+	vip = true numa linha: cidade VIP. Ela sai da lista do Marinheiro Folga; so se vai la pelo Guia VIP Valentim.
 	Para tirar uma cidade da lista, apague a linha. Para cobrar outro valor, mude o preco.
 ]]
 
@@ -16,7 +16,7 @@ HELBLAZER_VIAGENS = {
 	{nome = "Carlin", chegada = Position(32387, 31820, 6), barqueiro = Position(32387, 31819, 6)},
 	{nome = "Ab\'Dendriel", chegada = Position(32734, 31668, 6), barqueiro = Position(32734, 31669, 6)},
 	{nome = "Edron", chegada = Position(33173, 31764, 6), barqueiro = Position(33174, 31764, 6)},
-	{nome = "Kazordoon", chegada = Position(32659, 31957, 15), barqueiro = Position(32658, 31957, 15)},
+	{nome = "Kazordoon", chegada = Position(32659, 31957, 15), barqueiro = Position(32658, 31957, 15), vip = true},
 	{nome = "Darashia", chegada = Position(33289, 32480, 6), barqueiro = Position(33289, 32481, 6)},
 	{nome = "Ankrahmun", chegada = Position(33092, 32883, 6), barqueiro = Position(33092, 32882, 6)},
 	{nome = "Port Hope", chegada = Position(32527, 32784, 6), barqueiro = Position(32528, 32784, 6)},
@@ -31,7 +31,7 @@ HELBLAZER_VIAGENS = {
 	{nome = "Gray Beach", chegada = Position(33445, 31321, 9), barqueiro = Position(33444, 31321, 9)},
 	{nome = "Bounac", chegada = Position(32427, 32445, 7), barqueiro = Position(32426, 32445, 7)},
 	{nome = "Cobra Bastion", chegada = Position(33398, 32653, 7), barqueiro = Position(33397, 32653, 7)},
-	{nome = "Farmine", chegada = Position(33020, 31520, 11), barqueiro = Position(33019, 31520, 11)},
+	{nome = "Farmine", chegada = Position(33020, 31520, 11), barqueiro = Position(33019, 31520, 11), vip = true},
 	{nome = "Gnomprona", chegada = Position(33518, 32854, 14), barqueiro = Position(33517, 32854, 14), vip = true},
 	{nome = "Feyrist", chegada = Position(33491, 32223, 7), barqueiro = Position(33490, 32223, 7)},
 	{nome = "Oken", chegada = Position(32014, 30340, 6), barqueiro = Position(32013, 30341, 6)},
@@ -46,7 +46,7 @@ function helblazerViagemPorNome(msg)
 	local limpa = msg:lower():gsub("[^a-z]", "")
 	for _, v in ipairs(HELBLAZER_VIAGENS) do
 		local nome = v.nome:lower():gsub("[^a-z]", "")
-		if limpa:find(nome, 1, true) then
+		if not v.vip and limpa:find(nome, 1, true) then
 			return v
 		end
 	end
@@ -56,7 +56,9 @@ end
 function helblazerViagensTexto()
 	local nomes = {}
 	for _, v in ipairs(HELBLAZER_VIAGENS) do
-		nomes[#nomes + 1] = "{" .. v.nome .. "}" .. (v.vip and " (VIP)" or "")
+		if not v.vip then
+			nomes[#nomes + 1] = "{" .. v.nome .. "}"
+		end
 	end
 	return table.concat(nomes, ", ")
 end

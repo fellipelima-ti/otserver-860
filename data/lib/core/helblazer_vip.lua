@@ -1,9 +1,9 @@
 --[[
 	FolgaOt - VIP (comprado so com FolgaCoins)
 	O VIP fica na conta (coluna accounts.vip_ate, data de fim em segundos) e vale para todos os
-	personagens dela. Quem e VIP entra nas cidades VIP pelo portal do templo de Thais (andar de cima,
-	entre as pedras azuis) ou com o Guia VIP Valentim, ao lado do portal. Rhyves nao esta nos barcos;
-	Gnomprona esta, mas o barco so leva VIP. Quem nao e VIP e devolvido para Thais.
+	personagens dela. Quem e VIP entra nas cidades VIP so pelo Guia VIP Valentim, no barco VIP do porto de
+	Thais (data/scripts/helblazer/barco_vip.lua); elas nao estao no Marinheiro Folga. Quem nao e VIP e
+	devolvido para Thais.
 	Comandos: data/scripts/helblazer/vip.lua
 ]]
 
@@ -45,6 +45,16 @@ HELBLAZER_VIP = {
 		-- minas e carrinhos): subsolo (andares 10 a 15) da regiao. O andar 7 em cima e outra coisa (Cobra Bastion etc.).
 		{nome = "Gnomprona", ativa = true, chegada = Position(33518, 32854, 14),
 			de = {x = 33380, y = 32620}, ate = {x = 33920, y = 33000}, zDe = 10, zAte = 15},
+		-- cidades que tem transporte para Gnomprona (como no Tibia atual): tambem so para VIP.
+		-- Kazordoon: a cidade inteira (todos os andares; o Outlaw Camp, mais ao sul, fica de fora).
+		{nome = "Kazordoon", ativa = true, cidadeId = 8, chegada = Position(32649, 31925, 11),
+			de = {x = 32570, y = 31860}, ate = {x = 32720, y = 32000}},
+		-- Farmine: a cidade dos anoes (andares 8 a 15); a superficie em cima (Zao) fica de fora.
+		{nome = "Farmine", ativa = true, chegada = Position(33020, 31520, 11),
+			de = {x = 32970, y = 31470}, ate = {x = 33060, y = 31575}, zDe = 8, zAte = 15},
+		-- Cormaya: a ilha a leste de Edron, com a estacao dos anoes embaixo.
+		{nome = "Cormaya", ativa = true, chegada = Position(33310, 31988, 15),
+			de = {x = 33260, y = 31940}, ate = {x = 33340, y = 32020}},
 	},
 }
 
