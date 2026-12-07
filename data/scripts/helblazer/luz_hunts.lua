@@ -30,6 +30,8 @@ local function naHunt(pos)
 	return false
 end
 
+folgaotNaHuntVip = naHunt -- usado tambem pelo bonus de experiencia do VIP (vip.lua)
+
 local dentro = {}
 
 local verificar = GlobalEvent("FolgaOtLuzHunts")

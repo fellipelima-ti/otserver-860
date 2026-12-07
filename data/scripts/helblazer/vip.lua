@@ -150,10 +150,23 @@ tirarPortal:register()
 -- bonus de experiencia
 local exp = EventCallback
 exp.onGainExperience = function(player, source, experiencia, rawExp)
-	if V.bonusExp > 0 and source and source:isMonster() and helblazerEhVip(player) then
-		return experiencia * (1 + V.bonusExp / 100)
+	if not source or not source:isMonster() then
+		return experiencia
 	end
-	return experiencia
+	-- rate de todos (free): rateExpFree no lugar do rateExp do config.lua
+	local rateConfig = configManager.getNumber(configKeys.RATE_EXPERIENCE)
+	if (V.rateExpFree or 0) > 0 and rateConfig > 0 then
+		experiencia = experiencia * V.rateExpFree / rateConfig
+	end
+	if not helblazerEhVip(player) then
+		return experiencia
+	end
+	local bonus = V.bonusExp or 0
+	local pos = player:getPosition()
+	if (V.bonusExpCidadeVip or 0) > 0 and (helblazerCidadeVipEm(pos) or (folgaotNaHuntVip and folgaotNaHuntVip(pos))) then
+		bonus = bonus + V.bonusExpCidadeVip
+	end
+	return experiencia * (1 + bonus / 100)
 end
 exp:register()
 
@@ -216,7 +229,7 @@ function cmd.onSay(player, words, param)
 		"  - Usar montarias (as compradas so andam com VIP ativo)",
 		"  - !autoloot: os itens da sua lista caem direto na LootFOC",
 		"  - Centro de Treino VIP (portal em Thais): 480 cabines, skills 50% mais rapido",
-		string.format("  - +%d%% de experiencia de monstros", V.bonusExp),
+		string.format("  - +%d%% de experiencia de monstros (+%d%% a mais nas cidades VIP e hunts VIP)", V.bonusExp, V.bonusExpCidadeVip or 0),
 		string.format("  - +%d%% de chance de item com raridade", math.floor((V.bonusRaridade - 1) * 100 + 0.5)),
 		V.viagemGratis and "  - Viagem de barco gratis" or "  - Viagem de barco pelo preco normal",
 		"  - 3o espaco do Prey",

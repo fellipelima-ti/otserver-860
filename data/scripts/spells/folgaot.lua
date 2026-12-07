@@ -1,5 +1,5 @@
 --[[
-	FolgaOt - magias exclusivas (2 por vocacao)
+	FolgaOt - magias exclusivas (2 por vocacao), a partir do level 450: dano alto e areas grandes.
 	Usam efeitos visuais do pacote de sprites estendido. No Tibia 8.60 original (ou OTClient sem o mod)
 	o servidor troca esses efeitos por um efeito classico, e a magia funciona igual.
 
@@ -48,17 +48,17 @@ end
 
 -- ===================== KNIGHT =====================
 
--- Golpe da Lua Vermelha: corte giratorio em volta (3x3), dano fisico forte pelo skill e ataque da arma
+-- Golpe da Lua Vermelha: corte giratorio em volta (circulo de 3), dano fisico forte pelo skill e ataque da arma
 local golpeLua = Combat()
 golpeLua:setParameter(COMBAT_PARAM_TYPE, COMBAT_PHYSICALDAMAGE)
 golpeLua:setParameter(COMBAT_PARAM_EFFECT, EF_CORTE)
 golpeLua:setParameter(COMBAT_PARAM_BLOCKARMOR, true)
 golpeLua:setParameter(COMBAT_PARAM_USECHARGES, true)
-golpeLua:setArea(createCombatArea(AREA_SQUARE1X1))
+golpeLua:setArea(createCombatArea(AREA_CIRCLE3X3))
 
 function folgaotGolpeLuaFormula(player, skill, attack, factor)
-	local min = (player:getLevel() / 5) + (skill * attack * 0.035) + 10
-	local max = (player:getLevel() / 5) + (skill * attack * 0.055) + 20
+	local min = (player:getLevel() / 4) + (skill * attack * 0.07) + 200
+	local max = (player:getLevel() / 4) + (skill * attack * 0.11) + 400
 	return -min, -max
 end
 golpeLua:setCallback(CALLBACK_PARAM_SKILLVALUE, "folgaotGolpeLuaFormula")
@@ -68,7 +68,7 @@ function s.onCastSpell(creature, variant)
 	creature:getPosition():sendMagicEffect(EF_CRITICO)
 	return golpeLua:execute(creature, variant)
 end
-registrar(s, {nome = "Golpe da Lua Vermelha", palavras = "exori lua", id = 230, level = 70, mana = 180, cooldown = 6000, vocacoes = KNIGHT})
+registrar(s, {nome = "Golpe da Lua Vermelha", palavras = "exori lua", id = 230, level = 450, mana = 400, cooldown = 6000, vocacoes = KNIGHT})
 
 -- Grito do Guerreiro: +20% de skill de combate corpo a corpo por 12 segundos
 local grito = Combat()
@@ -86,22 +86,22 @@ function s.onCastSpell(creature, variant)
 	creature:say("RAAAAH!", TALKTYPE_MONSTER_SAY)
 	return grito:execute(creature, variant)
 end
-registrar(s, {nome = "Grito do Guerreiro", palavras = "utito folga", grupo = "support", id = 231, level = 50, mana = 220, cooldown = 30000, agressiva = false, alvoProprio = true, vocacoes = KNIGHT})
+registrar(s, {nome = "Grito do Guerreiro", palavras = "utito folga", grupo = "support", id = 231, level = 450, mana = 400, cooldown = 30000, agressiva = false, alvoProprio = true, vocacoes = KNIGHT})
 
 -- ===================== PALADIN =====================
 
--- Chuva de Flechas: flechas caem em area no alvo (circulo 2), dano fisico pelo distance
+-- Chuva de Flechas: flechas caem em area no alvo (circulo 3), dano fisico pelo distance
 local chuva = Combat()
 chuva:setParameter(COMBAT_PARAM_TYPE, COMBAT_PHYSICALDAMAGE)
 chuva:setParameter(COMBAT_PARAM_EFFECT, EF_CLARAO_DIVINO)
 chuva:setParameter(COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_ARROW)
 chuva:setParameter(COMBAT_PARAM_BLOCKARMOR, true)
-chuva:setArea(createCombatArea(AREA_CIRCLE2X2))
+chuva:setArea(createCombatArea(AREA_CIRCLE3X3))
 
 function folgaotChuvaFormula(player, level, magicLevel)
 	local dist = player:getEffectiveSkillLevel(SKILL_DISTANCE)
-	local min = (level / 5) + dist * 1.8 + 20
-	local max = (level / 5) + dist * 3.2 + 40
+	local min = (level / 4) + dist * 3.6 + 200
+	local max = (level / 4) + dist * 6.4 + 400
 	return -min, -max
 end
 chuva:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "folgaotChuvaFormula")
@@ -110,7 +110,7 @@ s = Spell(SPELL_INSTANT)
 function s.onCastSpell(creature, variant)
 	return chuva:execute(creature, variant)
 end
-registrar(s, {nome = "Chuva de Flechas", palavras = "exevo flecha", id = 232, level = 70, mana = 320, cooldown = 8000, alcance = 6, vocacoes = PALADIN})
+registrar(s, {nome = "Chuva de Flechas", palavras = "exevo flecha", id = 232, level = 450, mana = 600, cooldown = 8000, alcance = 6, vocacoes = PALADIN})
 
 -- Luz Divina: cura forte em si mesmo
 local luz = Combat()
@@ -120,8 +120,8 @@ luz:setParameter(COMBAT_PARAM_DISPEL, CONDITION_PARALYZE)
 luz:setParameter(COMBAT_PARAM_AGGRESSIVE, false)
 
 function folgaotLuzFormula(player, level, magicLevel)
-	local min = (level / 5) + (magicLevel * 8) + 100
-	local max = (level / 5) + (magicLevel * 12) + 180
+	local min = (level / 4) + (magicLevel * 12) + 300
+	local max = (level / 4) + (magicLevel * 18) + 500
 	return min, max
 end
 luz:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "folgaotLuzFormula")
@@ -130,19 +130,19 @@ s = Spell(SPELL_INSTANT)
 function s.onCastSpell(creature, variant)
 	return luz:execute(creature, variant)
 end
-registrar(s, {nome = "Luz Divina", palavras = "exura folga", grupo = "healing", id = 233, level = 60, mana = 260, cooldown = 10000, agressiva = false, alvoProprio = true, vocacoes = PALADIN})
+registrar(s, {nome = "Luz Divina", palavras = "exura folga", grupo = "healing", id = 233, level = 450, mana = 500, cooldown = 10000, agressiva = false, alvoProprio = true, vocacoes = PALADIN})
 
 -- ===================== SORCERER =====================
 
--- Tempestade Eletrica: area grande de energia em volta (circulo 3)
+-- Tempestade Eletrica: area enorme de energia em volta (circulo 5)
 local tempestade = Combat()
 tempestade:setParameter(COMBAT_PARAM_TYPE, COMBAT_ENERGYDAMAGE)
 tempestade:setParameter(COMBAT_PARAM_EFFECT, EF_FAISCA_ELETRICA)
-tempestade:setArea(createCombatArea(AREA_CIRCLE3X3))
+tempestade:setArea(createCombatArea(AREA_CIRCLE5X5))
 
 function folgaotTempestadeFormula(player, level, magicLevel)
-	local min = (level / 5) + (magicLevel * 5) + 90
-	local max = (level / 5) + (magicLevel * 11) + 170
+	local min = (level / 4) + (magicLevel * 10) + 300
+	local max = (level / 4) + (magicLevel * 22) + 500
 	return -min, -max
 end
 tempestade:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "folgaotTempestadeFormula")
@@ -152,17 +152,18 @@ function s.onCastSpell(creature, variant)
 	creature:getPosition():sendMagicEffect(EF_TROVAO)
 	return tempestade:execute(creature, variant)
 end
-registrar(s, {nome = "Tempestade Eletrica", palavras = "exevo folga vis", id = 234, level = 80, mana = 750, cooldown = 12000, vocacoes = SORCERER})
+registrar(s, {nome = "Tempestade Eletrica", palavras = "exevo folga vis", id = 234, level = 450, mana = 1400, cooldown = 12000, vocacoes = SORCERER})
 
--- Explosao Rubra: golpe de fogo forte em um alvo
+-- Explosao Rubra: golpe de fogo forte no alvo, que explode em volta dele (circulo 2)
 local explosao = Combat()
 explosao:setParameter(COMBAT_PARAM_TYPE, COMBAT_FIREDAMAGE)
 explosao:setParameter(COMBAT_PARAM_EFFECT, EF_FUMACA_VERMELHA)
 explosao:setParameter(COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_FIRE)
+explosao:setArea(createCombatArea(AREA_CIRCLE2X2))
 
 function folgaotExplosaoFormula(player, level, magicLevel)
-	local min = (level / 5) + (magicLevel * 2.6) + 40
-	local max = (level / 5) + (magicLevel * 4.4) + 70
+	local min = (level / 4) + (magicLevel * 5.2) + 200
+	local max = (level / 4) + (magicLevel * 8.8) + 350
 	return -min, -max
 end
 explosao:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "folgaotExplosaoFormula")
@@ -171,23 +172,23 @@ s = Spell(SPELL_INSTANT)
 function s.onCastSpell(creature, variant)
 	return explosao:execute(creature, variant)
 end
-registrar(s, {nome = "Explosao Rubra", palavras = "exori folga flam", id = 235, level = 60, mana = 140, cooldown = 4000, alcance = 5, vocacoes = SORCERER})
+registrar(s, {nome = "Explosao Rubra", palavras = "exori folga flam", id = 235, level = 450, mana = 500, cooldown = 4000, alcance = 5, vocacoes = SORCERER})
 
 -- ===================== DRUID =====================
 
--- Raizes da Terra: dano de terra em volta (circulo 3) e prende os inimigos (lentidao forte por 3 s)
+-- Raizes da Terra: dano de terra em volta (circulo 5) e prende os inimigos (lentidao forte por 3 s)
 local raizes = Combat()
 raizes:setParameter(COMBAT_PARAM_TYPE, COMBAT_EARTHDAMAGE)
 raizes:setParameter(COMBAT_PARAM_EFFECT, EF_RAIZES)
-raizes:setArea(createCombatArea(AREA_CIRCLE3X3))
+raizes:setArea(createCombatArea(AREA_CIRCLE5X5))
 local raizesCond = Condition(CONDITION_PARALYZE)
 raizesCond:setParameter(CONDITION_PARAM_TICKS, 3000)
 raizesCond:setFormula(-0.7, 0, -0.8, 0)
 raizes:addCondition(raizesCond)
 
 function folgaotRaizesFormula(player, level, magicLevel)
-	local min = (level / 5) + (magicLevel * 4.5) + 80
-	local max = (level / 5) + (magicLevel * 10) + 150
+	local min = (level / 4) + (magicLevel * 9) + 280
+	local max = (level / 4) + (magicLevel * 20) + 480
 	return -min, -max
 end
 raizes:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "folgaotRaizesFormula")
@@ -196,7 +197,7 @@ s = Spell(SPELL_INSTANT)
 function s.onCastSpell(creature, variant)
 	return raizes:execute(creature, variant)
 end
-registrar(s, {nome = "Raizes da Terra", palavras = "exevo folga tera", id = 236, level = 80, mana = 700, cooldown = 12000, vocacoes = DRUID})
+registrar(s, {nome = "Raizes da Terra", palavras = "exevo folga tera", id = 236, level = 450, mana = 1300, cooldown = 12000, vocacoes = DRUID})
 
 -- Bencao da Floresta: cura forte em si mesmo e tira veneno/paralisia
 local bencao = Combat()
@@ -206,8 +207,8 @@ bencao:setParameter(COMBAT_PARAM_DISPEL, CONDITION_PARALYZE)
 bencao:setParameter(COMBAT_PARAM_AGGRESSIVE, false)
 
 function folgaotBencaoFormula(player, level, magicLevel)
-	local min = (level / 5) + (magicLevel * 9) + 120
-	local max = (level / 5) + (magicLevel * 14) + 200
+	local min = (level / 4) + (magicLevel * 13) + 350
+	local max = (level / 4) + (magicLevel * 20) + 550
 	return min, max
 end
 bencao:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "folgaotBencaoFormula")
@@ -217,4 +218,4 @@ function s.onCastSpell(creature, variant)
 	creature:removeCondition(CONDITION_POISON)
 	return bencao:execute(creature, variant)
 end
-registrar(s, {nome = "Bencao da Floresta", palavras = "exura gran folga", grupo = "healing", id = 237, level = 60, mana = 300, cooldown = 10000, agressiva = false, alvoProprio = true, vocacoes = DRUID})
+registrar(s, {nome = "Bencao da Floresta", palavras = "exura gran folga", grupo = "healing", id = 237, level = 450, mana = 600, cooldown = 10000, agressiva = false, alvoProprio = true, vocacoes = DRUID})

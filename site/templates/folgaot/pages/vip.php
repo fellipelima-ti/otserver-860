@@ -46,7 +46,7 @@ if ($logged) {
 	<tr><td>Hunts VIP</td><td>11 cavernas enormes de 4 andares (level 200 a 1000+), com portais em Rhyves e em volta da cidade. As 5 mais fortes têm monstros do Tibia atual: cobras, falcões, true asuras, demônios do Ferumbras e Soul War.</td></tr>
 	<tr><td>Cidades VIP</td><td>Rhyves (a cidade VIP do FolgaOt, com depot, banco, lojas VIP e 50 casas), Gnomprona (Jardins Primais, Magma Bubble e The Primal Menace), Kazordoon, Farmine e Cormaya. Não tem portal: quem leva é o NPC <b>Guia VIP Valentim</b>, no barco VIP do porto de Thais (só entra no barco quem tem VIP).</td></tr>
 	<tr><td>Bosses VIP</td><td>Cavaleiro Caído e Capitão Maré Negra, perto de Rhyves, com baú de recompensa. <a href="<?php echo getLink('bosses'); ?>">Ver bosses</a></td></tr>
-	<tr><td>Experiência</td><td>+10% de experiência de monstros</td></tr>
+	<tr><td>Experiência</td><td>+30% de experiência de monstros, e +20% a mais caçando nas cidades VIP e nas hunts VIP (até +50%)</td></tr>
 	<tr><td>Raridade</td><td>+10% de chance de item Raro, Épico ou Lendário</td></tr>
 	<tr><td>Centro de Treino</td><td>Portal em Thais (na frente do Alfaiate Adalberto): 4 andares com 480 cabines e saco de pancada; skills e magia 50% mais rápido, escudo treinando junto e mana mais rápida, sem ser desconectado por ficar parado</td></tr>
 	<tr><td>Autoloot</td><td><code>!autoloot add &lt;item&gt;</code>: os itens da sua lista saem do corpo e caem direto na LootFOC</td></tr>

@@ -14,8 +14,12 @@ HELBLAZER_VIP = {
 		{dias = 90, preco = 80},
 	},
 
+	-- experiencia de todos (free): o servidor ajusta para este rate, qualquer que seja o rateExp do config.lua
+	rateExpFree = 70,
+
 	-- vantagens
-	bonusExp = 10,           -- % a mais de experiencia de monstros
+	bonusExp = 30,           -- % a mais de experiencia de monstros
+	bonusExpCidadeVip = 20,  -- % a mais (alem do bonusExp) para VIP que caca dentro das cidades VIP e das hunts VIP
 	bonusRaridade = 1.10,    -- chance de item com raridade x1.10 (+10%)
 	viagemGratis = true,     -- Marinheiro Folga nao cobra
 
