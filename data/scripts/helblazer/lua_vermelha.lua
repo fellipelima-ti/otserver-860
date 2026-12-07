@@ -46,6 +46,9 @@ local function iniciar()
 		boss:registerEvent("LuaVermelhaBossMorte")
 	end
 
+	if folgaotAvisoDiscord then
+		folgaotAvisoDiscord(":red_circle: **A Noite da Lua Vermelha comecou!** +" .. LUA_VERMELHA.bonusExp .. "% de experiencia, itens raros em triplo e o Senhor da Lua Vermelha da FolgaCoins. Corra para o jogo!")
+	end
 	Game.broadcastMessage("A NOITE DA LUA VERMELHA COMECOU! Monstros mais fortes, +" .. LUA_VERMELHA.bonusExp ..
 		"% de experiencia e itens raros com mais frequencia ate o amanhecer!", MESSAGE_STATUS_WARNING)
 	if boss then
@@ -159,6 +162,9 @@ function morte.onDeath(creature, corpse, killer, mostDamageKiller)
 	end
 	LUA_VERMELHA.boss = nil
 	Game.broadcastMessage(string.format("O %s foi derrotado por: %s!", NOME_BOSS, #nomes > 0 and table.concat(nomes, ", ") or "ninguem"), MESSAGE_STATUS_WARNING)
+	if folgaotAvisoDiscord then
+		folgaotAvisoDiscord(string.format(":full_moon: O **%s** foi derrotado por: %s!", NOME_BOSS, #nomes > 0 and table.concat(nomes, ", ") or "ninguem"))
+	end
 	return true
 end
 morte:register()

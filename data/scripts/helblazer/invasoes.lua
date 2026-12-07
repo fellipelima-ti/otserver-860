@@ -138,6 +138,9 @@ local function comecar(nomeCidade)
 	local h = disponiveis[math.random(#disponiveis)]
 	atual = {horda = h, cidade = nomeCidade, centro = centro, monstros = {}, eventos = {}, inicio = os.time()}
 	anunciar(string.format("%s esta atacando %s! Defendam a cidade: a primeira onda chega em 1 minuto.", h.nome, nomeCidade))
+	if folgaotAvisoDiscord then
+		folgaotAvisoDiscord(string.format(":crossed_swords: **Invasao!** %s esta atacando **%s**. Entre no jogo e defenda a cidade: o chefe da FolgaCoins.", h.nome, nomeCidade))
+	end
 	atual.eventos[#atual.eventos + 1] = addEvent(onda, 60 * 1000, 1)
 	atual.eventos[#atual.eventos + 1] = addEvent(function()
 		if atual then
@@ -173,6 +176,11 @@ function chefe.onDeath(creature, corpse, killer, mostDamageKiller, lastHitUnjust
 		p:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Invasao] Voce ajudou a derrotar o %s e ganhou %d FOC!", creature:getName(), cada))
 	end
 	anunciar(string.format("%s foi derrotado! %s esta salva. Obrigado, herois (%d jogadores ganharam FOC).", creature:getName(), atual.cidade, #quem))
+	if folgaotAvisoDiscord then
+		local nomes = {}
+		for _, p in ipairs(quem) do nomes[#nomes + 1] = p:getName() end
+		folgaotAvisoDiscord(string.format(":shield: **%s esta salva!** %s foi derrotado por: %s.", atual.cidade, creature:getName(), #nomes > 0 and table.concat(nomes, ", ") or "ninguem"))
+	end
 	atual.chefe = nil
 	return true
 end
