@@ -43,9 +43,9 @@ FOLGARIA_BUEIROS = {
 	[1] = {pos = Position(204, 517, 7), portalAntigo = Position(115, 476, 11), volta = Position(205, 517, 7),
 		placa = Position(210, 509, 7), direcao = "logo a sudoeste daqui"},
 	[5] = {tipo = "escada", pos = Position(149, 557, 7), portalAntigo = Position(213, 387, 9), volta = Position(150, 557, 7),
-		placa = Position(148, 556, 7), direcao = "ao lado desta placa"},
+		placa = Position(148, 556, 7), direcao = "ao lado desta placa", escadaDesce = 432, escadaSobe = 1385},
 	[11] = {tipo = "escada", pos = Position(116, 539, 7), portalAntigo = Position(166, 413, 7), volta = Position(117, 539, 7),
-		placa = Position(118, 537, 7), direcao = "logo a sudoeste desta placa"},
+		placa = Position(118, 537, 7), direcao = "logo a sudoeste desta placa", escadaDesce = 432, escadaSobe = 1385},
 	-- escada no lugar do portal (escadaDesce/escadaSobe: ids das escadas; sem eles usa as de pedra)
 	[3] = {tipo = "escada", pos = Position(302, 449, 7), portalAntigo = Position(302, 449, 7), volta = Position(303, 449, 7),
 		escadaDesce = 432, escadaSobe = 1385},
