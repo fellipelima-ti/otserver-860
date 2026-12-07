@@ -69,6 +69,7 @@ local function creatureSayCallback(cid, type, msg)
 			local player = Player(cid)
 			npcHandler:say("SO BE IT!", cid)
 			player:setVocation(Vocation(vocation[cid]))
+			if folgaotEnviarVocacao then folgaotEnviarVocacao(player) end -- FolgaOt: barra de magias do cliente
 			player:setTown(Town(town[cid]))
 
 			local destination = destination[cid]

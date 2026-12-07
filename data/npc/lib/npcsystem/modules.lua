@@ -85,6 +85,7 @@ if Modules == nil then
 			else
 				npcHandler:say(parameters.text, cid)
 				player:setVocation(promotion)
+				if folgaotEnviarVocacao then folgaotEnviarVocacao(player) end -- FolgaOt: barra de magias do cliente
 				player:setStorageValue(PlayerStorageKeys.promotion, 1)
 			end
 		else

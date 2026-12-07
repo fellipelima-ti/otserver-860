@@ -115,6 +115,7 @@ if Modules == nil then
 			else
 				npcHandler:say(parameters.text, npc, player)
 				player:setVocation(promotion)
+				if folgaotEnviarVocacao then folgaotEnviarVocacao(player) end -- FolgaOt: barra de magias do cliente
 				player:addMinorCharmEchoes(100)
 				player:kv():set("promoted", true)
 			end

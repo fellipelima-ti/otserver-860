@@ -67,8 +67,43 @@ local function ligarMontarias(versao)
 	end
 end
 
+-- Vocacao: o protocolo 8.60 nao manda a vocacao; o servidor manda pelo opcode 210 (data/scripts/helblazer/vocacao_cliente.lua).
+-- Sem isso a barra de atalhos achava que o jogador nao tinha vocacao e mostrava todas as magias apagadas.
+local OPCODE_VOCACAO = 210
+FolgaOtVocacao = 0
+local getVocacaoOriginal
+
+local function receberVocacao(protocol, opcode, buffer)
+	FolgaOtVocacao = tonumber(buffer) or 0
+	local player = g_game.getLocalPlayer()
+	if player then
+		signalcall(player.onVocationChange, player, FolgaOtVocacao, 0)
+	end
+end
+
+local function trocarGetVocation()
+	if getVocacaoOriginal or not LocalPlayer or not LocalPlayer.getVocation then
+		return
+	end
+	getVocacaoOriginal = LocalPlayer.getVocation
+	LocalPlayer.getVocation = function(self)
+		local v = getVocacaoOriginal(self)
+		if (not v or v == 0) and FolgaOtVocacao > 0 then
+			return FolgaOtVocacao
+		end
+		return v
+	end
+end
+
+local function zerarVocacao()
+	FolgaOtVocacao = 0
+end
+
 function init()
 	g_window.setTitle('FolgaOt')
+	trocarGetVocation()
+	ProtocolGame.registerExtendedOpcode(OPCODE_VOCACAO, receberVocacao)
+	connect(g_game, { onGameEnd = zerarVocacao })
 	g_game.setCustomOs(CLIENTOS_FOLGAOT)
 	connect(g_game, { onClientVersionChange = ligarMontarias })
 	ligarMontarias(g_game.getClientVersion())
@@ -82,4 +117,10 @@ end
 
 function terminate()
 	disconnect(g_game, { onClientVersionChange = ligarMontarias })
+	disconnect(g_game, { onGameEnd = zerarVocacao })
+	pcall(ProtocolGame.unregisterExtendedOpcode, OPCODE_VOCACAO)
+	if getVocacaoOriginal then
+		LocalPlayer.getVocation = getVocacaoOriginal
+		getVocacaoOriginal = nil
+	end
 end
