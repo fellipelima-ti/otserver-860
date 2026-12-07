@@ -169,6 +169,7 @@ function chefe.onDeath(creature, corpse, killer, mostDamageKiller, lastHitUnjust
 	local cada = #quem > 0 and math.max(1, math.floor(CFG.focChefe / #quem)) or 0
 	for _, p in ipairs(quem) do
 		Loja.addCoins(p:getAccountId(), cada)
+		if folgaotDarConquista then folgaotDarConquista(p, 510) end
 		p:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Invasao] Voce ajudou a derrotar o %s e ganhou %d FOC!", creature:getName(), cada))
 	end
 	anunciar(string.format("%s foi derrotado! %s esta salva. Obrigado, herois (%d jogadores ganharam FOC).", creature:getName(), atual.cidade, #quem))

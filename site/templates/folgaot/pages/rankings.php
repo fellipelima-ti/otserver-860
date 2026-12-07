@@ -12,6 +12,7 @@ $TIPOS = [
 	'bosses' => 'Caçadores de bosses',
 	'bestiario' => 'Bestiário',
 	'tarefas' => 'Tarefas de caça',
+	'conquistas' => 'Conquistas',
 	'guilds' => 'Guilds',
 ];
 $tipo = (string)($_GET['tipo'] ?? 'bosses');
@@ -35,6 +36,12 @@ try {
 		$linhas = $db->query('SELECT p.`name`, p.`level`, p.`vocation`, s.`value` AS a
 			FROM `player_storage` s JOIN `players` p ON p.`id` = s.`player_id`
 			WHERE s.`key` = 48320 AND s.`value` > 0 AND p.`group_id` <= 1 ORDER BY a DESC LIMIT 50')->fetchAll();
+	} elseif ($tipo === 'conquistas') {
+		$colunas = ['Conquistas'];
+		$linhas = $db->query('SELECT p.`name`, p.`level`, p.`vocation`, COUNT(*) AS a
+			FROM `player_storage` s JOIN `players` p ON p.`id` = s.`player_id`
+			WHERE s.`key` BETWEEN 300001 AND 300999 AND s.`value` > 0 AND p.`group_id` <= 1
+			GROUP BY s.`player_id` ORDER BY a DESC LIMIT 50')->fetchAll();
 	} else {
 		$colunas = ['Level da guild', 'Pontos'];
 		$linhas = $db->query('SELECT g.`name`, gl.`nivel` AS a, gl.`pontos` AS b
