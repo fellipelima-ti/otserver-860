@@ -199,6 +199,9 @@ else
 		server_name _;
 		client_max_body_size 10M;
 
+		# arquivos do cliente para a atualizacao automatica (publicar-cliente.sh): passam antes das regras abaixo
+		location ^~ /cliente_atual/ { try_files \$uri =404; }
+
 		# protege logs, cache e configuracoes do MyAAC
 		location ~ /system { deny all; }
 		location ~ \.(ht|md|json|dist|sql)$ { deny all; }

@@ -74,6 +74,20 @@ print('   %d arquivos na lista de atualizacao' % len(arquivos))
 PYLISTA
 mv -f "$SITE/cliente_atual.json.novo" "$SITE/cliente_atual.json"
 cp "$DIR/site/atualizar_cliente.php" "$SITE/atualizar_cliente.php"
+# o nginx do site bloqueia .json, .md e caminhos com /system (protecao do MyAAC), e o cliente tem arquivos assim:
+# a pasta cliente_atual passa antes dessas regras (vale tambem para o site ja configurado com HTTPS pelo certbot)
+NGINX=/etc/nginx/sites-available/folgaot
+if [ -f "$NGINX" ] && ! grep -q "cliente_atual" "$NGINX"; then
+	cp "$NGINX" "$NGINX.antes-cliente"
+	sed -i -E 's#^([[:space:]]*)index index\.php;#\1index index.php;\n\1location ^~ /cliente_atual/ { try_files $uri =404; }#' "$NGINX"
+	if nginx -t > /dev/null 2>&1; then
+		systemctl reload nginx
+		echo "   nginx: pasta cliente_atual liberada para a atualizacao automatica"
+	else
+		cp "$NGINX.antes-cliente" "$NGINX"
+		echo "   AVISO: nao consegui ajustar o nginx (config restaurada). A atualizacao automatica pode falhar em arquivos .json."
+	fi
+fi
 chown -R www-data:www-data "$SITE/cliente_atual" "$SITE/cliente_atual.json" "$SITE/atualizar_cliente.php"
 
 echo ">> Compactando..."
