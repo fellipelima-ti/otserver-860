@@ -7,12 +7,24 @@ npcHandler.talkRadius = 5 -- o barco tem 7 sqm de largura: da para falar de qual
 function onCreatureAppear(cid)              npcHandler:onCreatureAppear(cid)            end
 function onCreatureDisappear(cid)           npcHandler:onCreatureDisappear(cid)         end
 -- depois do "hi" ele escuta tambem o chat normal (nao so o canal NPCs), para ninguem ficar sem resposta
+local LOG = true -- TEMPORARIO: mostra no log do servidor o que o Guia ouve (para achar o problema na VPS)
 function onCreatureSay(cid, msgtype, msg)
 	local id = type(cid) == "userdata" and cid:getId() or cid
-	if npcHandler:isFocused(id) then
+	local focado = npcHandler:isFocused(id)
+	if LOG then
+		local p = Player(id)
+		local npc = Npc()
+		print(string.format(">> [Guia VIP] ouviu %s: '%s' (tipo %s, focado %s, distancia %s, npc em %s)", p and p:getName() or tostring(id),
+			tostring(msg), tostring(msgtype), tostring(focado), p and npc and tostring(npc:getPosition():getDistance(p:getPosition())) or "?",
+			npc and string.format("%d,%d,%d", npc:getPosition().x, npc:getPosition().y, npc:getPosition().z) or "?"))
+	end
+	if focado then
 		msgtype = TALKTYPE_PRIVATE_PN
 	end
-	npcHandler:onCreatureSay(cid, msgtype, msg)
+	local ok, erro = pcall(npcHandler.onCreatureSay, npcHandler, cid, msgtype, msg)
+	if not ok then
+		print(">> [Guia VIP] ERRO: " .. tostring(erro))
+	end
 end
 function onThink()                          npcHandler:onThink()                        end
 
