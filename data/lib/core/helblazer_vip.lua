@@ -45,20 +45,6 @@ HELBLAZER_VIP = {
 		-- espalhados em volta e os portais deles tambem exigem VIP.
 		{nome = "Rhyves", ativa = true, cidadeId = 2, chegada = Position(159, 387, 6),
 			de = {x = 104, y = 350}, ate = {x = 206, y = 420}},
-		-- Gnomprona e tudo o que liga a ela (Jardins Primais/Hazard, vulcao do Magma Bubble, sala do The Primal Menace,
-		-- minas e carrinhos): subsolo (andares 10 a 15) da regiao. O andar 7 em cima e outra coisa (Cobra Bastion etc.).
-		{nome = "Gnomprona", ativa = true, chegada = Position(33518, 32854, 14),
-			de = {x = 33380, y = 32620}, ate = {x = 33920, y = 33000}, zDe = 10, zAte = 15},
-		-- cidades que tem transporte para Gnomprona (como no Tibia atual): tambem so para VIP.
-		-- Kazordoon: a cidade inteira (todos os andares; o Outlaw Camp, mais ao sul, fica de fora).
-		{nome = "Kazordoon", ativa = true, cidadeId = 8, chegada = Position(32649, 31925, 11),
-			de = {x = 32570, y = 31860}, ate = {x = 32720, y = 32000}},
-		-- Farmine: a cidade dos anoes (andares 8 a 15); a superficie em cima (Zao) fica de fora.
-		{nome = "Farmine", ativa = true, chegada = Position(33020, 31520, 11),
-			de = {x = 32970, y = 31470}, ate = {x = 33060, y = 31575}, zDe = 8, zAte = 15},
-		-- Cormaya: a ilha a leste de Edron, com a estacao dos anoes embaixo.
-		{nome = "Cormaya", ativa = true, chegada = Position(33310, 31988, 15),
-			de = {x = 33260, y = 31940}, ate = {x = 33340, y = 32020}},
 	},
 }
 

@@ -15,7 +15,7 @@ $title = 'Sistemas do FolgaOt';
 	<div class="fo-card"><h3>&#10022; Magias exclusivas</h3>
 		<p>Duas magias novas por vocação, com efeitos visuais próprios: <code>exori lua</code>, <code>utito folga</code>, <code>exevo flecha</code>, <code>exura folga</code>, <code>exevo folga vis</code>, <code>exori folga flam</code>, <code>exevo folga tera</code> e <code>exura gran folga</code>.</p></div>
 	<div class="fo-card"><h3>&#9813; VIP e Rhyves</h3>
-		<p>Cidades VIP: Rhyves (lojas, casas, 11 hunts de level 200 a 1000+ e 2 bosses), Gnomprona, Kazordoon, Farmine e Cormaya. Para entrar, fale com o Marinheiro VIP no barco VIP do porto de Thais. <a href="<?php echo getLink('vip'); ?>">Saiba mais</a></p></div>
+		<p>Rhyves, a cidade VIP: lojas, casas, 11 hunts (level 200 a 1000+) e 2 bosses só para VIP. Para entrar, fale com o Marinheiro VIP no barco VIP do porto de Thais. <a href="<?php echo getLink('vip'); ?>">Saiba mais</a></p></div>
 	<div class="fo-card"><h3>&#9875; Mapa do Tibia atual</h3>
 		<p>Rathleton, Krailos, Issavi, Roshamuul, Gray Beach, Farmine, Cobra Bastion, Bounac, Feyrist e Gnomprona, com os monstros, NPCs de loja e equipamentos novos. Vá com o Marinheiro Folga.</p></div>
 	<div class="fo-card"><h3>&#9760; Bosses com baú</h3>
@@ -47,7 +47,7 @@ $title = 'Sistemas do FolgaOt';
 	<div class="fo-card"><h3>&#128273; Quests clássicas</h3>
 		<p>Mais de 120 quests do Tibia com os baús e recompensas originais: Annihilator, Demon Helmet, Queen of the Banshees, Pits of Inferno, Behemoth, Paradox Tower, Secret Library e muitas outras. Paradox Tower, Banshee, Inquisition e Pits of Inferno com as alavancas, selos, tronos e salas de boss do Tibia. Tudo aparece no Quest Log do jogo; cada recompensa uma vez por personagem. Veja também <code>!quests</code>.</p></div>
 	<div class="fo-card"><h3>&#9762; Hazard nos Jardins Primais</h3>
-		<p>Os Jardins Primais ficam em Gnomprona (cidade VIP: Marinheiro VIP, no barco VIP do porto de Thais). Escolha o nível de hazard (até 12): monstros mais fortes, mas mais experiência e loot. Derrote o The Primal Menace no seu nível máximo para liberar o próximo. Veja com <code>!hazard</code>.</p></div>
+		<p>Os Jardins Primais ficam em Gnomprona (vá com o Marinheiro Folga). Escolha o nível de hazard (até 12): monstros mais fortes, mas mais experiência e loot. Derrote o The Primal Menace no seu nível máximo para liberar o próximo. Veja com <code>!hazard</code>.</p></div>
 	<div class="fo-card"><h3>&#128293; Forja</h3>
 		<p>Na forja da cidade VIP, encante a sua arma com um elemento: +5%, +10% ou +15% de dano de fogo, gelo, terra, energia, morte ou sagrado por 24 horas de combate. O tempo só corre equipado, em combate e fora de PZ.</p></div>
 	<div class="fo-card"><h3>&#10024; Imbuements</h3>
