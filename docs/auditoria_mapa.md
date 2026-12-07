@@ -1,27 +1,31 @@
 # Auditoria do mapa (tools/auditar_mapa.py)
 
-20641761 pisos, 31 cidades.
+20653187 pisos, 31 cidades.
+
+> **Notas (dezembro 2026):**
+> - Os teleportes com destino ruim sao consertados ao ligar o servidor (`data/scripts/helblazer/teleportes_consertar.lua`): destino que nao existe leva ao templo mais perto, destino bloqueado vai para o piso livre mais perto.
+> - Escadas/rampas sem saida e buracos sem piso: 620 deles estao iguais no mapa do Canary (o destino e parede, terra ou montanha, como no Tibia atual) e o resto nao tem piso nem no Canary. Testado no jogo: o servidor nao deixa pisar neles (funcionam como parede), entao ninguem fica preso.
 
 | Problema | Quantidade |
 |---|---|
-| Teleportes com destino sem piso | 39 |
+| Teleportes com destino sem piso | 38 |
 | Teleportes sem destino | 866 |
 | Escadas/rampas de subir sem saida em cima | 123 |
-| Buracos/escadas de descer sem piso embaixo | 566 |
+| Buracos/escadas de descer sem piso embaixo | 563 |
 | Templos de cidade sem piso andavel | 0 |
-| Monstros nascendo fora do mapa ou em lugar bloqueado | 18 |
-| Monstros nascendo em protection zone | 1 |
+| Monstros nascendo fora do mapa ou em lugar bloqueado | 0 |
+| Monstros nascendo em protection zone | 0 |
 | NPCs fora do mapa ou em lugar bloqueado | 1 |
 | Unique ids repetidos | 3 |
 | Itens que o servidor nao conhece | 0 |
 | Itens sem desenho no cliente | 0 |
 
-## Teleportes com destino sem piso (39)
+## Teleportes com destino sem piso (38)
 
 - **longe de cidades** (16): 17066,16897,7 magic forcefield (1387) -> (990, 1033, 6); 17068,16897,7 magic forcefield (1387) -> (31880, 33083, 7); 17070,16897,7 magic forcefield (1387) -> (1063, 1011, 7); 17072,16897,7 magic forcefield (1387) -> (1116, 1094, 7); 30880,32520,8 magic forcefield (1387) -> (30910, 32517, 7); 30948,32592,8 magic forcefield (1387) -> (30976, 32633, 7); 31353,30441,6 magic forcefield (1387) -> (1145, 1152, 6); 31271,30509,11 magic forcefield (1387) -> (488, 576, 9) ...
 - **Oken** (14): 32104,30443,8 magic forcefield (1387) -> (20081, 20119, 8); 32292,30403,8 magic forcefield (1387) -> (20272, 20077, 9); 31949,30606,2 magic forcefield (1387) -> (1230, 1160, 6); 31950,30606,2 magic forcefield (1387) -> (1230, 1160, 6); 31957,30652,9 magic forcefield (1387) -> (19983, 20317, 9); 31958,30652,9 magic forcefield (1387) -> (19943, 20332, 9); 31959,30652,9 magic forcefield (1387) -> (19983, 20317, 9); 32069,30536,9 magic forcefield (1387) -> (20082, 20175, 9) ...
-- **Gnomprona** (3): 33656,32755,7 water vortex (41739) -> (33656, 32754, 8); 33739,32779,8 hot geyser (41741) -> (33739, 32780, 7); 33883,32739,8 hot geyser (41741) -> (33883, 32739, 7)
 - **Bounac** (3): 32533,32364,7 magic forcefield (1387) -> (4466, 4585, 6); 32533,32368,7 magic forcefield (1387) -> (4466, 4585, 6); 32725,32387,15 magic forcefield (1387) -> (32745, 32386, 15)
+- **Gnomprona** (2): 33739,32779,8 hot geyser (41741) -> (33739, 32780, 7); 33883,32739,8 hot geyser (41741) -> (33883, 32739, 7)
 - **Gray Beach** (1): 33744,31065,8 magic forcefield (1387) -> (988, 126, 9)
 - **Varak** (1): 455,446,8 magic forcefield (1387) -> (491, 368, 8)
 - **Svargrond** (1): 32109,30770,2 magic forcefield (1387) -> (1407, 1017, 9)
@@ -69,14 +73,14 @@
 - **Ankrahmun** (2): 33229,32829,7 ramp (1557) -> (33229, 32830, 6); 33240,32829,7 ramp (1559) -> (33240, 32830, 6)
 - **Krailos** (1): 33603,31902,5 stairs (40755) -> (33604, 31902, 4)
 
-## Buracos/escadas de descer sem piso embaixo (566)
+## Buracos/escadas de descer sem piso embaixo (563)
 
 - **Farmine** (107): 33151,31484,8 hole (8250) -> (33151, 31484, 9); 33114,31495,8 hole (8249) -> (33114, 31495, 9); 33113,31500,8 hole (8250) -> (33113, 31500, 9); 33126,31491,8 hole (8250) -> (33126, 31491, 9); 33125,31494,8 hole (8249) -> (33125, 31494, 9); 33135,31493,8 hole (8249) -> (33135, 31493, 9); 33127,31499,8 hole (8250) -> (33127, 31499, 9); 33151,31491,8 hole (8250) -> (33151, 31491, 9) ...
 - **Roshamuul** (85): 33380,32383,15 insectoid hive (32961) -> (33380, 32383, 16); 33385,32381,15 insectoid hive (32961) -> (33385, 32381, 16); 33394,32383,15 insectoid hive (32961) -> (33394, 32383, 16); 33398,32380,15 insectoid hive (32961) -> (33398, 32380, 16); 33411,32382,15 insectoid hive (32961) -> (33411, 32382, 16); 33431,32381,15 insectoid hive (32961) -> (33431, 32381, 16); 33374,32386,15 insectoid hive (32961) -> (33374, 32386, 16); 33398,32406,15 insectoid hive (32961) -> (33398, 32406, 16) ...
 - **Port Hope** (41): 32685,32784,9 hole (8249) -> (32685, 32784, 10); 32680,32788,9 hole (8250) -> (32680, 32788, 10); 32689,32792,9 hole (8250) -> (32689, 32792, 10); 32714,32803,9 hole (8250) -> (32714, 32803, 10); 32710,32806,9 hole (8249) -> (32710, 32806, 10); 32728,32800,9 hole (8250) -> (32728, 32800, 10); 32729,32807,9 hole (8249) -> (32729, 32807, 10); 32738,32803,9 hole (8250) -> (32738, 32803, 10) ...
 - **Gray Beach** (39): 33499,31055,12 ramp (42157) -> (33499, 31055, 13); 33384,31454,15 stairs (423) -> (33384, 31454, 16); 33575,31063,10 stairs (459) -> (33574, 31063, 11); 33576,31062,10 stairs (459) -> (33576, 31061, 11); 33577,31062,10 stairs (459) -> (33577, 31061, 11); 33578,31062,10 stairs (459) -> (33578, 31061, 11); 33579,31062,10 stairs (459) -> (33579, 31061, 11); 33580,31062,10 stairs (459) -> (33580, 31061, 11) ...
 - **longe de cidades** (35): 1348,3419,5 trapdoor (3135) -> (1348, 3419, 6); 30889,32533,8 hole (8252) -> (30889, 32533, 9); 30899,32535,8 hole (8254) -> (30899, 32535, 9); 30881,32549,8 hole (8252) -> (30881, 32549, 9); 30893,32557,8 hole (8252) -> (30893, 32557, 9); 30899,32549,8 hole (8251) -> (30899, 32549, 9); 30879,32568,8 hole (8252) -> (30879, 32568, 9); 30896,32571,8 hole (8255) -> (30896, 32571, 9) ...
-- **Bounac** (33): 32535,32348,4 stairs (459) -> (32535, 32348, 5); 32535,32349,4 stairs (459) -> (32535, 32349, 5); 32535,32350,4 stairs (459) -> (32535, 32350, 5); 32535,32351,4 stairs (459) -> (32535, 32351, 5); 32518,32355,5 stairs (459) -> (32518, 32355, 6); 32523,32352,4 stairs (459) -> (32523, 32352, 5); 32523,32353,4 stairs (459) -> (32523, 32353, 5); 32523,32354,4 stairs (459) -> (32523, 32354, 5) ...
+- **Bounac** (31): 32535,32348,4 stairs (459) -> (32535, 32348, 5); 32535,32349,4 stairs (459) -> (32535, 32349, 5); 32535,32350,4 stairs (459) -> (32535, 32350, 5); 32535,32351,4 stairs (459) -> (32535, 32351, 5); 32518,32355,5 stairs (459) -> (32518, 32355, 6); 32523,32352,4 stairs (459) -> (32523, 32352, 5); 32523,32353,4 stairs (459) -> (32523, 32353, 5); 32523,32354,4 stairs (459) -> (32523, 32354, 5) ...
 - **Darashia** (30): 33191,32403,9 hole (8250) -> (33191, 32403, 10); 33212,32404,9 hole (8250) -> (33212, 32404, 10); 33196,32416,9 hole (8249) -> (33196, 32416, 10); 33212,32432,9 hole (8249) -> (33212, 32432, 10); 33241,32407,9 hole (8249) -> (33241, 32407, 10); 33188,32307,9 hole (8252) -> (33188, 32307, 10); 33278,32318,9 hole (8250) -> (33278, 32318, 10); 33116,32362,9 hole (8250) -> (33116, 32362, 10) ...
 - **Liberty Bay** (29): 32050,32976,13 hole (8251) -> (32050, 32976, 14); 32191,32719,10 hole (8251) -> (32191, 32719, 11); 32178,32731,10 hole (8251) -> (32178, 32731, 11); 32176,32766,10 hole (8252) -> (32176, 32766, 11); 32235,32743,10 hole (8249) -> (32235, 32743, 11); 32226,32744,10 hole (8249) -> (32226, 32744, 11); 32245,32745,10 hole (8249) -> (32245, 32745, 11); 32192,32761,10 hole (8251) -> (32192, 32761, 11) ...
 - **Edron** (25): 33371,31783,10 stairs (3219) -> (33371, 31783, 11); 33372,31783,10 stairs (3219) -> (33372, 31783, 11); 33377,31783,10 stairs (3219) -> (33377, 31783, 11); 33378,31783,10 stairs (3219) -> (33378, 31783, 11); 33371,31806,10 stairs (3219) -> (33371, 31806, 11); 33372,31806,10 stairs (3219) -> (33372, 31806, 11); 33377,31806,10 stairs (3219) -> (33377, 31806, 11); 33378,31806,10 stairs (3219) -> (33378, 31806, 11) ...
@@ -91,27 +95,13 @@
 - **Ab'Dendriel** (7): 32746,31466,15 hole (8252) -> (32746, 31466, 16); 32746,31468,15 hole (8252) -> (32746, 31468, 16); 32752,31461,15 hole (8251) -> (32752, 31461, 16); 32756,31461,15 hole (8251) -> (32756, 31461, 16); 32762,31465,15 hole (8251) -> (32762, 31465, 16); 32765,31483,15 hole (8252) -> (32765, 31483, 16); 32680,31509,10 stairs (459) -> (32680, 31509, 11)
 - **Jorvik** (5): 333,200,7 ice hut (6756) -> (333, 200, 8); 331,204,7 ice hut (6754) -> (331, 204, 8); 337,202,7 ice hut (6755) -> (337, 202, 8); 364,217,7 ice hut (6754) -> (364, 217, 8); 368,215,7 ice hut (6755) -> (368, 215, 8)
 - **Oken** (5): 32206,30457,9 hole (8255) -> (32206, 30457, 10); 32209,30451,9 hole (8255) -> (32209, 30451, 10); 32335,30306,6 trapdoor (370) -> (32335, 30306, 7); 32332,30317,6 trapdoor (428) -> (32332, 30317, 7); 31990,30725,3 stairs (3220) -> (31990, 30725, 4)
-- **Feyrist** (3): 33368,32166,7 earth hole (3324) -> (33368, 32166, 8); 33826,32128,14 ramp (6129) -> (33826, 32128, 15); 33821,32153,14 ramp (6129) -> (33821, 32153, 15)
 - **Gnomprona** (3): 33775,32782,5 stairs (459) -> (33775, 32782, 6); 33637,32838,15 cave entrance (8203) -> (33637, 32838, 16); 33765,32906,15 cave entrance (8203) -> (33765, 32906, 16)
 - **Cobra Bastion** (2): 33385,32664,7 cave entrance (8212) -> (33385, 32664, 8); 33480,32623,9 stairs (459) -> (33480, 32623, 10)
+- **Feyrist** (2): 33826,32128,14 ramp (6129) -> (33826, 32128, 15); 33821,32153,14 ramp (6129) -> (33821, 32153, 15)
 - **Svargrond** (2): 32029,30831,3 grass (293) -> (32029, 30831, 4); 31943,31046,2 stairs (459) -> (31943, 31046, 3)
 - **gm** (1): 32365,31608,7 stairs (3219) -> (32365, 31608, 8)
 - **Issavi** (1): 33740,31334,7 open trapdoor (9625) -> (33740, 31334, 8)
 - **Gengia** (1): 31291,31262,4 trapdoor (369) -> (31291, 31262, 5)
-
-## Monstros nascendo fora do mapa ou em lugar bloqueado (18)
-
-- **Darashia** (6): 33026,32435,7 Ghoul; 32890,32514,7 Bug; 33153,32360,5 Larva; 33140,32363,5 Cobra; 33018,32457,6 Skeleton; 33004,32460,6 Demon Skeleton
-- **Ankrahmun** (5): 32948,32669,7 Cave Rat; 32940,32689,7 Spider; 32962,32693,7 Snake; 32964,32776,7 Poison Spider; 32953,32784,7 Lizard Templar
-- **Venore** (3): 32959,32236,7 Swamp Troll; 32846,32163,5 Scorpion; 33016,32136,6 Rat
-- **Svargrond** (1): 32066,31086,7 Penguin
-- **Gray Beach** (1): 33333,31555,7 Lizard Sentinel
-- **Carlin** (1): 32441,31726,7 Deer
-- **Port Hope** (1): 32855,32510,7 Kongra
-
-## Monstros nascendo em protection zone (1)
-
-- **Yalahar** (1): 33067,31103,2 Lizard Zaogun
 
 ## NPCs fora do mapa ou em lugar bloqueado (1)
 

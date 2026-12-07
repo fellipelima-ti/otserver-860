@@ -95,10 +95,41 @@ def attrs_item(pr, i):
 	return out
 
 
-def ler_mapa():
-	"""Percorre o mapa: devolve (tiles, cidades). tiles[(x,y,z)] = (flags do tile, [(id, attrs)], casa)."""
+def _k(x, y, z):
+	return x | (y << 16) | (z << 32)
+
+
+class Pisos:
+	"""Mapa em memoria, leve: so os pisos que interessam (escada, buraco, teleporte, unique id, item estranho) ficam
+	inteiros; dos outros 20 milhoes guarda so se tem chao, se bloqueia e se e protection zone (numeros, nao tuplas).
+	get(pos) devolve (flags do tile, [(id, attrs)], casa) como antes: para os pisos simples, ids de mentira com as
+	flags certas (CHAO_OK / SOLIDO)."""
+	CHAO_OK, SOLIDO = -1, -2
+
+	def __init__(self):
+		self.info, self.chao, self.bloq, self.pz, self.total = {}, set(), set(), set(), 0
+
+	def __len__(self):
+		return self.total
+
+	def get(self, pos):
+		t = self.info.get(pos)
+		if t is not None:
+			return t
+		k = _k(*pos)
+		if k not in self.chao:
+			return None
+		itens = [(Pisos.CHAO_OK, {})] + ([(Pisos.SOLIDO, {})] if k in self.bloq else [])
+		return (TILE_PZ if k in self.pz else 0, itens, False)
+
+	def items(self):
+		return self.info.items()
+
+
+def ler_mapa(interessa, flags):
+	"""Percorre o mapa: devolve (Pisos, cidades). interessa(itens) diz se o piso fica guardado inteiro."""
 	d = open(MAPA, 'rb').read()
-	tiles = {}
+	tiles = Pisos()
 	cidades = []
 	p = 4 + 2
 	_, p = props(d, p)  # raiz
@@ -155,7 +186,17 @@ def ler_mapa():
 				else:
 					p = pular(d, p)
 			p += 1
-			tiles[(x, y, bz)] = (fl, itens, casa)
+			tiles.total += 1
+			pos = (x, y, bz)
+			if itens and interessa(itens):
+				tiles.info[pos] = (fl, itens, casa)
+			elif itens and flags.get(itens[0][0], (0, 0))[0] == GRUPO_GROUND:
+				k = _k(*pos)
+				tiles.chao.add(k)
+				if any(flags.get(iid, (0, 0))[1] & F_BLOCKSOLID for iid, _ in itens):
+					tiles.bloq.add(k)
+				if fl & TILE_PZ:
+					tiles.pz.add(k)
 		p += 1
 	return tiles, cidades
 
@@ -182,7 +223,19 @@ def main():
 				floorchange[i] = fc.group(1).lower()
 
 	print('>> lendo o mapa (pode levar alguns minutos)...', flush=True)
-	tiles, cidades = ler_mapa()
+	flags[Pisos.CHAO_OK] = (GRUPO_GROUND, 0)
+	flags[Pisos.SOLIDO] = (0, F_BLOCKSOLID)
+
+	def interessa(itens):
+		for iid, at in itens:
+			if at or iid not in flags or iid in floorchange or flags[iid][1] & F_FLOORDOWN:
+				return True
+			cid = sid_cid.get(iid)
+			if itens_dat and cid and cid > itens_dat:
+				return True
+		return False
+
+	tiles, cidades = ler_mapa(interessa, flags)
 	print('   %d pisos, %d cidades' % (len(tiles), len(cidades)), flush=True)
 
 	def andavel(pos):
