@@ -1245,6 +1245,13 @@ void Player::onCreatureMove(Creature* creature, const Tile* newTile, const Posit
 		return;
 	}
 
+	// FolgaOt: quem entra em protection zone montado desce da montaria (a equipe pode ficar montada)
+	if (isMounted() && !group->access && newTile && newTile->hasFlag(TILESTATE_PROTECTIONZONE)) {
+		dismount();
+		g_game.internalCreatureChangeOutfit(this, defaultOutfit);
+		sendTextMessage(MESSAGE_STATUS_SMALL, "Montarias nao entram em protection zone.");
+	}
+
 	if (tradeState != TRADE_TRANSFER) {
 		//check if we should close trade
 		if (tradeItem && !Position::areInRange<1, 1, 0>(tradeItem->getPosition(), getPosition())) {
@@ -4085,6 +4092,12 @@ bool Player::toggleMount(bool mount)
 
 		if (hasCondition(CONDITION_OUTFIT) || defaultOutfit.lookType == 0) {
 			sendCancelMessage(RETURNVALUE_NOTPOSSIBLE);
+			return false;
+		}
+
+		// FolgaOt: nao se monta em protection zone (templos, depots, cidades protegidas)
+		if (!group->access && getTile() && getTile()->hasFlag(TILESTATE_PROTECTIONZONE)) {
+			sendTextMessage(MESSAGE_STATUS_SMALL, "Nao da para montar dentro de protection zone.");
 			return false;
 		}
 
