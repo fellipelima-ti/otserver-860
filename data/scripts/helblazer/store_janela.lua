@@ -193,6 +193,20 @@ local function montar()
 			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Store] XP Boost ativo por mais %d minutos.", math.ceil((fim - os.time()) / 60)))
 			return true
 		end)
+	oferta("Serviços", CAT_EXTRA, "Pedra de proteção", 2155, 10, 1,
+		"Protege o refinamento: do +6 em diante, se o refino falhar, a pedra é gasta e o item NÃO volta de nível.\n\nUse: !refinar arma protegido (ou escudo, elmo, armadura, calca, bota).",
+		function(player)
+			folgaotRefinoDarCargas(player, "pedra", 1)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Store] Pedra de protecao guardada. Voce tem %d.", folgaotRefinoCargas(player, "pedra")))
+			return true
+		end)
+	oferta("Serviços", CAT_EXTRA, "Pergaminho de transferência", 1949, 15, 1,
+		"Passa o refinamento (+N) e a raridade (Raro, Épico, Lendário) de um item velho para um item novo do mesmo tipo.\n\nO item velho vai no espaço da flecha e o novo equipado. Use: !transferir",
+		function(player)
+			folgaotRefinoDarCargas(player, "pergaminho", 1)
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Store] Pergaminho de transferencia guardado. Voce tem %d.", folgaotRefinoCargas(player, "pergaminho")))
+			return true
+		end)
 	oferta("Serviços", CAT_EXTRA, "Todas as bênçãos", "All_regular_Blessings", 15, 1,
 		"As 5 bênçãos de uma vez: ao morrer você perde bem menos experiência e itens.",
 		function(player)

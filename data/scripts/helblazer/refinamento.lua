@@ -14,7 +14,18 @@ REFINO = {
 	precoBase = 10000, -- preco = precoBase * nivel^2 (nivel que vai tentar)
 	bonusVip = 5,
 	voltaAPartirDe = 6, -- falha no +6 ou mais volta 1 nivel
+	stPedras = 48470, -- pedras de protecao (Store, passe de temporada)
+	stPergaminhos = 48471, -- pergaminhos de transferencia
 }
+
+function folgaotRefinoCargas(player, tipo)
+	return math.max(0, player:getStorageValue(tipo == "pedra" and REFINO.stPedras or REFINO.stPergaminhos))
+end
+
+function folgaotRefinoDarCargas(player, tipo, n)
+	local st = tipo == "pedra" and REFINO.stPedras or REFINO.stPergaminhos
+	player:setStorageValue(st, folgaotRefinoCargas(player, tipo) + n)
+end
 
 local PARTES = {
 	arma = CONST_SLOT_LEFT, escudo = CONST_SLOT_RIGHT, elmo = CONST_SLOT_HEAD,
@@ -124,6 +135,13 @@ end
 local cmd = TalkAction("!refinar")
 function cmd.onSay(player, words, param)
 	local parte = param:lower():gsub("^%s+", ""):gsub("%s+$", "")
+	local protegido = false
+	for _, w in ipairs({" protegido", " proteger", " pedra"}) do
+		if parte:sub(-#w) == w then
+			protegido = true
+			parte = parte:sub(1, -#w - 1)
+		end
+	end
 	if parte == "" then
 		local linhas = {"Refinamento do FolgaOt (+1 ate +10)", ""}
 		for _, nome in ipairs(ORDEM) do
@@ -144,6 +162,9 @@ function cmd.onSay(player, words, param)
 		linhas[#linhas + 1] = ""
 		linhas[#linhas + 1] = "Refinar: !refinar arma (ou escudo, elmo, armadura, calca, bota). So em protection zone."
 		linhas[#linhas + 1] = "Ate +5 a falha so gasta o gold; do +6 em diante a falha volta 1 nivel. VIP: +5% de chance."
+		linhas[#linhas + 1] = string.format("Pedras de protecao: %d (use: !refinar arma protegido; do +6 em diante, se falhar, a pedra e gasta e o item NAO volta).", folgaotRefinoCargas(player, "pedra"))
+		linhas[#linhas + 1] = string.format("Pergaminhos de transferencia: %d (passa o refino e a raridade de um item velho da mochila para o novo equipado: !transferir armadura).", folgaotRefinoCargas(player, "pergaminho"))
+		linhas[#linhas + 1] = "Pedras e pergaminhos: Store (Servicos) e passe de temporada (!passe)."
 		linhas[#linhas + 1] = "Arma: +1 ataque por nivel (arco e besta: +1% de acerto; wand e rod nao refinam). Escudo: +1 defesa por nivel. Elmo, armadura, calca e bota: +1 armadura nos niveis impares (+5 no +10)."
 		player:showTextDialog(1950, table.concat(linhas, "\n"))
 		return false
@@ -168,6 +189,10 @@ function cmd.onSay(player, words, param)
 		return false
 	end
 	local alvo = n + 1
+	if protegido and folgaotRefinoCargas(player, "pedra") <= 0 then
+		player:sendCancelMessage("Voce nao tem pedra de protecao. Compre na Store (Servicos) ou ganhe no passe de temporada.")
+		return false
+	end
 	local preco = REFINO.precoBase * alvo ^ 2
 	if not player:removeTotalMoney(preco) then
 		player:sendCancelMessage(string.format("Voce precisa de %s gp (mochila + banco) para tentar o +%d.", fmt(preco), alvo))
@@ -181,6 +206,10 @@ function cmd.onSay(player, words, param)
 		if alvo >= 8 then
 			Game.broadcastMessage(string.format("[Refino] %s refinou um %s para +%d!", player:getName(), ItemType(item:getId()):getName(), alvo), MESSAGE_STATUS_WARNING)
 		end
+	elseif alvo >= REFINO.voltaAPartirDe and protegido then
+		folgaotRefinoDarCargas(player, "pedra", -1)
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Refino] Falhou, mas a pedra de protecao segurou: o item continua +%d. (pedras: %d)", n, folgaotRefinoCargas(player, "pedra")))
+		pos:sendMagicEffect(CONST_ME_MAGIC_BLUE)
 	elseif alvo >= REFINO.voltaAPartirDe then
 		aplicar(item, n, n - 1)
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Refino] Falhou... o item voltou para +%d.", n - 1))
@@ -193,3 +222,96 @@ function cmd.onSay(player, words, param)
 end
 cmd:separator(" ")
 cmd:register()
+
+-- ------------------------------------------------------------------ transferencia
+-- !transferir <parte>: o item NOVO equipado recebe o refino e a raridade de um item VELHO do mesmo tipo
+-- que esteja na mochila principal (o de maior refino). O item velho some. Gasta 1 pergaminho de transferencia.
+local function tipoDe(it)
+	if it:getWeaponType() == WEAPON_SHIELD then
+		return "escudo"
+	elseif it:getAttack() > 0 or it:getHitChance() > 0 then
+		return "arma"
+	end
+	local s = it:getSlotPosition()
+	if bit.band(s, SLOTP_HEAD) ~= 0 then return "elmo" end
+	if bit.band(s, SLOTP_ARMOR) ~= 0 then return "armadura" end
+	if bit.band(s, SLOTP_LEGS) ~= 0 then return "calca" end
+	if bit.band(s, SLOTP_FEET) ~= 0 then return "bota" end
+	return nil
+end
+
+local function raridadeDe(item)
+	local nome = item:hasAttribute(ITEM_ATTRIBUTE_NAME) and item:getAttribute(ITEM_ATTRIBUTE_NAME) or ""
+	return nome:match("%[(%a+)%]")
+end
+
+local function ajuda(player)
+	player:showTextDialog(1950, table.concat({
+		"Transferencia de refino e raridade",
+		"",
+		"1. Equipe o item NOVO (arma, escudo, elmo, armadura, calca ou bota).",
+		"2. Deixe o item VELHO (com refino ou raridade) na mochila principal, fora de bolsas.",
+		"3. Diga !transferir arma (ou escudo, elmo, armadura, calca, bota) dentro de uma protection zone.",
+		"",
+		"O refino (+N) e a raridade (Raro, Epico, Lendario) passam para o item novo e o item velho some.",
+		"O item novo precisa ser do mesmo tipo e nao pode ter refino nem raridade.",
+		string.format("Gasta 1 pergaminho de transferencia (voce tem %d). Store (Servicos) ou passe de temporada.", folgaotRefinoCargas(player, "pergaminho")),
+	}, "\n"))
+end
+
+local transf = TalkAction("!transferir")
+function transf.onSay(player, words, param)
+	local tipo = param:lower():gsub("^%s+", ""):gsub("%s+$", "")
+	if not PARTES[tipo] then
+		ajuda(player)
+		return false
+	end
+	if not Tile(player:getPosition()):hasFlag(TILESTATE_PROTECTIONZONE) then
+		player:sendCancelMessage("Voce so pode transferir dentro de uma protection zone.")
+		return false
+	end
+	local novo = itemDa(player, tipo)
+	if not novo or not podeRefinar(novo) then
+		player:sendCancelMessage("Equipe o item novo (" .. tipo .. ") que vai receber a transferencia.")
+		return false
+	end
+	if nivelDe(novo) > 0 or raridadeDe(novo) then
+		player:sendCancelMessage("O item novo ja tem refino ou raridade.")
+		return false
+	end
+	local velho
+	local bolsa = player:getSlotItem(CONST_SLOT_BACKPACK)
+	if bolsa and bolsa:isContainer() then
+		for i = 0, bolsa:getSize() - 1 do
+			local it = bolsa:getItem(i)
+			if it and podeRefinar(it) and tipoDe(ItemType(it:getId())) == tipo and (nivelDe(it) > 0 or raridadeDe(it)) then
+				if not velho or nivelDe(it) > nivelDe(velho) then
+					velho = it
+				end
+			end
+		end
+	end
+	if not velho then
+		player:sendCancelMessage("Nao achei na mochila principal um item velho do tipo " .. tipo .. " com refino ou raridade.")
+		return false
+	end
+	local n, rar = nivelDe(velho), raridadeDe(velho)
+	if folgaotRefinoCargas(player, "pergaminho") <= 0 then
+		player:sendCancelMessage("Voce nao tem pergaminho de transferencia. Compre na Store (Servicos) ou ganhe no passe de temporada.")
+		return false
+	end
+	folgaotRefinoDarCargas(player, "pergaminho", -1)
+	local nomeVelho = velho:getName()
+	if rar and helblazerAplicarRaridade then
+		helblazerAplicarRaridade(novo, rar)
+	end
+	if n > 0 then
+		aplicar(novo, 0, n)
+	end
+	velho:remove()
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Refino] Transferencia feita: %s agora e %s. (%s foi consumido)", ItemType(novo:getId()):getName(), novo:getName(), nomeVelho))
+	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+	return false
+end
+transf:separator(" ")
+transf:register()

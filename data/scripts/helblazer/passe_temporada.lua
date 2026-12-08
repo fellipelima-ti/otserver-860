@@ -14,7 +14,8 @@ PASSE = {
 	mortesPorPonto = 25,
 }
 
--- recompensas: gold (no banco), pocoes, coringas (prey), coins (FOC), expPct (% do level atual)
+-- recompensas: gold (no banco), pocoes, coringas (prey), coins (FOC), expPct (% do level atual),
+-- pedras (protecao do refino) e pergaminhos (transferencia do refino)
 local function montar()
 	local gratis, vip = {}, {}
 	for n = 1, PASSE.niveis do
@@ -22,12 +23,15 @@ local function montar()
 		if n % 3 == 0 then g.pocoes = 50 end
 		if n % 5 == 0 then g.coringas = 1 end
 		if n % 10 == 0 then g.expPct = 50 end
+		if n == 25 then g.pergaminhos = 1 end
 		gratis[n] = g
 		local v = {gold = 10000 * n}
 		if n % 2 == 0 then v.coringas = 1 end
 		if n % 5 == 0 then v.coins = n == 30 and 5 or 3 end
 		if n % 15 == 0 then v.expPct = 100 end
 		if n % 4 == 0 then v.pocoes = 100 end
+		if n % 10 == 0 then v.pedras = 1 end
+		if n == 30 then v.pergaminhos = 1 end
 		vip[n] = v
 	end
 	return gratis, vip
@@ -90,6 +94,8 @@ local function textoPremio(p)
 	if p.coringas then t[#t + 1] = p.coringas .. " coringa" end
 	if p.coins then t[#t + 1] = p.coins .. " FOC" end
 	if p.expPct then t[#t + 1] = p.expPct .. "% de level" end
+	if p.pedras then t[#t + 1] = p.pedras .. " pedra de protecao" end
+	if p.pergaminhos then t[#t + 1] = p.pergaminhos .. " pergaminho de transferencia" end
 	return table.concat(t, ", ")
 end
 
@@ -100,6 +106,14 @@ local function darPremio(player, p)
 	if p.coringas and folgaotDarCoringas then
 		folgaotDarCoringas(player, p.coringas)
 		partes[#partes + 1] = p.coringas .. " coringa(s) de prey"
+	end
+	if p.pedras and folgaotRefinoDarCargas then
+		folgaotRefinoDarCargas(player, "pedra", p.pedras)
+		partes[#partes + 1] = p.pedras .. " pedra(s) de protecao do refino"
+	end
+	if p.pergaminhos and folgaotRefinoDarCargas then
+		folgaotRefinoDarCargas(player, "pergaminho", p.pergaminhos)
+		partes[#partes + 1] = p.pergaminhos .. " pergaminho(s) de transferencia"
 	end
 	if p.expPct then
 		local lv = player:getLevel()
