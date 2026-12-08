@@ -22,7 +22,7 @@ monster.bosstiary = {
 monster.health = 500000
 monster.maxHealth = 500000
 monster.race = "undead"
-monster.corpse = 8961
+monster.corpse = 8960
 monster.speed = 200
 monster.manaCost = 0
 

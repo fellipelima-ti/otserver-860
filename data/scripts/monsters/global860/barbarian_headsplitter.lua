@@ -7,7 +7,7 @@ monster.outfit = {lookType = 253}
 monster.health = 100
 monster.maxHealth = monster.health
 monster.race = "blood"
-monster.corpse = 20343
+monster.corpse = 38062
 monster.speed = 168
 
 monster.flags = {

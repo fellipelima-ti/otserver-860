@@ -7,7 +7,7 @@ monster.outfit = {lookType = 286}
 monster.health = 550
 monster.maxHealth = monster.health
 monster.race = "undead"
-monster.corpse = 10499
+monster.corpse = 6324
 monster.speed = 220
 
 monster.changeTarget = {interval = 4 * 1000, chance = 10}
