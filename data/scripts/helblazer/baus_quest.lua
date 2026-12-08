@@ -71,6 +71,29 @@ function iniciar.onStartup()
 		end
 	end
 	print(string.format(">> [Quests] %d baus de quest prontos (%d criados; %d sem piso no mapa)", ok, criados, sem))
+	-- portas trancadas sem chave (o mapa perdeu a fechadura) que prendiam baus de quest:
+	-- viram porta fechada comum (achadas pela revisao de quests; a do Annihilator separava a sala dos demons dos baus)
+	local destrancar = {
+		Position(33225, 31659, 13), -- The Annihilator
+		Position(32067, 31896, 3), Position(32600, 31926, 6), -- baus de chave
+		Position(32605, 31754, 9), -- Power Ring
+		Position(32307, 32179, 5), -- Secret Service
+	}
+	local paraFechada = {}
+	for _, id in ipairs(lockedDoors) do
+		if table.contains(closedDoors, id + 1) then
+			paraFechada[id] = id + 1
+		end
+	end
+	for _, pos in ipairs(destrancar) do
+		local t = Tile(pos)
+		for _, it in ipairs(t and t:getItems() or {}) do
+			if paraFechada[it:getId()] and it:getActionId() == 0 then
+				it:transform(paraFechada[it:getId()])
+			end
+		end
+	end
+
 	-- alavanca do Annihilator
 	local tile = Tile(ANNIHILATOR.alavanca)
 	local alavanca = tile and (tile:getItemById(1945) or tile:getItemById(1946))
