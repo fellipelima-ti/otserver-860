@@ -1,6 +1,6 @@
 -- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
 local Count = QS["Storage.Quest.U12_00.TheDreamCourts.TheSevenKeys.Count"]
-local Storage = QS["Storage.Quest.U12_00.TheDreamCourts.TheSevenKeys.DoorInvisible"]
+local Storage = QSTabela("Storage.Quest.U12_00.TheDreamCourts.TheSevenKeys.DoorInvisible")
 local lanternId = 43738
 
 local actions_doorInvisible = Action()

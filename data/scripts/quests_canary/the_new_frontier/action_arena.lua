@@ -30,7 +30,7 @@ local config = {
 		Position(33066, 31037, 3),
 	},
 }
-local TheNewFrontier = QS["Storage.Quest.U8_54.TheNewFrontier"]
+local TheNewFrontier = QSTabela("Storage.Quest.U8_54.TheNewFrontier")
 
 local function summonBoss(name, position)
 	Game.createMonster(name, position)

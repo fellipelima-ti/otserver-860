@@ -1886,4 +1886,83 @@ QS = {
 	["Storage.Quest.U9_60.BigfootsBurden.Warzone2Reward"] = 52665,
 	["Storage.Quest.U9_60.BigfootsBurden.Warzone3Reward"] = 52666,
 	["Storage.Quest.U9_60.BigfootsBurden.WarzoneStatus"] = 52667,
+	-- FolgaOt: storages que as quests do Canary usam como tabela (revisao de NPCs e quests)
+	["Storage.Quest.U11_50.HiddenThreats.CorymRescued02"] = 52668,
+	["Storage.Quest.U11_50.HiddenThreats.CorymRescued05"] = 52669,
+	["Storage.Quest.U11_50.HiddenThreats.CorymRescued08"] = 52670,
+	["Storage.Quest.U11_50.HiddenThreats.CorymWorksDoor01"] = 52671,
+	["Storage.Quest.U11_50.HiddenThreats.CorymWorksDoor02"] = 52672,
+	["Storage.Quest.U11_50.HiddenThreats.CorymWorksDoor03"] = 52673,
+	["Storage.Quest.U11_50.HiddenThreats.QuestLine"] = 52674,
+	["Storage.Quest.U11_50.HiddenThreats.RatterDoor"] = 52675,
+	["Storage.Quest.U11_50.HiddenThreats.Rewards.keyFragment01"] = 52676,
+	["Storage.Quest.U11_50.HiddenThreats.Rewards.keyFragment02"] = 52677,
+	["Storage.Quest.U11_50.HiddenThreats.ServantDoor"] = 52678,
+	["Storage.Quest.U12_00.TheDreamCourts.TheSevenKeys.DoorInvisible.Quest.U12_00.TheDreamCourts.TheSevenKeys.Count"] = 52679,
+	["Storage.Quest.U12_00.TheDreamCourts.TheSevenKeys.DoorInvisible.Quest.U12_00.TheDreamCourts.TheSevenKeys.DoorInvisible"] = 52680,
+	["Storage.Quest.U8_54.AnUneasyAlliance.Questline"] = 52681,
+	["Storage.Quest.U8_54.TheNewFrontier.CorruptionHole"] = 52682,
+	["Storage.Quest.U8_54.TheNewFrontier.Mission01"] = 52683,
+	["Storage.Quest.U8_54.TheNewFrontier.Mission02.Beaver1"] = 52684,
+	["Storage.Quest.U8_54.TheNewFrontier.Mission02.Beaver2"] = 52685,
+	["Storage.Quest.U8_54.TheNewFrontier.Mission02.Beaver3"] = 52686,
+	["Storage.Quest.U8_54.TheNewFrontier.Mission05.Humgolf"] = 52687,
+	["Storage.Quest.U8_54.TheNewFrontier.Mission05.HumgolfKeyword"] = 52688,
+	["Storage.Quest.U8_54.TheNewFrontier.Mission05.KingTibianus"] = 52689,
+	["Storage.Quest.U8_54.TheNewFrontier.Mission05.Wyrdin"] = 52690,
+	["Storage.Quest.U8_54.TheNewFrontier.Mission05.WyrdinKeyword"] = 52691,
+	["Storage.Quest.U8_54.TheNewFrontier.Mission06"] = 52692,
+	["Storage.Quest.U8_54.TheNewFrontier.Mission07.HiddenNote"] = 52693,
+	["Storage.Quest.U8_54.TheNewFrontier.Mission08"] = 52694,
+	["Storage.Quest.U8_54.TheNewFrontier.Mission09.ArenaDoor"] = 52695,
+	["Storage.Quest.U8_54.TheNewFrontier.Mission09.RewardDoor"] = 52696,
+	["Storage.Quest.U8_54.TheNewFrontier.Mission10"] = 52697,
+	["Storage.Quest.U8_54.TheNewFrontier.Questline"] = 52698,
+	["Storage.Quest.U8_54.TheNewFrontier.SnakeHeadTeleport"] = 52699,
+	["Storage.Quest.U11_40.ThreatenedDreams"] = 62013,
+	-- FolgaOt: storages que as quests do Canary usam como tabela (revisao de NPCs e quests)
+	["Storage.Quest.U11_40.ThreatenedDreams.Mission01.1"] = 62400,
+	["Storage.Quest.U11_40.ThreatenedDreams.Mission01.PoacherChest"] = 62401,
+	["Storage.Quest.U11_40.ThreatenedDreams.Mission02.1"] = 62402,
+	["Storage.Quest.U11_40.ThreatenedDreams.Mission02.ChargedMoonMirror"] = 62403,
+	["Storage.Quest.U11_40.ThreatenedDreams.Mission02.ChargedStarlightVial"] = 62404,
+	["Storage.Quest.U11_40.ThreatenedDreams.Mission02.ChargedSunCatcher"] = 62405,
+	["Storage.Quest.U11_40.ThreatenedDreams.Mission02.DarkMoonMirror"] = 62406,
+	["Storage.Quest.U11_40.ThreatenedDreams.Mission02.EnfeebledCount"] = 62407,
+	["Storage.Quest.U11_40.ThreatenedDreams.Mission02.FairiesCounter"] = 62408,
+	["Storage.Quest.U11_40.ThreatenedDreams.Mission02.FrazzlemawsCount"] = 62409,
+	["Storage.Quest.U11_40.ThreatenedDreams.Mission02.KroazurAccess"] = 62410,
+	["Storage.Quest.U11_40.ThreatenedDreams.Mission02.KroazurKill"] = 62411,
+	["Storage.Quest.U11_40.ThreatenedDreams.Mission03.1"] = 62412,
+	["Storage.Quest.U11_40.ThreatenedDreams.Mission03.EmptyStarlightVial"] = 62413,
+	["Storage.Quest.U11_40.ThreatenedDreams.Mission03.UnlikelyCouple"] = 62414,
+	["Storage.Quest.U11_40.ThreatenedDreams.QuestLine"] = 62415,
 }
+
+-- FolgaOt: QS["X"] e um numero, mas varios scripts do Canary usam X.Sub (tabela de storages).
+-- QSTabela("X") monta essa tabela com as chaves "X.Sub" (e "X.Sub.Outra") de QS.
+function QSTabela(base)
+	local raiz = {}
+	local prefixo = base .. "."
+	for k, v in pairs(QS) do
+		if k:sub(1, #prefixo) == prefixo then
+			local t = raiz
+			local partes = {}
+			for p in k:sub(#prefixo + 1):gmatch("[^%.]+") do
+				partes[#partes + 1] = p
+			end
+			for i = 1, #partes - 1 do
+				local p = tonumber(partes[i]) or partes[i]
+				if type(t[p]) ~= "table" then
+					t[p] = {}
+				end
+				t = t[p]
+			end
+			local ultima = tonumber(partes[#partes]) or partes[#partes]
+			if t[ultima] == nil then
+				t[ultima] = v
+			end
+		end
+	end
+	return raiz
+end

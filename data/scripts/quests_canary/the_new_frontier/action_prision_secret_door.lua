@@ -1,5 +1,5 @@
 -- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
-local TheNewFrontier = QS["Storage.Quest.U8_54.TheNewFrontier"]
+local TheNewFrontier = QSTabela("Storage.Quest.U8_54.TheNewFrontier")
 
 local prisionSecretDoor = Action()
 function prisionSecretDoor.onUse(player, item, fromPosition, target, toPosition, isHotkey)

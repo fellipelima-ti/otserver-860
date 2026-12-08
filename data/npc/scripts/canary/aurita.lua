@@ -52,7 +52,7 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-local ThreatenedDreams = 62013
+local ThreatenedDreams = QSTabela("Storage.Quest.U11_40.ThreatenedDreams")
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()

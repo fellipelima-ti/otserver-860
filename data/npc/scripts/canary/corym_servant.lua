@@ -57,7 +57,7 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-local HiddenThreats = 52491
+local HiddenThreats = QSTabela("Storage.Quest.U11_50.HiddenThreats")
 local function greetCallback(npc, creature, message)
 	local player = Player(creature)
 

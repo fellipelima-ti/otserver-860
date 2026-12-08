@@ -1,6 +1,6 @@
 -- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
 local exitPosition = { Position(33062, 31029, 7), Position(33049, 31017, 2) }
-local TheNewFrontier = QS["Storage.Quest.U8_54.TheNewFrontier"]
+local TheNewFrontier = QSTabela("Storage.Quest.U8_54.TheNewFrontier")
 
 local function clearArena()
 	local spectators, spectator = Game.getSpectators(Position(33063, 31034, 3), false, false, 10, 10, 10, 10)

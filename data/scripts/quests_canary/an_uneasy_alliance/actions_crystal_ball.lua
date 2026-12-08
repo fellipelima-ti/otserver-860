@@ -6,7 +6,7 @@ local function revert(position)
 	end
 end
 
-local AnUneasyAlliance = QS["Storage.Quest.U8_54.AnUneasyAlliance"]
+local AnUneasyAlliance = QSTabela("Storage.Quest.U8_54.AnUneasyAlliance")
 local crystalball = Action()
 
 function crystalball.onUse(player, item, fromPosition, target, toPosition)

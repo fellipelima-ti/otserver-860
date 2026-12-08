@@ -97,7 +97,7 @@ local function creatureSayCallback(npc, creature, type, message)
 end
 
 -- Travel
-local TheNewFrontier = 52610
+local TheNewFrontier = QSTabela("Storage.Quest.U8_54.TheNewFrontier")
 local function addTravelKeyword(keyword, text, cost, destination, condition, action)
 	if condition then
 		keywordHandler:addKeyword({ keyword }, StdModule.say, { npcHandler = npcHandler, text = "Never heard about a place like this." }, condition)

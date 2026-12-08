@@ -6,7 +6,7 @@ local perfectlyForgedKey = Action()
 -- Match against the same storage keys instead of unrelated literals so the
 -- forged key actually unlocks the doors.
 function perfectlyForgedKey.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	local HiddenThreats = QS["Storage.Quest.U11_50.HiddenThreats"]
+	local HiddenThreats = QSTabela("Storage.Quest.U11_50.HiddenThreats")
 	local actionid = target.actionid
 
 	local doorStorage

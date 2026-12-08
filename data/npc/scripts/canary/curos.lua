@@ -52,8 +52,8 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-local TheNewFrontier = 52610
-local AnUneasyAlliance = 52595
+local TheNewFrontier = QSTabela("Storage.Quest.U8_54.TheNewFrontier")
+local AnUneasyAlliance = QSTabela("Storage.Quest.U8_54.AnUneasyAlliance")
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()

@@ -5,7 +5,7 @@ local tpPos = {
 }
 
 local destination = Position(33197, 31347, 6)
-local TheNewFrontier = QS["Storage.Quest.U8_54.TheNewFrontier"]
+local TheNewFrontier = QSTabela("Storage.Quest.U8_54.TheNewFrontier")
 
 local teleport = MoveEvent()
 

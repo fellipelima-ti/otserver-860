@@ -3,7 +3,7 @@ local setting = {
 	arenaPosition = Position(33154, 31415, 7),
 	successPosition = Position(33145, 31419, 7),
 }
-local TheNewFrontier = QS["Storage.Quest.U8_54.TheNewFrontier"]
+local TheNewFrontier = QSTabela("Storage.Quest.U8_54.TheNewFrontier")
 
 local function completeTest(cid)
 	local player = Player(cid)

@@ -68,6 +68,21 @@ if [ -f "$MAGIAS" ]; then
 	echo "   magias de Monk removidas da lista do cliente"
 fi
 
+# fala de NPC com parentese colado numa palavra destacada, como "({sim})", quebrava o console (o jogador nao via nada)
+CONSOLE="$DEST/modules/game_console/console.lua"
+if [ -f "$CONSOLE" ]; then
+	python3 - "$CONSOLE" <<'PYEOF'
+import sys
+f = sys.argv[1]
+t = open(f, encoding="utf-8", errors="surrogateescape").read()
+velho = 'processedText = processedText:gsub("{" .. textContent .. "}", plainText)'
+novo = 'processedText = processedText:gsub("{" .. textContent:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0") .. "}", (plainText:gsub("%%", "%%%%")))'
+if velho in t:
+    open(f, "w", encoding="utf-8", errors="surrogateescape").write(t.replace(velho, novo))
+    print("   console: fala de NPC com parenteses corrigida")
+PYEOF
+fi
+
 # Sem bot: o OTClient traz o mod game_bot (painel Bot); o FolgaOt usa so o Assistente (mods/folgaot_assistente)
 rm -rf "$DEST/mods/game_bot"
 echo "   bot do cliente removido (o Assistente FolgaOt faz cura, combate, suporte e cavebot)"

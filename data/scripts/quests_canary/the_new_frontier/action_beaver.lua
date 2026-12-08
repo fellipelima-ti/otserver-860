@@ -6,7 +6,7 @@ local config = {
 		Position(32458, 31997, 7), -- Tree 03
 	},
 }
-local TheNewFrontier = QS["Storage.Quest.U8_54.TheNewFrontier"]
+local TheNewFrontier = QSTabela("Storage.Quest.U8_54.TheNewFrontier")
 
 local beaverTrees = Action()
 

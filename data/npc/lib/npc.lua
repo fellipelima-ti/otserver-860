@@ -143,3 +143,35 @@ function getMoneyWeight(money)
 	end
 	return weight
 end
+
+-- FolgaOt: o OTClient quebra a fala do NPC (o jogador nao ve nada) quando tem parentese colado numa palavra
+-- destacada, como "({sim}/{nao})" ou "({fly})". Tira esses parenteses antes de falar (vale para todos os NPCs).
+function folgaotLimparFala(msg)
+	if type(msg) ~= "string" then
+		return msg
+	end
+	return (msg:gsub("%(%s*{", "{"):gsub("}%s*%)", "}"))
+end
+
+-- (o servidor pode registrar selfSay de novo: embrulha sempre que ainda nao for o embrulho)
+if selfSay and selfSay ~= folgaotSelfSayEmbrulho then
+	local original = selfSay
+	folgaotSelfSayEmbrulho = function(msg, ...)
+		return original(folgaotLimparFala(msg), ...)
+	end
+	selfSay = folgaotSelfSayEmbrulho
+end
+if Npc and Npc.say and Npc.say ~= folgaotNpcSayEmbrulho then
+	local original = Npc.say
+	folgaotNpcSayEmbrulho = function(self, msg, ...)
+		return original(self, folgaotLimparFala(msg), ...)
+	end
+	Npc.say = folgaotNpcSayEmbrulho
+end
+
+-- FolgaOt: scripts antigos usam getNpcId() (nome antigo de getNpcCid()).
+if not getNpcId and getNpcCid then
+	function getNpcId()
+		return getNpcCid()
+	end
+end

@@ -2,7 +2,7 @@
 local corymChests = MoveEvent()
 
 function corymChests.onStepOut(creature, item, position, fromPosition)
-	local HiddenThreats = QS["Storage.Quest.U11_50.HiddenThreats"]
+	local HiddenThreats = QSTabela("Storage.Quest.U11_50.HiddenThreats")
 	local player = creature:getPlayer()
 	if not player then
 		return true

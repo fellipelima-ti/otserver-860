@@ -77,7 +77,7 @@ local config = {
 	{ position = Position(32458, 31997, 7), type = 2, description = "Tree 3" },
 }
 
-local TheNewFrontier = 52610
+local TheNewFrontier = QSTabela("Storage.Quest.U8_54.TheNewFrontier")
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()

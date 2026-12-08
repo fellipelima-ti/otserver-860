@@ -8,7 +8,8 @@ Confere:
   3. scripts de NPC com erro de sintaxe (luac -p) e todos os .lua de data/ (opcional: --lua);
   4. scripts de NPC que nao respondem ao "hi" (sem npcHandler/onCreatureSay/greet);
   5. itens de loot de monstro e de baus de quest que nao existem em items.xml;
-  6. NPCs que vendem/compram itens que nao existem (shop no XML ou no script).
+  6. NPCs que vendem/compram itens que nao existem (shop no XML ou no script);
+  7. quests/NPCs do Canary que usam um storage numero como tabela (X.Sub com X = QS[...] ou X = 12345).
 
 Uso: python3 tools/revisar_npcs_quests.py [--lua]
 """
@@ -153,6 +154,16 @@ def main():
                     loja_ruim.append(f"{os.path.basename(f)} (script): item {i}")
     secao("Lojas de NPC com item que nao existe", sorted(set(loja_ruim)))
     problemas += len(set(loja_ruim))
+
+    # 7. storage numero usado como tabela
+    num_tab = []
+    for f in glob.glob("data/scripts/quests_canary/**/*.lua", recursive=True) + glob.glob("data/npc/scripts/canary/*.lua"):
+        t = ler(f)
+        for var in re.findall(r'local\s+(\w+)\s*=\s*(?:QS\["[^"]+"\]|\d{4,})\s*$', t, re.M):
+            if re.search(r'\b%s\.\w' % var, t):
+                num_tab.append(f"{os.path.relpath(f, 'data')}: {var}")
+    secao("Storage numero usado como tabela (use QSTabela)", sorted(set(num_tab)))
+    problemas += len(set(num_tab))
 
     print(f"\nTotal de problemas: {problemas}  (NPCs: {len(npcs)}, no mapa: {len(no_mapa)}, itens: {len(itens)})")
 

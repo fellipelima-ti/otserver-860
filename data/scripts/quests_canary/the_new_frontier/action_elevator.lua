@@ -12,7 +12,7 @@ local config = {
 		Position(33065, 31489, 15), -- Elevator to return from the mines
 	},
 }
-local TheNewFrontier = QS["Storage.Quest.U8_54.TheNewFrontier"]
+local TheNewFrontier = QSTabela("Storage.Quest.U8_54.TheNewFrontier")
 
 local farmineElevatorLevers = Action()
 
