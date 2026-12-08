@@ -122,6 +122,7 @@ $estados = ['aberto' => 'aberto', 'respondido' => 'respondido', 'fechado' => 'fe
 <div class="fo-aviso" style="<?php echo $fo_erro ? 'border-color:#a33;' : ''; ?>"><?php echo fo_h($fo_msg); ?></div>
 <?php } ?>
 
+<?php if ($staff) { echo '<p>&#128202; <a href="' . getLink('painel') . '">Painel da equipe</a> (online, chamados, raros, bans, Store).</p>'; } ?>
 <h2><?php echo $staff ? 'Chamados (staff)' : 'Meus chamados'; ?></h2>
 <table class="fo-tabela">
 	<tr><th>#</th><?php if ($staff) { echo '<th>Jogador</th>'; } ?><th>Assunto</th><th>Situação</th><th>Atualizado</th></tr>

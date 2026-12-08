@@ -120,6 +120,10 @@ raridade.onDropLoot = function(monster, corpse)
 				if dono then
 					dono:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Raridade] Caiu um item %s: %s (%s)!", r:upper(), nome, texto))
 				end
+				if r ~= "Raro" then
+					db.query(string.format("INSERT INTO `folgaot_raros` (`quando`, `player_id`, `item`, `raridade`, `monstro`) VALUES (%d, %d, %s, %s, %s)",
+						os.time(), dono and dono:getGuid() or 0, db.escapeString(nome), db.escapeString(r), db.escapeString(monster:getName())))
+				end
 				if r == "Lendario" and HELBLAZER_RARIDADE.anunciarLendario then
 					Game.broadcastMessage(string.format("[FolgaOt] %s encontrou um item LENDARIO: %s!", dono and dono:getName() or "Alguem", nome), MESSAGE_STATUS_WARNING)
 				end
@@ -130,3 +134,13 @@ raridade.onDropLoot = function(monster, corpse)
 end
 
 raridade:register(5)
+
+-- registro dos Epicos e Lendarios (painel da equipe no site)
+local instalar = GlobalEvent("FolgaOtRaridadeInstalar")
+function instalar.onStartup()
+	db.query([[CREATE TABLE IF NOT EXISTS `folgaot_raros` (`id` int NOT NULL AUTO_INCREMENT, `quando` int NOT NULL,
+		`player_id` int NOT NULL DEFAULT 0, `item` varchar(100) NOT NULL, `raridade` varchar(20) NOT NULL,
+		`monstro` varchar(60) NOT NULL DEFAULT '', PRIMARY KEY (`id`), KEY (`quando`)) ENGINE=InnoDB DEFAULT CHARSET=utf8]])
+	return true
+end
+instalar:register()
