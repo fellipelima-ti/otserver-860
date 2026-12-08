@@ -100,7 +100,7 @@ monster.loot = {
 	{ id = "talon", chance = 14000, maxCount = 27 },
 	{ id = "teddy bear", chance = 10500 },
 	{ id = "thunder hammer", chance = 3500 },
-	{ id = 10018, chance = 5100 }, -- voodoo doll
+	{ id = 2322, chance = 5100 }, -- voodoo doll
 	{ id = "white pearl", chance = 12500, maxCount = 35 },
 }
 

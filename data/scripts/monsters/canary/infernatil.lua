@@ -131,7 +131,7 @@ monster.loot = {
 	{ id = 2421, chance = 13500 }, -- thunder hammer
 	{ id = 2377, chance = 20000 }, -- two handed sword
 	{ id = 2185, chance = 3500 }, -- necrotic rod
-	{ id = 10018, chance = 100 }, -- voodoo doll
+	{ id = 2322, chance = 100 }, -- voodoo doll
 	{ id = 2188, chance = 2500 }, -- wand of decay
 	{ id = 2143, chance = 12500, maxCount = 15 }, -- white pearl
 }

@@ -91,7 +91,7 @@ monster.loot = {
 	{ id = 11399, chance = 500 }, -- waterskin
 	{ id = 42183, chance = 300 }, -- ogre scepta
 	{ id = 42192, chance = 300 }, -- shamanic mask
-	{ id = 10018, chance = 100 }, -- voodoo doll
+	{ id = 2322, chance = 100 }, -- voodoo doll
 	{ id = 3952, chance = 100, maxCount = 2 }, -- didgeridoo
 }
 
