@@ -165,6 +165,20 @@ local function adicionarMagias()
 		return magiaPorId[id] or buscasOriginais[3](id, ...)
 	end
 end
+-- avatares: no FolgaOt a recarga e de 15 minutos (no Tibia atual, 2 horas): ajusta a tabela do cliente
+local AVATARES = {"Avatar of Steel", "Avatar of Light", "Avatar of Storm", "Avatar of Nature"}
+local function ajustarAvatares()
+	local tabela = SpellInfo and SpellInfo.Default
+	if not tabela then
+		return
+	end
+	for _, nome in ipairs(AVATARES) do
+		if tabela[nome] then
+			tabela[nome].exhaustion = 15 * 60 * 1000
+		end
+	end
+end
+
 local function tirarMagias()
 	if buscasOriginais then
 		Spells.getSpellDataByParamWords, Spells.getSpellDataByWords, Spells.getSpellDataById = unpack(buscasOriginais)
@@ -210,6 +224,7 @@ function init()
 	connect(g_game, { onTalk = cooldownDaFala })
 	connect(g_game, { onTextMessage = cooldownRunaDaMensagem })
 	adicionarMagias()
+	ajustarAvatares()
 	g_game.setCustomOs(CLIENTOS_FOLGAOT)
 	connect(g_game, { onClientVersionChange = ligarMontarias })
 	ligarMontarias(g_game.getClientVersion())

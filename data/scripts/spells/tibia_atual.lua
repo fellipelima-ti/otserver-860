@@ -437,8 +437,8 @@ for _, a in ipairs({
 	registrar(s, {nome, palavras, 175, 300, 20000, vocs = vocs("sorcerer"), grupo = "support", proprio = true})
 end
 
--- Avatares como no Canary (estagio maximo da Wheel): 15 s transformado, 15% menos dano recebido,
--- todo ataque e critico (+15% de dano), level 300, recarga de 2 horas. Efeitos: data/scripts/helblazer/magias_efeitos.lua
+-- Avatares como no Canary (estagio maximo da Wheel), cooldown de 15 minutos no FolgaOt: 15 s transformado, 15% menos dano recebido,
+-- todo ataque e critico (+15% de dano), level 300, recarga de 15 minutos. Efeitos: data/scripts/helblazer/magias_efeitos.lua
 -- (o cliente nao tem as roupas de avatar do Tibia atual: vira um monstro epico do tema de cada vocacao)
 for _, a in ipairs({
 	{"Avatar of Nature", "uteta res dru", vocs("druid"), 1121, 2200},  -- Plagueroot
@@ -463,7 +463,7 @@ for _, a in ipairs({
 		creature:say(nome:upper() .. "!", TALKTYPE_MONSTER_SAY)
 		return true
 	end
-	registrar(s, {nome, palavras, 300, manaAvatar, 7200000, vocs = vv, grupo = "support", agressiva = false, proprio = true, grupoCd = 2000})
+	registrar(s, {nome, palavras, 300, manaAvatar, 15 * 60 * 1000, vocs = vv, grupo = "support", agressiva = false, proprio = true, grupoCd = 2000})
 end
 
 -- Familiares (15 minutos)
