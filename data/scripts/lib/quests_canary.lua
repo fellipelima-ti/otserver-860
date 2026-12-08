@@ -116,23 +116,64 @@ local function escolherItem(tile, esperado, tipo)
 	return tile:getTopDownItem() or tile:getTopTopItem() or tile:getGround()
 end
 
+-- alavancas: a solta e a puxada sao o mesmo objeto (o nosso mapa as vezes tem a outra posicao)
+local PAR = {[1945] = 1946, [1946] = 1945, [10029] = 10030, [10030] = 10029, [10044] = 10045, [10045] = 10044, [9825] = 9826, [9826] = 9825}
+
+local function acharPerto(pos, esperado)
+	for _, id in ipairs({esperado, PAR[esperado]}) do
+		for dx = -1, 1 do
+			for dy = -1, 1 do
+				local t2 = Tile(Position(pos.x + dx, pos.y + dy, pos.z))
+				local it2 = t2 and (t2:getItemById(id) or (t2:getGround() and t2:getGround():getId() == id and t2:getGround()))
+				if it2 then
+					return it2
+				end
+			end
+		end
+	end
+	return nil
+end
+
+-- objeto do Canary que falta no nosso mapa: cria no piso se ele existir e estiver livre (nao cria dentro de rocha/parede)
+local function criarFaltando(pos, esperado)
+	local tile = Tile(pos)
+	if not tile or not tile:getGround() or not ItemType(esperado):getId() or ItemType(esperado):getId() == 0 then
+		return nil
+	end
+	if tile:hasFlag(TILESTATE_BLOCKSOLID) then
+		-- pode em cima de balcao/mesa (maquinas do Canary ficam sobre balcoes), nao em parede ou rocha
+		local ground = tile:getGround()
+		local barco = ItemType(esperado):getName():lower():find("boat")
+		if ground and ItemType(ground:getId()):isBlocking() and not barco then
+			return nil
+		end
+		for _, it in ipairs(tile:getItems() or {}) do
+			local n = it:getName():lower()
+			if ItemType(it:getId()):isBlocking() and not (n:find("counter") or n:find("table")) then
+				return nil
+			end
+		end
+	end
+	return Game.createItem(esperado, 1, pos)
+end
+
 -- o GlobalEvent que liga os pontos fica em data/scripts/quests_canary/ligar_pontos.lua
 function QC.ligarPontos()
-	local ok, faltou, diferentes = 0, {}, {}
+	local ok, faltou, diferentes, criados = 0, {}, {}, 0
 	for _, p in ipairs(QC.pendentes) do
 		local tile = Tile(p.pos)
 		local item = tile and escolherItem(tile, p.esperado, p.tipo)
 		-- o item esperado (alavanca, chama...) as vezes esta um piso ao lado no nosso mapa
 		if p.esperado > 0 and (not item or item:getId() ~= p.esperado) then
-			local achou = nil
-			for dx = -1, 1 do
-				for dy = -1, 1 do
-					local t2 = Tile(Position(p.pos.x + dx, p.pos.y + dy, p.pos.z))
-					local it2 = t2 and (t2:getItemById(p.esperado) or (t2:getGround() and t2:getGround():getId() == p.esperado and t2:getGround()))
-					if it2 and not achou then
-						achou = it2
-					end
+			local achou = acharPerto(p.pos, p.esperado)
+			if not achou and p.tipo == "A" then
+				achou = criarFaltando(p.pos, p.esperado)
+				if achou then
+					criados = criados + 1
 				end
+			end
+			if achou and achou:getId() ~= p.esperado and PAR[p.esperado] == achou:getId() then
+				achou:transform(p.esperado) -- alavanca puxada no nosso mapa: volta para a posicao que o script espera
 			end
 			if achou then
 				item = achou
@@ -158,7 +199,7 @@ function QC.ligarPontos()
 	if #QC.semObjeto > 0 then
 		print(string.format(">> [Quests do Canary] %d acoes sem objeto nem no mapa do Canary (ja quebradas la): %s", #QC.semObjeto, table.concat(QC.semObjeto, ", ")))
 	end
-	print(string.format(">> [Quests do Canary] %d pontos de quest ligados%s", ok, #faltou > 0 and (" (sem piso: " .. table.concat(faltou, ", ") .. ")") or ""))
+	print(string.format(">> [Quests do Canary] %d pontos de quest ligados (%d objetos do Canary criados no nosso mapa)%s", ok, criados, #faltou > 0 and (" (sem piso: " .. table.concat(faltou, ", ") .. ")") or ""))
 	if #diferentes > 0 then
 		print(">> [Quests do Canary] alavanca/objeto do Canary que nao existe no nosso mapa: " .. table.concat(diferentes, "; "))
 	end
