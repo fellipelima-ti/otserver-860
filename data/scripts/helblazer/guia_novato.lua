@@ -132,6 +132,8 @@ local COMANDOS = {
 	"  !agenda - proximos eventos (invasoes e Lua Vermelha)",
 	"  !guild - nivel da guild; !guild banco / depositar <valor> / sacar <valor> (lider e vices)",
 	"  !castelo - dono do castelo e guerra de domingo 19:00; !castelo entrar / sair",
+	"  !cripta - progresso na Cripta dos Lendarios (portal no templo de Rhyves, level 600+, grupos de 10)",
+	"  !lendario - set lendario da sua vocacao e a troca de Fragmentos Lendarios",
 	"  !bounty - mais procurados; !bounty nome, valor poe a cabeca de alguem a premio (minimo 50k, taxa 10%)",
 	"  !passe - passe de temporada do mes (30 niveis, trilha gratis e VIP); !passe coletar",
 	"  !refinar - refina o equipamento de +1 ate +10 (arma, escudo, elmo, armadura, calca, bota); !refinar arma protegido usa a pedra de protecao",
