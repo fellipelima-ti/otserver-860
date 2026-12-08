@@ -34,6 +34,8 @@ varinha(48826, 230, 23, 80, 120, "ice", {"Sorcerer", "Druid", "Master Sorcerer",
 varinha(49425, 180, 24, 88, 108, "fire", {"Sorcerer", "Druid", "Master Sorcerer", "Elder Druid"})
 varinha(50399, 270, 22, 94, 100, "energy", {"Sorcerer", "Master Sorcerer"})
 varinha(50400, 220, 21, 70, 110, "earth", {"Druid", "Elder Druid"})
+varinha(54090, 400, 21, 100, 120, "death", {"Sorcerer", "Master Sorcerer"})
+varinha(54091, 400, 21, 98, 118, "ice", {"Druid", "Elder Druid"})
 varinha(54151, 270, 20, 85, 105, "ice", {"Druid", "Elder Druid"})
 varinha(54152, 220, 21, 89, 109, "ice", {"Sorcerer", "Master Sorcerer"})
 varinha(55521, 150, 19, 80, 100, "ice", {"Druid", "Elder Druid"})
