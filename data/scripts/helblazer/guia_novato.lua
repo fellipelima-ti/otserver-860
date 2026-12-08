@@ -130,6 +130,7 @@ local COMANDOS = {
 	"  !missao - a missao do dia (experiencia, gold e coringa de prey); !missao coletar / trocar",
 	"  !conquistas - suas conquistas e pontos",
 	"  !agenda - proximos eventos (invasoes e Lua Vermelha)",
+	"  !bless - compra as 5 bencaos de uma vez (VIP: 20% de desconto); !bless ver / !bless twist",
 	"  !guia - guia do jogador novo",
 	"  !vip - seu VIP, as vantagens e os pacotes",
 	"  !vip comprar 30 - compra 30 dias de VIP (ou 90)",

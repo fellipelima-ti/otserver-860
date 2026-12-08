@@ -35,6 +35,7 @@ $grupos = [
 		['!missao', 'a missão do dia (experiência, gold e coringa de prey); !missao coletar / trocar'],
 		['!conquistas', 'suas conquistas e pontos'],
 		['!agenda', 'próximos eventos (invasões e Lua Vermelha)'],
+		['!bless', 'compra as 5 bênçãos de uma vez (VIP tem 20% de desconto); !bless ver e !bless twist'],
 		['!guia', 'guia do jogador novo'],
 		['!vip', 'seu VIP, as vantagens e os pacotes'],
 		['!vip comprar 30', 'compra 30 dias de VIP (ou 90)'],
