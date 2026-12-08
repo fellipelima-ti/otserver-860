@@ -57,6 +57,7 @@ if ($logged) {
 	<tr><td>Centro de Treino (480 cabines)</td><td>-</td><td><b>Sim</b>: skills e magia 50% mais rápido</td></tr>
 	<tr><td>Autoloot (<code>!autoloot</code>)</td><td>-</td><td><b>Sim</b></td></tr>
 	<tr><td>Bênçãos (<code>!bless</code>)</td><td>Preço normal</td><td><b>20% de desconto</b></td></tr>
+	<tr><td>Refinamento (<code>!refinar</code>)</td><td>chance normal</td><td><b>+5% de chance</b></td></tr>
 	<tr><td>Montarias</td><td>-</td><td><b>Sim</b> (Ctrl+R ou <code>!montar</code>)</td></tr>
 	<tr><td>Espaços de Prey</td><td>2</td><td><b>3</b></td></tr>
 	<tr><td>Espaços de Tarefas de caça</td><td>2</td><td><b>3</b></td></tr>

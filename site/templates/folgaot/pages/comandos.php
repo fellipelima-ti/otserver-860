@@ -35,6 +35,7 @@ $grupos = [
 		['!missao', 'a missão do dia (experiência, gold e coringa de prey); !missao coletar / trocar'],
 		['!conquistas', 'suas conquistas e pontos'],
 		['!agenda', 'próximos eventos (invasões e Lua Vermelha)'],
+		['!refinar', 'refina o equipamento de +1 até +10 (só em protection zone, paga em gold); !refinar arma, escudo, elmo, armadura, calca ou bota'],
 		['!bless', 'compra as 5 bênçãos de uma vez (VIP tem 20% de desconto); !bless ver e !bless twist'],
 		['!guia', 'guia do jogador novo'],
 		['!vip', 'seu VIP, as vantagens e os pacotes'],
