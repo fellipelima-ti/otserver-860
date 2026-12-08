@@ -14,6 +14,7 @@ $TIPOS = [
 	'tarefas' => 'Tarefas de caça',
 	'conquistas' => 'Conquistas',
 	'arena' => 'Arena (duelos)',
+	'passe' => 'Passe do mês',
 	'guilds' => 'Guilds',
 ];
 $tipo = (string)($_GET['tipo'] ?? 'bosses');
@@ -42,6 +43,11 @@ try {
 		$linhas = $db->query('SELECT p.`name`, p.`level`, p.`vocation`, d.`vitorias` AS a, d.`derrotas` AS b
 			FROM `folgaot_duelos` d JOIN `players` p ON p.`id` = d.`player_id`
 			WHERE p.`group_id` <= 1 AND (d.`vitorias` + d.`derrotas`) > 0 ORDER BY a DESC, b ASC LIMIT 50')->fetchAll();
+	} elseif ($tipo === 'passe') {
+		$colunas = ['Nível do passe', 'Pontos'];
+		$linhas = $db->query('SELECT p.`name`, p.`level`, p.`vocation`, LEAST(30, FLOOR(x.`pontos` / 100)) AS a, x.`pontos` AS b
+			FROM `folgaot_passe` x JOIN `players` p ON p.`id` = x.`player_id`
+			WHERE x.`temporada` = ' . (int)date('Ym') . ' AND p.`group_id` <= 1 ORDER BY b DESC LIMIT 50')->fetchAll();
 	} elseif ($tipo === 'conquistas') {
 		$colunas = ['Conquistas'];
 		$linhas = $db->query('SELECT p.`name`, p.`level`, p.`vocation`, COUNT(*) AS a

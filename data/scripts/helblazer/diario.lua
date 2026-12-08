@@ -33,6 +33,7 @@ function diario.onSay(player, words, param)
 	player:setStorageValue(S.diarioSequencia, sequencia)
 	local texto = player:helblazerRecompensa(0, premio.gold, premio.coins, premio.pocoes)
 	player:getPosition():sendMagicEffect(CONST_ME_GIFT_WRAPS)
+	if folgaotPassePontos then folgaotPassePontos(player, PASSE.pontos.diario, "recompensa diaria") end
 
 	local proximo = HELBLAZER_DIARIO[dia % #HELBLAZER_DIARIO + 1]
 	local partesProximo = {}

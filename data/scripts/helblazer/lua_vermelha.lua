@@ -149,6 +149,7 @@ function morte.onDeath(creature, corpse, killer, mostDamageKiller)
 		if p then
 			Loja.addCoins(p:getAccountId(), LUA_VERMELHA.focParticipante)
 			if folgaotDarConquista then folgaotDarConquista(p, 511) end
+			if folgaotPassePontos then folgaotPassePontos(p, PASSE.pontos.luaVermelha, "Lua Vermelha") end
 			p:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("Voce ajudou a derrotar o %s e ganhou %d FolgaCoins!", NOME_BOSS, LUA_VERMELHA.focParticipante))
 			nomes[#nomes + 1] = p:getName()
 			if info.total > maiorDano then

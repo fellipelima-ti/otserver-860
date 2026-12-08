@@ -130,6 +130,7 @@ local COMANDOS = {
 	"  !missao - a missao do dia (experiencia, gold e coringa de prey); !missao coletar / trocar",
 	"  !conquistas - suas conquistas e pontos",
 	"  !agenda - proximos eventos (invasoes e Lua Vermelha)",
+	"  !passe - passe de temporada do mes (30 niveis, trilha gratis e VIP); !passe coletar",
 	"  !refinar - refina o equipamento de +1 ate +10 (arma, escudo, elmo, armadura, calca, bota)",
 	"  !bless - compra as 5 bencaos de uma vez (VIP: 20% de desconto); !bless ver / !bless twist",
 	"  !guia - guia do jogador novo",

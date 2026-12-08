@@ -121,6 +121,7 @@ local function coletar(player)
 	else
 		extra = string.format(" Dias seguidos: %d (a cada %d, +%d FolgaCoins).", seguidos, MISSAO.sequencia, MISSAO.focSequencia)
 	end
+	if folgaotPassePontos then folgaotPassePontos(player, PASSE.pontos.missao, "missao do dia") end
 	player:getPosition():sendMagicEffect(CONST_ME_FIREWORK_YELLOW)
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Missao] Missao do dia completa! +%d de experiencia, %d gold no banco e %d coringa de prey.%s",
 		exp, gold, MISSAO.coringas, extra))

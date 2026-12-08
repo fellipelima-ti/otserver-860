@@ -183,6 +183,9 @@ function folgaotIniciarTorneio()
 		return false, "Inscritos online insuficientes."
 	end
 	rodando = {rodada = 0, fila = {}, vencedores = lista, emLuta = 0, nomes = nomes, total = #lista}
+	for _, guid in ipairs(lista) do
+		if folgaotPassePontos then folgaotPassePontos(Player(guid), PASSE.pontos.torneio, "torneio da arena") end
+	end
 	anunciar(string.format("O torneio da arena comecou com %d lutadores! Boa sorte!", #lista))
 	if folgaotAvisoDiscord then
 		folgaotAvisoDiscord(string.format(":crossed_swords: O **torneio semanal da arena** comecou com %d lutadores!", #lista))

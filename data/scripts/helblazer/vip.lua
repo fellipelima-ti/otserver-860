@@ -230,6 +230,7 @@ function cmd.onSay(player, words, param)
 		"  - !autoloot: os itens da sua lista caem direto na LootFOC",
 		"  - !bless: 20% de desconto nas bencaos",
 		"  - !refinar: +5% de chance no refinamento",
+		"  - Passe de temporada: trilha VIP com FolgaCoins, mais gold e coringas (!passe)",
 		"  - Centro de Treino VIP (portal em Thais): 480 cabines, skills 50% mais rapido",
 		string.format("  - +%d%% de experiencia de monstros (+%d%% a mais nas cidades VIP e hunts VIP)", V.bonusExp, V.bonusExpCidadeVip or 0),
 		string.format("  - +%d%% de chance de item com raridade", math.floor((V.bonusRaridade - 1) * 100 + 0.5)),

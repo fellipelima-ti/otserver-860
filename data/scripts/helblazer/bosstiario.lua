@@ -134,6 +134,7 @@ function morte.onDeath(creature, corpse, killer, mostDamageKiller, lastHitUnjust
 		if p and not vistos[p:getGuid()] then
 			vistos[p:getGuid()] = true
 			contar(p, mt)
+			if folgaotPassePontos then folgaotPassePontos(p, PASSE.pontos.boss, "boss " .. mt:name()) end
 		end
 	end
 	return true
