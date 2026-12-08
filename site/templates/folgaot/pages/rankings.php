@@ -16,10 +16,13 @@ $TIPOS = [
 	'arena' => 'Arena (duelos)',
 	'passe' => 'Passe do mês',
 	'procurados' => 'Procurados (bounty)',
-	'guilds' => 'Guilds',
+	'guilds' => 'Guilds (nível)',
+	'guilds_media' => 'Guilds (level médio)',
+	'guilds_bosses' => 'Guilds (bosses)',
 ];
 $tipo = (string)($_GET['tipo'] ?? 'bosses');
 if (!isset($TIPOS[$tipo])) { $tipo = 'bosses'; }
+$ehGuild = strpos($tipo, 'guilds') === 0;
 
 $linhas = [];
 $colunas = [];
@@ -60,6 +63,16 @@ try {
 			FROM `player_storage` s JOIN `players` p ON p.`id` = s.`player_id`
 			WHERE s.`key` BETWEEN 300001 AND 300999 AND s.`value` > 0 AND p.`group_id` <= 1
 			GROUP BY s.`player_id` ORDER BY a DESC LIMIT 50')->fetchAll();
+	} elseif ($tipo === 'guilds_media') {
+		$colunas = ['Level médio', 'Membros'];
+		$linhas = $db->query('SELECT g.`name`, ROUND(AVG(p.`level`)) AS a, COUNT(*) AS b
+			FROM `guild_membership` m JOIN `guilds` g ON g.`id` = m.`guild_id` JOIN `players` p ON p.`id` = m.`player_id`
+			WHERE p.`group_id` <= 1 GROUP BY m.`guild_id` ORDER BY a DESC, b DESC LIMIT 50')->fetchAll();
+	} elseif ($tipo === 'guilds_bosses') {
+		$colunas = ['Bosses mortos', 'Membros caçadores'];
+		$linhas = $db->query('SELECT g.`name`, SUM(b.`mortes`) AS a, COUNT(DISTINCT b.`player_id`) AS b
+			FROM `folgaot_bosstiario` b JOIN `guild_membership` m ON m.`player_id` = b.`player_id` JOIN `guilds` g ON g.`id` = m.`guild_id`
+			GROUP BY m.`guild_id` ORDER BY a DESC LIMIT 50')->fetchAll();
 	} else {
 		$colunas = ['Level da guild', 'Pontos'];
 		$linhas = $db->query('SELECT g.`name`, gl.`nivel` AS a, gl.`pontos` AS b
@@ -83,12 +96,12 @@ try {
 
 <h2><?php echo fo_h($TIPOS[$tipo]); ?></h2>
 <table class="fo-tabela">
-	<tr><th>#</th><th><?php echo $tipo === 'guilds' ? 'Guild' : 'Personagem'; ?></th>
+	<tr><th>#</th><th><?php echo $ehGuild ? 'Guild' : 'Personagem'; ?></th>
 		<?php foreach ($colunas as $c) { echo '<th>' . fo_h($c) . '</th>'; } ?></tr>
 	<?php foreach ($linhas as $i => $l) { ?>
 	<tr>
 		<td><?php echo $i + 1; ?></td>
-		<?php if ($tipo === 'guilds') { ?>
+		<?php if ($ehGuild) { ?>
 		<td><b><a href="<?php echo getLink('guilds') . '/' . urlencode($l['name']); ?>"><?php echo fo_h($l['name']); ?></a></b></td>
 		<?php } else { ?>
 		<td><b><a href="<?php echo getLink('characters') . '/' . urlencode($l['name']); ?>"><?php echo fo_h($l['name']); ?></a></b>
