@@ -52837,14 +52837,15 @@
 		<attribute key="weight" value="1300" />
 		<attribute key="slottype" value="head" />
 	</item>
-	<item id="48715" article="a" name="falcon coif">
-		<attribute key="absorbpercentphysical" value="3" />
-		<attribute key="absorbpercentfire" value="10" />
-		<attribute key="skillshield" value="2" />
-		<attribute key="skilldist" value="2" />
-		<attribute key="armor" value="10" />
-		<attribute key="weight" value="2800" />
+	<item id="48715" article="o" name="elmo do falcao lendario">
+		<attribute key="description" value="Set Lendario do Falcao (Paladin, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
+		<attribute key="armor" value="13" />
+		<attribute key="skilldist" value="4" />
+		<attribute key="absorbpercentphysical" value="6" />
+		<attribute key="absorbpercentholy" value="6" />
 		<attribute key="slottype" value="head" />
+		<attribute key="showattributes" value="1" />
+		<attribute key="weight" value="2800" />
 	</item>
 	<item id="48716" article="a" name="falcon rod">
 		<attribute key="weapontype" value="wand" />
@@ -52880,16 +52881,15 @@
 		<attribute key="weight" value="18800" />
 		<attribute key="slottype" value="body" />
 	</item>
-	<item id="48720" name="falcon greaves">
-		<attribute key="absorbpercentphysical" value="7" />
-		<attribute key="absorbpercentice" value="7" />
-		<attribute key="skilldist" value="3" />
-		<attribute key="skillclub" value="3" />
-		<attribute key="skillaxe" value="3" />
-		<attribute key="skillsword" value="3" />
-		<attribute key="armor" value="10" />
-		<attribute key="weight" value="3600" />
+	<item id="48720" article="as" name="pernas do falcao lendarias">
+		<attribute key="description" value="Set Lendario do Falcao (Paladin, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
+		<attribute key="armor" value="14" />
+		<attribute key="skilldist" value="5" />
+		<attribute key="absorbpercentphysical" value="6" />
+		<attribute key="absorbpercentice" value="8" />
 		<attribute key="slottype" value="legs" />
+		<attribute key="showattributes" value="1" />
+		<attribute key="weight" value="3600" />
 	</item>
 	<item id="48721" article="a" name="falcon shield">
 		<attribute key="weapontype" value="shield" />
@@ -54297,12 +54297,16 @@
 		<attribute key="weight" value="2500" />
 		<attribute key="slottype" value="body" />
 	</item>
-	<item id="49424" article="a" name="pair of dreamwalkers">
-		<attribute key="absorbpercentpoison" value="8" />
-		<attribute key="magiclevelpoints" value="1" />
-		<attribute key="armor" value="2" />
-		<attribute key="weight" value="800" />
+	<item id="49424" article="as" name="botas dos magos lendarias">
+		<attribute key="description" value="Set Lendario dos Magos (Sorcerer e Druid, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
+		<attribute key="armor" value="5" />
+		<attribute key="speed" value="40" />
+		<attribute key="magiclevelpoints" value="2" />
+		<attribute key="absorbpercentphysical" value="5" />
+		<attribute key="absorbpercentdeath" value="5" />
 		<attribute key="slottype" value="feet" />
+		<attribute key="showattributes" value="1" />
+		<attribute key="weight" value="800" />
 	</item>
 	<item id="49425" article="an" name="energized limb">
 		<attribute key="weapontype" value="wand" />
@@ -61220,16 +61224,17 @@
 		<attribute key="defense" value="32" />
 		<attribute key="weight" value="7200" />
 	</item>
-	<item id="52617" article="a" name="fabulous legs">
-		<attribute key="absorbpercentphysical" value="4" />
-		<attribute key="absorbpercentfire" value="2" />
-		<attribute key="skilldist" value="2" />
-		<attribute key="skillclub" value="2" />
-		<attribute key="skillaxe" value="2" />
-		<attribute key="skillsword" value="2" />
-		<attribute key="armor" value="9" />
-		<attribute key="weight" value="5500" />
+	<item id="52617" article="as" name="pernas do tita lendarias">
+		<attribute key="description" value="Set Lendario do Tita (Knight, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
+		<attribute key="armor" value="16" />
+		<attribute key="skillsword" value="4" />
+		<attribute key="skillaxe" value="4" />
+		<attribute key="skillclub" value="4" />
+		<attribute key="absorbpercentphysical" value="7" />
+		<attribute key="absorbpercentice" value="8" />
 		<attribute key="slottype" value="legs" />
+		<attribute key="showattributes" value="1" />
+		<attribute key="weight" value="5500" />
 	</item>
 	<item id="52618" article="a" name="soulful legs">
 		<attribute key="absorbpercentholy" value="8" />
@@ -63983,17 +63988,17 @@
 		<attribute key="slottype" value="ring" />
 	</item>
 	<item id="54081" article="a" name="lion statue" />
-	<item id="54082" article="a" name="soulcutter">
+	<item id="54082" article="a" name="espada do tita lendaria">
+		<attribute key="description" value="Set Lendario do Tita (Knight, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
 		<attribute key="weapontype" value="sword" />
-		<attribute key="elementdeath" value="45" />
-		<attribute key="manaleechamount" value="300" />
-		<attribute key="manaleechchance" value="100" />
-		<attribute key="lifeleechamount" value="500" />
+		<attribute key="attack" value="64" />
+		<attribute key="defense" value="40" />
+		<attribute key="skillsword" value="6" />
+		<attribute key="criticalhitchance" value="10" />
+		<attribute key="criticalhitamount" value="25" />
 		<attribute key="lifeleechchance" value="100" />
-		<attribute key="skillsword" value="5" />
-		<attribute key="attack" value="7" />
-		<attribute key="extradef" value="3" />
-		<attribute key="defense" value="32" />
+		<attribute key="lifeleechamount" value="6" />
+		<attribute key="showattributes" value="1" />
 		<attribute key="weight" value="6300" />
 	</item>
 	<item id="54083" article="a" name="soulshredder">
@@ -64006,17 +64011,17 @@
 		<attribute key="defense" value="35" />
 		<attribute key="weight" value="8100" />
 	</item>
-	<item id="54084" article="a" name="soulbiter">
+	<item id="54084" article="o" name="machado do tita lendario">
+		<attribute key="description" value="Set Lendario do Tita (Knight, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
 		<attribute key="weapontype" value="axe" />
-		<attribute key="elementdeath" value="45" />
-		<attribute key="manaleechamount" value="300" />
-		<attribute key="manaleechchance" value="100" />
-		<attribute key="lifeleechamount" value="500" />
+		<attribute key="attack" value="65" />
+		<attribute key="defense" value="38" />
+		<attribute key="skillaxe" value="6" />
+		<attribute key="criticalhitchance" value="10" />
+		<attribute key="criticalhitamount" value="25" />
 		<attribute key="lifeleechchance" value="100" />
-		<attribute key="skillaxe" value="5" />
-		<attribute key="attack" value="7" />
-		<attribute key="extradef" value="3" />
-		<attribute key="defense" value="32" />
+		<attribute key="lifeleechamount" value="6" />
+		<attribute key="showattributes" value="1" />
 		<attribute key="weight" value="4000" />
 	</item>
 	<item id="54085" article="a" name="souleater">
@@ -64029,17 +64034,17 @@
 		<attribute key="defense" value="34" />
 		<attribute key="weight" value="7200" />
 	</item>
-	<item id="54086" article="a" name="soulcrusher">
+	<item id="54086" article="o" name="martelo do tita lendario">
+		<attribute key="description" value="Set Lendario do Tita (Knight, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
 		<attribute key="weapontype" value="club" />
-		<attribute key="elementice" value="46" />
-		<attribute key="manaleechamount" value="300" />
-		<attribute key="manaleechchance" value="100" />
-		<attribute key="lifeleechamount" value="500" />
+		<attribute key="attack" value="64" />
+		<attribute key="defense" value="40" />
+		<attribute key="skillclub" value="6" />
+		<attribute key="criticalhitchance" value="10" />
+		<attribute key="criticalhitamount" value="25" />
 		<attribute key="lifeleechchance" value="100" />
-		<attribute key="skillclub" value="5" />
-		<attribute key="attack" value="6" />
-		<attribute key="extradef" value="3" />
-		<attribute key="defense" value="33" />
+		<attribute key="lifeleechamount" value="6" />
+		<attribute key="showattributes" value="1" />
 		<attribute key="weight" value="4100" />
 	</item>
 	<item id="54087" article="a" name="soulmaimer">
@@ -64052,109 +64057,142 @@
 		<attribute key="defense" value="35" />
 		<attribute key="weight" value="8900" />
 	</item>
-	<item id="54088" article="a" name="soulbleeder">
+	<item id="54088" article="o" name="arco do falcao lendario">
+		<attribute key="description" value="Set Lendario do Falcao (Paladin, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
 		<attribute key="weapontype" value="distance" />
 		<attribute key="slottype" value="two-handed" />
-		<attribute key="ammotype" value="arrow" />
-		<attribute key="absorbpercentholy" value="7" />
-		<attribute key="criticalhitchance" value="1000" />
-		<attribute key="skilldist" value="4" />
-		<attribute key="hitchance" value="5" />
-		<attribute key="range" value="6" />
-		<attribute key="attack" value="8" />
+		<attribute key="range" value="7" />
+		<attribute key="attack" value="12" />
+		<attribute key="hitchance" value="10" />
+		<attribute key="skilldist" value="6" />
+		<attribute key="criticalhitchance" value="10" />
+		<attribute key="criticalhitamount" value="25" />
+		<attribute key="lifeleechchance" value="100" />
+		<attribute key="lifeleechamount" value="5" />
+		<attribute key="showattributes" value="1" />
 		<attribute key="weight" value="4700" />
 	</item>
-	<item id="54089" article="a" name="soulpiercer">
+	<item id="54089" article="a" name="besta do falcao lendaria">
+		<attribute key="description" value="Set Lendario do Falcao (Paladin, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
 		<attribute key="weapontype" value="distance" />
 		<attribute key="slottype" value="two-handed" />
-		<attribute key="ammotype" value="bolt" />
-		<attribute key="absorbpercentdeath" value="7" />
-		<attribute key="skilldist" value="4" />
-		<attribute key="hitchance" value="6" />
 		<attribute key="range" value="6" />
-		<attribute key="attack" value="9" />
+		<attribute key="attack" value="14" />
+		<attribute key="hitchance" value="8" />
+		<attribute key="skilldist" value="6" />
+		<attribute key="criticalhitchance" value="10" />
+		<attribute key="criticalhitamount" value="25" />
+		<attribute key="lifeleechchance" value="100" />
+		<attribute key="lifeleechamount" value="5" />
+		<attribute key="showattributes" value="1" />
 		<attribute key="weight" value="4000" />
 	</item>
-	<item id="54090" article="a" name="soultainter">
+	<item id="54090" article="a" name="varinha do arcano lendaria">
+		<attribute key="description" value="Set Lendario do Arcano (Sorcerer, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
 		<attribute key="weapontype" value="wand" />
-		<attribute key="shoottype" value="suddendeath" />
-		<attribute key="absorbpercentdeath" value="12" />
-		<attribute key="magiclevelpoints" value="5" />
-		<attribute key="range" value="6" />
+		<attribute key="range" value="7" />
+		<attribute key="magiclevelpoints" value="6" />
+		<attribute key="criticalhitchance" value="10" />
+		<attribute key="criticalhitamount" value="25" />
+		<attribute key="manaleechchance" value="100" />
+		<attribute key="manaleechamount" value="4" />
+		<attribute key="showattributes" value="1" />
 		<attribute key="weight" value="1900" />
 	</item>
-	<item id="54091" article="a" name="soulhexer">
+	<item id="54091" article="o" name="cajado da natureza lendario">
+		<attribute key="description" value="Set Lendario da Natureza (Druid, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
 		<attribute key="weapontype" value="wand" />
-		<attribute key="shoottype" value="smallice" />
-		<attribute key="absorbpercentice" value="12" />
-		<attribute key="magiclevelpoints" value="5" />
-		<attribute key="manaleechamount" value="300" />
+		<attribute key="range" value="7" />
+		<attribute key="magiclevelpoints" value="6" />
+		<attribute key="criticalhitchance" value="10" />
+		<attribute key="criticalhitamount" value="25" />
 		<attribute key="manaleechchance" value="100" />
-		<attribute key="lifeleechamount" value="500" />
-		<attribute key="lifeleechchance" value="100" />
-		<attribute key="range" value="6" />
+		<attribute key="manaleechamount" value="4" />
+		<attribute key="showattributes" value="1" />
 		<attribute key="weight" value="2500" />
 	</item>
-	<item id="54092" article="a" name="soulshanks">
-		<attribute key="absorbpercentdeath" value="10" />
-		<attribute key="magiclevelpoints" value="3" />
-		<attribute key="armor" value="10" />
-		<attribute key="weight" value="3800" />
+	<item id="54092" article="as" name="pernas da natureza lendarias">
+		<attribute key="description" value="Set Lendario da Natureza (Druid, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
+		<attribute key="armor" value="12" />
+		<attribute key="magiclevelpoints" value="4" />
+		<attribute key="absorbpercentice" value="8" />
+		<attribute key="absorbpercentdeath" value="6" />
 		<attribute key="slottype" value="legs" />
+		<attribute key="showattributes" value="1" />
+		<attribute key="weight" value="3800" />
 	</item>
-	<item id="54093" article="a" name="soulstrider">
+	<item id="54093" article="as" name="pernas do arcano lendarias">
+		<attribute key="description" value="Set Lendario do Arcano (Sorcerer, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
+		<attribute key="armor" value="12" />
+		<attribute key="magiclevelpoints" value="4" />
+		<attribute key="absorbpercentfire" value="8" />
+		<attribute key="absorbpercentdeath" value="6" />
+		<attribute key="slottype" value="legs" />
+		<attribute key="showattributes" value="1" />
+		<attribute key="weight" value="3800" />
+	</item>
+	<item id="54094" article="a" name="armadura do falcao lendaria">
+		<attribute key="description" value="Set Lendario do Falcao (Paladin, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
+		<attribute key="armor" value="22" />
+		<attribute key="skilldist" value="6" />
+		<attribute key="absorbpercentphysical" value="8" />
 		<attribute key="absorbpercentfire" value="10" />
-		<attribute key="magiclevelpoints" value="3" />
-		<attribute key="armor" value="10" />
-		<attribute key="weight" value="3800" />
-		<attribute key="slottype" value="legs" />
-	</item>
-	<item id="54094" article="a" name="soulshell">
-		<attribute key="absorbpercentphysical" value="3" />
-		<attribute key="absorbpercentfire" value="15" />
-		<attribute key="skilldist" value="4" />
-		<attribute key="armor" value="18" />
+		<attribute key="slottype" value="body" />
+		<attribute key="showattributes" value="1" />
 		<attribute key="weight" value="12300" />
-		<attribute key="slottype" value="body" />
 	</item>
-	<item id="54095" article="a" name="soulmantle">
-		<attribute key="absorbpercentphysical" value="4" />
-		<attribute key="magiclevelpoints" value="4" />
-		<attribute key="armor" value="17" />
+	<item id="54095" article="o" name="manto do arcano lendario">
+		<attribute key="description" value="Set Lendario do Arcano (Sorcerer, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
+		<attribute key="armor" value="19" />
+		<attribute key="magiclevelpoints" value="6" />
+		<attribute key="absorbpercentphysical" value="6" />
+		<attribute key="absorbpercentenergy" value="10" />
+		<attribute key="slottype" value="body" />
+		<attribute key="showattributes" value="1" />
 		<attribute key="weight" value="2400" />
-		<attribute key="slottype" value="body" />
 	</item>
-	<item id="54096" article="a" name="soulshroud">
+	<item id="54096" article="o" name="manto da natureza lendario">
+		<attribute key="description" value="Set Lendario da Natureza (Druid, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
+		<attribute key="armor" value="19" />
+		<attribute key="magiclevelpoints" value="6" />
+		<attribute key="absorbpercentphysical" value="6" />
 		<attribute key="absorbpercentdeath" value="10" />
-		<attribute key="magiclevelpoints" value="4" />
-		<attribute key="armor" value="17" />
-		<attribute key="weight" value="2400" />
 		<attribute key="slottype" value="body" />
+		<attribute key="showattributes" value="1" />
+		<attribute key="weight" value="2400" />
 	</item>
-	<item id="54097" name="pair of soulwalkers">
-		<attribute key="absorbpercentphysical" value="7" />
-		<attribute key="absorbpercentfire" value="5" />
-		<attribute key="skillclub" value="1" />
-		<attribute key="skillaxe" value="1" />
-		<attribute key="skillsword" value="1" />
-		<attribute key="speed" value="15" />
-		<attribute key="armor" value="4" />
-		<attribute key="weight" value="1300" />
+	<item id="54097" article="as" name="botas do tita lendarias">
+		<attribute key="description" value="Set Lendario do Tita (Knight, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
+		<attribute key="armor" value="6" />
+		<attribute key="speed" value="40" />
+		<attribute key="skillsword" value="2" />
+		<attribute key="skillaxe" value="2" />
+		<attribute key="skillclub" value="2" />
+		<attribute key="absorbpercentphysical" value="6" />
+		<attribute key="absorbpercentenergy" value="6" />
 		<attribute key="slottype" value="feet" />
+		<attribute key="showattributes" value="1" />
+		<attribute key="weight" value="1300" />
 	</item>
-	<item id="54098" name="pair of soulstalkers">
+	<item id="54098" article="as" name="botas do falcao lendarias">
+		<attribute key="description" value="Set Lendario do Falcao (Paladin, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
+		<attribute key="armor" value="5" />
+		<attribute key="speed" value="45" />
+		<attribute key="skilldist" value="2" />
 		<attribute key="absorbpercentphysical" value="5" />
-		<attribute key="skilldist" value="1" />
-		<attribute key="speed" value="20" />
-		<attribute key="armor" value="3" />
-		<attribute key="weight" value="1300" />
+		<attribute key="absorbpercentenergy" value="6" />
 		<attribute key="slottype" value="feet" />
+		<attribute key="showattributes" value="1" />
+		<attribute key="weight" value="1300" />
 	</item>
-	<item id="54099" article="a" name="soulbastion">
+	<item id="54099" article="o" name="bastiao do tita lendario">
+		<attribute key="description" value="Set Lendario do Tita (Knight, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
 		<attribute key="weapontype" value="shield" />
+		<attribute key="defense" value="52" />
+		<attribute key="skillshield" value="5" />
 		<attribute key="absorbpercentphysical" value="10" />
 		<attribute key="absorbpercentdeath" value="10" />
-		<attribute key="defense" value="42" />
+		<attribute key="showattributes" value="1" />
 		<attribute key="weight" value="5800" />
 	</item>
 	<item id="54100" name="Katex' blood">
@@ -64388,22 +64426,29 @@
 		<attribute key="defense" value="31" />
 		<attribute key="weight" value="7500" />
 	</item>
-	<item id="54156" article="a" name="lion spangenhelm">
-		<attribute key="absorbpercentphysical" value="3" />
-		<attribute key="absorbpercentpoison" value="5" />
-		<attribute key="skilldist" value="2" />
-		<attribute key="armor" value="7" />
-		<attribute key="weight" value="3000" />
-		<attribute key="slottype" value="head" />
-	</item>
-	<item id="54157" article="a" name="lion plate">
+	<item id="54156" article="o" name="elmo do tita lendario">
+		<attribute key="description" value="Set Lendario do Tita (Knight, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
+		<attribute key="armor" value="15" />
+		<attribute key="skillsword" value="4" />
+		<attribute key="skillaxe" value="4" />
+		<attribute key="skillclub" value="4" />
 		<attribute key="absorbpercentphysical" value="6" />
-		<attribute key="skillclub" value="3" />
-		<attribute key="skillaxe" value="3" />
-		<attribute key="skillsword" value="3" />
-		<attribute key="armor" value="17" />
-		<attribute key="weight" value="15000" />
+		<attribute key="absorbpercentdeath" value="6" />
+		<attribute key="slottype" value="head" />
+		<attribute key="showattributes" value="1" />
+		<attribute key="weight" value="3000" />
+	</item>
+	<item id="54157" article="a" name="armadura do tita lendaria">
+		<attribute key="description" value="Set Lendario do Tita (Knight, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
+		<attribute key="armor" value="26" />
+		<attribute key="skillsword" value="5" />
+		<attribute key="skillaxe" value="5" />
+		<attribute key="skillclub" value="5" />
+		<attribute key="absorbpercentphysical" value="10" />
+		<attribute key="absorbpercentfire" value="8" />
 		<attribute key="slottype" value="body" />
+		<attribute key="showattributes" value="1" />
+		<attribute key="weight" value="15000" />
 	</item>
 	<item id="54158" article="a" name="lion amulet">
 		<attribute key="description" value="The heraldic animal of the Order of the Lion is emblazoned on this imposing amulet. It is worn with pride by true knights of the lion" />
@@ -68374,32 +68419,44 @@
 		<attribute key="magiclevelpoints" value="2" />
 		<attribute key="weight" value="3700" />
 	</item>
-	<item id="56670" article="a" name="eldritch cowl">
-		<attribute key="absorbpercentice" value="7" />
-		<attribute key="armor" value="7" />
-		<attribute key="magiclevelpoints" value="2" />
-		<attribute key="weight" value="2600" />
-		<attribute key="slottype" value="head" />
-	</item>
-	<item id="56671" article="a" name="eldritch hood">
-		<attribute key="absorbpercentpoison" value="7" />
-		<attribute key="armor" value="7" />
-		<attribute key="magiclevelpoints" value="2" />
-		<attribute key="weight" value="2700" />
-		<attribute key="slottype" value="head" />
-	</item>
-	<item id="56672" article="a" name="eldritch folio">
-		<attribute key="weapontype" value="shield" />
-		<attribute key="absorbpercentpoison" value="6" />
+	<item id="56670" article="o" name="capuz do arcano lendario">
+		<attribute key="description" value="Set Lendario do Arcano (Sorcerer, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
+		<attribute key="armor" value="10" />
 		<attribute key="magiclevelpoints" value="4" />
-		<attribute key="defense" value="21" />
+		<attribute key="absorbpercentfire" value="8" />
+		<attribute key="absorbpercentenergy" value="6" />
+		<attribute key="slottype" value="head" />
+		<attribute key="showattributes" value="1" />
+		<attribute key="weight" value="2600" />
+	</item>
+	<item id="56671" article="o" name="capuz da natureza lendario">
+		<attribute key="description" value="Set Lendario da Natureza (Druid, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
+		<attribute key="armor" value="10" />
+		<attribute key="magiclevelpoints" value="4" />
+		<attribute key="absorbpercentice" value="8" />
+		<attribute key="absorbpercentearth" value="6" />
+		<attribute key="slottype" value="head" />
+		<attribute key="showattributes" value="1" />
+		<attribute key="weight" value="2700" />
+	</item>
+	<item id="56672" article="o" name="grimorio do arcano lendario">
+		<attribute key="description" value="Set Lendario do Arcano (Sorcerer, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
+		<attribute key="weapontype" value="shield" />
+		<attribute key="defense" value="26" />
+		<attribute key="magiclevelpoints" value="6" />
+		<attribute key="absorbpercentphysical" value="6" />
+		<attribute key="absorbpercentenergy" value="6" />
+		<attribute key="showattributes" value="1" />
 		<attribute key="weight" value="2800" />
 	</item>
-	<item id="56673" article="a" name="eldritch tome">
+	<item id="56673" article="o" name="tomo da natureza lendario">
+		<attribute key="description" value="Set Lendario da Natureza (Druid, level 600+). Set completo: +10% de vida e mana. Da quest A Cripta dos Lendarios." />
 		<attribute key="weapontype" value="shield" />
-		<attribute key="absorbpercentfire" value="6" />
-		<attribute key="magiclevelpoints" value="4" />
-		<attribute key="defense" value="21" />
+		<attribute key="defense" value="26" />
+		<attribute key="magiclevelpoints" value="6" />
+		<attribute key="absorbpercentphysical" value="6" />
+		<attribute key="absorbpercentice" value="6" />
+		<attribute key="showattributes" value="1" />
 		<attribute key="weight" value="2600" />
 	</item>
 	<item id="56674" article="a" name="eldritch rod">
