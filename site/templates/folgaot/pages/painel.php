@@ -49,6 +49,8 @@ $bounties = fo_q($db, 'SELECT b.`quando`, b.`valor`, a.`name` AS alvo, c.`name` 
 $contas = (int)fo_v($db, 'SELECT COUNT(*) FROM `accounts`');
 $novos = (int)fo_v($db, 'SELECT COUNT(*) FROM `players` WHERE `created` > ' . ($agora - 86400));
 $vips = (int)fo_v($db, 'SELECT COUNT(*) FROM `accounts` WHERE `vip_ate` > ' . $agora);
+$suspeitas = fo_q($db, 'SELECT s.`quando`, s.`tipo`, s.`detalhe`, p.`name` FROM `folgaot_suspeitas` s LEFT JOIN `players` p ON p.`id` = s.`player_id` ORDER BY s.`id` DESC LIMIT 25');
+$suspeitasDia = (int)fo_v($db, 'SELECT COUNT(*) FROM `folgaot_suspeitas` WHERE `quando` > ' . ($agora - 86400));
 $castelo = fo_v($db, "SELECT `valor` FROM `folgaot_hoje` WHERE `chave` = 'castelo'");
 ?>
 <div class="fo-hero">
@@ -66,6 +68,7 @@ $castelo = fo_v($db, "SELECT `valor` FROM `folgaot_hoje` WHERE `chave` = 'castel
 		['FOC gastos na Store (7 dias)', fo_num($focSemana)],
 		['Gold nos bancos', fo_num($ouroBanco)],
 		['Dona do castelo', $castelo ?: '-'],
+		['Suspeitas de bot (24h)', $suspeitasDia],
 	] as $c) { ?>
 	<div style="flex:1 1 160px;padding:10px 12px;border:1px solid var(--borda, #6b5a3a);border-radius:6px">
 		<small><?php echo fo_h($c[0]); ?></small><br><b style="font-size:1.3em"><?php echo fo_h($c[1]); ?></b>
@@ -83,6 +86,15 @@ $castelo = fo_v($db, "SELECT `valor` FROM `folgaot_hoje` WHERE `chave` = 'castel
 		<td><?php echo fo_h($t['estado']); ?></td><td><?php echo fo_quando($t['atualizado']); ?></td>
 	</tr>
 	<?php } if (!$tickets) { echo '<tr><td colspan="5">Nenhum chamado aberto.</td></tr>'; } ?>
+</table>
+
+<h2>Suspeitas do anti-bot</h2>
+<p><small>Só avisos: confira no jogo antes de punir (<code>/suspeitas</code> mostra as mesmas). Caça sem nenhuma pausa por horas ou muitos personagens no mesmo IP.</small></p>
+<table class="fo-tabela">
+	<tr><th>Quando</th><th>Personagem</th><th>Tipo</th><th>Detalhe</th></tr>
+	<?php foreach ($suspeitas as $s) { ?>
+	<tr><td><?php echo fo_quando($s['quando']); ?></td><td><?php echo fo_h($s['name'] ?? '-'); ?></td><td><?php echo fo_h($s['tipo']); ?></td><td><?php echo fo_h($s['detalhe']); ?></td></tr>
+	<?php } if (!$suspeitas) { echo '<tr><td colspan="4">Nenhuma suspeita.</td></tr>'; } ?>
 </table>
 
 <h2>Jogadores online (<?php echo count($online); ?>)</h2>
