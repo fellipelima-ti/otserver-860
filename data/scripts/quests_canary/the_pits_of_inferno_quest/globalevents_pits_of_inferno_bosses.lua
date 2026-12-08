@@ -9,17 +9,30 @@ local spawns = {
 	[7] = { position = Position(32785, 32290, 15), monster = "The Handmaiden" },
 }
 
+-- FolgaOt: um dos Ruthless Seven a cada 4 horas (sem repetir quem ainda esta vivo), com anuncio no jogo e no Discord
 local pitsOfInfernoBosses = GlobalEvent("PitsOfInfernoBosses")
 function pitsOfInfernoBosses.onThink(interval, lastExecution)
-	local spawn = spawns[math.random(#spawns)]
-	local monster = Game.createMonster(spawn.monster, spawn.position, true, true)
-
-	if not monster then
-		print("[PitsOfInfernoBosses] - Failed to spawn {}", rand.bossName)
+	local livres = {}
+	for _, s in ipairs(spawns) do
+		if not Creature(s.monster) then
+			livres[#livres + 1] = s
+		end
+	end
+	if #livres == 0 then
 		return true
+	end
+	local spawn = livres[math.random(#livres)]
+	local monster = Game.createMonster(spawn.monster, spawn.position, true, true)
+	if not monster then
+		print("[PitsOfInfernoBosses] nao conseguiu criar " .. spawn.monster)
+		return true
+	end
+	Game.broadcastMessage(string.format("[Pits of Inferno] %s despertou nas profundezas da Pits of Inferno!", spawn.monster), MESSAGE_STATUS_WARNING)
+	if folgaotAvisoDiscord then
+		folgaotAvisoDiscord(string.format(":fire: **%s** despertou na Pits of Inferno!", spawn.monster))
 	end
 	return true
 end
 
-pitsOfInfernoBosses:interval(46800000)
+pitsOfInfernoBosses:interval(4 * 60 * 60 * 1000)
 pitsOfInfernoBosses:register()

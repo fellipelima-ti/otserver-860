@@ -50,7 +50,8 @@ function pitsOfInfernoLevers.onUse(player, item, fromPosition, target, toPositio
 	if QC.uid_of(item) > 2049 and QC.uid_of(item) < 2065 then
 		local number = QC.uid_of(item) - 2049
 		if leverCount + 1 ~= number then
-			return false
+			player:say(string.format("Esta e a %s alavanca: ela so se move depois da anterior (agora: %d de 15).", text[number], leverCount), TALKTYPE_MONSTER_SAY, false, player, toPosition)
+			return true
 		end
 
 		Game.setStorageValue(QS["GlobalStorage.PitsOfInfernoLevers"], number)
