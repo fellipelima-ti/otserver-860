@@ -2,6 +2,7 @@
 	FolgaOt - agenda de eventos (dias e horarios fixos, horario do servidor)
 	  - Invasao nas cidades: todo dia as 15:00 e as 21:00 (cidade sorteada);
 	  - Torneio da arena: sabado as 20:00 (torneio_arena.lua);
+	  - Guerra pelo Castelo: domingo as 19:00 (castelo_guild.lua);
 	  - Noite da Lua Vermelha: sexta e sabado as 22:00.
 	Avisa o servidor todo 15 e 5 minutos antes. As invasoes e luas surpresa continuam acontecendo tambem.
 	O site mostra a agenda (pagina Eventos): o servidor grava os proximos 7 dias na tabela folgaot_agenda.
@@ -19,6 +20,9 @@ AGENDA = {
 	{nome = "Torneio da arena", hora = "20:00", dias = {7},
 		descricao = "Mata-mata de duelos 1x1 entre os inscritos (!torneio entrar). Campeao ganha 50 FolgaCoins, vice 20.",
 		iniciar = function() return folgaotIniciarTorneio and folgaotIniciarTorneio() end},
+	{nome = "Guerra pelo Castelo", hora = "19:00", dias = {1},
+		descricao = "Guilds disputam o castelo (!castelo entrar): quem dominar o cristal no fim fica com +10% de experiencia ate a proxima guerra.",
+		iniciar = function() return folgaotIniciarCastelo and folgaotIniciarCastelo() end},
 	{nome = "Noite da Lua Vermelha", hora = "22:00", dias = {6, 7},
 		descricao = "Ceu vermelho, monstros mais fortes, +50% de experiencia, 3x itens raros e o Senhor da Lua Vermelha.",
 		iniciar = function() return folgaotIniciarLuaVermelha and folgaotIniciarLuaVermelha() end},

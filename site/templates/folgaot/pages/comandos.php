@@ -36,6 +36,7 @@ $grupos = [
 		['!conquistas', 'suas conquistas e pontos'],
 		['!agenda', 'próximos eventos (invasões e Lua Vermelha)'],
 		['!guild', 'nível da guild; !guild banco mostra o cofre da guild, !guild depositar 100k e !guild sacar 100k (líder e vice-líderes)'],
+		['!castelo', 'dono do castelo e próxima guerra (domingo 19:00); !castelo entrar / !castelo sair durante a guerra'],
 		['!bounty', 'mais procurados; !bounty nome, valor põe a cabeça de alguém a prêmio (mínimo 50.000 gold, taxa de 10%)'],
 		['!passe', 'passe de temporada do mês: 30 níveis com recompensas grátis e VIP; !passe coletar'],
 		['!refinar', 'refina o equipamento de +1 até +10 (só em protection zone, paga em gold); !refinar arma, escudo, elmo, armadura, calca ou bota; acrescente "protegido" para usar a pedra de proteção'],

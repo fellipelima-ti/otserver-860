@@ -131,6 +131,7 @@ local COMANDOS = {
 	"  !conquistas - suas conquistas e pontos",
 	"  !agenda - proximos eventos (invasoes e Lua Vermelha)",
 	"  !guild - nivel da guild; !guild banco / depositar <valor> / sacar <valor> (lider e vices)",
+	"  !castelo - dono do castelo e guerra de domingo 19:00; !castelo entrar / sair",
 	"  !bounty - mais procurados; !bounty nome, valor poe a cabeca de alguem a premio (minimo 50k, taxa 10%)",
 	"  !passe - passe de temporada do mes (30 niveis, trilha gratis e VIP); !passe coletar",
 	"  !refinar - refina o equipamento de +1 ate +10 (arma, escudo, elmo, armadura, calca, bota); !refinar arma protegido usa a pedra de protecao",

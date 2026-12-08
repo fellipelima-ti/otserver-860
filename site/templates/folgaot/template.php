@@ -174,6 +174,7 @@ $folgaUri = trim(explode('?', URI)[0] ?? '', '/');
 			<h3>Hoje no FolgaOt</h3>
 			<?php if (!empty($folgaHoje['criatura'])) { ?><p>&#9876; Criatura do dia: <b><?php echo htmlspecialchars($folgaHoje['criatura']); ?></b> <small>(+50% exp, loot em dobro)</small></p><?php } ?>
 			<?php if (!empty($folgaHoje['boss'])) { ?><p>&#9760; Boss do dia: <b><?php echo htmlspecialchars($folgaHoje['boss']); ?></b> <small>(recompensa em dobro)</small></p><?php } ?>
+			<?php if (!empty($folgaHoje['castelo'])) { ?><p>&#127984; Dona do castelo: <b><?php echo htmlspecialchars($folgaHoje['castelo']); ?></b> <small>(+10% exp)</small></p><?php } ?>
 			<?php if (!empty($folgaHoje['evento'])) { ?><p>&#9733; <b><?php echo htmlspecialchars($folgaHoje['evento']); ?></b></p><?php } ?>
 			<?php if ($folgaProximo) { ?><p>&#9200; Próximo evento: <b><?php echo htmlspecialchars($folgaProximo['nome']); ?></b> às <?php echo date('H:i', (int)$folgaProximo['inicio']); ?><?php echo date('Y-m-d', (int)$folgaProximo['inicio']) !== date('Y-m-d') ? ' (' . date('d/m', (int)$folgaProximo['inicio']) . ')' : ''; ?></p><?php } ?>
 			<a class="fo-link" href="<?php echo getLink('eventos'); ?>">Agenda de eventos</a>

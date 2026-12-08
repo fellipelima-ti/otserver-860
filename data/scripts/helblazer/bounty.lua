@@ -156,6 +156,10 @@ function morte.onDeath(player, corpse, killer, mostDamageKiller, lastHitUnjustif
 	if folgaotEmDuelo and folgaotEmDuelo(player:getGuid()) then
 		return true
 	end
+	local tile = Tile(player:getPosition())
+	if tile and tile:hasFlag(TILESTATE_PVPZONE) then
+		return true -- arena, castelo e outras areas de PvP nao contam
+	end
 	local premio = premioDe(player:getGuid())
 	if premio <= 0 then
 		return true
