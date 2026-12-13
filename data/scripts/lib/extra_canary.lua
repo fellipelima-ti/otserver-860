@@ -605,6 +605,76 @@ if not Monster.setType then
 	end
 end
 
+-- ------------------------------------------------------------------ mapas extras do Canary (Game.loadMap)
+-- O Game.loadMap do nosso TFS soma itens no piso e nao avisa os clientes. Mapas extras convertidos por
+-- tools/mapa_extra_lua.py viram tabelas Lua ({x, y, z, "chao item..."}) e aqui o conteudo de cada piso e refeito.
+-- CanaryMapasExtra[caminho] = lista de pisos (cada arquivo gerado registra os seus).
+CanaryMapasExtra = CanaryMapasExtra or {}
+
+local function itensDoTexto(texto)
+	local lista = {}
+	for parte in texto:gmatch("%S+") do
+		local id, resto = parte:match("^(%d+)(.*)$")
+		local item = {id = tonumber(id), n = 1}
+		item.n = tonumber(resto:match("x(%d+)") or 1)
+		local x, y, z = resto:match(">(%d+),(%d+),(%d+)")
+		if x then item.tele = Position(tonumber(x), tonumber(y), tonumber(z)) end
+		item.aid = tonumber(resto:match("@(%d+)") or 0)
+		lista[#lista + 1] = item
+	end
+	return lista
+end
+
+function CanaryRefazerPiso(pos, lista)
+	local tile = Tile(pos)
+	if not tile then return false end
+	for _, it in ipairs(tile:getItems() or {}) do it:remove() end
+	local chao = tile:getGround()
+	for i, item in ipairs(lista) do
+		if i == 1 and ItemType(item.id):isGroundTile() then
+			if chao then
+				if chao:getId() ~= item.id then chao:transform(item.id) end
+			else
+				Game.createItem(item.id, 1, pos)
+			end
+		else
+			local novo = Game.createItem(item.id, item.n, pos)
+			if novo then
+				if item.tele then novo:setDestination(item.tele) end
+				if item.aid > 0 then novo:setActionId(item.aid) end
+			end
+		end
+	end
+	return true
+end
+
+-- aplica uma lista de pisos {x, y, z, "texto"}; devolve quantos foram refeitos
+function CanaryAplicarPisos(pisos)
+	local n = 0
+	for _, t in ipairs(pisos or {}) do
+		t.lista = t.lista or itensDoTexto(t[4])
+		if CanaryRefazerPiso(Position(t[1], t[2], t[3]), t.lista) then n = n + 1 end
+	end
+	return n
+end
+
+if Game.loadMap and not CanaryLoadMapC then
+	CanaryLoadMapC = Game.loadMap
+	function Game.loadMap(caminho)
+		if CanaryMapasExtra[caminho] then
+			CanaryAplicarPisos(CanaryMapasExtra[caminho])
+			return true
+		end
+		local f = io.open(caminho, "rb")
+		if not f then
+			print(">> [Aviso] Game.loadMap: o mapa " .. caminho .. " nao existe aqui, ignorado.")
+			return false
+		end
+		f:close()
+		return CanaryLoadMapC(caminho)
+	end
+end
+
 -- ------------------------------------------------------------------ onPeriodChange (dia/noite) do Canary
 -- GlobalEvent.onPeriodChange nao existe aqui: CanaryPeriodChange("nome") devolve um objeto que guarda a funcao, e
 -- extra_canary_eventos.lua confere getWorldTime() a cada 10 s e chama quando o periodo muda.
