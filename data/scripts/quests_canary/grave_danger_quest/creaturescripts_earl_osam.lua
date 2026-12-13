@@ -99,6 +99,7 @@ end
 local earl_osam_transform = CreatureEvent("earl_osam_transform")
 
 function earl_osam_transform.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	local players = Game.getSpectators(config.centerRoom, false, true, config.x, config.x, config.y, config.y)
 	for _, player in pairs(players) do
 		if player:isPlayer() then

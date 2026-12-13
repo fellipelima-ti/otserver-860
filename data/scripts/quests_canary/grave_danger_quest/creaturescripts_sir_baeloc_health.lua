@@ -4,6 +4,7 @@ local sir_baeloc_health = CreatureEvent("sir_baeloc_health")
 sir_baeloc_health:type("healthchange")
 
 function sir_baeloc_health.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	if primaryType == COMBAT_HEALING then
 		return primaryDamage, primaryType, -secondaryDamage, secondaryType
 	end

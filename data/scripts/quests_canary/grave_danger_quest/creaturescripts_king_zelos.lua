@@ -36,6 +36,7 @@ local config = {
 local zelos_damage = CreatureEvent("zelos_damage")
 
 function zelos_damage.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	if primaryType ~= COMBAT_HEALING then
 		local storage = creature:getStorageValue(1)
 
@@ -233,6 +234,7 @@ local rewar_the_bloody = CreatureEvent("rewar_the_bloody")
 rewar_the_bloody:type("healthchange")
 
 function rewar_the_bloody.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	if primaryType == COMBAT_HEALING then
 		return primaryDamage, primaryType, -secondaryDamage, secondaryType
 	end

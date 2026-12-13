@@ -17,6 +17,7 @@ local redItems = {
 local creaturescripts_asuras_mechanic = CreatureEvent("AsurasMechanic")
 
 function creaturescripts_asuras_mechanic.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	if not attacker or not creature then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end

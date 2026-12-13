@@ -24,6 +24,7 @@ import sys
 
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from estender_itens import ler_otb  # noqa: E402
+from canary_comum import dano_positivo  # noqa: E402
 
 LIB = 'data/scripts/lib/quests_soulwar.lua'
 SAIDA = 'data/scripts/quests_canary/soul_war'
@@ -71,6 +72,7 @@ def converter_ids(s, conv):
 
 def portar(s, conv, chave):
 	s = converter_ids(s, conv)
+	s = dano_positivo(s)
 	acoes = set(re.findall(r'local\s+(\w+)\s*=\s*Action\(\)', s))
 	s = re.sub(r'\b(\w+):position\(', lambda m: 'QC.pos_A(%s, ' % m.group(1) if m.group(1) in acoes else m.group(0), s)
 	for velho, novo in AJUSTES.get(chave, []):

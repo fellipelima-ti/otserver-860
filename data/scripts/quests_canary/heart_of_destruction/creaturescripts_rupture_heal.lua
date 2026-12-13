@@ -2,6 +2,7 @@
 local ruptureHeal = CreatureEvent("RuptureHeal")
 
 function ruptureHeal.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	local resonanceActive = QC.gsv(QS["GlobalStorage.HeartOfDestruction.RuptureResonanceActive"])
 	if attacker and attacker:isPlayer() and resonanceActive == 1 then
 		local healthGain = math.random(5000, 10000)

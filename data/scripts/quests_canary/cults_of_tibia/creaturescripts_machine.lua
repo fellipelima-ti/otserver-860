@@ -61,6 +61,7 @@ machineDeath:register()
 
 local machineHealth = CreatureEvent("MachineHealth")
 function machineHealth.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	local frompos = Position(33123, 31846, 15) -- Checagem
 	local topos = Position(33149, 31871, 15) -- Checagem
 

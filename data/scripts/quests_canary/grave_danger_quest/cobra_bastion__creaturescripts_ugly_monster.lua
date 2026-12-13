@@ -19,6 +19,7 @@ local creatureToSpawn = {}
 
 local uglyMonsterSpawn = CreatureEvent("UglyMonsterSpawn")
 function uglyMonsterSpawn.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	if not creature then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end
@@ -68,6 +69,7 @@ uglyMonsterDeath:register()
 
 local uglyMonsterDrop = CreatureEvent("UglyMonsterDrop")
 function uglyMonsterDrop.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	local chance = math.random(100)
 	if chance == 100 then
 		chance = math.random(100)

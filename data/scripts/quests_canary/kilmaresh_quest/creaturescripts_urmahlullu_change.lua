@@ -63,6 +63,7 @@ local function changeStage(cid, stage)
 end
 
 function urmahlulluChanges.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	if not creature then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end

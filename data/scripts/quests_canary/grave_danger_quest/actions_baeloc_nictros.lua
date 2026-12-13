@@ -83,6 +83,7 @@ lever:register()
 local BossHealthCheck = CreatureEvent("BossHealthCheck")
 
 function BossHealthCheck.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	if not creature or not creature:isMonster() then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end

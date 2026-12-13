@@ -1,6 +1,7 @@
 -- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
 local healthForgotten = CreatureEvent("HealthForgotten")
 function healthForgotten.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	local name = creature:getName():lower()
 	if name == "lady tenebris" then
 		local spectators = Game.getSpectators(creature:getPosition(), false, false, 7, 7, 7, 7)

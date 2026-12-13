@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<npc name="Captain Haba" script="global/Captain Haba.lua" walkinterval="2000" floorchange="0">
-<health now="100" max="100"/>
-<look type="98" head="0" body="0" legs="0" feet="0" addons="2"/>
-<parameters>
-<parameter key="message_farewell" value="Tchau." />
-<parameter key="message_walkaway" value="Tchau." />
- <parameter key="message_greet" value="Harrr, marinheiro de agua doce, o que voce quer?"/>
-</parameters>
+<!-- FolgaOt: NPC do Canary (tools/converter_npcs_canary.py) -->
+<npc name="Captain Haba" script="canary/captain_haba.lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="98" head="0" body="0" legs="0" feet="0" addons="0" />
 </npc>

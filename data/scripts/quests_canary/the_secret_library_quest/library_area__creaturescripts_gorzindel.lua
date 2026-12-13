@@ -56,6 +56,7 @@ creaturescripts_gorzindel:register()
 local creaturescripts_gorzindel = CreatureEvent("gorzindelHealth")
 
 function creaturescripts_gorzindel.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	primaryDamage = 0
 	secondaryDamage = 0
 	return primaryDamage, primaryType, secondaryDamage, secondaryType

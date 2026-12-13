@@ -25,6 +25,7 @@ creaturescripts_library_mazzinor:register()
 local creaturescripts_library_mazzinor = CreatureEvent("mazzinorHealth")
 
 function creaturescripts_library_mazzinor.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	creature:addHealth(primaryDamage or secondaryDamage)
 	primaryDamage = 0
 	secondaryDamage = 0

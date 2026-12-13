@@ -14,6 +14,7 @@ ferumbrasSoulSplinter:register()
 
 local ferumbrasEssenceImmortal = CreatureEvent("FerumbrasEssenceImmortal")
 function ferumbrasEssenceImmortal.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	return 0, 0, 0, 0
 end
 

@@ -14,6 +14,7 @@ login:register()
 local goshnarsMaliceReflection = CreatureEvent("Goshnar's-Malice")
 
 function goshnarsMaliceReflection.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	if not attacker then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end
@@ -36,6 +37,7 @@ goshnarsMaliceReflection:register()
 local soulCageReflection = CreatureEvent("SoulCageHealthChange")
 
 function soulCageReflection.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	local player = attacker:getPlayer()
 	if player then
 		if primaryDamage > 0 then
@@ -618,6 +620,7 @@ burningChangeForm:register()
 local goshnarsHatredBuff = CreatureEvent("GoshnarsHatredBuff")
 
 function goshnarsHatredBuff.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	-- Ensure both attacker and creature are valid and the creature is "Goshnar's Hatred"
 	if creature then
 		-- Check if the attacker is a player and the creature is being hit
@@ -784,6 +787,7 @@ pulsatingEnergyTeleportAccess:register()
 local cloakOfTerrorHealthLoss = CreatureEvent("CloakOfTerrorHealthLoss")
 
 function cloakOfTerrorHealthLoss.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	if not creature or not attacker then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end
@@ -1066,6 +1070,7 @@ teleportStepRemoveIcon:register()
 local goshnarsCrueltyBuff = CreatureEvent("GoshnarsCrueltyBuff")
 
 function goshnarsCrueltyBuff.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	if creature and creature:isMonster() and attacker:isPlayer() and creature:getName() == "Goshnar's Cruelty" then
 		local newValue = SoulWarQuest.kvSoulWar:get("goshnars-cruelty-defense-drain") or SoulWarQuest.goshnarsCrueltyDefenseChange
 		if newValue ~= 0 then

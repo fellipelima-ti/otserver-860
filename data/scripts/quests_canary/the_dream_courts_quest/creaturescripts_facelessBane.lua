@@ -37,6 +37,7 @@ creaturescripts_facelessBane:register()
 local creaturescripts_facelessBane = CreatureEvent("facelessHealth")
 
 function creaturescripts_facelessBane.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	if not creature:isMonster() then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end

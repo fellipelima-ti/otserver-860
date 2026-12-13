@@ -32,6 +32,7 @@ end
 local azaram_health = CreatureEvent("azaram_health")
 
 function azaram_health.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	local players = Game.getSpectators(config.centerRoom, false, true, config.x, config.x, config.y, config.y)
 	for _, player in pairs(players) do
 		if player:isPlayer() then
@@ -77,6 +78,7 @@ azaram_health:register()
 local azaram_summon = CreatureEvent("azaram_summon")
 
 function azaram_summon.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	if not creature then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end
@@ -106,6 +108,7 @@ azaram_summon:register()
 local soul_heal = CreatureEvent("soul_heal")
 
 function soul_heal.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	if not attacker or not attacker:isPlayer() then
 		return primaryDamage, primaryType, secondaryDamage, secondaryType
 	end

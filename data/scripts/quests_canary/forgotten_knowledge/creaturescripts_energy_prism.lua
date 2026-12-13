@@ -1,6 +1,7 @@
 -- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
 local energyPrism = CreatureEvent("EnergyPrismHealthChange")
 function energyPrism.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	if not Tile(Position(32799, 32826, 14)):getTopCreature() then
 		if creature:getHealth() < creature:getMaxHealth() then
 			creature:say("*zap!*", TALKTYPE_MONSTER_SAY)

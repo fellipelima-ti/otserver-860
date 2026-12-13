@@ -23,6 +23,7 @@ import tempfile
 
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from estender_itens import ler_otb  # noqa: E402
+from canary_comum import dano_positivo  # noqa: E402
 
 QUESTS = ['the_paradox_tower', 'the_queen_of_the_banshees', 'the_inquisition_quest', 'the_pits_of_inferno_quest',
 	'demon_helmet', 'desert_dungeon_quest', 'draconia', 'thais_lighthouse', 'the_ancient_tombs', 'dreamers_challenge_quest',
@@ -41,6 +42,10 @@ START = 0xFE
 # ajustes a mao depois da conversao: ids que o regex nao pega, alavancas que no nosso mapa sao outras
 # e pre-requisitos que dependem de conversas com NPC que nao temos (ficam liberados)
 AJUSTES = {
+	# poca e corpo do Tibia mais novo que o nosso cliente nao tem
+	'cradle_of_monsters/the_monster_fight.lua': [('local puddleId = 42075', 'local puddleId = 11766 -- FolgaOt: a poca do Canary (42075) nao existe no nosso cliente: acid'), ('\t\t\tlocal item = Game.createItem(puddleId, 1, position)\n\t\t\titem:decay()', '\t\t\tGame.createItem(puddleId, 1, position)\n\t\t\t-- FolgaOt: o acid nao some sozinho como a poca do Canary\n\t\t\taddEvent(function(p) local t = Tile(p) local i = t and t:getItemById(puddleId) if i then i:remove() end end, 30000, Position(position.x, position.y, position.z))'), ('tile:getItemById(39949)', 'tile:getItemById(6028)')],
+	# GlobalEvent.onPeriodChange nao existe aqui (data/scripts/lib/extra_canary.lua: CanaryPeriodChange)
+	'threatened_dreams/event_raven_herb_bush.lua': [('GlobalEvent("createRavenHerb")', 'CanaryPeriodChange("createRavenHerb")')],
 	'the_queen_of_the_banshees/movement-1-first_seal_close_mw.lua': [('1497, leverPosition, 2773, 27260', '1497, leverPosition, 1946, 1945')],
 	'the_queen_of_the_banshees/action-1-first_seal_lever.lua': [('wall.position, 2129', 'wall.position, 1497'), ('itemid == 47260', 'itemid == 1945'), ('transform(52400)', 'transform(1945)')],
 	'the_pits_of_inferno_quest/actions_ladder_levers.lua': [('{ 4797, 4799 }', '{ 4808, 4810 }')],
@@ -174,8 +179,40 @@ def ids_no_mapa(caminho, procurados):
 	return achados
 
 
+def acrescentar_dados(linhas_pos, storages, antigos, eventos):
+	"""Modo --so: poe no quests_canary_dados.lua so as posicoes, storages e eventos que ainda nao existem."""
+	txt = open(DADOS, encoding='latin-1').read()
+	ja = set(re.findall(r'\["((?:aid|uid|pos):[^"]+)"\] = \{aid', txt))
+	prox = max(int(a) for a in re.findall(r'\{aid = (\d+)', txt)) + 1
+	novas = []
+	for linha in linhas_pos:
+		chave = re.search(r'\["([^"]+)"\]', linha).group(1)
+		if chave in ja:
+			continue
+		novas.append(re.sub(r'aid = \d+', 'aid = %d' % prox, linha))
+		prox += 1
+	i = txt.index('QC_POS = {')
+	j = txt.index('\n}\n', i)
+	txt = txt[:j] + ''.join('\n' + l for l in novas) + txt[j:]
+	ev_ja = set(re.findall(r'\t\["([^"]+)"\] = \{"', txt.split('QC_EVENTOS = {')[1].split('\n}\n')[0]))
+	ev_novos = ['\t["%s"] = {%s},' % (k, ', '.join('"%s"' % e for e in v)) for k, v in sorted(eventos.items()) if k not in ev_ja]
+	i = txt.index('QC_EVENTOS = {')
+	j = txt.index('\n}\n', i)
+	txt = txt[:j] + ''.join('\n' + l for l in ev_novos) + txt[j:]
+	st_novos = ['\t["%s"] = %d,' % (k, v) for k, v in sorted(storages.items(), key=lambda kv: kv[1]) if k not in antigos]
+	i = txt.index('QS = {')
+	j = txt.index('\n}\n', i)
+	txt = txt[:j] + ''.join('\n' + l for l in st_novos) + txt[j:]
+	open(DADOS, 'w', encoding='latin-1').write(txt)
+	print('dados acrescentados: %d posicoes, %d storages, %d eventos de monstro' % (len(novas), len(st_novos), len(ev_novos)))
+
+
 def main():
 	canary = sys.argv[1]
+	# --so q1,q2: converte so essas quests e ACRESCENTA ao quests_canary_dados.lua o que for novo (nao reescreve o resto)
+	so = None
+	if '--so' in sys.argv:
+		so = sys.argv[sys.argv.index('--so') + 1].split(',')
 	_, _, c2s, _ = ler_otb('data/items/items.otb')
 	idx = carregar_posicoes(canary)
 
@@ -195,13 +232,14 @@ def main():
 	base = canary + '/data-otservbr-global/scripts/quests/'
 	os.makedirs(SAIDA, exist_ok=True)
 	fontes = []
-	for q in QUESTS:
+	for q in (so or QUESTS):
 		for raiz, _, arqs in sorted(os.walk(base + q)):
 			for f in sorted(arqs):
 				if f.endswith('.lua') and f not in PULAR:
 					rel = os.path.relpath(os.path.join(raiz, f), base + q)
 					fontes.append((q, rel, os.path.join(raiz, f)))
-	fontes += [('lib', f, canary + '/data-otservbr-global/lib/quests/' + f) for f in LIBS]
+	if not so:
+		fontes += [('lib', f, canary + '/data-otservbr-global/lib/quests/' + f) for f in LIBS]
 	for quest, nome, caminho in fontes:
 		s = open(caminho, encoding='utf-8').read()
 		# ids de item nos contextos conhecidos (inclusive listas { a, b } logo depois)
@@ -212,7 +250,18 @@ def main():
 		s = re.sub(r'(revertItem\([^,]+,\s*)(\d+)', lambda m: m.group(1) + str(conv(m.group(2))), s)
 		s = re.sub(r'(\[\d+\]\s*=\s*)(\d{4,5})(,)', lambda m: m.group(1) + str(conv(m.group(2))) + m.group(3) if quest == 'the_inquisition_quest' and 'reward' in nome else m.group(0), s)
 		# storages
+		# local X = Storage.Algo e depois X.Sub / X.Sub[1]: cada Storage.Algo.Sub usado vira storage e o local vira QSTabela
+		tabelas = []
+		for apelido, base in re.findall(r'local\s+(\w+)\s*=\s*((?:Storage|GlobalStorage)\.[A-Za-z0-9_.]+)\s*$', s, re.M):
+			usos = re.findall(r'\b%s((?:\.[A-Za-z_]\w*|\[\d+\])+)' % apelido, s)
+			if not usos:
+				continue
+			for u in usos:
+				storage(base + re.sub(r'\[(\d+)\]', r'.\1', u))
+			tabelas.append((apelido, base))
 		s = re.sub(r'\b(?:Storage|GlobalStorage)\.[A-Za-z0-9_.]+', lambda m: storage(m.group(0)), s)
+		for apelido, base in tabelas:
+			s = re.sub(r'(local\s+%s\s*=\s*)QS\["%s"\]\s*$' % (apelido, re.escape(base)), lambda m: m.group(1) + 'QSTabela("%s")' % base, s, flags=re.M)
 		s = re.sub(r'Game\.(get|set)StorageValue\(\s*"([^"]+)"', lambda m: 'Game.%sStorageValue(%s' % (m.group(1), storage('Game.' + m.group(2))), s)
 		s = s.replace('FirstParadoxAcess', storage('FirstParadoxAcess'))
 		# eventos: uid/aid/position -> action id nosso
@@ -235,6 +284,7 @@ def main():
 			if velho not in s:
 				print('AJUSTE NAO APLICADO em %s: %s' % (nome, velho))
 			s = s.replace(velho, novo)
+		s = dano_positivo(s)
 		s = s.replace('logger.error(', 'print(').replace('logger.info(', 'print(').replace('logger.debug(', 'print(')
 		for kind, ids in (('uid', re.findall(r'QC\.uid_[AM]\(\w+,\s*([^)]*)\)', s)), ('aid', re.findall(r'QC\.aid_[AM]\(\w+,\s*([^)]*)\)', s))):
 			for grupo in ids:
@@ -245,7 +295,7 @@ def main():
 			for n in range(int(a), int(b) + 1):
 				usados.add('uid:%d' % n)
 				usados.add('aid:%d' % n)
-		for tab_ids in re.findall(r'\[(\d+)\]\s*=', s):
+		for tab_ids in ([] if so else re.findall(r'\[(\d+)\]\s*=', s)):  # (no --so nao: chave de tabela nem sempre e id)
 			usados.add('uid:' + tab_ids)
 			usados.add('aid:' + tab_ids)
 		destino = os.path.join(SAIDA, quest, nome.replace(' ', '_').replace('/', '__')) if quest != 'lib' else 'data/scripts/lib/quests_canary_' + nome
@@ -290,6 +340,8 @@ def main():
 	# eventos de criatura dos scripts portados que, no Canary, vem no arquivo do monstro (monster.events)
 	nomes_ev = set()
 	for raiz, _, arqs in os.walk(SAIDA):
+		if so and os.path.basename(raiz) not in so:
+			continue
 		for f in arqs:
 			if f.endswith('.lua'):
 				nomes_ev |= set(re.findall(r'CreatureEvent\(\s*"([^"]+)"', open(os.path.join(raiz, f), encoding='latin-1').read()))
@@ -303,6 +355,9 @@ def main():
 				lista = [e for e in re.findall(r'"([^"]+)"', ev.group(1)) if e in nomes_ev]
 				if lista:
 					eventos[m.group(1).lower()] = lista
+	if so:
+		acrescentar_dados(linhas_pos, storages, antigos, eventos)
+		return
 	with open(DADOS, 'w', encoding='latin-1') as f:
 		f.write('-- FolgaOt: dados das quests portadas do Canary (gerado por tools/portar_quests_canary.py)\n')
 		f.write('QC_POS = {\n' + '\n'.join(linhas_pos) + '\n}\n\n')

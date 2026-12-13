@@ -30,7 +30,11 @@ SAIDA = 'data/scripts/monsters/canary'
 SPAWN = 'data/world/forgotten-spawn.xml'
 # corpo do 8.60 por raca (behemoth, giant spider, lich, demon, energy elemental)
 # aparencias que existem no Tibia.dat mas estao em branco no Tibia.spr do nosso cliente: trocadas por uma parecida
-APARENCIA_SUBSTITUTA = {'Gore Horn': 1213, 'Hulking Prehemoth': 1039, 'Sabretooth': 1040, 'Emerald Tortoise': 1052, 'Two-Headed Turtle': 1054, 'Undertaker': 1272, 'Nighthunter': 1046, 'Stalking Stalk': 1364, 'Mantosaurus': 1125, 'Headpecker': 1188, 'Noxious Ripptor': 1129, 'Gorerilla': 1313, 'Shrieking Cry-Stal': 1365, 'Mercurial Menace': 1314, 'Sulphider': 1344, 'Sulphur Spouter': 1412, 'Fungosaurus': 1309, 'Plunder Patriarch': 1260, 'The Primal Menace': 1214, 'Jungle Moa': 1190, 'Parder': 1290, 'Makara': 1396, 'Foam Stalker': 1397, 'Naga Archer': 1183, 'Naga Warrior': 1184}
+APARENCIA_SUBSTITUTA = {'Gore Horn': 1213, 'Hulking Prehemoth': 1039, 'Sabretooth': 1040, 'Emerald Tortoise': 1052, 'Two-Headed Turtle': 1054, 'Undertaker': 1272, 'Nighthunter': 1046, 'Stalking Stalk': 1364, 'Mantosaurus': 1125, 'Headpecker': 1188, 'Noxious Ripptor': 1129, 'Gorerilla': 1313, 'Shrieking Cry-Stal': 1365, 'Mercurial Menace': 1314, 'Sulphider': 1344, 'Sulphur Spouter': 1412, 'Fungosaurus': 1309, 'Plunder Patriarch': 1260, 'The Primal Menace': 1214, 'Jungle Moa': 1190, 'Parder': 1290, 'Makara': 1396, 'Foam Stalker': 1397, 'Naga Archer': 1183, 'Naga Warrior': 1184,
+	# Cradle of Monsters (aparencias de 2023 que o nosso cliente nao tem)
+	'Doctor Marrow': 130, 'The Monster': 357}
+# monstro que e um objeto (lookTypeEx) com item que o nosso cliente nao desenha: id do NOSSO servidor no lugar
+ITEM_SUBSTITUTO = {'Alchemist Container': 5513}  # distilling machine
 CORPO_PADRAO = {'blood': 5999, 'venom': 5977, 'undead': 6028, 'fire': 5995, 'energy': 8966}
 
 
@@ -121,11 +125,17 @@ class Conversor:
 		return ln
 
 	def converter(self, texto, nome):
+		# aparencia substituta antes da checagem (o original pode nem existir no nosso cliente)
+		n = re.search(r'createMonsterType\("([^"]+)"', texto)
+		if n and n.group(1) in APARENCIA_SUBSTITUTA:
+			texto = re.sub(r'lookType\s*=\s*\d+', 'lookType = %d' % APARENCIA_SUBSTITUTA[n.group(1)], texto, count=1)
+		if n and n.group(1) in ITEM_SUBSTITUTO:
+			texto = re.sub(r'lookTypeEx\s*=\s*\d+', 'lookTypeEx = %d' % ITEM_SUBSTITUTO[n.group(1)], texto, count=1)
 		m = re.search(r'lookType\s*=\s*(\d+)', texto)
 		if m and int(m.group(1)) > self.max_outfit:
 			return None
 		m = re.search(r'lookTypeEx\s*=\s*(\d+)', texto)
-		if m and int(m.group(1)):
+		if m and int(m.group(1)) and not (n and n.group(1) in ITEM_SUBSTITUTO):
 			sid = self.item(int(m.group(1)))
 			if not sid:
 				return None

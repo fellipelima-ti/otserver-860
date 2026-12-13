@@ -56,6 +56,7 @@ dragonEggPrepareDeath:register()
 
 local dragonEggHealthChange = CreatureEvent("DragonEggHealthChange")
 function dragonEggHealthChange.onHealthChange(creature, attacker, primaryDamage, primaryType, secondaryDamage, secondaryType, origin)
+	primaryDamage, secondaryDamage = math.abs(primaryDamage), math.abs(secondaryDamage) -- FolgaOt: no Canary o dano chega positivo
 	if creature:getName():lower() == "dragon egg" then
 		if primaryType == COMBAT_HEALING then
 			doTargetCombatHealth(0, creature, COMBAT_ICEDAMAGE, -primaryDamage, -primaryDamage, CONST_ME_MAGIC_GREEN)

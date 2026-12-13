@@ -225,59 +225,244 @@ if not Zone then
 	IgnoredByMonsters = IgnoredByMonsters or 1
 end
 
--- ------------------------------------------------------------------ Encounter (raids)
-if not Encounter then
-	local E = {}
-	E.__index = E
-	Encounter = setmetatable({}, {__call = function(_, nome, cfg)
-		return setmetatable({nome = nome, cfg = cfg or {}, etapas = {}, rodando = false}, E)
-	end})
-	function E:addSpawnMonsters(lista)
-		self.etapas[#self.etapas + 1] = {monstros = lista, espera = 0}
-		return self
+-- ------------------------------------------------------------------ Encounter (lutas por etapas do Canary)
+-- Porte do data/libs/systems/encounters.lua do Canary. As etapas com tick (autoAdvance monstersKilled) e o
+-- startOnEnter sao conferidos a cada segundo em data/scripts/quests_canary/extra_canary_eventos.lua.
+if not Set then
+	function Set()
+		local itens = {}
+		return {
+			insert = function(_, v) itens[v] = true end,
+			remove = function(_, v) itens[v] = nil end,
+			iter = function() local k return function() k = next(itens, k) return k end end,
+		}
 	end
-	function E:autoAdvance(ms)
-		local ult = self.etapas[#self.etapas]
-		if ult then ult.espera = (type(ms) == "number" and ms) or 10000 end
-		return self
+end
+
+EncounterStage = {}
+setmetatable(EncounterStage, {
+	__call = function(self, config)
+		return setmetatable({encounter = config.encounter, start = config.start, tick = config.tick, finish = config.finish}, {__index = EncounterStage})
+	end,
+})
+
+function EncounterStage:autoAdvance(config)
+	if type(config) == "number" or type(config) == "string" then
+		config = {delay = config}
 	end
-	function E:addStage(cfg)
-		self.etapas[#self.etapas + 1] = {monstros = {}, espera = 0, inicio = cfg and cfg.start}
-		return self
+	config = config or {}
+	local originalStart = self.start
+	local delay = config.delay
+	local delayElapsed = false
+	function self.start()
+		delay = delay or 50
+		delayElapsed = false
+		if originalStart then originalStart() end
+		self.encounter:addEvent(function()
+			delayElapsed = true
+			if not config.monstersKilled then
+				self.encounter:nextStage()
+			end
+		end, delay)
 	end
-	function E:register() return true end
-	function E:onReset() end
-	function E:removeMonsters()
-		local z = self.cfg.zone
-		if z then z:removeMonsters() end
-	end
-	function E:reset()
-		self.rodando = false
-		self:onReset()
-	end
-	function E:start()
-		if self.rodando then return false end
-		self.rodando = true
-		local t = 3000
-		local id = os.time()
-		self.id = id
-		for _, etapa in ipairs(self.etapas) do
-			addEvent(function()
-				if not self.rodando or self.id ~= id then return end
-				if etapa.inicio then pcall(etapa.inicio) end
-				for _, m in ipairs(etapa.monstros) do
-					for _, pos in ipairs(m.positions or {m.position}) do
-						if pos then Game.createMonster(m.name, Position(pos.x, pos.y, pos.z), true, true) end
-					end
-				end
-			end, t)
-			t = t + etapa.espera
+	if config.monstersKilled then
+		local originalTick = self.tick
+		function self.tick()
+			if originalTick then originalTick() end
+			if delayElapsed and self.encounter:countMonsters() == 0 then
+				self.encounter:nextStage()
+			end
 		end
-		addEvent(function()
-			if self.rodando and self.id == id then self:reset() end
-		end, t)
+	end
+	return self
+end
+
+Encounter = {registry = {}, unstarted = 0}
+setmetatable(Encounter, {
+	__call = function(self, name, config)
+		local encounter = Encounter.registry[name] or setmetatable({name = name}, {__index = Encounter})
+		if config then encounter:resetConfig(config) end
+		return encounter
+	end,
+})
+
+function Encounter:resetConfig(config)
+	self.zone = config.zone:getName()
+	self.spawnZone = config.spawnZone and config.spawnZone:getName() or config.zone:getName()
+	self.stages = {}
+	self.currentStage = Encounter.unstarted
+	self.registered = false
+	self.global = config.global or false
+	self.timeToSpawnMonsters = ParseDuration(config.timeToSpawnMonsters or "3s")
+	self.events = Set()
+end
+
+function Encounter:addEvent(callable, delay, ...)
+	local event
+	event = addEvent(function(c, ...)
+		local ok, err = pcall(c, ...)
+		if not ok then print(">> [Erro] Encounter " .. self.name .. ": " .. tostring(err)) end
+		self.events:remove(event)
+	end, ParseDuration(delay), callable, ...)
+	self.events:insert(event)
+end
+
+function Encounter:cancelEvents()
+	for event in self.events:iter() do stopEvent(event) end
+	self.events = Set()
+end
+
+function Encounter:getStage(n) return self.stages[n or self.currentStage] end
+
+function Encounter:enterStage(stageNumber, abort)
+	if not abort then
+		local atual = self:getStage(self.currentStage)
+		if atual and atual.finish then atual:finish() end
+	end
+	self:cancelEvents()
+	if stageNumber == Encounter.unstarted then
+		self.currentStage = Encounter.unstarted
 		return true
 	end
+	local stage = self:getStage(stageNumber)
+	if not stage then
+		logger.error("Encounter:enterStage - stage {} not found", stageNumber)
+		return false
+	end
+	self.currentStage = stageNumber
+	if stage.start then
+		if stage:start() == false then
+			-- etapa que nao conseguiu comecar (ex.: monstro que nao esta la): o Canary segue igual
+		end
+	end
+	return true
+end
+
+function Encounter:spawnMonsters(config)
+	local positions = config.positions
+	if config.amount and config.amount > 0 then
+		positions = {}
+		for _ = 1, config.amount do
+			positions[#positions + 1] = config.position or self:getSpawnZone():randomPosition()
+		end
+	elseif config.position and not positions then
+		positions = {config.position}
+	end
+	for _, position in ipairs(positions or {}) do
+		position = Position(position.x, position.y, position.z)
+		if self.timeToSpawnMonsters >= 1000 then
+			for i = 1, self.timeToSpawnMonsters / 1000 do
+				self:addEvent(function(p) p:sendMagicEffect(CONST_ME_TELEPORT) end, i * 1000, position)
+			end
+		end
+		local name = config.name
+		if type(name) == "table" then name = name[math.random(#name)] end
+		self:addEvent(function(nome, pos, event, spawn, timeLimit)
+			local monster = Game.createMonster(nome, pos, true, true)
+			if not monster then return false end
+			if spawn then spawn(monster) end
+			if event then
+				if type(event) == "string" then event = {event} end
+				for _, e in ipairs(event) do monster:registerEvent(e) end
+			end
+			if timeLimit then
+				self:addEvent(function(mid) local m = Monster(mid) if m then m:remove() end end, timeLimit, monster:getId())
+			end
+		end, self.timeToSpawnMonsters, name, position, config.event, config.spawn, config.timeLimit)
+	end
+end
+
+function Encounter:getZone() return Zone(self.zone) end
+function Encounter:getSpawnZone() return Zone(self.spawnZone) end
+function Encounter:broadcast(...)
+	if self.global then
+		for _, player in ipairs(Game.getPlayers()) do player:sendTextMessage(...) end
+		return
+	end
+	self:getZone():sendTextMessage(...)
+end
+function Encounter:countMonsters(name) return self:getZone():countMonsters(name) end
+function Encounter:countPlayers() return self:getZone():countPlayers(IgnoredByMonsters) end
+function Encounter:removeMonsters() self:getZone():removeMonsters() end
+function Encounter:removePlayers() self:getZone():removePlayers() end
+function Encounter:reset()
+	if self.currentStage == Encounter.unstarted then return true end
+	if self.onReset then self:onReset() end
+	return self:enterStage(Encounter.unstarted)
+end
+function Encounter:isInZone(position) return self:getZone():isInZone(position) end
+function Encounter:previousStage() return self:enterStage(self.currentStage - 1, true) end
+function Encounter:nextStage()
+	if self.currentStage == #self.stages then return self:reset() end
+	return self:enterStage(self.currentStage + 1)
+end
+function Encounter:start()
+	if self.currentStage ~= Encounter.unstarted then return false end
+	return self:enterStage(1)
+end
+function Encounter:addStage(config)
+	local stage = EncounterStage(config or {})
+	stage.encounter = self
+	table.insert(self.stages, stage)
+	return stage
+end
+function Encounter:addIntermission(interval)
+	return self:addStage({start = function() self:addEvent(function() self:nextStage() end, interval) end})
+end
+function Encounter:addBroadcast(message, tipo)
+	tipo = tipo or MESSAGE_EVENT_ADVANCE
+	return self:addStage({start = function() self:broadcast(tipo, message) end})
+end
+function Encounter:addSpawnMonsters(configs)
+	if not configs then return false end
+	if not configs[1] then configs = {configs} end
+	return self:addStage({start = function() for _, c in ipairs(configs) do self:spawnMonsters(c) end end})
+end
+function Encounter:addRemoveMonsters() return self:addStage({start = function() self:removeMonsters() end}) end
+function Encounter:addRemovePlayers() return self:addStage({start = function() self:removePlayers() end}) end
+function Encounter:startOnEnter() self.comecaAoEntrar = true end
+function Encounter:register()
+	Encounter.registry[self.name] = self
+	self.registered = true
+	return true
+end
+function Encounter:debug(...) logger.debug(...) end
+
+-- ------------------------------------------------------------------ mais coisas de Zone/monstro que os encontros usam
+if Zone then
+	local Z = getmetatable(Zone("__folgaot_teste__")).__index
+	local contarOriginal = Z.countMonsters
+	function Z:countMonsters(nome)
+		if not nome then return contarOriginal(self) end
+		local n = 0
+		for _, m in ipairs(self:getMonsters()) do
+			if m:getName():lower() == nome:lower() then n = n + 1 end
+		end
+		return n
+	end
+	function Z:getMonstersByName(nome)
+		local l = {}
+		for _, m in ipairs(self:getMonsters()) do
+			if m:getName():lower() == nome:lower() then l[#l + 1] = m end
+		end
+		return l
+	end
+	function Z:randomPosition()
+		local ps = self:getPositions()
+		return ps[math.random(#ps)]
+	end
+	function Z:sendTextMessage(...)
+		for _, p in ipairs(self:getPlayers()) do p:sendTextMessage(...) end
+	end
+end
+if not Monster.getID then
+	function Monster:getID() return self:getId() end
+end
+-- invulneravel: o dano e zerado no evento CanaryExtraDano (como a imunidade)
+if not Monster.setInvulnerable then
+	function Monster:setInvulnerable(v) self:immune(v ~= false) end
+	function Monster:removeInvulnerable() self:immune(false) end
+	function Monster:isInvulnerable() return self:immune() end
 end
 
 -- ------------------------------------------------------------------ EventCallback no formato do Canary
@@ -345,19 +530,29 @@ CreatureIconQuests_RedCross = CreatureIconQuests_RedCross or 1
 CreatureIconQuests_Dove = CreatureIconQuests_Dove or 2
 CreatureIconQuests_Hourglass = CreatureIconQuests_Hourglass or 3
 CreatureIconQuests_ExclamationMark = CreatureIconQuests_ExclamationMark or 4
+CreatureIconQuests_PurpleShield = CreatureIconQuests_PurpleShield or 5
 CreatureIconCategory_Modifications = CreatureIconCategory_Modifications or 1
 CreatureIconModifications_ReducedHealth = CreatureIconModifications_ReducedHealth or 1
 CreatureIconModifications_Influenced = CreatureIconModifications_Influenced or 2
 CanaryNomeIcone = CanaryNomeIcone or {["goshnars-hatred-damage"] = "Pavor (dread)"}
 if not Creature.setIcon then
 	-- o cliente 8.60 nao mostra icones de criatura: guarda o contador e, para jogador, avisa no console
+	CanaryIcones = CanaryIcones or {}
+	function Creature:getIcon(chave)
+		local t = CanaryIcones[self:getId()]
+		return t and t[chave] or nil
+	end
 	function Creature:setIcon(chave, cat, icone, contador)
+		CanaryIcones[self:getId()] = CanaryIcones[self:getId()] or {}
+		CanaryIcones[self:getId()][chave] = {category = cat, icon = icone, count = contador or 0}
 		if self:isPlayer() and contador then
 			self:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, string.format("[%s] %d", CanaryNomeIcone[chave] or chave, contador))
 		end
 	end
-	function Creature:removeIcon() end
-	function Creature:getIcon() return nil end
+	function Creature:removeIcon(chave)
+		local t = CanaryIcones[self:getId()]
+		if t then t[chave] = nil end
+	end
 end
 for nome, base in pairs({isSorcerer = 1, isDruid = 2, isPaladin = 3, isKnight = 4, isMonk = 9}) do
 	if not Player[nome] then
@@ -408,6 +603,30 @@ if not Monster.setType then
 		end
 		return mt ~= nil
 	end
+end
+
+-- ------------------------------------------------------------------ onPeriodChange (dia/noite) do Canary
+-- GlobalEvent.onPeriodChange nao existe aqui: CanaryPeriodChange("nome") devolve um objeto que guarda a funcao, e
+-- extra_canary_eventos.lua confere getWorldTime() a cada 10 s e chama quando o periodo muda.
+LIGHT_STATE_DAY = LIGHT_STATE_DAY or 1
+LIGHT_STATE_NIGHT = LIGHT_STATE_NIGHT or 2
+LIGHT_STATE_SUNSET = LIGHT_STATE_SUNSET or 3
+LIGHT_STATE_SUNRISE = LIGHT_STATE_SUNRISE or 4
+CanaryPeriodos = CanaryPeriodos or {}
+function CanaryPeriodChange(nome)
+	local o = {nome = nome}
+	function o:register()
+		CanaryPeriodos[#CanaryPeriodos + 1] = self
+		return true
+	end
+	return o
+end
+function CanaryPeriodoAtual()
+	local t = getWorldTime() -- minutos do dia do jogo (src/game.h: GAME_SUNRISE 360, GAME_DAYTIME 480, GAME_SUNSET 1080, GAME_NIGHTTIME 1200)
+	if t >= 360 and t < 480 then return LIGHT_STATE_SUNRISE end
+	if t >= 480 and t < 1080 then return LIGHT_STATE_DAY end
+	if t >= 1080 and t < 1200 then return LIGHT_STATE_SUNSET end
+	return LIGHT_STATE_NIGHT
 end
 
 -- ------------------------------------------------------------------ funcoes de texto/tabela do Canary

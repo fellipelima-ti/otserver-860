@@ -389,7 +389,10 @@ function BL:getZone()
 end
 function BL:uid(id) QC.uid_A(self.acao, id) end
 function BL:aid(id) QC.aid_A(self.acao, id) end
-function BL:register() self.acao:register() end
+function BL:register()
+	self:getZone() -- a zona da sala do boss (o Canary cria ao registrar; os encontros usam)
+	self.acao:register()
+end
 
 function BL:onUse(player, item)
 	local c = self.cfg
@@ -445,16 +448,24 @@ function BL:onUse(player, item)
 	for _, m in ipairs(c.monsters or {}) do
 		Game.createMonster(m.name, m.pos, true, true)
 	end
+	-- luta por etapas do Canary (config.encounter): a alavanca comeca o encontro (ele chama os monstros)
+	local encontro = c.encounter and Encounter and Encounter.registry[c.encounter]
+	if encontro then
+		encontro:reset()
+		encontro:start()
+	end
 	local tempo = c.timeToFightAgain or 20 * 3600
 	for _, g in ipairs(grupo) do
 		g.player:setStorageValue(st, os.time() + tempo)
 		if g.destino then
-			g.player:teleportTo(g.destino)
-			g.destino:sendMagicEffect(g.efeito or CONST_ME_TELEPORT)
+			local destino = Position(g.destino.x, g.destino.y, g.destino.z) -- no Canary pode vir como tabela {x, y, z}
+			g.player:teleportTo(destino)
+			destino:sendMagicEffect(g.efeito or CONST_ME_TELEPORT)
 		end
 	end
 	if c.specPos and c.exit then
 		local area, saida = c.specPos, c.exit
+		local nomeEncontro = c.encounter
 		addEvent(function()
 			for _, p in ipairs(Game.getPlayers()) do
 				if blNaArea(area, p:getPosition()) then
@@ -462,6 +473,8 @@ function BL:onUse(player, item)
 					p:sendTextMessage(MESSAGE_EVENT_ADVANCE, "O tempo acabou.")
 				end
 			end
+			local e = nomeEncontro and Encounter and Encounter.registry[nomeEncontro]
+			if e then e:reset() end
 		end, (c.timeToDefeat or 30 * 60) * 1000)
 	end
 	item:transform(item:getId() == 1945 and 1946 or (item:getId() == 1946 and 1945 or item:getId()))
@@ -606,5 +619,29 @@ if not clearForgotten then
 			end
 		end
 		Game.setStorageValue(storage, 0)
+	end
+end
+
+-- clearBossRoom / clearRoom do Canary (data/libs/functions/functions.lua): limpam a sala do boss
+if not clearBossRoom then
+	function clearBossRoom(playerId, centerPosition, onlyPlayers, rangeX, rangeY, exitPosition)
+		for _, c in ipairs(Game.getSpectators(centerPosition, false, onlyPlayers, rangeX, rangeX, rangeY, rangeY)) do
+			if c:isPlayer() and (playerId == nil or c:getId() == playerId) then
+				c:teleportTo(exitPosition)
+				exitPosition:sendMagicEffect(CONST_ME_TELEPORT)
+			elseif c:isMonster() then
+				c:remove()
+			end
+		end
+	end
+end
+if not clearRoom then
+	function clearRoom(centerPosition, rangeX, rangeY, resetGlobalStorage)
+		for _, c in ipairs(Game.getSpectators(centerPosition, false, false, rangeX, rangeX, rangeY, rangeY)) do
+			if c:isMonster() then c:remove() end
+		end
+		if resetGlobalStorage ~= nil and Game.getStorageValue(resetGlobalStorage) == 1 then
+			Game.setStorageValue(resetGlobalStorage, -1)
+		end
 	end
 end
