@@ -77,12 +77,21 @@ if not KV then
 		if v == false then return nil end
 		return v
 	end
+	-- KVGanchos: funcoes chamadas depois de cada set/remove (chave completa, valor)
+	KVGanchos = KVGanchos or {}
+	local function avisar(chave, v)
+		for _, f in ipairs(KVGanchos) do
+			local ok, err = pcall(f, chave, v)
+			if not ok then print(">> [Erro] gancho do KV: " .. tostring(err)) end
+		end
+	end
 	function Esc:set(k, v)
 		tabela()
 		local chave = self.prefixo .. "." .. k
 		if v == nil then return self:remove(k) end
 		cache[chave] = v
 		db.asyncQuery(string.format("REPLACE INTO `folgaot_kv` (`chave`, `valor`) VALUES (%s, %s)", db.escapeString(chave), db.escapeString(json.encode(v))))
+		avisar(chave, v)
 		return true
 	end
 	function Esc:remove(k)
@@ -90,6 +99,7 @@ if not KV then
 		local chave = self.prefixo .. "." .. k
 		cache[chave] = false
 		db.asyncQuery("DELETE FROM `folgaot_kv` WHERE `chave` = " .. db.escapeString(chave))
+		avisar(chave, nil)
 		return true
 	end
 

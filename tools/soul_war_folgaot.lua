@@ -137,3 +137,39 @@ end
 
 -- as alavancas dos bosses (RegisterSoulWarBossesLevers) sao registradas em soul_war/folgaot_registro.lua:
 -- Action/CreatureEvent/EventCallback nao podem ser registrados nos arquivos de lib
+
+-- quest log: o progresso da Soul War fica no KV; dois storages espelham para o quest log (data/XML/quests_folgaot.xml)
+--   SOULWAR_LOG_ETAPA: 1 aceitou a tarefa, 2 a 6 = 1 a 5 vicios derrotados, 7 Megalomania derrotado, 8 recompensa pega
+--   SOULWAR_LOG_TAINTS: quantos taints o jogador carrega
+SOULWAR_LOG_ETAPA = 48480
+SOULWAR_LOG_TAINTS = 48481
+function SoulWarEspelhoQuestLog(player)
+	local kv = player:soulWarQuestKV()
+	local etapa = kv:get("teleport-access") and 1 or -1
+	if etapa > 0 then
+		local n = 0
+		for nome in pairs(SoulWarQuest.miniBosses) do
+			if kv:get(nome) then n = n + 1 end
+		end
+		etapa = 1 + n
+		if kv:get("goshnar's-megalomania-killed") then etapa = 7 end
+		if kv:get("final-reward") then etapa = 8 end
+	end
+	if player:getStorageValue(SOULWAR_LOG_ETAPA) ~= etapa then
+		player:setStorageValue(SOULWAR_LOG_ETAPA, etapa)
+	end
+	player:setStorageValue(SOULWAR_LOG_TAINTS, player:getTaintLevel() or 0)
+end
+
+KVGanchos[#KVGanchos + 1] = function(chave)
+	local guid = chave:match("^player%.(%d+)%.quest%.soul%-war%.")
+	if guid then
+		local p = Player(tonumber(guid))
+		if not p then
+			for _, x in ipairs(Game.getPlayers()) do
+				if x:getGuid() == tonumber(guid) then p = x break end
+			end
+		end
+		if p then SoulWarEspelhoQuestLog(p) end
+	end
+end

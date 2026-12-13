@@ -81,4 +81,30 @@
 			<missionstate id="6" description="Voce completou O Ninho de Saund." />
 		</mission>
 	</quest>
+	<quest name="Soul War" startstorageid="48480" startstoragevalue="1">
+		<mission name="Os vicios de Goshnar" storageid="48480" startvalue="1" endvalue="6">
+			<missionstate id="1" description="O Flickering Soul (perto do portal de Zarganash) pediu que voce destrua os cinco vicios de Goshnar: Malice, Spite, Greed, Hatred e Cruelty. Cada um fica no fim de uma hunt de Zarganash (nivel 250+)." />
+			<missionstate id="2" description="Voce derrotou 1 dos 5 vicios de Goshnar." />
+			<missionstate id="3" description="Voce derrotou 2 dos 5 vicios de Goshnar." />
+			<missionstate id="4" description="Voce derrotou 3 dos 5 vicios de Goshnar." />
+			<missionstate id="5" description="Voce derrotou 4 dos 5 vicios de Goshnar." />
+			<missionstate id="6" description="Os cinco vicios cairam. O caminho ate Goshnar's Megalomania esta aberto." />
+		</mission>
+		<mission name="Goshnar's Megalomania" storageid="48480" startvalue="6" endvalue="7">
+			<missionstate id="6" description="Enfrente Goshnar's Megalomania. Enquanto ele estiver roxo nada o fere: mate os Aspects of Power para deixa-lo vulneravel." />
+			<missionstate id="7" description="Voce derrotou Goshnar's Megalomania. Pegue a sua recompensa e fale task com o Flickering Soul para ganhar o outfit Revenant." />
+		</mission>
+		<mission name="A recompensa" storageid="48480" startvalue="7" endvalue="8">
+			<missionstate id="7" description="Atravesse o portal atras do Flickering Soul e abra o bau da recompensa." />
+			<missionstate id="8" description="Voce pegou um item soul. A Soul War esta completa." />
+		</mission>
+		<mission name="Taints de Goshnar" storageid="48481" startvalue="0" endvalue="5">
+			<missionstate id="0" description="Voce nao carrega nenhum taint." />
+			<missionstate id="1" description="1 taint: monstros de Zarganash podem teleportar ate voce." />
+			<missionstate id="2" description="2 taints: atacar monstros pode chamar mais monstros." />
+			<missionstate id="3" description="3 taints: voce recebe 15% a mais de dano em Zarganash." />
+			<missionstate id="4" description="4 taints: os bosses podem se curar ao morrer." />
+			<missionstate id="5" description="5 taints: voce perde 10% de vida e mana a cada 10 segundos em Zarganash. Os taints somem em 14 dias ou falando taints com o Flickering Soul." />
+		</mission>
+	</quest>
 </quests>

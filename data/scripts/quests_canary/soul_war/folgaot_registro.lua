@@ -39,3 +39,11 @@ function bagExtra.monsterOnDropLoot(monster, corpse)
 	end
 end
 bagExtra:register()
+
+-- quest log: espelho do progresso ao entrar (SoulWarEspelhoQuestLog na lib)
+local espelho = CreatureEvent("SoulWarQuestLogLogin")
+function espelho.onLogin(player)
+	SoulWarEspelhoQuestLog(player)
+	return true
+end
+espelho:register()
