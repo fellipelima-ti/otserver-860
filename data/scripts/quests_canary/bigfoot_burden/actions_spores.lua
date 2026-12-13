@@ -1,9 +1,9 @@
 -- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
 local config = {
-	[15817] = 15705,
-	[15818] = 15706,
-	[15819] = 15707,
-	[15820] = 15708,
+	[35817] = 35705,
+	[35818] = 35706,
+	[35819] = 35707,
+	[35820] = 35708,
 }
 
 local bigfootSpores = Action()

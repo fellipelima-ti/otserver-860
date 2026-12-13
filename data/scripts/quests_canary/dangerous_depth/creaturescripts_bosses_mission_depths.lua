@@ -6,10 +6,14 @@ local bosses = {
 }
 
 local function revert(position, toPosition)
+	-- FolgaOt: troca removendo e criando (transform entre esses dois portais apagava o item aqui)
 	local teleport = Tile(position):getItemById(42761)
 	if teleport then
-		teleport:transform(1387)
-		teleport:setDestination(toPosition)
+		teleport:remove()
+		local novo = Game.createItem(1387, 1, position)
+		if novo then
+			novo:setDestination(toPosition)
+		end
 	end
 end
 
@@ -22,8 +26,11 @@ function bossesMissionDepth.onDeath(creature)
 
 	local teleport = Tile(boss.teleportPosition):getItemById(1387)
 	if teleport then
-		teleport:transform(42761)
-		teleport:setDestination(boss.toPosition)
+		teleport:remove()
+		teleport = Game.createItem(42761, 1, boss.teleportPosition)
+		if teleport then
+			teleport:setDestination(boss.toPosition)
+		end
 		addEvent(revert, 20 * 60 * 1000, boss.teleportPosition, boss.toPositionBack)
 	end
 	return true

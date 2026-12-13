@@ -28,10 +28,10 @@ local crystals = {
 }
 
 local crystalsChance = {
-	[27503] = 1, -- Large Crystal
-	[27505] = 5, -- Medium Crystal
-	[14831] = 5, -- Medium Crystal
-	[28705] = 7, -- Small Crystal
+	[47503] = 1, -- Large Crystal
+	[47505] = 5, -- Medium Crystal
+	[34831] = 5, -- Medium Crystal
+	[48705] = 7, -- Small Crystal
 }
 
 local function createCrystal(crystalId, player)
@@ -41,7 +41,7 @@ local function createCrystal(crystalId, player)
 	end
 
 	local chance = math.random(10)
-	local itemId = chance <= crystalChance and 20131 or 27509
+	local itemId = chance <= crystalChance and 40131 or 47509
 
 	local item = Game.createItem(itemId, 1)
 	local ret = player:addItemEx(item)

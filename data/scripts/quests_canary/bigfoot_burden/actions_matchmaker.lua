@@ -1,7 +1,7 @@
 -- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
 local bigfootMatch = Action()
 function bigfootMatch.onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	if target.itemid < 15809 and target.itemid > 15815 then
+	if target.itemid < 35809 and target.itemid > 35815 then
 		return false
 	end
 

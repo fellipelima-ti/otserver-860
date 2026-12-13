@@ -9,7 +9,7 @@ local positionsWall = {
 local function recreateCrystals(c)
 	for i = 1, #positionsWall do
 		local crystal = Tile(positionsWall[i]):getItemById(c.wall) or nil
-		if not item then
+		if not crystal then -- FolgaOt: o Canary testava "item" (nil) e duplicava a parede
 			Game.createItem(c.wall, 1, positionsWall[i])
 		end
 	end
@@ -44,7 +44,7 @@ function parasiteWarzone.onDeath(creature)
 		return false
 	end
 
-	if config.wall < 16171 and config.wall >= 16169 then
+	if config.wall < 36171 and config.wall >= 36169 then
 		for i = 1, #positionsWall do
 			local crystal = Tile(positionsWall[i]):getItemById(config.wall)
 			if crystal then
@@ -53,14 +53,14 @@ function parasiteWarzone.onDeath(creature)
 			end
 		end
 		config.wall = config.wall + 1
-	elseif config.wall == 16171 then
+	elseif config.wall == 36171 then
 		for i = 1, #positionsWall do
 			local crystal = Tile(positionsWall[i]):getItemById(config.wall)
 			if crystal then
 				Tile(positionsWall[i]):getItemById(config.wall):remove()
 			end
 		end
-		config.wall = 16169
+		config.wall = 36169
 		addEvent(recreateCrystals, 1 * 60 * 1000, config)
 		addEvent(warzoneConfig.spawnBoss, 1 * 60 * 1000, config.boss, config.bossResp)
 		addEvent(warzoneConfig.resetRoom, 30 * 60 * 1000, config, "You were teleported out by the gnomish emergency device.", true)

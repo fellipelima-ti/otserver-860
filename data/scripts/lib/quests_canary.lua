@@ -166,7 +166,8 @@ function QC.ligarPontos()
 		-- o item esperado (alavanca, chama...) as vezes esta um piso ao lado no nosso mapa
 		if p.esperado > 0 and (not item or item:getId() ~= p.esperado) then
 			local achou = acharPerto(p.pos, p.esperado)
-			if not achou and p.tipo == "A" then
+			-- Action: cria o objeto; MoveEvent: so se for teleport (portais do Canary que o nosso mapa nao tem)
+			if not achou and (p.tipo == "A" or ItemType(p.esperado):getType() == ITEM_TYPE_TELEPORT) then
 				achou = criarFaltando(p.pos, p.esperado)
 				if achou then
 					criados = criados + 1
@@ -475,14 +476,35 @@ if not Player.getPossessivePronoun then
 end
 
 -- espera de boss do Canary = a do BossLever (storage 47100 a 47199 pelo nome)
+local function storageEsperaBoss(nome)
+	local h = 0
+	for i = 1, #nome do
+		h = (h * 31 + nome:byte(i)) % 100
+	end
+	return 47100 + h
+end
 if not Player.canFightBoss then
 	function Player:canFightBoss(nome)
-		local h = 0
-		for i = 1, #nome do
-			h = (h * 31 + nome:byte(i)) % 100
-		end
-		return self:getStorageValue(47100 + h) <= os.time()
+		return self:getStorageValue(storageEsperaBoss(nome)) <= os.time()
 	end
+end
+-- setBossCooldown / getBossCooldown do Canary (mesma storage que canFightBoss)
+if not Player.setBossCooldown then
+	function Player:setBossCooldown(nome, quando)
+		self:setStorageValue(storageEsperaBoss(nome), quando)
+	end
+	function Player:getBossCooldown(nome)
+		return math.max(0, self:getStorageValue(storageEsperaBoss(nome)))
+	end
+end
+-- chaves de config do Canary que o nosso config.lua nao tem
+if configKeys and not configKeys.BOSS_DEFAULT_TIME_TO_FIGHT_AGAIN then
+	configKeys.BOSS_DEFAULT_TIME_TO_FIGHT_AGAIN = "FOLGAOT_BOSS_ESPERA"
+	configKeys.RATE_BOSS_HEALTH = "FOLGAOT_BOSS_VIDA"
+	local extras = {FOLGAOT_BOSS_ESPERA = 20 * 60 * 60, FOLGAOT_BOSS_VIDA = 1}
+	local getNumber, getFloat = configManager.getNumber, configManager.getFloat
+	configManager.getNumber = function(k) if extras[k] then return extras[k] end return getNumber(k) end
+	configManager.getFloat = function(k) if extras[k] then return extras[k] end return getFloat(k) end
 end
 
 if not Monster.setReward then
@@ -548,5 +570,30 @@ if not Monster.getStorageValue then
 		QC.storageCriatura[id] = QC.storageCriatura[id] or {}
 		QC.storageCriatura[id][chave] = valor
 		return true
+	end
+end
+
+-- clearForgotten do Canary (data/libs/functions/functions.lua): tira os jogadores da sala do boss e zera o contador
+-- (usado nas Warzones 4 a 6: sem ele o geode ficava cheio e o boss nunca mais podia ser chamado)
+if not clearForgotten then
+	function clearForgotten(fromPosition, toPosition, exitPosition, storage)
+		for x = fromPosition.x, toPosition.x do
+			for y = fromPosition.y, toPosition.y do
+				for z = fromPosition.z, toPosition.z do
+					local tile = Tile(Position(x, y, z))
+					local creature = tile and tile:getTopCreature()
+					if creature then
+						if creature:isPlayer() then
+							creature:teleportTo(exitPosition)
+							exitPosition:sendMagicEffect(CONST_ME_TELEPORT)
+							creature:say("Time out! You were teleported out by strange forces.", TALKTYPE_MONSTER_SAY)
+						elseif creature:isMonster() then
+							creature:remove()
+						end
+					end
+				end
+			end
+		end
+		Game.setStorageValue(storage, 0)
 	end
 end

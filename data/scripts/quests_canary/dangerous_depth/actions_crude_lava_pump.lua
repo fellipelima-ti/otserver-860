@@ -1,6 +1,6 @@
 -- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
 local transformid = {
-	[27500] = 27502,
+	[47500] = 47502,
 }
 
 local dangerousDepthPump = Action()

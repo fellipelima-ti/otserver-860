@@ -224203,6 +224203,12 @@
 	<spawn centerx="33367" centery="31205" centerz="8" radius="2">
 		<npc name="Zumtah" x="0" y="0" z="8" spawntime="60" />
 	</spawn>
+	<spawn centerx="32795" centery="31746" centerz="10" radius="2">
+		<npc name="Gnomally" x="0" y="0" z="10" spawntime="60" />
+	</spawn>
+	<spawn centerx="33007" centery="31891" centerz="9" radius="2">
+		<npc name="Gnomission" x="0" y="0" z="9" spawntime="60" />
+	</spawn>
 	<!-- NPCS CANARY FIM -->
 	<!-- SPAWNS CANARY REGIOES INICIO -->
 	<spawn centerx="32274" centery="31361" centerz="4" radius="1">

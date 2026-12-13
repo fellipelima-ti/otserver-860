@@ -2,7 +2,7 @@
 local teleportPosition = Position(33075, 31878, 12)
 
 local function transformTeleport(open)
-	local id = (open and 16172 or 1949)
+	local id = (open and 36172 or 1387)
 	local teleportItem = Tile(teleportPosition):getItemById(id)
 	if not teleportItem then
 		return

@@ -1,7 +1,7 @@
 -- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
 local transformid = {
-	[2772] = 2773,
-	[2773] = 2772,
+	[1945] = 1946,
+	[1946] = 1945,
 }
 
 local config = {
@@ -131,7 +131,7 @@ function dangerousDepthLever.onUse(player, item)
 	local stgCount = player:getStorageValue(QS["Storage.Quest.U11_50.DangerousDepths.Scouts.BarrelCount"])
 	local barrelTimer = player:getStorageValue(QS["Storage.Quest.U11_50.DangerousDepths.Scouts.BarrelTimer"])
 
-	if item:getId() == 2772 then
+	if item:getId() == 1945 then
 		if player:getStorageValue(QS["Storage.Quest.U11_50.DangerousDepths.Scouts.Growth"]) == 1 and stgCount < 5 and barrelTimer <= 0 then
 			local Barrel = Game.createItem(47492, 1, posBarrel)
 			local stgBarrel = Barrel:getCustomAttribute(QS["Storage.Quest.U11_50.DangerousDepths.Scouts.Barrel"]) or -1

@@ -24,7 +24,12 @@ function warzoneBoss.onStepIn(creature, item, pos, fromPosition)
 		return false
 	end
 
-	local warzone = warzoneConfig[item:getActionId()]
+	-- FolgaOt: 45700/45702 vem crus dos teleports criados na hora; 45701 e o action id remapeado do mapa (QC)
+	local aid = item:getActionId()
+	if QC_POS and QC_POS["aid:45701"] and aid == QC_POS["aid:45701"].aid then
+		aid = 45701
+	end
+	local warzone = warzoneConfig[aid]
 	if not warzone then
 		return false
 	end
@@ -52,5 +57,6 @@ function warzoneBoss.onStepIn(creature, item, pos, fromPosition)
 end
 
 warzoneBoss:type("stepin")
-QC.aid_M(warzoneBoss, 45700, 45701, 45702)
+QC.aid_M(warzoneBoss, 45701)
+warzoneBoss:aid(45700, 45702)
 warzoneBoss:register()

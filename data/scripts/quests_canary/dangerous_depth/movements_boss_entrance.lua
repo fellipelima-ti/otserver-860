@@ -50,5 +50,5 @@ function bossEntrance.onStepIn(creature, item, position, fromPosition, toPositio
 end
 
 bossEntrance:type("stepin")
-QC.aid_M(bossEntrance, 57243)
+bossEntrance:aid(57243) -- FolgaOt: os teleports das Warzones 4 a 6 sao criados na hora com esse id cru
 bossEntrance:register()
