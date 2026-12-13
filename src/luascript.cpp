@@ -2477,6 +2477,8 @@ void LuaScriptInterface::registerFunctions()
 	registerMethod("Monster", "getType", LuaScriptInterface::luaMonsterGetType);
 
 	registerMethod("Monster", "rename", LuaScriptInterface::luaMonsterRename);
+	registerMethod("Monster", "setType", LuaScriptInterface::luaMonsterSetType);
+	registerMethod("Monster", "getTypeName", LuaScriptInterface::luaMonsterGetTypeName);
 
 	registerMethod("Monster", "getSpawnPosition", LuaScriptInterface::luaMonsterGetSpawnPosition);
 	registerMethod("Monster", "isInSpawnRange", LuaScriptInterface::luaMonsterIsInSpawnRange);
@@ -4560,6 +4562,7 @@ int LuaScriptInterface::luaGameCreateMonsterType(lua_State* L)
 	if (!monsterType) {
 		monsterType = &g_monsters.monsters[asLowerCaseString(name)];
 		monsterType->name = name;
+		monsterType->typeName = name;
 		monsterType->nameDescription = "a " + name;
 	} else {
 		monsterType->info.lootItems.clear();
@@ -10057,6 +10060,40 @@ int LuaScriptInterface::luaMonsterRename(lua_State* L)
 	}
 
 	pushBoolean(L, true);
+	return 1;
+}
+
+int LuaScriptInterface::luaMonsterSetType(lua_State* L)
+{
+	// monster:setType(name[, restoreHealth = false])
+	Monster* monster = getUserdata<Monster>(L, 1);
+	if (!monster) {
+		lua_pushnil(L);
+		return 1;
+	}
+
+	MonsterType* newType = g_monsters.getMonsterType(getString(L, 2));
+	if (!newType) {
+		pushBoolean(L, false);
+		return 1;
+	}
+
+	monster->setType(newType, getBoolean(L, 3, false));
+	pushBoolean(L, true);
+	return 1;
+}
+
+int LuaScriptInterface::luaMonsterGetTypeName(lua_State* L)
+{
+	// monster:getTypeName()
+	const Monster* monster = getUserdata<const Monster>(L, 1);
+	if (!monster) {
+		lua_pushnil(L);
+		return 1;
+	}
+
+	const MonsterType* mType = monster->getMonsterType();
+	pushString(L, mType->typeName.empty() ? mType->name : mType->typeName);
 	return 1;
 }
 

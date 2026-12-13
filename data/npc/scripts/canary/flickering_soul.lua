@@ -135,7 +135,8 @@ local function playerSayCallback(npc, player, type, message)
 				"I might stay a while and teach other souls about the inner peace, but will eventually pass on. Thank you so much, my hero. My eternal gratitude and blessings will be with you!",
 			}, npc, player, 2000)
 			npcHandler:setTopic(playerId, 2)
-			player:addOutfit("Revenant")
+			player:addOutfit(1322) -- FolgaOt: o addOutfit daqui recebe o lookType (Revenant)
+			player:addOutfit(1323)
 		else
 			npcHandler:say("I'm aware I have no right to ask and I have little to offer as a payment, but I ask you nonetheless. Will you face my fettered vices and destroy them for me?", npc, player)
 			npcHandler:setTopic(playerId, 1)

@@ -174,6 +174,7 @@ class MonsterType
 
 		std::string name;
 		std::string nameDescription;
+		std::string typeName; // chave do tipo (Game.createMonsterType / monster.xml); o nome mostrado pode ser outro
 
 		MonsterInfo info;
 

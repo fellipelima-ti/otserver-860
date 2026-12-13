@@ -67,6 +67,12 @@ class Monster final : public Creature
 		void addList() override;
 		void removeList() override;
 
+		// troca o tipo do monstro com ele vivo (Canary: Megalomania roxo/verde/azul, formas do Burning Hatred)
+		void setType(MonsterType* newType, bool restoreHealth);
+		MonsterType* getMonsterType() const {
+			return mType;
+		}
+
 		const std::string& getName() const override;
 		void setName(const std::string& name);
 

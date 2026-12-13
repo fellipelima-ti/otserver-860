@@ -376,6 +376,17 @@ function BossLever(config)
 end
 
 function BL:position(p) QC.pos_A(self.acao, p) end
+-- zona da sala do boss (Canary: "boss." + nome em minusculas com "-" no lugar dos espacos), area = specPos
+function BL:getZone()
+	if not Zone then return nil end
+	local nome = (self.cfg.boss and self.cfg.boss.name or "boss"):lower():gsub(" ", "-")
+	local z = Zone("boss." .. nome)
+	if self.cfg.specPos then
+		z:addArea(self.cfg.specPos.from, self.cfg.specPos.to)
+		if self.cfg.exit then z:setRemoveDestination(self.cfg.exit) end
+	end
+	return z
+end
 function BL:uid(id) QC.uid_A(self.acao, id) end
 function BL:aid(id) QC.aid_A(self.acao, id) end
 function BL:register() self.acao:register() end

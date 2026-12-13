@@ -33,6 +33,9 @@ if not logger then
 	}
 end
 
+-- pasta de dados do Canary (usada para montar caminhos de mapas extras)
+DATA_DIRECTORY = DATA_DIRECTORY or "data"
+
 if not string.trim then
 	function string.trim(s) return (s:gsub("^%s+", ""):gsub("%s+$", "")) end
 end
@@ -278,8 +281,10 @@ if not Encounter then
 end
 
 -- ------------------------------------------------------------------ EventCallback no formato do Canary
--- EventCallback("nome") devolve um objeto em que se define creatureOnCombat / playerOnThink e se chama register()
-CanaryCallbacks = CanaryCallbacks or {creatureOnCombat = {}, playerOnThink = {}}
+-- EventCallback("nome") devolve um objeto em que se define a funcao do evento e se chama register().
+-- Tipos aceitos: creatureOnCombat(caster, target, damage), playerOnThink(player, interval) e
+-- monsterOnDropLoot(monster, corpse). Os outros (mapOnLoad...) sao aceitos e ignorados.
+CanaryCallbacks = CanaryCallbacks or {creatureOnCombat = {}, playerOnThink = {}, monsterOnDropLoot = {}}
 do
 	local mt = getmetatable(EventCallback)
 	local chamarOriginal = mt.__call
@@ -287,9 +292,12 @@ do
 		if type(a) == "string" then
 			local cb = {nome = a}
 			function cb:register()
-				for _, tipo in ipairs({"creatureOnCombat", "playerOnThink"}) do
+				for tipo, lista in pairs(CanaryCallbacks) do
 					if rawget(self, tipo) then
-						CanaryCallbacks[tipo][#CanaryCallbacks[tipo] + 1] = self
+						for _, outro in ipairs(lista) do
+							if outro == self then return true end
+						end
+						lista[#lista + 1] = self
 					end
 				end
 				return true
@@ -306,6 +314,9 @@ do
 		return chamarOriginal(self, a, ...)
 	end
 end
+
+-- (os eventos que disparam esses callbacks ficam em data/scripts/quests_canary/extra_canary_eventos.lua:
+--  CreatureEvent/GlobalEvent nao podem ser registrados nos arquivos de lib)
 
 -- ------------------------------------------------------------------ metodos de criatura / jogador / monstro
 if not Creature.isDead then
@@ -337,11 +348,12 @@ CreatureIconQuests_ExclamationMark = CreatureIconQuests_ExclamationMark or 4
 CreatureIconCategory_Modifications = CreatureIconCategory_Modifications or 1
 CreatureIconModifications_ReducedHealth = CreatureIconModifications_ReducedHealth or 1
 CreatureIconModifications_Influenced = CreatureIconModifications_Influenced or 2
+CanaryNomeIcone = CanaryNomeIcone or {["goshnars-hatred-damage"] = "Pavor (dread)"}
 if not Creature.setIcon then
 	-- o cliente 8.60 nao mostra icones de criatura: guarda o contador e, para jogador, avisa no console
 	function Creature:setIcon(chave, cat, icone, contador)
 		if self:isPlayer() and contador then
-			self:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, string.format("[Soul War] %s: %d", chave, contador))
+			self:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, string.format("[%s] %d", CanaryNomeIcone[chave] or chave, contador))
 		end
 	end
 	function Creature:removeIcon() end
@@ -369,6 +381,7 @@ local function dados(m)
 	if not CanaryMonstro[id] then
 		CanaryMonstro[id] = {imune = false, defesa = 0, reflexo = {}}
 		m:registerEvent("CanaryExtraDano")
+		m:registerEvent("CanaryExtraLimpar")
 	end
 	return CanaryMonstro[id]
 end
@@ -395,4 +408,53 @@ if not Monster.setType then
 		end
 		return mt ~= nil
 	end
+end
+
+-- ------------------------------------------------------------------ funcoes de texto/tabela do Canary
+if not string.split then
+	function string.split(s, sep)
+		local out = {}
+		for parte in string.gmatch(s, "([^" .. (sep or ",") .. "]+)") do
+			out[#out + 1] = parte
+		end
+		return out
+	end
+end
+if not table.find then
+	function table.find(t, valor)
+		for i, v in pairs(t) do
+			if v == valor then return i end
+		end
+		return nil
+	end
+end
+if not string.toPosition then
+	function string.toPosition(s)
+		local x, y, z = s:match("(%d+)%D+(%d+)%D+(%d+)")
+		return x and Position(tonumber(x), tonumber(y), tonumber(z)) or nil
+	end
+end
+if not TalkAction.groupType then
+	-- "normal" = todos; "gamemaster", "god"... = so a equipe
+	function TalkAction:groupType(g)
+		if g ~= "normal" then self:access(true) end
+	end
+end
+
+-- areas de magia do Canary (data/scripts/lib/register_spells.lua dele)
+CrossBeamArea3X2 = CrossBeamArea3X2 or {
+	{1, 1, 1},
+	{0, 1, 0},
+	{0, 3, 0},
+}
+
+-- efeitos do Tibia atual que o cliente 8.60 nao tem: um parecido
+for nome, troca in pairs({
+	CONST_ME_PINK_ENERGY_SPARK = CONST_ME_PURPLEENERGY, CONST_ME_BLACK_BLOOD = CONST_ME_MORTAREA, CONST_ME_GHOST_SMOKE = CONST_ME_SMOKE,
+	CONST_ME_BLUE_GHOST = CONST_ME_YALAHARIGHOST, CONST_ME_ROOTS = CONST_ME_SMALLPLANTS, CONST_ME_YELLOW_ENERGY_SPARK = CONST_ME_YELLOWENERGY,
+	CONST_ME_PURPLESMOKE = CONST_ME_SMOKE, CONST_ME_REDSMOKE = CONST_ME_SMOKE, CONST_ME_WHITE_ENERGY_SPARK = CONST_ME_HOLYAREA,
+	CONST_ME_GREENSMOKE = CONST_ME_POISONAREA, CONST_ME_BLUESMOKE = CONST_ME_ICEAREA,
+	CONST_ME_STORM = CONST_ME_ENERGYAREA, CONST_ME_BLACKSMOKE = CONST_ME_SMOKE, CONST_ME_GREEN_ENERGY_SPARK = CONST_ME_GREEN_RINGS,
+}) do
+	if _G[nome] == nil then _G[nome] = troca end
 end

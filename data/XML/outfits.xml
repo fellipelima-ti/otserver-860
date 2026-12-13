@@ -155,4 +155,7 @@
 	<outfit type="0" looktype="963" name="Retro Warrior" premium="no" unlocked="no" enabled="yes" />
 	<outfit type="1" looktype="962" name="Retro Warrior" premium="no" unlocked="no" enabled="yes" />
 	<!-- STORE CANARY FIM -->
+	<!-- Soul War (Flickering Soul, ao terminar a quest) -->
+	<outfit type="0" looktype="1323" name="Revenant" premium="yes" unlocked="no" enabled="yes" />
+	<outfit type="1" looktype="1322" name="Revenant" premium="yes" unlocked="no" enabled="yes" />
 </outfits>

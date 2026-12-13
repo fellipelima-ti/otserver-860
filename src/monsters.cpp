@@ -832,6 +832,7 @@ MonsterType* Monsters::loadMonster(const std::string& file, const std::string& m
 	}
 
 	mType->name = attr.as_string();
+	mType->typeName = mType->name;
 
 	if ((attr = monsterNode.attribute("nameDescription"))) {
 		mType->nameDescription = attr.as_string();

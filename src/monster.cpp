@@ -72,6 +72,38 @@ Monster::~Monster()
 	clearFriendList();
 }
 
+void Monster::setType(MonsterType* newType, bool restoreHealth)
+{
+	if (!newType || newType == mType) {
+		return;
+	}
+
+	mType = newType;
+	nameDescription = newType->nameDescription;
+	skull = newType->info.skull;
+	baseSpeed = newType->info.baseSpeed;
+	internalLight = newType->info.light;
+	hiddenHealth = newType->info.hiddenHealth;
+
+	healthMax = newType->info.healthMax;
+	if (restoreHealth) {
+		health = healthMax;
+	} else if (health > healthMax) {
+		health = healthMax;
+	}
+
+	for (const std::string& scriptName : newType->info.scripts) {
+		registerCreatureEvent(scriptName);
+	}
+
+	defaultOutfit = newType->info.outfit;
+	if (!hasCondition(CONDITION_OUTFIT)) {
+		g_game.internalCreatureChangeOutfit(this, defaultOutfit);
+	}
+	g_game.changeSpeed(this, 0);
+	g_game.addCreatureHealth(this);
+}
+
 void Monster::addList()
 {
 	g_game.addMonster(this);
