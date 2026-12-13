@@ -1,21 +1,21 @@
 -- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
 local flowerPositions = {
-	[1] = { itemid = 3676, position = Position(33455, 32707, 14) },
-	[2] = { itemid = 3676, position = Position(33460, 32707, 14) },
-	[3] = { itemid = 3678, position = Position(33455, 32708, 14) },
-	[4] = { itemid = 3677, position = Position(33457, 32707, 14) },
-	[5] = { itemid = 3678, position = Position(33457, 32708, 14) },
-	[6] = { itemid = 3677, position = Position(33456, 32708, 14) },
-	[7] = { itemid = 3676, position = Position(33458, 32709, 14) },
-	[8] = { itemid = 3677, position = Position(33459, 32708, 14) },
-	[9] = { itemid = 3678, position = Position(33460, 32709, 14) },
+	[1] = { itemid = 2762, position = Position(33455, 32707, 14) },
+	[2] = { itemid = 2762, position = Position(33460, 32707, 14) },
+	[3] = { itemid = 2764, position = Position(33455, 32708, 14) },
+	[4] = { itemid = 2763, position = Position(33457, 32707, 14) },
+	[5] = { itemid = 2764, position = Position(33457, 32708, 14) },
+	[6] = { itemid = 2763, position = Position(33456, 32708, 14) },
+	[7] = { itemid = 2762, position = Position(33458, 32709, 14) },
+	[8] = { itemid = 2763, position = Position(33459, 32708, 14) },
+	[9] = { itemid = 2764, position = Position(33460, 32709, 14) },
 }
 
 local gates = {
 	{ position = Position(33476, 32698, 14), itemid = 7144, transform = 1635 },
 	{ position = Position(33478, 32698, 14), itemid = 7144, transform = 1634 },
-	{ position = Position(33475, 32698, 14), itemid = 1635, transform = 7144 },
-	{ position = Position(33479, 32698, 14), itemid = 1634, transform = 7144 },
+	{ position = Position(33475, 32698, 14), itemid = 1216, transform = 7144 },
+	{ position = Position(33479, 32698, 14), itemid = 1215, transform = 7144 },
 }
 
 local function revertItem(position, itemId, transformId)

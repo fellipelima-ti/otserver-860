@@ -5,7 +5,7 @@ local config = {
 			{ position = Position(32878, 32270, 14), itemId = 2016 },
 			{ position = Position(32881, 32267, 14), itemId = 2168 },
 			{ position = Position(32881, 32273, 14), itemId = 6300 },
-			{ position = Position(32884, 32270, 14), itemId = 1487 }, -- or itemID = 2118 for PVP servers
+			{ position = Position(32884, 32270, 14), itemId = 1487 }, -- or itemID = 1487 for PVP servers
 		},
 		wells = {
 			{ position = Position(32874, 32263, 14), wellId = 3729, transformId = 3733 },

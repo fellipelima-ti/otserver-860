@@ -149,7 +149,7 @@ function movements_desert_teleportTo.onStepIn(creature, item, position, fromPosi
 			end
 		elseif QC.aid_of(item) == 4931 then
 			local tileItem = Tile(position):getItemById(item.itemid)
-			if tileItem and (tileItem:getId() == 231 or tileItem:getId() == 28318 or tileItem:getId() == 28319 or tileItem:getId() == 28320 or tileItem:getId() == 28322 or tileItem:getId() == 28323) then
+			if tileItem and (tileItem:getId() == 231 or tileItem:getId() == 48318 or tileItem:getId() == 48319 or tileItem:getId() == 48320 or tileItem:getId() == 48322 or tileItem:getId() == 48323) then
 				for _, k in pairs(puzzle) do
 					if position == k.position then
 						local currentStep = player:getStorageValue(QS["Storage.Quest.U11_80.TheSecretLibrary.Darashia.PuzzleSqm"])

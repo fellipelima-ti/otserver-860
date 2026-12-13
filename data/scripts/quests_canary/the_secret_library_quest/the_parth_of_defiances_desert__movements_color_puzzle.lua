@@ -1,8 +1,8 @@
 -- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
 local color = {
-	[1] = { itemid = 4858, position = Position(32945, 32288, 10), value = 2, storage = QS["Storage.Quest.U11_80.TheSecretLibrary.Darashia.RedColor"] },
-	[2] = { itemid = 5581, position = Position(32948, 32288, 10), value = 1, storage = QS["Storage.Quest.U11_80.TheSecretLibrary.Darashia.GreenColor"] },
-	[3] = { itemid = 8695, position = Position(32951, 32288, 10), value = 3, storage = QS["Storage.Quest.U11_80.TheSecretLibrary.Darashia.BlueColor"] },
+	[1] = { itemid = 4398, position = Position(32945, 32288, 10), value = 2, storage = QS["Storage.Quest.U11_80.TheSecretLibrary.Darashia.RedColor"] },
+	[2] = { itemid = 5582, position = Position(32948, 32288, 10), value = 1, storage = QS["Storage.Quest.U11_80.TheSecretLibrary.Darashia.GreenColor"] },
+	[3] = { itemid = 9611, position = Position(32951, 32288, 10), value = 3, storage = QS["Storage.Quest.U11_80.TheSecretLibrary.Darashia.BlueColor"] },
 }
 
 local movements_desert_color_puzzle = MoveEvent()

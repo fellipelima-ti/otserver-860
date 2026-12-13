@@ -40,7 +40,7 @@ function machineDeath.onDeath(creature, attacker)
 		for _, position in pairs(itensToMonster) do
 			local tile = Tile(position)
 			if tile then
-				if tile:getItemCountById(7805) > 0 then
+				if tile:getItemCountById(8633) > 0 then
 					tile:getItemById(8633):remove()
 				end
 				local crystal = Game.createMonster("Containment Crystal", position)

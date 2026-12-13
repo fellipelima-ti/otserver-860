@@ -1,9 +1,9 @@
 -- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
 local chests = {
-	[1002] = { itemid = 3389, count = 1 },
-	[1003] = { itemid = 8077, count = 1 },
-	[1004] = { itemid = 14768, count = 1 },
-	[1005] = { itemid = 14769, count = 1 },
+	[1002] = { itemid = 2495, count = 1 },
+	[1003] = { itemid = 8905, count = 1 },
+	[1004] = { itemid = 34768, count = 1 },
+	[1005] = { itemid = 34769, count = 1 },
 }
 
 local demonOakChest = Action()

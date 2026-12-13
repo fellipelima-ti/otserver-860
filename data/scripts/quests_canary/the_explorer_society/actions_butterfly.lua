@@ -5,7 +5,7 @@ function explorerSocietyButterfly.onUse(player, item, fromPosition, target, toPo
 		player:setStorageValue(QS["Storage.Quest.U7_6.ExplorerSociety.TheButterflyHunt"], 10)
 		player:setStorageValue(QS["Storage.Quest.U7_6.ExplorerSociety.QuestLine"], 10)
 		toPosition:sendMagicEffect(CONST_ME_MAGIC_BLUE)
-		item:transform(4866)
+		item:transform(4868)
 		target:remove()
 	elseif target.itemid == 4994 and player:getStorageValue(QS["Storage.Quest.U7_6.ExplorerSociety.TheButterflyHunt"]) == 12 and player:getStorageValue(QS["Storage.Quest.U7_6.ExplorerSociety.QuestLine"]) == 12 then
 		player:setStorageValue(QS["Storage.Quest.U7_6.ExplorerSociety.TheButterflyHunt"], 13)

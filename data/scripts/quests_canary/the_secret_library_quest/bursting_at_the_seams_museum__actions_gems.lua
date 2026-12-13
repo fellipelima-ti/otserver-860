@@ -1,8 +1,8 @@
 -- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
 local basins = {
-	[1] = { position = Position(33219, 32100, 9), item = 27868, storage = QS["Storage.Quest.U11_80.TheSecretLibrary.MoTA.YellowGem"] },
-	[2] = { position = Position(33260, 32084, 9), item = 27867, storage = QS["Storage.Quest.U11_80.TheSecretLibrary.MoTA.GreenGem"] },
-	[3] = { position = Position(33318, 32090, 9), item = 27869, storage = QS["Storage.Quest.U11_80.TheSecretLibrary.MoTA.RedGem"] },
+	[1] = { position = Position(33219, 32100, 9), item = 47868, storage = QS["Storage.Quest.U11_80.TheSecretLibrary.MoTA.YellowGem"] },
+	[2] = { position = Position(33260, 32084, 9), item = 47867, storage = QS["Storage.Quest.U11_80.TheSecretLibrary.MoTA.GreenGem"] },
+	[3] = { position = Position(33318, 32090, 9), item = 47869, storage = QS["Storage.Quest.U11_80.TheSecretLibrary.MoTA.RedGem"] },
 }
 
 local actions_museum_gems = Action()

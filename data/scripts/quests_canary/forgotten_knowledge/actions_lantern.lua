@@ -14,7 +14,7 @@ function forgottenKnowledgeLantern.onUse(player, item, fromPosition, target, toP
 	if not player:getStorageValue(23734) == 1 then
 		return false
 	end
-	if item:getId() == 23734 then
+	if item:getId() == 43734 then
 		player:getPosition():sendMagicEffect(CONST_ME_ENERGYAREA)
 		local msg = "As you start polishing the lantern it begins to glow in an otherworldly light."
 		if player:getPosition():getDistance(Position(32891, 31619, 10)) < 2 then

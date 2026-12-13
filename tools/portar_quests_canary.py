@@ -109,6 +109,8 @@ CONTEXTOS = [
 	r'getItemById\(\s*', r'Game\.createItem\(\s*', r':createItem\(\s*', r'transform\(\s*', r'hasItem\(\s*', r':removeItem\(\s*',
 	r'transformItem\(\s*', r'itemid\s*==\s*', r'itemid\s*~=\s*', r'getItemCount\(\s*', r'addItem\(\s*', r'getItemName\(\s*',
 	r'ItemType\(\s*', r'(?:Id|Ids|wallDown|wallUp|itemId|pearlId|campfireId)\s*=\s*', r'\bid\(\s*',
+	# achados na varredura de ids (tabelas de habitat/recompensa e comparacoes com getId())
+	r'getId\(\)\s*[=~]=\s*', r'(?<![\w])(?:itemid|itemID|ItemId|item)\s*=\s*', r'getItemCountById\(\s*', r'removeItem\(\s*',
 ]
 
 

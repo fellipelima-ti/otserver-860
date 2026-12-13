@@ -1,6 +1,6 @@
 -- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
 local config = {
-	item = 20357,
+	item = 40357,
 	target = 20356,
 	reward = 20355,
 }

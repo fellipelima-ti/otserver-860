@@ -1,6 +1,6 @@
 -- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
 local config = {
-	item = 20201,
+	item = 40201,
 	storage = 34380,
 	position = {
 		Position(33637, 32516, 5), -- Top Left

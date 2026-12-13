@@ -19,7 +19,7 @@ function toggleTrapDoors.onThink(interval)
 		if tile then
 			local currentItem = nil
 			for _, item in ipairs(tile:getItems()) do
-				if item:getId() == 11257 or item:getId() == 11258 then
+				if item:getId() == 12213 or item:getId() == 12214 then
 					currentItem = item
 					break
 				end
@@ -27,7 +27,7 @@ function toggleTrapDoors.onThink(interval)
 
 			local newItemId = 12213
 			if currentItem then
-				newItemId = (currentItem:getId() == 11257) and 11258 or 11257
+				newItemId = (currentItem:getId() == 12213) and 11258 or 11257
 				currentItem:transform(newItemId)
 			else
 				Game.createItem(newItemId, 1, position[1])

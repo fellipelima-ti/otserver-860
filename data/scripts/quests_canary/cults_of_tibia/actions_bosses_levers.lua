@@ -149,7 +149,7 @@ function cultsOfTibiaLevers.onUse(player, item, fromPosition, itemEx, toPosition
 	local convertTable = {}
 	item:transform(transformid[item:getId()])
 
-	if item:getActionId() == 5501 and item:getId() == 8912 then
+	if item:getActionId() == 5501 and item:getId() == 9826 then
 		if player:getPosition() == Position(33138, 31953, 15) then
 			local teleport = 0
 			local playersInArea = {}
@@ -196,7 +196,7 @@ function cultsOfTibiaLevers.onUse(player, item, fromPosition, itemEx, toPosition
 		end
 	end
 
-	if item:getActionId() == 5502 and item:getId() == 8912 then
+	if item:getActionId() == 5502 and item:getId() == 9826 then
 		if player:getPosition() == Position(33162, 31893, 15) then
 			local teleport = 0
 			local playersInArea = {}
@@ -244,7 +244,7 @@ function cultsOfTibiaLevers.onUse(player, item, fromPosition, itemEx, toPosition
 	end
 
 	if item:getActionId() == 5500 then
-		if player:getPosition() == Position(33095, 31943, 15) and item:getId() == 8912 then
+		if player:getPosition() == Position(33095, 31943, 15) and item:getId() == 9826 then
 			local teleport = 0
 			local playersInArea = {}
 			local frompos = Position(33084, 31907, 15)
@@ -297,7 +297,7 @@ function cultsOfTibiaLevers.onUse(player, item, fromPosition, itemEx, toPosition
 	end
 
 	if item:getActionId() == 5503 then
-		if player:getPosition() == Position(33127, 31892, 15) and item:getId() == 8912 then
+		if player:getPosition() == Position(33127, 31892, 15) and item:getId() == 9826 then
 			local teleport = 0
 			local playersInArea = {}
 			local frompos = Position(33119, 31913, 15)
@@ -342,7 +342,7 @@ function cultsOfTibiaLevers.onUse(player, item, fromPosition, itemEx, toPosition
 	end
 
 	if item:getActionId() == 5504 then
-		if player:getPosition() == Position(33164, 31859, 15) and item:getId() == 8912 then
+		if player:getPosition() == Position(33164, 31859, 15) and item:getId() == 9826 then
 			local teleport = 0
 			local playersInArea = {}
 			local frompos = Position(33123, 31846, 15)
@@ -407,7 +407,7 @@ function cultsOfTibiaLevers.onUse(player, item, fromPosition, itemEx, toPosition
 
 			for _, position in pairs(itemsToMonster) do
 				local tile = Tile(position)
-				if tile and tile:getItemCountById(7805) < 1 then
+				if tile and tile:getItemCountById(8633) < 1 then
 					Game.createItem(8633, 1, position)
 				end
 			end
@@ -429,7 +429,7 @@ function cultsOfTibiaLevers.onUse(player, item, fromPosition, itemEx, toPosition
 	end
 
 	if item:getActionId() == 5505 then
-		if player:getPosition() == Position(33507, 32228, 10) and item:getId() == 8912 then
+		if player:getPosition() == Position(33507, 32228, 10) and item:getId() == 9826 then
 			local teleport = 0
 			local teleport = 0
 			local playersInArea = {}
@@ -485,7 +485,7 @@ function cultsOfTibiaLevers.onUse(player, item, fromPosition, itemEx, toPosition
 	end
 
 	if item:getActionId() == 5506 then
-		if player:getPosition() == Position(33074, 31884, 15) and item:getId() == 8912 then
+		if player:getPosition() == Position(33074, 31884, 15) and item:getId() == 9826 then
 			local teleport = 0
 			local playersInArea = {}
 			local frompos = Position(33023, 31904, 14)

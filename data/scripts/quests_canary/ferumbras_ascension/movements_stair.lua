@@ -16,7 +16,7 @@ function stair.onStepIn(creature, item, position, fromPosition)
 	if not player then
 		return true
 	end
-	if item:getId() == 22157 then
+	if item:getId() == 42157 then
 		local complete = false
 		for i = 1, #config do
 			local storage = config[i].storage
@@ -32,7 +32,7 @@ function stair.onStepIn(creature, item, position, fromPosition)
 			player:teleportTo(Position(33271, 32396, 8))
 		end
 		player:setDirection(SOUTH)
-	elseif item:getId() == 22156 then
+	elseif item:getId() == 42156 then
 		player:teleportTo(Position(33271, 32394, 7))
 		player:setDirection(NORTH)
 	end

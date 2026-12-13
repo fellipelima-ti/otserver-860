@@ -55,6 +55,20 @@ def nossos_npcs():
 	return nomes
 
 
+def outfits_por_nome(corpo):
+	"""player:addOutfit("Revenant") do Canary: o nosso addOutfit recebe o lookType -> os dois (feminino e masculino)
+	do data/XML/outfits.xml com esse nome."""
+	xml = open('data/XML/outfits.xml', encoding='utf-8').read()
+
+	def troca(m):
+		tipos = re.findall(r'<outfit type="\d" looktype="(\d+)" name="%s"' % re.escape(m.group(2)), xml)
+		if not tipos:
+			print('AVISO: outfit "%s" nao existe no outfits.xml' % m.group(2))
+			return m.group(0)
+		return ' '.join('%s:addOutfit(%s)' % (m.group(1), t) for t in tipos)
+	return re.sub(r'(\w+):addOutfit\("([^"]+)"\)', troca, corpo)
+
+
 def main():
 	canary, dat = sys.argv[1], sys.argv[2]
 	vazias = pickle.load(open(sys.argv[3], 'rb')) if len(sys.argv) > 3 else set()
@@ -149,6 +163,7 @@ def main():
 			'if not ok then print("[NPC Canary] ' + nome.replace('"', '') + ': " .. tostring(erro)) end\n'
 			'CanaryNpc.ligar(ambiente)\n')
 		destino = 'data/npc/scripts/canary/' + arq
+		corpo = outfits_por_nome(corpo)
 		open(destino, 'w', encoding='latin-1', errors='replace').write(corpo)
 		look_xml = ('type="%d" head="%d" body="%d" legs="%d" feet="%d" addons="%d"' % (look, cores.get('Head', 0), cores.get('Body', 0),
 			cores.get('Legs', 0), cores.get('Feet', 0), cores.get('Addons', 0))) if look else 'typeex="%d"' % conv(ex.group(1))

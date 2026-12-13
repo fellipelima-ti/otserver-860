@@ -19,7 +19,7 @@ function cultsOfTibiaMagnifier.onUse(player, item, fromPosition, target, toPosit
 	if table.contains({ 1835, 1814, 1809, 1825, 1831 }, target:getId()) then
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Nothing special. This picture looks genuine.")
 		target:getPosition():sendMagicEffect(CONST_ME_POFF)
-	elseif target:getPosition() == sqm and target:getId() == 2613 and player:getStorageValue(QS["Storage.Quest.U11_40.CultsOfTibia.MotA.Mission"]) == 8 then
+	elseif target:getPosition() == sqm and target:getId() == 1826 and player:getStorageValue(QS["Storage.Quest.U11_40.CultsOfTibia.MotA.Mission"]) == 8 then
 		target:getPosition():sendMagicEffect(CONST_ME_POFF)
 		player:setStorageValue(QS["Storage.Quest.U11_40.CultsOfTibia.MotA.Mission"], 9)
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "This is it. It looks like it was painted by a child!")

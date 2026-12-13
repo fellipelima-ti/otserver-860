@@ -2,25 +2,25 @@
 local config = {
 	{
 		position = Position(33268, 31833, 10),
-		itemid = 946,
+		itemid = 8304,
 		toPosition = Position(33268, 31833, 12),
 		vocationId = VOCATION.BASE_ID.SORCERER,
 	},
 	{
 		position = Position(33268, 31838, 10),
-		itemid = 947,
+		itemid = 8305,
 		toPosition = Position(33267, 31838, 12),
 		vocationId = VOCATION.BASE_ID.DRUID,
 	},
 	{
 		position = Position(33266, 31835, 10),
-		itemid = 948,
+		itemid = 8306,
 		toPosition = Position(33265, 31835, 12),
 		vocationId = VOCATION.BASE_ID.KNIGHT,
 	},
 	{
 		position = Position(33270, 31835, 10),
-		itemid = 942,
+		itemid = 8300,
 		toPosition = Position(33270, 31835, 12),
 		vocationId = VOCATION.BASE_ID.PALADIN,
 	},

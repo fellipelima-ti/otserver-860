@@ -6,7 +6,7 @@ function explorerSocietyBotanist.onUse(player, item, fromPosition, target, toPos
 		player:setStorageValue(QS["Storage.Quest.U7_6.ExplorerSociety.ThePlantCollection"], 19)
 		player:setStorageValue(QS["Storage.Quest.U7_6.ExplorerSociety.QuestLine"], 19)
 		toPosition:sendMagicEffect(CONST_ME_MAGIC_BLUE)
-		item:transform(4870)
+		item:transform(4872)
 	elseif target.itemid == 4149 and player:getStorageValue(QS["Storage.Quest.U7_6.ExplorerSociety.ThePlantCollection"]) == 21 and player:getStorageValue(QS["Storage.Quest.U7_6.ExplorerSociety.QuestLine"]) == 21 then
 		player:setStorageValue(QS["Storage.Quest.U7_6.ExplorerSociety.ThePlantCollection"], 22)
 		player:setStorageValue(QS["Storage.Quest.U7_6.ExplorerSociety.QuestLine"], 22)

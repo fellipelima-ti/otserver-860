@@ -7,7 +7,7 @@ function lowerRoshamuul20122.onStepIn(creature, item, position, fromPosition)
 		return false
 	end
 
-	if item:getId() == 20122 then
+	if item:getId() == 40122 then
 		player:teleportTo(Position(33554, 32546, 7))
 		player:getPosition():sendMagicEffect(CONST_ME_TELEPORT)
 		return true

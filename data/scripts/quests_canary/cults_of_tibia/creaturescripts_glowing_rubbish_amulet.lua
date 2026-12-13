@@ -19,7 +19,7 @@ function glowingRubbishAmulet.onDeath(creature, _corpse, _lastHitKiller, mostDam
 			return true
 		end
 
-		if not amulet or amulet:getId() ~= 25296 then
+		if not amulet or amulet:getId() ~= 45296 then
 			return true
 		end
 

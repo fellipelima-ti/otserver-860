@@ -18,9 +18,9 @@ function corruptedSoul.onDeath(creature, corpse, lasthitkiller, mostdamagekiller
 		Game.createItem(43726, 1, pos)
 		return true
 	end
-	if vortex:getId() == 23726 then
+	if vortex:getId() == 43726 then
 		vortex:transform(43727)
-	elseif vortex:getId() == 23727 then
+	elseif vortex:getId() == 43727 then
 		vortex:transform(43728)
 	end
 	addEvent(removeVortex, 30 * 1000, pos)

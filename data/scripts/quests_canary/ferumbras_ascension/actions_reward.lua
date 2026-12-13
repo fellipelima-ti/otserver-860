@@ -1,13 +1,13 @@
 -- FolgaOt: portado do Canary (opentibiabr) por tools/portar_quests_canary.py
 local items = {
-	{ itemid = 22731, count = 1 },
-	{ itemid = 22731, count = 1 },
-	{ itemid = 22731, count = 1 },
-	{ itemid = 22731, count = 1 },
-	{ itemid = 22737, count = 4 },
-	{ itemid = 22775, count = 1 },
-	{ itemid = 3043, count = 10 },
-	{ itemid = 22516, count = 5 },
+	{ itemid = 42731, count = 1 },
+	{ itemid = 42731, count = 1 },
+	{ itemid = 42731, count = 1 },
+	{ itemid = 42731, count = 1 },
+	{ itemid = 42737, count = 4 },
+	{ itemid = 42775, count = 1 },
+	{ itemid = 2160, count = 10 },
+	{ itemid = 42516, count = 5 },
 }
 
 local ferumbrasAscendantReward = Action()
