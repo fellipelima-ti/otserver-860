@@ -57,7 +57,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
 
       - name: Cache dos pacotes do vcpkg
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: vcpkg_cache
           key: vcpkg-win-${{ env.VCPKG_GIT_COMMIT_ID }}-${{ hashFiles('otc/vcpkg.json') }}
@@ -88,15 +88,21 @@ jobs:
             /p:GITHUB_WORKSPACE="${{ github.workspace }}\otc"
           Get-ChildItem $outDir
 
+      - name: Guardar o cache do vcpkg
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: vcpkg_cache
+          key: vcpkg-win-${{ env.VCPKG_GIT_COMMIT_ID }}-${{ hashFiles('otc/vcpkg.json') }}-${{ github.run_id }}
+
       - name: Montar o pacote
-        shell: bash
+        shell: pwsh
         run: |
-          mkdir -p pacote
-          cp otc/saida/otclient_gl_x64.exe pacote/
-          cp otc/saida/*.dll pacote/ 2>/dev/null || true
-          (cd otc && zip -qr ../pacote/otclient-folgaot-modules.zip modules data mods init.lua)
-          (cd pacote && zip -q otclient-folgaot-windows.zip otclient_gl_x64.exe *.dll 2>/dev/null || zip -q otclient-folgaot-windows.zip otclient_gl_x64.exe)
-          ls -la pacote
+          New-Item -ItemType Directory -Force -Path pacote | Out-Null
+          $arquivos = @("otc/saida/otclient_gl_x64.exe") + (Get-ChildItem otc/saida -Filter *.dll | ForEach-Object { $_.FullName })
+          Compress-Archive -Force -Path $arquivos -DestinationPath pacote/otclient-folgaot-windows.zip
+          Compress-Archive -Force -Path otc/modules, otc/data, otc/mods, otc/init.lua -DestinationPath pacote/otclient-folgaot-modules.zip
+          Get-ChildItem pacote
 
       - name: Guardar como artefato
         uses: actions/upload-artifact@v4
@@ -147,7 +153,7 @@ jobs:
           vc="$(grep '.builtin-baseline' otc/vcpkg.json | awk -F: '{print $2}' | tr -d '," ')"
           echo "VCPKG_GIT_COMMIT_ID=$vc" >> "$GITHUB_ENV"
           mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: vcpkg_cache
           key: vcpkg-linux-${{ env.VCPKG_GIT_COMMIT_ID }}-${{ hashFiles('otc/vcpkg.json') }}
@@ -163,6 +169,12 @@ jobs:
           cmake --preset linux-release -DTOGGLE_BIN_FOLDER=ON -DOPTIONS_ENABLE_IPO=OFF -DOTCLIENT_BUILD_TESTS=OFF
           cmake --build --preset linux-release -j4
           ls -la build/linux-release/bin
+      - name: Guardar o cache do vcpkg
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: vcpkg_cache
+          key: vcpkg-linux-${{ env.VCPKG_GIT_COMMIT_ID }}-${{ hashFiles('otc/vcpkg.json') }}-${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         with:
           name: otclient-folgaot-linux
