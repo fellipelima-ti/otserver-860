@@ -35,8 +35,8 @@ fi
 
 echo ">> [1/5] Instalando ferramentas (unzip, git, extrator de .rar)..."
 export DEBIAN_FRONTEND=noninteractive
-apt-get install -y -qq unzip git curl libarchive-tools > /dev/null 2>&1 || {
-	apt-get update -qq > /dev/null && apt-get install -y -qq unzip git curl libarchive-tools > /dev/null
+apt-get install -y -qq unzip git curl libarchive-tools python3-pil > /dev/null 2>&1 || {
+	apt-get update -qq > /dev/null && apt-get install -y -qq unzip git curl libarchive-tools python3-pil > /dev/null
 }
 
 TMP="$(mktemp -d)"
