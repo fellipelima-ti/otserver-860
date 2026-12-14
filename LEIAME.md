@@ -776,6 +776,15 @@ valem. A estátua é criada pelo servidor ao ligar; posição, tempos e "só VIP
 | `/coins Nome, 1000` | dá FolgaCoins (FOC) |
 | `/i crystal coin, 100` | cria um item (aqui: 100 crystal coins) |
 
+## Instalador do cliente e atualização automática
+
+- O `publicar-cliente.sh` gera o **FolgaOt-Instalador.exe** (NSIS, `cliente/instalador/folgaot.nsi`) e publica em
+  `/downloads/FolgaOt-Instalador.exe` (a página "Baixar cliente" mostra ele primeiro; o .zip continua como opção).
+- O instalador não pede administrador: instala em `%LOCALAPPDATA%\FolgaOt`, cria atalho na área de trabalho e no menu
+  Iniciar, registra o desinstalador (Configurações > Aplicativos) e abre o jogo no fim. Rodar de novo atualiza por cima.
+- Atualização automática: ao abrir, o cliente pergunta ao site (`atualizar_cliente.php`) o que mudou, baixa só esses
+  arquivos (e o .exe novo, se mudou) e reinicia sozinho. Basta rodar `./publicar-cliente.sh` na VPS depois de qualquer mudança.
+
 ## Gráficos do Tibia atual (cliente)
 
 O cliente usa os gráficos do Tibia 15.25 (assets em `data/things/1525`) com o protocolo 8.60 do servidor. Os ids de item, roupa e

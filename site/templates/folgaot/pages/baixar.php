@@ -10,6 +10,9 @@ if (is_file(BASE . 'downloads/porta.txt')) {
 // cliente publicado pelo publicar-cliente.sh (fica em /downloads/ dentro do site)
 $zip = BASE . 'downloads/FolgaOt.zip';
 $temZip = is_file($zip);
+$instalador = BASE . 'downloads/FolgaOt-Instalador.exe';
+$temInstalador = is_file($instalador);
+$tamInstalador = $temInstalador ? number_format(filesize($instalador) / 1048576, 0, ',', '.') . ' MB' : '';
 if ($temZip) {
 	$tamanho = number_format(filesize($zip) / 1048576, 0, ',', '.') . ' MB';
 	$data = date('d/m/Y', filemtime($zip));
@@ -26,7 +29,23 @@ if ($temZip) {
 	<div class="fo-card fo-card-dourado">
 		<h3>OTClient FolgaOt (recomendado)</h3>
 		<p>Gráficos melhores, montarias, efeitos das magias exclusivas e a janela Store. Já vem apontado para o servidor.</p>
-<?php if ($temZip): ?>
+<?php if ($temInstalador): ?>
+		<p style="text-align:center;margin:18px 0;">
+			<a href="<?php echo BASE_URL; ?>downloads/FolgaOt-Instalador.exe" download
+			   style="display:inline-block;padding:14px 34px;font-size:18px;font-weight:bold;color:#2b1a00;text-decoration:none;border-radius:8px;background:linear-gradient(#ffe27a,#e0a526);border:1px solid #8a5d10;box-shadow:0 2px 6px rgba(0,0,0,.5);">
+				Instalar FolgaOt (Windows) &mdash; <?php echo $tamInstalador; ?>
+			</a>
+		</p>
+		<p style="text-align:center;font-size:12px;opacity:.8;">Atualizado em <?php echo $data; ?><?php echo $versao !== '' ? ' &middot; versão ' . htmlspecialchars($versao) : ''; ?></p>
+		<ol>
+			<li>Baixe e abra o <b>FolgaOt-Instalador.exe</b> (não precisa ser administrador).</li>
+			<li>Clique em <b>Avançar</b> até o fim: o jogo fica com atalho na área de trabalho e no menu Iniciar.</li>
+			<li>Entre com a conta criada aqui no site.</li>
+		</ol>
+		<p><b>Atualização automática:</b> toda vez que você abre o FolgaOt ele confere se tem novidade, baixa só o que mudou e reinicia sozinho. Não precisa baixar de novo.</p>
+		<p style="font-size:12px;opacity:.8;">Se o Windows mostrar "O Windows protegeu o computador", clique em <b>Mais informações</b> &rarr; <b>Executar assim mesmo</b>.
+		Prefere sem instalar? <a href="<?php echo BASE_URL; ?>downloads/FolgaOt.zip" download>Baixe o .zip</a> (<?php echo $tamanho; ?>), extraia e rode <b>otclient_gl_x64.exe</b>.</p>
+<?php elseif ($temZip): ?>
 		<p style="text-align:center;margin:18px 0;">
 			<a href="<?php echo BASE_URL; ?>downloads/FolgaOt.zip" download
 			   style="display:inline-block;padding:14px 34px;font-size:18px;font-weight:bold;color:#2b1a00;text-decoration:none;border-radius:8px;background:linear-gradient(#ffe27a,#e0a526);border:1px solid #8a5d10;box-shadow:0 2px 6px rgba(0,0,0,.5);">

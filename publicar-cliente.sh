@@ -95,11 +95,18 @@ if [ -f "$NGINX" ] && ! grep -q "cliente_atual" "$NGINX"; then
 fi
 chown -R www-data:www-data "$SITE/cliente_atual" "$SITE/cliente_atual.json" "$SITE/atualizar_cliente.php"
 
+echo ">> Gerando o instalador para Windows (FolgaOt-Instalador.exe)..."
+apt-get install -y -qq nsis > /dev/null 2>&1 || { apt-get update -qq > /dev/null && apt-get install -y -qq nsis > /dev/null; }
+VERSAO_INST="$(cut -d' ' -f1 "$TMP/FolgaOt/folgaot-versao.txt" 2> /dev/null || echo 1)"
+(cd "$DIR/cliente/instalador" && makensis -V1 -DORIGEM="$TMP/FolgaOt" -DSAIDA="$TMP/FolgaOt-Instalador.exe" -DVERSAO="$VERSAO_INST" folgaot.nsi)
+
 echo ">> Compactando..."
 (cd "$TMP" && zip -qr -9 FolgaOt.zip FolgaOt)
 mkdir -p "$PASTA"
 mv -f "$TMP/FolgaOt.zip" "$PASTA/FolgaOt.zip.novo"
 mv -f "$PASTA/FolgaOt.zip.novo" "$PASTA/FolgaOt.zip"
+mv -f "$TMP/FolgaOt-Instalador.exe" "$PASTA/FolgaOt-Instalador.exe.novo"
+mv -f "$PASTA/FolgaOt-Instalador.exe.novo" "$PASTA/FolgaOt-Instalador.exe"
 cp "$TMP/FolgaOt/folgaot-versao.txt" "$PASTA/versao.txt"
 echo "$HOST" > "$PASTA/host.txt"
 echo "$PORTA" > "$PASTA/porta.txt"
@@ -114,6 +121,8 @@ fi
 TAM="$(du -h "$PASTA/FolgaOt.zip" | cut -f1)"
 echo
 echo "=============================================="
-echo " Cliente publicado ($TAM): /downloads/FolgaOt.zip"
+echo " Instalador ($(du -h "$PASTA/FolgaOt-Instalador.exe" | cut -f1)): /downloads/FolgaOt-Instalador.exe"
+echo " Cliente em zip ($TAM): /downloads/FolgaOt.zip"
+echo " Quem ja tem o cliente recebe tudo sozinho ao abrir o jogo (atualizacao automatica)."
 echo " Pagina no site: Baixar cliente  (?subtopic=baixar)"
 echo "=============================================="
