@@ -291,8 +291,8 @@ bool ConfigManager::load()
 	integer[MAX_MESSAGEBUFFER] = getGlobalNumber(L, "maxMessageBuffer", 4);
 	integer[KICK_AFTER_MINUTES] = getGlobalNumber(L, "kickIdlePlayerAfterMinutes", 15);
 	integer[PROTECTION_LEVEL] = getGlobalNumber(L, "protectionLevel", 1);
-	integer[RECARGA_MAGIAS_PORCENTO] = std::max<int32_t>(1, getGlobalNumber(L, "recargaMagiasPorcento", 100));
-	integer[VELOCIDADE_PORCENTO] = std::max<int32_t>(10, getGlobalNumber(L, "velocidadePorcento", 100));
+	integer[RECARGA_MAGIAS_PORCENTO] = std::max<int32_t>(1, getGlobalNumber(L, "recargaMagiasPorcento", 50));
+	integer[VELOCIDADE_PORCENTO] = std::max<int32_t>(10, getGlobalNumber(L, "velocidadePorcento", 130));
 	integer[DEATH_LOSE_PERCENT] = getGlobalNumber(L, "deathLosePercent", -1);
 	integer[STATUSQUERY_TIMEOUT] = getGlobalNumber(L, "statusTimeout", 5000);
 	integer[FRAG_TIME] = getGlobalNumber(L, "timeToDecreaseFrags", 24 * 60 * 60);

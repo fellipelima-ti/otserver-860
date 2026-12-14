@@ -3,6 +3,12 @@
 worldType = "pvp"
 hotkeyAimbotEnabled = true
 protectionLevel = 1
+
+-- FolgaOt: recarga das magias em % da do Tibia atual (100 = igual ao Tibia; 50 = metade). Vale para a recarga de cada
+-- magia e para os grupos secundarios (focus, crippling...); o grupo de ataque (2 s) e o de cura (1 s) nao mudam.
+recargaMagiasPorcento = 50
+-- FolgaOt: velocidade dos personagens em % (100 = normal do Tibia: 220 + 2 por level)
+velocidadePorcento = 130
 killsToRedSkull = 3
 killsToBlackSkull = 6
 pzLocked = 60000

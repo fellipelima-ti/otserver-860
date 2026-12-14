@@ -839,7 +839,7 @@ cliente 8.60 não desenhava o original) voltaram ao corpo original (83 monstros;
 - `recargaMagiasPorcento = 50`: a recarga de cada magia e dos grupos secundários (focus, crippling...) fica com 50% da do Tibia
   atual; o grupo de ataque (2 s) e o de cura (1 s) não mudam. O cliente recebe o valor (opcode 214) e mostra o tempo certo na barra.
 - `velocidadePorcento = 130`: velocidade dos personagens +30% (no Tibia: 220 + 2 por level). O teto passou de 1500 para 2000.
-- Mudou o valor? Basta reiniciar o servidor (`systemctl restart helblazer`).
+- Sem essas linhas no config.lua o servidor usa 50 e 130. Mudou o valor? Basta reiniciar o servidor (`systemctl restart helblazer`).
 
 ## Magias (como no Tibia atual)
 
