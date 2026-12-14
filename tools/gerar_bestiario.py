@@ -4,6 +4,7 @@ FolgaOt - gera os dados e as imagens da pagina "Monstros e loot" do site.
 
 Uso (na pasta do servidor):
   python3 tools/gerar_bestiario.py <Tibia.dat> <Tibia.spr>
+  python3 tools/gerar_bestiario.py <pasta data/things/1525>      (graficos do Tibia 15, tools/sprites15.py)
 
 Le todos os monstros do servidor (data/monster/*.xml e data/scripts/monsters/**.lua), o loot de cada um
 e quantas vezes ele nasce no mapa, desenha o monstro e cada item com as sprites do nosso cliente e grava em
@@ -170,10 +171,15 @@ def recortar(img, maximo=64):
 
 
 def main():
-	if len(sys.argv) < 3:
+	if len(sys.argv) < 2 or (len(sys.argv) < 3 and not os.path.isdir(sys.argv[1])):
 		print(__doc__)
 		sys.exit(1)
-	s = Sprites(sys.argv[1], sys.argv[2])
+	if os.path.isdir(sys.argv[1]):
+		from sprites15 import Sprites15
+		s = Sprites15(sys.argv[1])
+	else:
+		s = Sprites(sys.argv[1], sys.argv[2])
+	graficos15 = os.path.isdir(sys.argv[1])
 	por_id, por_nome = nomes_itens()
 	mons = ler_monstros(por_nome)
 
@@ -195,11 +201,14 @@ def main():
 		ext = ''
 		try:
 			if lk.get('t') and lk['t'] in s.roupas:
-				frames = s.roupas[lk['t']][6]
 				cores = (lk['h'], lk['b'], lk['l'], lk['f'])
-				# 3 quadros (aparencias antigas): parado + 2 passos -> anda alternando os passos
-				seq = [1, 0, 2, 0] if frames == 3 else list(range(min(frames, MAX_QUADROS)))
-				img = [quadro_roupa(s, lk['t'], cores, q) for q in seq]
+				if graficos15:
+					img = [s.quadro(lk['t'], cores, q) for q in range(min(s.quadros(lk['t']), MAX_QUADROS))]
+				else:
+					frames = s.roupas[lk['t']][6]
+					# 3 quadros (aparencias antigas): parado + 2 passos -> anda alternando os passos
+					seq = [1, 0, 2, 0] if frames == 3 else list(range(min(frames, MAX_QUADROS)))
+					img = [quadro_roupa(s, lk['t'], cores, q) for q in seq]
 			elif lk.get('ex'):
 				img = [s.item(lk['ex'])]
 		except Exception:

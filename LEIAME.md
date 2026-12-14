@@ -869,7 +869,8 @@ Rodar de novo atualiza o servidor (o banco não é apagado).
 
 **Página Monstros e loot** (menu Biblioteca): todos os monstros do servidor com imagem, vida, experiência e loot (item,
 quantidade e chance), com busca por monstro ou item. Os dados e as imagens ficam em `site/bestiario/`; depois de mudar
-monstros ou loot, gere de novo com `python3 tools/gerar_bestiario.py <Tibia.dat> <Tibia.spr>` e rode o `./instalar-site.sh`.
+monstros ou loot, gere de novo com `python3 tools/gerar_bestiario.py <pasta data/things/1525>` (gráficos do Tibia 15, pelo
+`tools/sprites15.py`; o modo antigo `<Tibia.dat> <Tibia.spr>` continua) e rode o `./instalar-site.sh`.
 
 **Desenho da LootFOC:** a LootFOC tem desenho próprio (saco medieval vermelho e preto com o F dourado do FolgaOt): item 57360 no
 servidor e 53074 no cliente. O desenho fica em `cliente/folgaot_sprites/mochila_lootfoc.png` (32x32) e o `montar-cliente.sh` cria
