@@ -216,8 +216,43 @@ local function cooldownRunaDaMensagem(mode, text)
 	end
 end
 
+-- Atalhos como no Tibia atual: quem manda nas teclas e a barra de acoes (F1-F12, Shift+F1-F12, Ctrl+F1-F12).
+-- O gerenciador antigo de hotkeys (Ctrl+K) criava F1-F12 e Shift+F1-F4 vazios, que tiravam essas teclas da barra.
+-- Aqui ele deixa de criar os vazios e os vazios ja salvos sao apagados (os que tem magia/texto/item continuam).
+local function limparHotkeysVazias(no)
+	if type(no) ~= 'table' then
+		return false
+	end
+	local mudou = false
+	for k, v in pairs(no) do
+		if type(v) == 'table' then
+			local ehHotkey = v.autoSend ~= nil or v.value ~= nil or v.itemId ~= nil or v.useType ~= nil or v.action ~= nil
+			if ehHotkey or next(v) == nil then
+				if (v.value == nil or tostring(v.value) == '') and v.itemId == nil and v.action == nil then
+					no[k] = nil
+					mudou = true
+				end
+			elseif limparHotkeysVazias(v) then
+				mudou = true
+			end
+		end
+	end
+	return mudou
+end
+local function atalhosTibiaAtual()
+	if modules.game_hotkeys and modules.game_hotkeys.setDefaultComboKeys then
+		modules.game_hotkeys.setDefaultComboKeys({})
+	end
+	local no = g_settings.getNode('game_hotkeys')
+	if no and limparHotkeysVazias(no) then
+		g_settings.setNode('game_hotkeys', no)
+		g_settings.save()
+	end
+end
+
 function init()
 	g_window.setTitle('FolgaOt')
+	atalhosTibiaAtual()
 	trocarGetVocation()
 	ProtocolGame.registerExtendedOpcode(OPCODE_VOCACAO, receberVocacao)
 	connect(g_game, { onGameEnd = zerarVocacao })

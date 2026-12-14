@@ -93,6 +93,28 @@ if velho in t:
 PYEOF
 fi
 
+# Barra de acoes com os atalhos padrao do Tibia atual (o cliente so traz F1 e F2): barra 1 = F1..F12 e Shift+F1..F12,
+# barra 2 = Ctrl+F1..F12, nos modos chat ligado e chat desligado, para todas as vocacoes
+OPCOES="$DEST/modules/game_actionbar/json/cipsoft-default-options-minimal.json"
+if [ -f "$OPCOES" ]; then
+	python3 - "$OPCOES" <<'PYEOF'
+import json, sys
+f = sys.argv[1]
+d = json.load(open(f, encoding="utf-8"))
+teclas = []
+for i in range(1, 13):
+	teclas.append(("1.%d" % i, "F%d" % i))
+	teclas.append(("1.%d" % (i + 12), "Shift+F%d" % i))
+	teclas.append(("2.%d" % i, "Ctrl+F%d" % i))
+lista = [{"actionsetting": {"action": "TriggerActionButton_" + b}, "keysequence": k} for b, k in teclas]
+for perfil in d["hotkeyOptions"]["hotkeySets"].values():
+	perfil["chatOn"] = [dict(x) for x in lista]
+	perfil["chatOff"] = [dict(x) for x in lista]
+json.dump(d, open(f, "w", encoding="utf-8"), indent=4)
+print("   barra de acoes: atalhos padrao do Tibia atual (F1-F12, Shift+F1-F12, Ctrl+F1-F12)")
+PYEOF
+fi
+
 # Sem bot: o OTClient traz o mod game_bot (painel Bot); o FolgaOt usa so o Assistente (mods/folgaot_assistente)
 rm -rf "$DEST/mods/game_bot"
 echo "   bot do cliente removido (o Assistente FolgaOt faz cura, combate, suporte e cavebot)"

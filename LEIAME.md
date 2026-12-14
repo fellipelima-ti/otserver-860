@@ -788,6 +788,11 @@ efeito do servidor já são os do Tibia atual, então o mapa e os itens aparecem
   repositório `dudantas/tibia-client` (branch version-15.25, ~100 MB).
 - `tools/ajustar_appearances.py`: muda marcações dos itens no `appearances-*.dat` (ex.: tirar o "usar com").
 
+- Atalhos como no Tibia atual: a barra de ações usa F1–F12 e Shift+F1–F12 (barra 1) e Ctrl+F1–F12 (barra 2), com chat ligado ou
+  desligado (o `montar-cliente.sh` ajusta o `cipsoft-default-options-minimal.json`). O gerenciador antigo (Ctrl+K) não cria mais teclas
+  vazias que roubavam essas teclas da barra (`cliente/mods/folgaot/folgaot.lua`). Quem já tinha a barra configurada pode voltar ao
+  padrão em Opções > Hotkeys.
+
 ## Magias (como no Tibia atual)
 
 Cada magia tem a sua recarga e a do grupo dela (ataque, cura, suporte e os grupos secundários focus, crippling, special,
