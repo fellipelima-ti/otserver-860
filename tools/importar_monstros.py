@@ -205,6 +205,8 @@ def main():
 	ap.add_argument('--area', type=int, nargs=4, action='append', default=[])
 	ap.add_argument('--fora-de', help='mapa .otbm (o nosso, antes do Canary): spawns em pisos dele ficam de fora')
 	ap.add_argument('--monstro', action='append', default=[], help='converte este monstro do Canary (mesmo que ja exista um nosso)')
+	ap.add_argument('--so-novos', action='store_true', help='so monstros que ainda nao existem (nem em data/scripts/monsters/canary); os outros ficam como estao')
+	ap.add_argument('--bloco', default='MONSTROS CANARY', help='marcador dos spawns no forgotten-spawn.xml (outro nome = outro bloco)')
 	a = ap.parse_args()
 	if a.monstro:
 		arquivos = achar_arquivos(a.canary)
@@ -247,6 +249,10 @@ def main():
 		spawns = [s for s in spawns if (s[1], s[2], s[3]) not in antigos]
 		print('spawns em pisos do nosso mapa antigo (fora): %d' % (antes - len(spawns)))
 	nossos = nossos_monstros()
+	if a.so_novos:
+		for f in os.listdir(SAIDA):
+			if f.endswith('.lua'):
+				nossos |= {m.lower() for m in re.findall(r'createMonsterType\("([^"]+)"', open(os.path.join(SAIDA, f), encoding='latin-1').read())}
 	arquivos = achar_arquivos(a.canary)
 	conv = Conversor(a.canary, max_outfit)
 	os.makedirs(SAIDA, exist_ok=True)
@@ -266,7 +272,7 @@ def main():
 		open(os.path.join(SAIDA, f), 'w', encoding='latin-1', errors='replace').write(novo)
 		feitos.add(nome)
 
-	usaveis = nossos | feitos
+	usaveis = feitos if a.so_novos else (nossos | feitos)
 	linhas, por_nome = [], Counter()
 	for nome, x, y, z, t in spawns:
 		if nome.lower() not in usaveis:
@@ -275,9 +281,10 @@ def main():
 		linhas.append('\t<spawn centerx="%d" centery="%d" centerz="%d" radius="1">\n\t\t<monster name="%s" x="0" y="0" z="%d" spawntime="%d" />\n\t</spawn>' % (
 			x, y, z, nome.replace('"', '&quot;'), z, t))
 	s = open(SPAWN, encoding='latin-1').read()
-	s = re.sub(r'\n?\t<!-- MONSTROS CANARY INICIO -->.*?<!-- MONSTROS CANARY FIM -->', '', s, flags=re.S)
+	b = a.bloco
+	s = re.sub(r'\n?\t<!-- %s INICIO -->.*?<!-- %s FIM -->' % (re.escape(b), re.escape(b)), '', s, flags=re.S)
 	i = s.rfind('</spawns>')
-	s = s[:i].rstrip() + '\n\t<!-- MONSTROS CANARY INICIO -->\n' + '\n'.join(linhas) + '\n\t<!-- MONSTROS CANARY FIM -->\n' + s[i:]
+	s = s[:i].rstrip() + '\n\t<!-- %s INICIO -->\n' % b + '\n'.join(linhas) + '\n\t<!-- %s FIM -->\n' % b + s[i:]
 	open(SPAWN, 'w', encoding='latin-1').write(s)
 
 	for k, v in sorted(conv.st.items()):

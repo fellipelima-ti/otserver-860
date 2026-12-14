@@ -167,9 +167,10 @@ def main():
 	larg, alt = gravar(areas, novas, (larg_c // 256 + 1) * 256, (alt_c // 256 + 1) * 256)
 
 	# casas
+	# rodar de novo (ex.: depois do tools/estender_itens15.py) so ACRESCENTA as casas novas, num bloco proprio:
+	# as casas da primeira vez continuam no bloco "MAPA CANARY"
 	s = open(ic.CASAS, encoding='latin-1').read()
-	marca = 'MAPA CANARY'
-	s = re.sub(r'\n?\t<!-- %s INICIO -->.*?<!-- %s FIM -->' % (marca, marca), '', s, flags=re.S)
+	marca = 'MAPA CANARY' if '<!-- MAPA CANARY INICIO -->' not in s else 'MAPA CANARY %d' % (len(re.findall(r'<!-- MAPA CANARY(?: \d+)? INICIO -->', s)) + 1)
 	ja = set(int(h) for h in re.findall(r'houseid="(\d+)"', s))
 	linhas = []
 	for el in ET.parse(canary + '/data-otservbr-global/world/otservbr-house.xml').getroot().iter('house'):

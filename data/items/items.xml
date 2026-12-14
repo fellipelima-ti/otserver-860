@@ -71367,4 +71367,4526 @@
 		<attribute key="containerSize" value="22" />
 		<attribute key="slotType" value="backpack" />
 	</item>
+	<!-- FOLGAOT ITENS TIBIA15 INICIO (tools/estender_itens15.py) -->
+	<item id="57411" />
+	<item id="57412" />
+	<item id="57621" />
+	<item id="57699" />
+	<item id="57702" article="an" name="insertion slot" />
+	<item id="57703" article="an" name="iron wall" />
+	<item id="57714" />
+	<item id="57929" article="a" name="clinker wall" />
+	<item id="57930" article="a" name="clinker wall" />
+	<item id="57931" article="a" name="clinker wall" />
+	<item id="57932" article="a" name="clinker wall" />
+	<item id="57933" article="a" name="clinker wall" />
+	<item id="57934" article="a" name="clinker wall" />
+	<item id="57935" article="a" name="clinker wall" />
+	<item id="57936" article="a" name="clinker wall" />
+	<item id="57937" article="a" name="clinker wall" />
+	<item id="57938" article="a" name="clinker wall" />
+	<item id="57939" article="a" name="clinker wall" />
+	<item id="57940" article="a" name="clinker wall" />
+	<item id="57941" article="a" name="clinker wall" />
+	<item id="57942" article="a" name="clinker wall" />
+	<item id="57943" article="a" name="clinker wall" />
+	<item id="57944" article="a" name="clinker wall" />
+	<item id="57945" article="a" name="clinker wall" />
+	<item id="57946" article="a" name="clinker wall" />
+	<item id="57947" article="a" name="clinker wall" />
+	<item id="57948" article="a" name="clinker wall" />
+	<item id="57949" article="a" name="clinker wall" />
+	<item id="57950" article="a" name="clinker wall" />
+	<item id="57951" article="an" name="archway" />
+	<item id="57952" article="an" name="archway" />
+	<item id="57953" article="an" name="archway" />
+	<item id="57954" article="an" name="archway" />
+	<item id="57955" article="a" name="railing" />
+	<item id="57956" article="a" name="railing" />
+	<item id="57957" article="a" name="railing" />
+	<item id="57958" article="a" name="railing" />
+	<item id="57959" article="a" name="railing" />
+	<item id="57960" article="a" name="railing" />
+	<item id="57961" article="a" name="window" />
+	<item id="57962" article="a" name="window" />
+	<item id="57963" article="a" name="ramp" />
+	<item id="57964" article="a" name="ramp">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="57965" article="a" name="ramp" />
+	<item id="57966" article="a" name="ramp">
+		<attribute key="floorchange" value="west" />
+	</item>
+	<item id="57967" article="a" name="ramp" />
+	<item id="57968" article="a" name="ramp">
+		<attribute key="floorchange" value="east" />
+	</item>
+	<item id="57969" article="a" name="ramp" />
+	<item id="57970" article="a" name="ramp">
+		<attribute key="floorchange" value="south" />
+	</item>
+	<item id="57971" article="a" name="broken wall" />
+	<item id="57972" article="a" name="broken wall" />
+	<item id="57973" article="a" name="broken wall" />
+	<item id="57974" article="a" name="broken wall" />
+	<item id="57975" article="a" name="broken wall" />
+	<item id="57976" article="a" name="broken wall" />
+	<item id="57977" article="a" name="broken wall" />
+	<item id="57978" article="a" name="broken wall" />
+	<item id="57979" article="a" name="broken wall" />
+	<item id="57980" article="a" name="broken wall" />
+	<item id="57981" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="57983" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="57984" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="description" value="It is locked." />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="57985" article="an" name="open door">
+		<attribute key="type" value="door" />
+	</item>
+	<item id="57986" article="an" name="open door">
+		<attribute key="type" value="door" />
+	</item>
+	<item id="57987" article="a" name="clinker wall" />
+	<item id="57988" article="a" name="clinker wall" />
+	<item id="57989" article="a" name="clinker wall" />
+	<item id="57990" article="a" name="clinker wall" />
+	<item id="57991" article="a" name="clinker wall" />
+	<item id="57992" article="a" name="railing" />
+	<item id="57993" article="a" name="railing" />
+	<item id="57994" article="a" name="railing" />
+	<item id="57995" article="a" name="pillar" />
+	<item id="57996" article="a" name="pillar" />
+	<item id="57997" article="a" name="pillar" />
+	<item id="57998" article="a" name="pillar" />
+	<item id="57999" article="a" name="column" />
+	<item id="58000" article="a" name="column" />
+	<item id="58001" article="a" name="ruined column" />
+	<item id="58002" article="a" name="column" />
+	<item id="58003" article="a" name="column" />
+	<item id="58004" article="a" name="ruined column" />
+	<item id="58005" article="a" name="spire" />
+	<item id="58006" article="a" name="spire" />
+	<item id="58007" article="a" name="spire" />
+	<item id="58008" article="a" name="column" />
+	<item id="58009" article="a" name="column" />
+	<item id="58010" article="a" name="ruined column" />
+	<item id="58011" article="a" name="column" />
+	<item id="58012" article="a" name="column" />
+	<item id="58013" article="a" name="ruined column" />
+	<item id="58015" article="a" name="spire" />
+	<item id="58016" article="a" name="spire" />
+	<item id="58017" name="twigs" />
+	<item id="58018" name="twigs" />
+	<item id="58019" name="twigs" />
+	<item id="58020" name="twigs" />
+	<item id="58021" name="twigs" />
+	<item id="58022" name="twigs" />
+	<item id="58023" name="leaves" />
+	<item id="58024" name="leaves" />
+	<item id="58025" name="blue flowers" />
+	<item id="58026" name="blue flowers" />
+	<item id="58027" name="purple flowers" />
+	<item id="58028" name="purple flowers" />
+	<item id="58030" article="a" name="solid water" />
+	<item id="58032" article="a" name="solid water" />
+	<item id="58033" article="a" name="solid water" />
+	<item id="58034" article="a" name="solid water" />
+	<item id="58036" article="a" name="solid water" />
+	<item id="58038" />
+	<item id="58039" />
+	<item id="58040" />
+	<item id="58041" />
+	<item id="58042" />
+	<item id="58043" />
+	<item id="58044" />
+	<item id="58045" />
+	<item id="58046" />
+	<item id="58047" />
+	<item id="58048" />
+	<item id="58049" />
+	<item id="58050" />
+	<item id="58051" />
+	<item id="58052" />
+	<item id="58053" />
+	<item id="58054" article="a" name="water vortex">
+		<attribute key="description" value="A cold maelstrom pulls you down." />
+	</item>
+	<item id="58055" name="lily pads" />
+	<item id="58056" name="lily pads" />
+	<item id="58057" name="lily pads" />
+	<item id="58058" name="lily pads" />
+	<item id="58059" name="lily pads" />
+	<item id="58060" name="lily pads" />
+	<item id="58061" article="a" name="stone floor" />
+	<item id="58062" article="a" name="stone floor" />
+	<item id="58063" article="a" name="stone floor" />
+	<item id="58064" article="a" name="stone floor" />
+	<item id="58065" article="a" name="stone floor" />
+	<item id="58066" article="a" name="stone floor" />
+	<item id="58067" article="a" name="stone floor" />
+	<item id="58068" article="a" name="stone floor" />
+	<item id="58069" article="a" name="stone floor" />
+	<item id="58070" article="a" name="stone floor" />
+	<item id="58071" article="a" name="stone floor" />
+	<item id="58072" article="a" name="stone floor" />
+	<item id="58073" article="a" name="stone floor" />
+	<item id="58074" article="a" name="stone floor" />
+	<item id="58075" article="a" name="stone floor" />
+	<item id="58076" article="a" name="stone floor" />
+	<item id="58077" article="a" name="stone floor" />
+	<item id="58078" article="a" name="stone floor" />
+	<item id="58079" article="a" name="stone floor" />
+	<item id="58080" article="a" name="stone floor" />
+	<item id="58081" article="a" name="stone floor" />
+	<item id="58082" article="a" name="stone floor" />
+	<item id="58083" article="a" name="stone floor" />
+	<item id="58084" article="a" name="stone floor" />
+	<item id="58085" article="a" name="stone floor" />
+	<item id="58086" article="a" name="stone floor" />
+	<item id="58087" article="a" name="stone floor" />
+	<item id="58088" article="a" name="stone floor" />
+	<item id="58089" article="a" name="stone floor" />
+	<item id="58090" article="a" name="stone floor" />
+	<item id="58091" article="a" name="stone floor" />
+	<item id="58092" article="a" name="stone floor" />
+	<item id="58093" article="a" name="stone floor" />
+	<item id="58094" article="a" name="stone floor" />
+	<item id="58095" article="a" name="stone floor" />
+	<item id="58096" article="a" name="stone floor" />
+	<item id="58097" article="a" name="stone floor" />
+	<item id="58098" article="a" name="stone floor" />
+	<item id="58099" article="a" name="stone floor" />
+	<item id="58100" />
+	<item id="58103" />
+	<item id="58104" />
+	<item id="58106" />
+	<item id="58108" name="lily pads" />
+	<item id="58109" name="lily pads" />
+	<item id="58110" name="lily pads" />
+	<item id="58111" name="lily pads" />
+	<item id="58112" name="shallow water" />
+	<item id="58113" name="shallow water" />
+	<item id="58115" name="shallow water" />
+	<item id="58116" name="shallow water" />
+	<item id="58117" name="shallow water" />
+	<item id="58118" name="shallow water" />
+	<item id="58119" name="shallow water" />
+	<item id="58120" name="shallow water" />
+	<item id="58121" name="shallow water" />
+	<item id="58122" name="shallow water" />
+	<item id="58123" name="shallow water" />
+	<item id="58124" name="shallow water" />
+	<item id="58125" name="shallow water" />
+	<item id="58126" name="shallow water" />
+	<item id="58127" name="shallow water" />
+	<item id="58128" name="shallow water" />
+	<item id="58129" name="shallow water" />
+	<item id="58130" name="shallow water" />
+	<item id="58131" name="shallow water" />
+	<item id="58132" name="shallow water" />
+	<item id="58133" name="shallow water" />
+	<item id="58134" name="shallow water" />
+	<item id="58135" name="shallow water" />
+	<item id="58136" name="shallow water" />
+	<item id="58139" name="shallow water" />
+	<item id="58140" name="shallow water" />
+	<item id="58141" name="shallow water" />
+	<item id="58143" name="shallow water" />
+	<item id="58145" name="water" />
+	<item id="58146" name="water" />
+	<item id="58147" name="water" />
+	<item id="58148" name="water" />
+	<item id="58149" name="water" />
+	<item id="58150" name="water" />
+	<item id="58151" name="water" />
+	<item id="58152" name="water" />
+	<item id="58153" name="water" />
+	<item id="58154" name="water" />
+	<item id="58155" name="water" />
+	<item id="58156" name="water" />
+	<item id="58157" name="flooded grass" />
+	<item id="58158" name="flooded grass" />
+	<item id="58159" name="flooded grass" />
+	<item id="58160" name="flooded grass" />
+	<item id="58161" name="flooded grass" />
+	<item id="58162" name="flooded grass" />
+	<item id="58163" name="flooded grass" />
+	<item id="58164" name="flooded grass" />
+	<item id="58165" name="flooded grass" />
+	<item id="58166" name="flooded grass" />
+	<item id="58167" name="flooded grass" />
+	<item id="58168" name="flooded grass" />
+	<item id="58169" name="flooded grass" />
+	<item id="58170" name="flooded grass" />
+	<item id="58171" name="flooded grass" />
+	<item id="58172" name="flooded grass" />
+	<item id="58173" name="flooded grass" />
+	<item id="58174" article="a" name="huge lily pad" />
+	<item id="58175" article="a" name="huge lily pad" />
+	<item id="58176" article="a" name="huge lily pad" />
+	<item id="58177" article="a" name="huge lily pad" />
+	<item id="58178" article="a" name="huge lily pad" />
+	<item id="58179" article="a" name="huge lily pad" />
+	<item id="58180" article="a" name="huge lily pad" />
+	<item id="58181" article="a" name="huge lily pad" />
+	<item id="58182" article="a" name="huge lily pad" />
+	<item id="58183" article="a" name="huge lily pad" />
+	<item id="58184" article="a" name="huge lily pad" />
+	<item id="58185" article="a" name="huge lily pad" />
+	<item id="58186" article="a" name="huge lily pad" />
+	<item id="58187" article="a" name="huge lily pad" />
+	<item id="58188" article="a" name="huge lily pad" />
+	<item id="58189" article="a" name="huge lily pad" />
+	<item id="58190" article="a" name="huge lily pad" />
+	<item id="58191" article="a" name="huge lily pad" />
+	<item id="58192" article="a" name="huge lily pad" />
+	<item id="58193" article="a" name="huge lily pad" />
+	<item id="58194" article="a" name="huge lily pad" />
+	<item id="58195" article="a" name="huge lily pad" />
+	<item id="58196" article="a" name="huge lily pad" />
+	<item id="58197" article="a" name="huge lily pad" />
+	<item id="58198" article="a" name="huge lily pad" />
+	<item id="58199" article="a" name="huge lily pad" />
+	<item id="58200" article="a" name="huge lily pad" />
+	<item id="58201" article="a" name="huge lily pad" />
+	<item id="58202" article="a" name="huge lily pad" />
+	<item id="58203" article="a" name="huge lily pad" />
+	<item id="58204" article="a" name="huge lily pad" />
+	<item id="58205" article="a" name="huge lily pad" />
+	<item id="58206" article="a" name="huge lily pad" />
+	<item id="58207" article="a" name="huge lily pad" />
+	<item id="58208" article="a" name="huge lily pad" />
+	<item id="58209" article="a" name="huge lily pad" />
+	<item id="58210" article="a" name="huge lily pad" />
+	<item id="58211" article="a" name="huge lily pad" />
+	<item id="58212" article="a" name="huge lily pad" />
+	<item id="58213" article="a" name="huge lily pad" />
+	<item id="58214" article="a" name="huge lily pad" />
+	<item id="58215" article="a" name="huge lily pad" />
+	<item id="58216" article="a" name="huge lily pad" />
+	<item id="58217" article="a" name="huge lily pad" />
+	<item id="58219" article="a" name="huge lily pad" />
+	<item id="58220" article="a" name="huge lily pad" />
+	<item id="58221" article="a" name="huge lily pad" />
+	<item id="58222" article="a" name="huge lily pad" />
+	<item id="58223" article="a" name="huge lily pad" />
+	<item id="58224" article="a" name="huge lily pad" />
+	<item id="58228" name="lily pads" />
+	<item id="58229" name="lily pads" />
+	<item id="58230" name="lily pads" />
+	<item id="58231" name="lily pads" />
+	<item id="58232" name="lily pads" />
+	<item id="58233" article="a" name="big naga statue" />
+	<item id="58234" article="a" name="big naga statue" />
+	<item id="58235" article="a" name="big naga statue" />
+	<item id="58236" article="a" name="big naga statue" />
+	<item id="58237" article="a" name="big naga statue" />
+	<item id="58238" article="a" name="big naga statue" />
+	<item id="58239" article="a" name="big naga statue" />
+	<item id="58240" article="a" name="big naga statue" />
+	<item id="58241" article="a" name="big naga statue" />
+	<item id="58242" article="a" name="big naga statue" />
+	<item id="58243" article="a" name="big naga statue" />
+	<item id="58244" article="a" name="big naga statue" />
+	<item id="58245" article="a" name="big naga statue" />
+	<item id="58246" article="a" name="big naga statue" />
+	<item id="58247" article="a" name="big naga statue" />
+	<item id="58248" article="a" name="big naga statue" />
+	<item id="58249" article="a" name="big naga statue" />
+	<item id="58250" article="a" name="big naga statue" />
+	<item id="58251" article="a" name="big naga statue" />
+	<item id="58252" article="a" name="big naga statue" />
+	<item id="58253" article="a" name="big naga statue" />
+	<item id="58255" article="a" name="big naga statue" />
+	<item id="58256" article="a" name="big naga statue" />
+	<item id="58257" article="a" name="big naga statue" />
+	<item id="58259" article="a" name="big naga statue" />
+	<item id="58260" article="a" name="big naga statue" />
+	<item id="58261" article="a" name="big naga statue" />
+	<item id="58262" article="a" name="big naga statue" />
+	<item id="58263" article="a" name="big naga statue" />
+	<item id="58264" article="a" name="big naga statue" />
+	<item id="58265" article="a" name="big naga statue" />
+	<item id="58266" article="a" name="big naga statue" />
+	<item id="58267" name="star leaves" />
+	<item id="58268" name="star leaves" />
+	<item id="58269" name="star leaves" />
+	<item id="58270" name="star leaves" />
+	<item id="58271" name="star leaves" />
+	<item id="58272" name="star leaves" />
+	<item id="58273" name="star leaves" />
+	<item id="58274" name="star leaves" />
+	<item id="58275" name="star leaves" />
+	<item id="58276" name="star leaves" />
+	<item id="58277" name="star leaves" />
+	<item id="58278" name="star leaves" />
+	<item id="58279" name="star leaves" />
+	<item id="58280" name="star leaves" />
+	<item id="58281" name="star leaves" />
+	<item id="58282" name="star leaves" />
+	<item id="58283" name="star leaves" />
+	<item id="58284" name="star leaves" />
+	<item id="58285" name="star leaves" />
+	<item id="58286" name="star leaves" />
+	<item id="58287" name="star leaves" />
+	<item id="58288" name="star leaves" />
+	<item id="58289" name="star leaves" />
+	<item id="58290" article="a" name="star blossom" />
+	<item id="58291" article="a" name="star blossom leaf" />
+	<item id="58292" article="a" name="star blossom leaf" />
+	<item id="58293" article="a" name="star blossom leaf" />
+	<item id="58294" article="a" name="star blossom leaf" />
+	<item id="58295" name="star leaves" />
+	<item id="58296" name="star leaves" />
+	<item id="58297" name="star leaves" />
+	<item id="58298" name="star leaves" />
+	<item id="58299" name="star leaves" />
+	<item id="58300" name="star leaves" />
+	<item id="58301" name="star leaves" />
+	<item id="58302" name="star leaves" />
+	<item id="58303" name="star leaves" />
+	<item id="58304" name="star leaves" />
+	<item id="58305" name="star leaves" />
+	<item id="58316" article="a" name="stone floor" />
+	<item id="58317" article="a" name="stone floor" />
+	<item id="58318" article="a" name="stone floor" />
+	<item id="58319" article="a" name="stone floor" />
+	<item id="58324" article="a" name="stone floor" />
+	<item id="58325" article="a" name="stone floor" />
+	<item id="58326" article="a" name="stone floor" />
+	<item id="58327" article="a" name="stone floor" />
+	<item id="58328" name="mangrove" />
+	<item id="58329" name="mangrove" />
+	<item id="58330" name="mangrove" />
+	<item id="58331" name="mangrove roots" />
+	<item id="58332" name="mangrove roots" />
+	<item id="58333" name="mangrove roots" />
+	<item id="58334" name="mangrove roots" />
+	<item id="58335" name="mangrove roots" />
+	<item id="58336" name="mangrove roots" />
+	<item id="58337" name="mangrove roots" />
+	<item id="58338" name="mangrove roots" />
+	<item id="58339" name="mangrove roots" />
+	<item id="58340" name="mangrove roots" />
+	<item id="58341" name="mangrove roots" />
+	<item id="58342" name="mangrove roots" />
+	<item id="58343" name="mangrove roots" />
+	<item id="58344" name="mangrove roots" />
+	<item id="58345" name="mangrove roots" />
+	<item id="58346" name="mangrove roots" />
+	<item id="58348" name="stepping stones" />
+	<item id="58349" name="stepping stones" />
+	<item id="58350" name="stepping stones" />
+	<item id="58352" name="stepping stones" />
+	<item id="58353" name="stepping stones" />
+	<item id="58354" name="stepping stones" />
+	<item id="58355" name="water" />
+	<item id="58356" name="water" />
+	<item id="58357" name="water" />
+	<item id="58358" name="water" />
+	<item id="58359" name="water" />
+	<item id="58360" name="water" />
+	<item id="58361" name="water" />
+	<item id="58363" name="water" />
+	<item id="58364" name="water" />
+	<item id="58365" name="stepping stones" />
+	<item id="58366" name="stepping stones" />
+	<item id="58367" name="stepping stones" />
+	<item id="58368" name="stepping stones" />
+	<item id="58369" name="stepping stones" />
+	<item id="58370" name="stepping stones" />
+	<item id="58371" name="stepping stones" />
+	<item id="58372" name="shallow water" />
+	<item id="58373" name="shallow water" />
+	<item id="58374" name="shallow water" />
+	<item id="58375" name="shallow water" />
+	<item id="58376" name="shallow water" />
+	<item id="58377" name="shallow water" />
+	<item id="58378" name="shallow water" />
+	<item id="58379" name="shallow water" />
+	<item id="58380" name="shallow water" />
+	<item id="58381" name="shallow water" />
+	<item id="58382" article="a" name="flooded stone floor" />
+	<item id="58383" article="a" name="flooded stone floor" />
+	<item id="58384" article="a" name="flooded stone floor" />
+	<item id="58385" article="a" name="flooded stone floor" />
+	<item id="58386" article="a" name="flooded stone floor" />
+	<item id="58387" article="a" name="flooded stone floor" />
+	<item id="58388" article="a" name="flooded stone floor" />
+	<item id="58389" article="a" name="flooded stone floor" />
+	<item id="58390" article="a" name="flooded stone floor" />
+	<item id="58391" article="a" name="flooded stone floor" />
+	<item id="58392" article="a" name="flooded stone floor" />
+	<item id="58393" article="a" name="flooded stone floor" />
+	<item id="58394" article="a" name="flooded stone floor" />
+	<item id="58395" article="a" name="flooded stone floor" />
+	<item id="58396" article="a" name="flooded stone floor" />
+	<item id="58397" article="a" name="flooded stone floor" />
+	<item id="58398" article="a" name="flooded stone floor" />
+	<item id="58403" article="a" name="railing" />
+	<item id="58404" article="a" name="railing" />
+	<item id="58405" article="a" name="railing" />
+	<item id="58406" article="a" name="railing" />
+	<item id="58407" article="a" name="railing" />
+	<item id="58408" article="a" name="railing" />
+	<item id="58409" article="a" name="railing" />
+	<item id="58410" article="a" name="railing" />
+	<item id="58413" article="a" name="railing" />
+	<item id="58414" article="a" name="railing" />
+	<item id="58415" article="a" name="railing" />
+	<item id="58416" article="a" name="railing" />
+	<item id="58419" article="a" name="railing" />
+	<item id="58420" article="a" name="railing" />
+	<item id="58421" article="a" name="railing" />
+	<item id="58422" article="a" name="railing" />
+	<item id="58425" article="a" name="railing" />
+	<item id="58426" article="a" name="railing" />
+	<item id="58427" article="a" name="railing" />
+	<item id="58428" article="a" name="railing" />
+	<item id="58429" article="a" name="railing" />
+	<item id="58430" article="a" name="railing" />
+	<item id="58431" name="water" />
+	<item id="58432" name="water" />
+	<item id="58433" name="water" />
+	<item id="58434" name="water" />
+	<item id="58435" name="mangrove" />
+	<item id="58436" name="mangrove" />
+	<item id="58437" name="mangrove" />
+	<item id="58438" name="mangrove roots" />
+	<item id="58439" name="mangrove roots" />
+	<item id="58440" name="mangrove roots" />
+	<item id="58441" name="mangrove roots" />
+	<item id="58442" name="mangrove roots" />
+	<item id="58443" name="mangrove roots" />
+	<item id="58444" name="mangrove roots" />
+	<item id="58445" name="mangrove roots" />
+	<item id="58446" name="mangrove roots" />
+	<item id="58447" name="mangrove roots" />
+	<item id="58448" name="mangrove roots" />
+	<item id="58449" name="mangrove roots" />
+	<item id="58450" name="mangrove roots" />
+	<item id="58451" name="mangrove roots" />
+	<item id="58452" name="mangrove branches" />
+	<item id="58453" name="mangrove branches" />
+	<item id="58454" name="mangrove branches" />
+	<item id="58456" name="mangrove branches" />
+	<item id="58457" name="mangrove branches" />
+	<item id="58458" name="mangrove branches" />
+	<item id="58459" name="mangrove branches" />
+	<item id="58460" name="mangrove branches" />
+	<item id="58461" name="mangrove branches" />
+	<item id="58462" article="a" name="stone floor" />
+	<item id="58463" article="a" name="stone floor" />
+	<item id="58464" article="a" name="stone floor" />
+	<item id="58465" article="a" name="stone floor" />
+	<item id="58466" article="a" name="stone floor" />
+	<item id="58467" article="a" name="stone floor" />
+	<item id="58468" article="a" name="stone floor" />
+	<item id="58469" article="a" name="stone floor" />
+	<item id="58470" article="a" name="stone floor" />
+	<item id="58471" article="a" name="stone floor" />
+	<item id="58472" article="a" name="stone floor" />
+	<item id="58473" article="a" name="stone floor" />
+	<item id="58474" article="a" name="snake statue" />
+	<item id="58475" name="water" />
+	<item id="58476" name="water" />
+	<item id="58477" article="a" name="small tree" />
+	<item id="58478" name="water" />
+	<item id="58504" name="lily pads" />
+	<item id="58505" name="lily pads" />
+	<item id="58506" name="lily pads" />
+	<item id="58507" name="lily pads" />
+	<item id="58508" name="lily pads" />
+	<item id="58509" name="lily pads" />
+	<item id="58510" name="lily pads" />
+	<item id="58511" name="lily pads" />
+	<item id="58512" name="lily pads" />
+	<item id="58513" name="lily pads" />
+	<item id="58514" name="lily pads" />
+	<item id="58515" name="lily pads" />
+	<item id="58516" name="lily pads" />
+	<item id="58517" name="lily pads" />
+	<item id="58518" name="lily pads" />
+	<item id="58519" name="lily pads" />
+	<item id="58520" name="lily pads" />
+	<item id="58521" name="lily pads" />
+	<item id="58522" article="a" name="naga lamp" />
+	<item id="58523" article="a" name="naga lamp" />
+	<item id="58524" article="a" name="naga lamp" />
+	<item id="58526" article="a" name="basin with a glowing flower" />
+	<item id="58528" article="a" name="basin with flower" />
+	<item id="58529" article="a" name="wall lamp" />
+	<item id="58530" article="a" name="lit wall lamp" />
+	<item id="58531" article="a" name="wall lamp" />
+	<item id="58532" article="a" name="lit wall lamp" />
+	<item id="58533" article="a" name="wall lamp" />
+	<item id="58534" article="a" name="lit wall lamp" />
+	<item id="58535" article="a" name="wall lamp" />
+	<item id="58536" article="a" name="lit wall lamp" />
+	<item id="58537" article="a" name="big naga statue" />
+	<item id="58538" article="a" name="big naga statue" />
+	<item id="58539" article="a" name="big naga statue" />
+	<item id="58540" article="a" name="big naga statue" />
+	<item id="58541" article="a" name="big naga statue" />
+	<item id="58542" article="a" name="big naga statue" />
+	<item id="58543" article="a" name="big naga statue" />
+	<item id="58544" article="a" name="big naga statue" />
+	<item id="58545" article="a" name="big naga statue" />
+	<item id="58547" article="a" name="big naga statue" />
+	<item id="58548" article="a" name="big naga statue" />
+	<item id="58549" article="a" name="big naga statue" />
+	<item id="58550" article="a" name="big naga statue" />
+	<item id="58551" article="a" name="big naga statue" />
+	<item id="58552" article="a" name="big naga statue" />
+	<item id="58553" article="a" name="big naga statue" />
+	<item id="58554" article="a" name="big naga statue" />
+	<item id="58556" article="a" name="big naga statue" />
+	<item id="58557" article="a" name="big naga statue" />
+	<item id="58558" article="a" name="big naga statue" />
+	<item id="58559" article="a" name="big naga statue" />
+	<item id="58560" article="a" name="big naga statue" />
+	<item id="58561" article="a" name="big naga statue" />
+	<item id="58562" article="a" name="big naga statue" />
+	<item id="58563" article="a" name="big naga statue" />
+	<item id="58564" article="a" name="big naga statue" />
+	<item id="58565" article="a" name="big naga statue" />
+	<item id="58566" article="a" name="big naga statue" />
+	<item id="58567" article="a" name="big naga statue" />
+	<item id="58568" article="a" name="big naga statue" />
+	<item id="58569" article="a" name="big naga statue" />
+	<item id="58571" article="a" name="big naga statue" />
+	<item id="58572" article="a" name="big naga statue" />
+	<item id="58573" article="a" name="big naga statue" />
+	<item id="58574" article="a" name="big naga statue" />
+	<item id="58575" article="a" name="big naga statue" />
+	<item id="58576" article="a" name="big naga statue" />
+	<item id="58577" article="a" name="big naga statue" />
+	<item id="58578" article="a" name="big naga statue" />
+	<item id="58579" article="a" name="big naga statue" />
+	<item id="58580" article="a" name="big naga statue" />
+	<item id="58581" article="a" name="big naga statue" />
+	<item id="58582" article="a" name="big naga statue" />
+	<item id="58583" article="a" name="big naga statue" />
+	<item id="58584" article="a" name="big naga statue" />
+	<item id="58585" article="a" name="big naga statue" />
+	<item id="58586" article="a" name="big naga statue" />
+	<item id="58587" article="a" name="big naga statue" />
+	<item id="58588" article="a" name="big naga statue" />
+	<item id="58589" article="a" name="big naga statue" />
+	<item id="58590" article="a" name="big naga statue" />
+	<item id="58591" article="a" name="big naga statue" />
+	<item id="58592" article="a" name="big naga statue" />
+	<item id="58593" article="a" name="big naga statue" />
+	<item id="58594" article="a" name="big naga statue" />
+	<item id="58595" article="a" name="big naga statue" />
+	<item id="58596" article="a" name="big naga statue" />
+	<item id="58597" article="a" name="big naga statue" />
+	<item id="58598" article="a" name="big naga statue" />
+	<item id="58599" article="a" name="big naga statue" />
+	<item id="58600" article="a" name="big naga statue" />
+	<item id="58601" article="a" name="big naga statue" />
+	<item id="58602" article="a" name="big naga statue" />
+	<item id="58603" article="a" name="big naga statue" />
+	<item id="58604" article="a" name="big naga statue" />
+	<item id="58605" article="a" name="big naga statue" />
+	<item id="58606" article="a" name="big naga statue" />
+	<item id="58607" article="a" name="big naga statue" />
+	<item id="58608" article="a" name="big naga statue" />
+	<item id="58609" article="a" name="big naga statue" />
+	<item id="58610" article="a" name="big naga statue" />
+	<item id="58611" article="a" name="big naga statue" />
+	<item id="58612" article="a" name="big naga statue" />
+	<item id="58613" article="a" name="big naga statue" />
+	<item id="58614" name="mangrove branches" />
+	<item id="58615" name="mangrove branches" />
+	<item id="58616" name="mangrove branches" />
+	<item id="58617" name="mangrove branches" />
+	<item id="58618" name="mangrove branches" />
+	<item id="58619" name="mangrove branches" />
+	<item id="58620" name="mangrove branches" />
+	<item id="58621" name="mangrove branches" />
+	<item id="58622" name="mangrove branches" />
+	<item id="58623" article="a" name="wall lamp" />
+	<item id="58624" article="a" name="lit wall lamp" />
+	<item id="58625" article="a" name="wall lamp" />
+	<item id="58626" article="a" name="lit wall lamp" />
+	<item id="58662" name="flooded sand" />
+	<item id="58663" name="flooded sand" />
+	<item id="58664" name="flooded sand" />
+	<item id="58666" name="flooded sand" />
+	<item id="58667" name="flooded sand" />
+	<item id="58668" name="flooded sand" />
+	<item id="58669" name="flooded sand" />
+	<item id="58670" name="flooded sand" />
+	<item id="58671" name="flooded sand" />
+	<item id="58672" name="flooded sand" />
+	<item id="58673" name="flooded sand" />
+	<item id="58674" name="flooded sand" />
+	<item id="58676" name="lianas" />
+	<item id="58683" name="lianas" />
+	<item id="58692" name="lianas" />
+	<item id="58693" name="lianas" />
+	<item id="58694" name="lianas" />
+	<item id="58695" name="lianas" />
+	<item id="58696" name="lianas" />
+	<item id="58697" name="lianas" />
+	<item id="58698" name="lianas" />
+	<item id="58699" name="lianas" />
+	<item id="58700" name="lianas" />
+	<item id="58701" name="lianas" />
+	<item id="58702" name="lianas" />
+	<item id="58703" name="lianas" />
+	<item id="58712" article="a" name="flooded stone floor" />
+	<item id="58713" article="a" name="flooded stone floor" />
+	<item id="58714" article="a" name="flooded stone floor" />
+	<item id="58715" article="a" name="flooded stone floor" />
+	<item id="58716" article="a" name="flooded stone floor" />
+	<item id="58717" article="a" name="flooded stone floor" />
+	<item id="58718" article="a" name="flooded stone floor" />
+	<item id="58719" article="a" name="flooded stone floor" />
+	<item id="58720" article="a" name="flooded stone floor" />
+	<item id="58721" article="a" name="flooded stone floor" />
+	<item id="58722" article="a" name="flooded stone floor" />
+	<item id="58723" article="a" name="flooded stone floor" />
+	<item id="58724" name="flooded grass" />
+	<item id="58725" name="flooded grass" />
+	<item id="58726" name="flooded grass" />
+	<item id="58727" name="flooded grass" />
+	<item id="58728" name="flooded grass" />
+	<item id="58729" name="flooded grass" />
+	<item id="58730" name="flooded grass" />
+	<item id="58731" name="flooded grass" />
+	<item id="58732" name="flooded grass" />
+	<item id="58733" name="flooded grass" />
+	<item id="58734" name="flooded grass" />
+	<item id="58735" name="flooded grass" />
+	<item id="58736" article="a" name="trapped water" />
+	<item id="58737" article="a" name="stone floor" />
+	<item id="58738" article="a" name="stone floor" />
+	<item id="58739" article="a" name="stone floor" />
+	<item id="58740" article="a" name="stone floor" />
+	<item id="58741" article="a" name="stone floor" />
+	<item id="58742" article="a" name="stone floor" />
+	<item id="58743" article="a" name="stone floor" />
+	<item id="58744" article="a" name="stone floor" />
+	<item id="58745" article="a" name="stone floor" />
+	<item id="58746" article="a" name="stone floor" />
+	<item id="58747" article="a" name="stone floor" />
+	<item id="58748" article="a" name="stone floor" />
+	<item id="58749" name="shallow water" />
+	<item id="58751" article="a" name="crystal desk" />
+	<item id="58753" article="a" name="crystal stool" />
+	<item id="58754" article="a" name="crystal handcart" />
+	<item id="58755" article="a" name="quarry workplace" />
+	<item id="58756" article="a" name="crystal box" />
+	<item id="58757" article="a" name="fossile skull" />
+	<item id="58758" article="a" name="mushroom house" />
+	<item id="58759" article="a" name="mushroom house" />
+	<item id="58760" article="a" name="mushroom house" />
+	<item id="58761" article="a" name="mushroom house" />
+	<item id="58762" article="a" name="mushroom house" />
+	<item id="58763" article="a" name="mushroom house" />
+	<item id="58764" article="a" name="mushroom house" />
+	<item id="58765" article="a" name="mushroom house" />
+	<item id="58766" article="a" name="mushroom house" />
+	<item id="58767" article="a" name="mushroom house" />
+	<item id="58768" article="a" name="mushroom house" />
+	<item id="58769" article="a" name="mushroom house" />
+	<item id="58774" article="a" name="mushroom house" />
+	<item id="58775" article="a" name="mushroom house" />
+	<item id="58776" article="a" name="mushroom house" />
+	<item id="58777" article="a" name="mushroom house" />
+	<item id="58778" article="a" name="mushroom house" />
+	<item id="58779" article="a" name="mushroom house" />
+	<item id="58780" article="a" name="mushroom house" />
+	<item id="58781" article="a" name="mushroom house" />
+	<item id="58782" article="a" name="mushroom house" />
+	<item id="58783" article="a" name="mushroom house" />
+	<item id="58784" article="a" name="mushroom house" />
+	<item id="58785" article="a" name="mushroom house" />
+	<item id="58798" article="a" name="mushroom house" />
+	<item id="58799" article="a" name="mushroom house" />
+	<item id="58800" article="a" name="mushroom house" />
+	<item id="58801" article="a" name="mushroom house" />
+	<item id="58802" article="a" name="mushroom house" />
+	<item id="58803" article="a" name="mushroom house" />
+	<item id="58804" article="a" name="mushroom house" />
+	<item id="58805" article="a" name="mushroom house" />
+	<item id="58806" article="a" name="mushroom house" />
+	<item id="58807" article="a" name="mushroom house" />
+	<item id="58808" article="a" name="mushroom house" />
+	<item id="58809" article="a" name="mushroom house" />
+	<item id="58810" article="a" name="mushroom house" />
+	<item id="58811" article="a" name="mushroom house" />
+	<item id="58812" article="a" name="mushroom house" />
+	<item id="58813" article="a" name="mushroom house" />
+	<item id="58814" article="a" name="mushroom house" />
+	<item id="58815" article="a" name="mushroom house" />
+	<item id="58816" article="a" name="mushroom house" />
+	<item id="58817" article="a" name="mushroom house" />
+	<item id="58818" article="a" name="mushroom house" />
+	<item id="58819" article="a" name="mushroom house" />
+	<item id="58820" article="a" name="mushroom house" />
+	<item id="58821" article="a" name="mushroom house" />
+	<item id="58822" article="a" name="fossile skull" />
+	<item id="58823" article="a" name="pineapple fern" />
+	<item id="58824" article="a" name="limb tree" />
+	<item id="58825" article="a" name="spire palm" />
+	<item id="58826" article="a" name="volcano barbecue" />
+	<item id="58827" article="a" name="mushroom lamp" />
+	<item id="58828" article="a" name="mushroom lamp" />
+	<item id="58829" article="a" name="mushroom plant" />
+	<item id="58830" article="a" name="mushroom plant" />
+	<item id="58831" article="a" name="ramp">
+		<attribute key="floorchange" value="down" />
+	</item>
+	<item id="58832" article="a" name="ramp">
+		<attribute key="floorchange" value="down" />
+	</item>
+	<item id="58833" article="a" name="railing" />
+	<item id="58834" article="a" name="railing" />
+	<item id="58835" />
+	<item id="58836" />
+	<item id="58837" />
+	<item id="58838" />
+	<item id="58839" />
+	<item id="58840" />
+	<item id="58841" />
+	<item id="58846" article="a" name="naga boat" />
+	<item id="58852" name="burnt soil" />
+	<item id="58853" name="burnt soil" />
+	<item id="58854" name="burnt soil" />
+	<item id="58857" name="burnt soil" />
+	<item id="58858" name="burnt soil" />
+	<item id="58859" name="burnt soil" />
+	<item id="58861" name="burnt soil" />
+	<item id="58862" name="burnt soil" />
+	<item id="58863" name="burnt soil" />
+	<item id="58864" name="burnt soil" />
+	<item id="58865" name="burnt soil" />
+	<item id="58866" name="burnt soil" />
+	<item id="58867" name="burnt soil" />
+	<item id="58868" name="burnt soil" />
+	<item id="58869" name="burnt soil" />
+	<item id="58870" name="burnt soil" />
+	<item id="58871" name="burnt soil" />
+	<item id="58875" name="shallow water" />
+	<item id="58876" article="a" name="basket full of star leaves" />
+	<item id="58877" article="a" name="basket full of lily pads" />
+	<item id="58878" article="an" name="empty basket" />
+	<item id="58879" article="a" name="naga nest" />
+	<item id="58880" article="a" name="naga nest" />
+	<item id="58881" name="lily pads" />
+	<item id="58882" name="lily pads" />
+	<item id="58883" name="lily pads" />
+	<item id="58884" name="lily pads" />
+	<item id="58885" name="lily pads" />
+	<item id="58886" name="lily pads" />
+	<item id="58887" name="lily pads" />
+	<item id="58888" name="lily pads" />
+	<item id="58889" name="lily pads" />
+	<item id="58890" name="lily pads" />
+	<item id="58891" name="lily pads" />
+	<item id="58892" name="lily pads" />
+	<item id="58893" name="lily pads" />
+	<item id="58894" name="lily pads" />
+	<item id="58896" article="a" name="stone floor" />
+	<item id="58901" article="a" name="stone floor" />
+	<item id="58902" article="a" name="stone floor" />
+	<item id="58907" article="a" name="stone floor" />
+	<item id="58908" article="a" name="stone floor" />
+	<item id="58910" article="a" name="stone floor" />
+	<item id="58913" article="a" name="stone floor" />
+	<item id="58914" article="a" name="stone floor" />
+	<item id="58915" article="a" name="stone floor" />
+	<item id="58916" article="a" name="stone floor" />
+	<item id="58917" article="a" name="stone floor" />
+	<item id="58918" article="a" name="stone floor" />
+	<item id="58919" article="a" name="stone floor" />
+	<item id="58920" article="a" name="stone floor" />
+	<item id="58921" article="a" name="stone floor" />
+	<item id="58922" article="a" name="stone floor" />
+	<item id="58923" article="a" name="stone floor" />
+	<item id="58924" article="a" name="stone floor" />
+	<item id="58925" article="a" name="stone floor" />
+	<item id="58926" article="a" name="stone floor" />
+	<item id="58927" article="a" name="water trickle" />
+	<item id="58928" article="a" name="water trickle" />
+	<item id="58929" article="a" name="water trickle" />
+	<item id="58930" article="a" name="water trickle" />
+	<item id="58931" article="a" name="water trickle" />
+	<item id="58932" article="a" name="water trickle" />
+	<item id="58935" article="a" name="stone floor" />
+	<item id="58936" article="a" name="stone floor" />
+	<item id="58937" article="a" name="stone floor" />
+	<item id="58938" article="a" name="stone floor" />
+	<item id="58939" article="a" name="stone floor" />
+	<item id="58940" article="a" name="stone floor" />
+	<item id="58941" article="a" name="stone floor" />
+	<item id="58942" article="a" name="stone floor" />
+	<item id="58943" article="a" name="stone floor" />
+	<item id="58944" article="a" name="stone floor" />
+	<item id="58945" article="a" name="stone floor" />
+	<item id="58946" article="a" name="stone floor" />
+	<item id="58947" article="a" name="stone floor" />
+	<item id="58948" article="a" name="stone floor" />
+	<item id="58949" article="a" name="stone floor" />
+	<item id="58950" article="a" name="stone floor" />
+	<item id="58951" article="a" name="stone floor" />
+	<item id="58952" article="a" name="stone floor" />
+	<item id="58953" article="a" name="stone floor" />
+	<item id="58954" article="a" name="stone floor" />
+	<item id="58955" article="a" name="stone floor" />
+	<item id="58956" article="a" name="stone floor" />
+	<item id="58957" article="a" name="stone floor" />
+	<item id="58958" article="a" name="stone floor" />
+	<item id="58959" article="a" name="stone floor" />
+	<item id="58960" article="a" name="stone floor" />
+	<item id="58961" article="a" name="stone floor" />
+	<item id="58962" article="a" name="stone floor" />
+	<item id="58963" article="a" name="stone floor" />
+	<item id="58964" article="a" name="stone floor" />
+	<item id="58965" article="a" name="stone floor" />
+	<item id="58966" article="a" name="stone floor" />
+	<item id="58967" article="a" name="stone floor" />
+	<item id="58969" article="a" name="stone floor" />
+	<item id="58970" article="a" name="stone floor" />
+	<item id="58971" article="a" name="stone floor" />
+	<item id="58974" article="a" name="stone floor" />
+	<item id="58975" article="a" name="stone floor" />
+	<item id="58976" article="a" name="stone floor" />
+	<item id="58977" article="a" name="stone floor" />
+	<item id="58978" article="a" name="stone floor" />
+	<item id="58979" article="a" name="stone floor" />
+	<item id="58980" article="a" name="burnt soil" />
+	<item id="58981" article="a" name="burnt soil" />
+	<item id="58982" article="a" name="burnt soil" />
+	<item id="58983" article="a" name="burnt soil" />
+	<item id="58984" article="a" name="burnt soil" />
+	<item id="58985" article="a" name="burnt soil" />
+	<item id="58986" article="a" name="burnt soil" />
+	<item id="58987" article="a" name="burnt soil" />
+	<item id="58988" article="a" name="burnt soil" />
+	<item id="58989" article="a" name="burnt soil" />
+	<item id="58990" article="a" name="burnt soil" />
+	<item id="58991" article="a" name="burnt soil" />
+	<item id="58992" article="a" name="burnt soil" />
+	<item id="58993" article="a" name="burnt soil" />
+	<item id="58994" article="a" name="burnt soil" />
+	<item id="58995" article="a" name="burnt soil" />
+	<item id="58996" article="a" name="burnt soil" />
+	<item id="58997" article="a" name="burnt soil" />
+	<item id="58998" article="a" name="burnt soil" />
+	<item id="58999" article="a" name="burnt soil" />
+	<item id="59000" article="a" name="burnt soil" />
+	<item id="59001" article="a" name="burnt soil" />
+	<item id="59002" article="a" name="burnt soil" />
+	<item id="59004" name="shallow water" />
+	<item id="59005" name="shallow water" />
+	<item id="59006" name="shallow water" />
+	<item id="59007" name="shallow water" />
+	<item id="59009" name="shallow water" />
+	<item id="59012" name="shallow water" />
+	<item id="59013" name="shallow water" />
+	<item id="59014" name="shallow water" />
+	<item id="59015" name="shallow water" />
+	<item id="59016" name="shallow water" />
+	<item id="59017" name="shallow water" />
+	<item id="59018" name="shallow water" />
+	<item id="59019" name="shallow water" />
+	<item id="59020" name="shallow water" />
+	<item id="59021" name="shallow water" />
+	<item id="59022" name="shallow water" />
+	<item id="59023" name="shallow water" />
+	<item id="59024" name="shallow water" />
+	<item id="59025" name="shallow water" />
+	<item id="59026" name="shallow water" />
+	<item id="59028" name="shallow water" />
+	<item id="59029" name="shallow water" />
+	<item id="59030" name="shallow water" />
+	<item id="59031" name="shallow water" />
+	<item id="59033" name="shallow water" />
+	<item id="59034" name="shallow water" />
+	<item id="59035" name="shallow water" />
+	<item id="59041" article="a" name="bridge" />
+	<item id="59042" article="a" name="bridge" />
+	<item id="59047" article="a" name="bridge" />
+	<item id="59048" article="a" name="bridge" />
+	<item id="59049" article="a" name="bridge" />
+	<item id="59052" article="a" name="bridge" />
+	<item id="59053" article="a" name="bridge" />
+	<item id="59055" article="a" name="bridge" />
+	<item id="59056" article="a" name="bridge" />
+	<item id="59058" article="a" name="bridge" />
+	<item id="59059" article="a" name="bridge" />
+	<item id="59082" article="a" name="bridge" />
+	<item id="59084" article="a" name="bridge" />
+	<item id="59085" article="a" name="bridge" />
+	<item id="59088" article="a" name="bridge" />
+	<item id="59089" article="a" name="bridge" />
+	<item id="59090" article="a" name="bridge" />
+	<item id="59091" article="a" name="bridge" />
+	<item id="59092" />
+	<item id="59093" />
+	<item id="59094" />
+	<item id="59095" />
+	<item id="59101" />
+	<item id="59102" />
+	<item id="59103" />
+	<item id="59104" />
+	<item id="59105" />
+	<item id="59106" />
+	<item id="59107" article="a" name="delicate vase" />
+	<item id="59108" article="a" name="small amphora" />
+	<item id="59109" article="a" name="small amphora" />
+	<item id="59111" article="a" name="small amphora" />
+	<item id="59112" article="a" name="small amphora" />
+	<item id="59113" article="a" name="small amphora" />
+	<item id="59114" article="a" name="small amphora" />
+	<item id="59115" article="a" name="small amphora" />
+	<item id="59116" name="shallow water" />
+	<item id="59117" article="a" name="naga sleeping basket" />
+	<item id="59118" article="a" name="naga sleeping basket" />
+	<item id="59119" article="a" name="naga sleeping basket" />
+	<item id="59120" article="a" name="naga sleeping basket" />
+	<item id="59123" article="a" name="frozen pound" />
+	<item id="59124" article="a" name="frozen pound" />
+	<item id="59125" article="a" name="frozen pound" />
+	<item id="59126" article="a" name="frozen pound" />
+	<item id="59128" article="a" name="large seashell" />
+	<item id="59130" article="a" name="large seashell" />
+	<item id="59131" article="a" name="moon mint" />
+	<item id="59133" article="a" name="jungle moa nest" />
+	<item id="59138" name="brightly burning flames" />
+	<item id="59143" />
+	<item id="59168" article="a" name="heated crystal" />
+	<item id="59169" article="a" name="cooled crystal" />
+	<item id="59170" />
+	<item id="59171" />
+	<item id="59172" />
+	<item id="59177" article="a" name="charged spiritthorn ring">
+		<attribute key="stopduration" value="1" />
+		<attribute key="showduration" value="1" />
+		<attribute key="showattributes" value="1" />
+		<attribute key="weight" value="95" />
+		<attribute key="slottype" value="ring" />
+	</item>
+	<item id="59195" name="lava" />
+	<item id="59196" name="lava" />
+	<item id="59197" name="lava" />
+	<item id="59198" name="lava" />
+	<item id="59199" name="lava" />
+	<item id="59200" name="lava" />
+	<item id="59236" />
+	<item id="59238" article="a" name="portal without energy" />
+	<item id="59239" article="a" name="burnt coral vow flower" />
+	<item id="59242" article="an" name="empty bucket">
+		<attribute key="weight" value="2000" />
+	</item>
+	<item id="59246" article="a" name="turtle shell" />
+	<item id="59247" article="a" name="turtle shell" />
+	<item id="59248" article="a" name="turtle shell" />
+	<item id="59249" article="a" name="turtle shell" />
+	<item id="59250" article="a" name="turtle shell" />
+	<item id="59251" article="a" name="turtle shell" />
+	<item id="59252" article="a" name="turtle shell" />
+	<item id="59253" article="a" name="turtle shell" />
+	<item id="59254" article="a" name="turtle shell" />
+	<item id="59255" article="a" name="turtle shell" />
+	<item id="59256" article="a" name="turtle shell" />
+	<item id="59257" article="a" name="turtle shell" />
+	<item id="59258" article="a" name="turtle shell" />
+	<item id="59259" article="a" name="turtle shell" />
+	<item id="59260" article="a" name="turtle shell" />
+	<item id="59261" article="a" name="turtle shell" />
+	<item id="59262" article="a" name="turtle shell" />
+	<item id="59263" article="a" name="turtle shell" />
+	<item id="59264" article="a" name="turtle shell" />
+	<item id="59265" article="a" name="turtle shell" />
+	<item id="59267" article="a" name="trapped water" />
+	<item id="59269" article="a" name="trapped water" />
+	<item id="59271" article="a" name="trapped water" />
+	<item id="59336" article="a" name="damselfly wing" />
+	<item id="59337" article="a" name="damselfly eye" />
+	<item id="59345" />
+	<item id="59347" />
+	<item id="59350" />
+	<item id="59351" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="59352" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="59367" />
+	<item id="59368" />
+	<item id="59369" name="mossy floor" />
+	<item id="59370" name="mossy floor" />
+	<item id="59371" name="mossy floor" />
+	<item id="59372" />
+	<item id="59373" />
+	<item id="59374" />
+	<item id="59433" name="knightly bed">
+		<attribute key="type" value="bed" />
+		<attribute key="partnerdirection" value="south" />
+	</item>
+	<item id="59484" name="some crystals" />
+	<item id="59485" name="some crystals" />
+	<item id="59486" name="some crystals" />
+	<item id="59488" name="some crystals" />
+	<item id="59489" name="some crystals" />
+	<item id="59490" name="some crystals" />
+	<item id="59491" name="some crystals" />
+	<item id="59492" name="some crystals" />
+	<item id="59493" name="some crystals" />
+	<item id="59494" name="some crystals" />
+	<item id="59512" article="a" name="lever" />
+	<item id="59531" name="omnious device" />
+	<item id="59532" article="a" name="large crystal plate" />
+	<item id="59537" article="a" name="lazyfairy" />
+	<item id="59542" article="a" name="water wheel" />
+	<item id="59547" article="an" name="energy vein" />
+	<item id="59549" article="a" name="stony face" />
+	<item id="59550" article="an" name="alga" />
+	<item id="59551" article="a" name="seaweed" />
+	<item id="59552" article="a" name="small coral" />
+	<item id="59553" article="a" name="stone" />
+	<item id="59554" article="a" name="stone" />
+	<item id="59555" article="a" name="small coral" />
+	<item id="59556" article="a" name="palm lettuce coral" />
+	<item id="59557" name="bubbles" />
+	<item id="59558" article="a" name="sponge" />
+	<item id="59559" article="a" name="tree coral" />
+	<item id="59560" article="a" name="large coral" />
+	<item id="59561" article="an" name="underwater volcano" />
+	<item id="59562" article="an" name="underwater volcano" />
+	<item id="59563" article="a" name="lava hole" />
+	<item id="59564" />
+	<item id="59565" article="a" name="lava hole" />
+	<item id="59566" />
+	<item id="59567" />
+	<item id="59572" article="a" name="birdcage" />
+	<item id="59574" article="a" name="clinker wall" />
+	<item id="59575" article="a" name="stone" />
+	<item id="59576" article="a" name="stone" />
+	<item id="59612" name="shallow water" />
+	<item id="59615" name="shallow water" />
+	<item id="59660" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="59661" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="59689" article="a" name="balloon no.6" />
+	<item id="59713" article="a" name="parasol" />
+	<item id="59714" article="a" name="parasol" />
+	<item id="59715" article="a" name="parasol" />
+	<item id="59716" article="a" name="parasol" />
+	<item id="59717" article="a" name="parasol" />
+	<item id="59719" article="a" name="parasol" />
+	<item id="59721" article="a" name="ramp">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="59722" article="a" name="ramp">
+		<attribute key="floorchange" value="west" />
+	</item>
+	<item id="59725" article="a" name="water vortex">
+		<attribute key="description" value="A cold maelstrom pulls you down." />
+	</item>
+	<item id="59747" />
+	<item id="59748" />
+	<item id="59749" />
+	<item id="59750" />
+	<item id="59751" />
+	<item id="59753" article="a" name="spring board" />
+	<item id="59756" article="a" name="naga boat" />
+	<item id="59764" article="a" name="pillar" />
+	<item id="59765" article="a" name="pillar" />
+	<item id="59766" article="a" name="pillar" />
+	<item id="59811" />
+	<item id="59812" />
+	<item id="59815" />
+	<item id="59817" />
+	<item id="59819" />
+	<item id="59821" />
+	<item id="59822" />
+	<item id="59826" />
+	<item id="59827" />
+	<item id="59828" />
+	<item id="59829" />
+	<item id="59830" />
+	<item id="59836" />
+	<item id="59837" />
+	<item id="59838" />
+	<item id="59842" />
+	<item id="59844" />
+	<item id="59845" />
+	<item id="59846" />
+	<item id="59847" />
+	<item id="59848" />
+	<item id="59849" />
+	<item id="59851" />
+	<item id="59852" />
+	<item id="59854" />
+	<item id="59856" />
+	<item id="59858" />
+	<item id="59866" />
+	<item id="59867" />
+	<item id="59870" />
+	<item id="59871" />
+	<item id="59874" />
+	<item id="59875" />
+	<item id="59876" />
+	<item id="59877" />
+	<item id="59909" />
+	<item id="59934" />
+	<item id="59935" />
+	<item id="59936" />
+	<item id="59937" />
+	<item id="59938" />
+	<item id="59939" />
+	<item id="59943" />
+	<item id="59944" />
+	<item id="59945" />
+	<item id="59946" />
+	<item id="59948" />
+	<item id="59950" />
+	<item id="59951" />
+	<item id="59952" />
+	<item id="59953" />
+	<item id="59954" />
+	<item id="59955" />
+	<item id="59969" />
+	<item id="59970" />
+	<item id="59971" />
+	<item id="59972" />
+	<item id="59973" />
+	<item id="59974" />
+	<item id="59975" />
+	<item id="59976" />
+	<item id="59978" />
+	<item id="59979" />
+	<item id="59980" />
+	<item id="59981" />
+	<item id="59982" />
+	<item id="59984" />
+	<item id="59985" />
+	<item id="59986" />
+	<item id="59987" />
+	<item id="59988" />
+	<item id="59989" />
+	<item id="59990" />
+	<item id="59991" />
+	<item id="59992" />
+	<item id="59993" />
+	<item id="59994" />
+	<item id="59995" />
+	<item id="59996" />
+	<item id="59997" />
+	<item id="59998" />
+	<item id="59999" />
+	<item id="60000" />
+	<item id="60001" />
+	<item id="60002" />
+	<item id="60003" />
+	<item id="60004" />
+	<item id="60005" />
+	<item id="60006" />
+	<item id="60010" />
+	<item id="60011" />
+	<item id="60014" />
+	<item id="60019" />
+	<item id="60021" />
+	<item id="60028" article="an" name="ominous flask" />
+	<item id="60034" article="an" name="ominous flask" />
+	<item id="60035" article="an" name="ominous flask" />
+	<item id="60038" article="an" name="ominous flask" />
+	<item id="60039" article="an" name="ominous flask" />
+	<item id="60041" article="an" name="ominous flask" />
+	<item id="60046" article="an" name="ominous flask" />
+	<item id="60049" article="an" name="ominous flask" />
+	<item id="60062" article="an" name="ominous flask" />
+	<item id="60066" article="an" name="ominous flask" />
+	<item id="60069" article="an" name="ominous flask" />
+	<item id="60070" article="an" name="ominous flask" />
+	<item id="60073" article="an" name="ominous flask" />
+	<item id="60076" article="an" name="ominous flask" />
+	<item id="60078" article="an" name="ominous flask" />
+	<item id="60079" article="an" name="ominous flask" />
+	<item id="60081" article="an" name="ominous flask" />
+	<item id="60084" article="an" name="ominous flask" />
+	<item id="60087" name="ominous flasks" />
+	<item id="60088" name="ominous flasks" />
+	<item id="60090" name="ominous flasks" />
+	<item id="60091" name="ominous flasks" />
+	<item id="60093" name="ominous flasks" />
+	<item id="60095" name="ominous flasks" />
+	<item id="60097" name="ominous flasks" />
+	<item id="60098" name="ominous flasks" />
+	<item id="60099" name="ominous flasks" />
+	<item id="60100" name="ominous flasks" />
+	<item id="60101" name="ominous flasks" />
+	<item id="60102" name="ominous flasks" />
+	<item id="60103" name="ominous flasks" />
+	<item id="60105" />
+	<item id="60107" />
+	<item id="60108" />
+	<item id="60110" />
+	<item id="60111" />
+	<item id="60112" />
+	<item id="60113" />
+	<item id="60114" />
+	<item id="60115" />
+	<item id="60116" />
+	<item id="60117" />
+	<item id="60118" />
+	<item id="60119" />
+	<item id="60120" />
+	<item id="60121" />
+	<item id="60122" />
+	<item id="60123" />
+	<item id="60125" />
+	<item id="60126" />
+	<item id="60127" />
+	<item id="60128" />
+	<item id="60131" />
+	<item id="60132" />
+	<item id="60133" />
+	<item id="60134" />
+	<item id="60135" />
+	<item id="60136" />
+	<item id="60139" />
+	<item id="60140" />
+	<item id="60141" />
+	<item id="60142" />
+	<item id="60143" />
+	<item id="60144" />
+	<item id="60145" />
+	<item id="60146" />
+	<item id="60148" />
+	<item id="60149" />
+	<item id="60150" />
+	<item id="60151" />
+	<item id="60152" />
+	<item id="60153" />
+	<item id="60154" />
+	<item id="60196" />
+	<item id="60197" />
+	<item id="60198" />
+	<item id="60199" />
+	<item id="60200" />
+	<item id="60201" />
+	<item id="60202" />
+	<item id="60203" />
+	<item id="60204" />
+	<item id="60205" />
+	<item id="60206" />
+	<item id="60207" />
+	<item id="60210" />
+	<item id="60211" />
+	<item id="60212" />
+	<item id="60213" />
+	<item id="60214" />
+	<item id="60216" />
+	<item id="60217" />
+	<item id="60218" />
+	<item id="60219" />
+	<item id="60220" />
+	<item id="60221" />
+	<item id="60223" />
+	<item id="60224" />
+	<item id="60225" />
+	<item id="60226" />
+	<item id="60227" />
+	<item id="60228" />
+	<item id="60229" />
+	<item id="60230" />
+	<item id="60231" />
+	<item id="60232" />
+	<item id="60233" />
+	<item id="60234" />
+	<item id="60235" />
+	<item id="60236" />
+	<item id="60237" />
+	<item id="60238" />
+	<item id="60239" />
+	<item id="60240" />
+	<item id="60241" />
+	<item id="60242" />
+	<item id="60243" />
+	<item id="60244" />
+	<item id="60245" />
+	<item id="60246" />
+	<item id="60247" />
+	<item id="60248" />
+	<item id="60249" />
+	<item id="60250" />
+	<item id="60251" />
+	<item id="60252" />
+	<item id="60255" />
+	<item id="60258" />
+	<item id="60259" />
+	<item id="60260" />
+	<item id="60262" name="stairs">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="60264" />
+	<item id="60269" />
+	<item id="60270" />
+	<item id="60282" />
+	<item id="60283" />
+	<item id="60284" />
+	<item id="60285" />
+	<item id="60286" />
+	<item id="60287" />
+	<item id="60288" />
+	<item id="60289" />
+	<item id="60290" />
+	<item id="60291" />
+	<item id="60292" />
+	<item id="60293" />
+	<item id="60303" />
+	<item id="60309" />
+	<item id="60310" />
+	<item id="60311" />
+	<item id="60312" />
+	<item id="60313" />
+	<item id="60314" />
+	<item id="60315" />
+	<item id="60316" />
+	<item id="60317" />
+	<item id="60318" />
+	<item id="60319" />
+	<item id="60320" />
+	<item id="60321" />
+	<item id="60322" />
+	<item id="60323" />
+	<item id="60324" />
+	<item id="60325" />
+	<item id="60326" />
+	<item id="60327" />
+	<item id="60328" />
+	<item id="60329" />
+	<item id="60330" />
+	<item id="60331" />
+	<item id="60332" />
+	<item id="60333" />
+	<item id="60334" />
+	<item id="60335" />
+	<item id="60337" />
+	<item id="60338" />
+	<item id="60339" />
+	<item id="60340" />
+	<item id="60341" />
+	<item id="60342" />
+	<item id="60343" />
+	<item id="60344" />
+	<item id="60345" />
+	<item id="60346" />
+	<item id="60347" />
+	<item id="60348" />
+	<item id="60350" />
+	<item id="60351" />
+	<item id="60352" />
+	<item id="60353" />
+	<item id="60354" />
+	<item id="60356" />
+	<item id="60357" />
+	<item id="60358" />
+	<item id="60359" />
+	<item id="60360" />
+	<item id="60361" />
+	<item id="60363" />
+	<item id="60364" />
+	<item id="60366" />
+	<item id="60367" />
+	<item id="60375" />
+	<item id="60376" />
+	<item id="60378" />
+	<item id="60379" />
+	<item id="60387" />
+	<item id="60388" />
+	<item id="60389" />
+	<item id="60390" />
+	<item id="60391" />
+	<item id="60392" />
+	<item id="60393" />
+	<item id="60394" />
+	<item id="60395" />
+	<item id="60396" />
+	<item id="60397" />
+	<item id="60398" />
+	<item id="60399" />
+	<item id="60400" />
+	<item id="60401" />
+	<item id="60402" />
+	<item id="60403" />
+	<item id="60404" />
+	<item id="60405" />
+	<item id="60406" />
+	<item id="60407" />
+	<item id="60408" />
+	<item id="60409" />
+	<item id="60410" />
+	<item id="60411" />
+	<item id="60412" />
+	<item id="60413" />
+	<item id="60414" />
+	<item id="60418" />
+	<item id="60427" />
+	<item id="60428" name="stairs">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="60433" />
+	<item id="60434" name="stairs">
+		<attribute key="floorchange" value="south" />
+	</item>
+	<item id="60435" />
+	<item id="60436" />
+	<item id="60437" />
+	<item id="60438" />
+	<item id="60439" />
+	<item id="60440" />
+	<item id="60441" />
+	<item id="60442" />
+	<item id="60449" />
+	<item id="60453" />
+	<item id="60454" />
+	<item id="60455" />
+	<item id="60456" />
+	<item id="60457" />
+	<item id="60458" />
+	<item id="60459" />
+	<item id="60460" />
+	<item id="60461" />
+	<item id="60462" />
+	<item id="60463" />
+	<item id="60465" />
+	<item id="60466" />
+	<item id="60471" />
+	<item id="60472" />
+	<item id="60473" />
+	<item id="60474" />
+	<item id="60475" />
+	<item id="60476" />
+	<item id="60477" />
+	<item id="60478" />
+	<item id="60479" />
+	<item id="60480" />
+	<item id="60486" />
+	<item id="60488" />
+	<item id="60489" />
+	<item id="60490" />
+	<item id="60491" />
+	<item id="60492" />
+	<item id="60493" />
+	<item id="60494" />
+	<item id="60495" />
+	<item id="60497" />
+	<item id="60498" />
+	<item id="60499" />
+	<item id="60500" />
+	<item id="60502" />
+	<item id="60504" />
+	<item id="60505" />
+	<item id="60506" />
+	<item id="60510" />
+	<item id="60511" />
+	<item id="60512" />
+	<item id="60521" />
+	<item id="60536" />
+	<item id="60537" />
+	<item id="60538" />
+	<item id="60539" />
+	<item id="60540" />
+	<item id="60541" />
+	<item id="60542" />
+	<item id="60546" />
+	<item id="60547" />
+	<item id="60548" />
+	<item id="60549" />
+	<item id="60550" />
+	<item id="60551" />
+	<item id="60552" />
+	<item id="60553" />
+	<item id="60554" />
+	<item id="60555" />
+	<item id="60556" />
+	<item id="60557" />
+	<item id="60559" />
+	<item id="60560" />
+	<item id="60562" />
+	<item id="60565" />
+	<item id="60568" />
+	<item id="60570" />
+	<item id="60572" />
+	<item id="60575" />
+	<item id="60576" />
+	<item id="60577" />
+	<item id="60579" />
+	<item id="60604" />
+	<item id="60605" />
+	<item id="62076" />
+	<item id="62077" />
+	<item id="62079" />
+	<item id="62080" />
+	<item id="62081" />
+	<item id="62082" />
+	<item id="62086" />
+	<item id="62087" />
+	<item id="62088" />
+	<item id="62089" />
+	<item id="62090" />
+	<item id="62091" />
+	<item id="62092" />
+	<item id="62093" />
+	<item id="62094" />
+	<item id="62095" />
+	<item id="62100" />
+	<item id="62101" />
+	<item id="62102" />
+	<item id="62103" />
+	<item id="62104" />
+	<item id="62109" />
+	<item id="62114" />
+	<item id="62118" />
+	<item id="62119" />
+	<item id="62133" />
+	<item id="62135" />
+	<item id="62136" />
+	<item id="62140" />
+	<item id="62141" />
+	<item id="62142" />
+	<item id="62150" />
+	<item id="62151" />
+	<item id="62158" />
+	<item id="62159" />
+	<item id="62160" />
+	<item id="62161" />
+	<item id="62162" />
+	<item id="62163" />
+	<item id="62164" />
+	<item id="62165" />
+	<item id="62166" />
+	<item id="62167" />
+	<item id="62168" />
+	<item id="62173" />
+	<item id="62174" />
+	<item id="62176" />
+	<item id="62177" />
+	<item id="62183" />
+	<item id="62184" />
+	<item id="62185" />
+	<item id="62186" />
+	<item id="62187" />
+	<item id="62188" />
+	<item id="62189" />
+	<item id="62192" />
+	<item id="62193" />
+	<item id="62195" />
+	<item id="62198" />
+	<item id="62200" />
+	<item id="62202" />
+	<item id="62203" />
+	<item id="62204" />
+	<item id="62205" />
+	<item id="62206" />
+	<item id="62243" />
+	<item id="62244" />
+	<item id="62245" />
+	<item id="62246" />
+	<item id="62249" article="a" name="dead monster">
+		<attribute key="duration" value="300" />
+	</item>
+	<item id="62313" />
+	<item id="62370" />
+	<item id="62371" />
+	<item id="62373" />
+	<item id="62374" />
+	<item id="62376" />
+	<item id="62377" />
+	<item id="62379" />
+	<item id="62380" />
+	<item id="62382" />
+	<item id="62385" />
+	<item id="62390" name="stairs" />
+	<item id="62391" name="stairs">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="62394" name="stairs" />
+	<item id="62395" name="stairs">
+		<attribute key="floorchange" value="east" />
+	</item>
+	<item id="62396" name="stairs" />
+	<item id="62397" name="stairs">
+		<attribute key="floorchange" value="south" />
+	</item>
+	<item id="62398" />
+	<item id="62399" />
+	<item id="62400" />
+	<item id="62401" />
+	<item id="62402" />
+	<item id="62403" />
+	<item id="62404" />
+	<item id="62405" />
+	<item id="62407" />
+	<item id="62409" />
+	<item id="62411" />
+	<item id="62412" />
+	<item id="62413" />
+	<item id="62414" />
+	<item id="62416" />
+	<item id="62417" />
+	<item id="62418" />
+	<item id="62419" />
+	<item id="62420" />
+	<item id="62421" />
+	<item id="62422" />
+	<item id="62423" />
+	<item id="62424" />
+	<item id="62425" />
+	<item id="62426" />
+	<item id="62427" />
+	<item id="62428" />
+	<item id="62429" />
+	<item id="62430" />
+	<item id="62431" />
+	<item id="62432" />
+	<item id="62433" />
+	<item id="62434" />
+	<item id="62435" />
+	<item id="62436" />
+	<item id="62437" />
+	<item id="62438" />
+	<item id="62439" />
+	<item id="62440" />
+	<item id="62441" />
+	<item id="62442" />
+	<item id="62443" />
+	<item id="62445" />
+	<item id="62446" />
+	<item id="62447" />
+	<item id="62582" />
+	<item id="62583" />
+	<item id="62585" />
+	<item id="62586" />
+	<item id="62587" />
+	<item id="62588" />
+	<item id="62589" />
+	<item id="62590" />
+	<item id="62593" />
+	<item id="62594" />
+	<item id="62595" />
+	<item id="62597" />
+	<item id="62598" />
+	<item id="62599" />
+	<item id="62600" />
+	<item id="62601" />
+	<item id="62604" />
+	<item id="62605" />
+	<item id="62606" />
+	<item id="62607" />
+	<item id="62608" />
+	<item id="62609" />
+	<item id="62610" />
+	<item id="62611" />
+	<item id="62612" />
+	<item id="62613" />
+	<item id="62614" />
+	<item id="62615" />
+	<item id="62616" />
+	<item id="62617" />
+	<item id="62618" name="stairs" />
+	<item id="62619" name="stairs">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="62622" name="stairs" />
+	<item id="62623" name="stairs">
+		<attribute key="floorchange" value="south" />
+	</item>
+	<item id="62629" article="a" name="open door">
+		<attribute key="type" value="door" />
+	</item>
+	<item id="62631" />
+	<item id="62632" name="stairs">
+		<attribute key="floorchange" value="east" />
+	</item>
+	<item id="62633" />
+	<item id="62634" />
+	<item id="62635" />
+	<item id="62636" />
+	<item id="62637" />
+	<item id="62638" />
+	<item id="62639" />
+	<item id="62640" />
+	<item id="62641" />
+	<item id="62642" />
+	<item id="62643" />
+	<item id="62644" />
+	<item id="62645" />
+	<item id="62646" />
+	<item id="62647" />
+	<item id="62648" />
+	<item id="62649" />
+	<item id="62650" />
+	<item id="62651" />
+	<item id="62653" />
+	<item id="62654" />
+	<item id="62655" />
+	<item id="62656" />
+	<item id="62658" />
+	<item id="62659" />
+	<item id="62660" />
+	<item id="62661" />
+	<item id="62662" />
+	<item id="62663" />
+	<item id="62664" />
+	<item id="62665" />
+	<item id="62666" />
+	<item id="62667" />
+	<item id="62668" />
+	<item id="62669" />
+	<item id="62670" />
+	<item id="62671" />
+	<item id="62672" />
+	<item id="62673" />
+	<item id="62674" />
+	<item id="62675" />
+	<item id="62676" />
+	<item id="62677" />
+	<item id="62678" />
+	<item id="62679" />
+	<item id="62680" />
+	<item id="62681" />
+	<item id="62682" />
+	<item id="62683" />
+	<item id="62684" />
+	<item id="62685" />
+	<item id="62694" />
+	<item id="62698" />
+	<item id="62700" />
+	<item id="62701" />
+	<item id="62702" />
+	<item id="62703" />
+	<item id="62704" />
+	<item id="62705" />
+	<item id="62706" />
+	<item id="62707" />
+	<item id="62708" />
+	<item id="62710" />
+	<item id="62711" />
+	<item id="62712" />
+	<item id="62713" />
+	<item id="62714" />
+	<item id="62715" />
+	<item id="62744" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="62746" />
+	<item id="62749" />
+	<item id="62753" />
+	<item id="62754" />
+	<item id="62755" />
+	<item id="62758" />
+	<item id="62759" />
+	<item id="62760" />
+	<item id="62761" />
+	<item id="62762" />
+	<item id="62763" />
+	<item id="62764" />
+	<item id="62765" />
+	<item id="62766" />
+	<item id="62767" />
+	<item id="62768" />
+	<item id="62770" />
+	<item id="62771" />
+	<item id="62772" />
+	<item id="62773" />
+	<item id="62774" />
+	<item id="62775" />
+	<item id="62776" />
+	<item id="62777" />
+	<item id="62778" />
+	<item id="62779" />
+	<item id="62780" />
+	<item id="62781" />
+	<item id="62782" />
+	<item id="62783" />
+	<item id="62786" />
+	<item id="62787" />
+	<item id="62788" />
+	<item id="62789" />
+	<item id="62790" />
+	<item id="62791" />
+	<item id="62792" />
+	<item id="62793" />
+	<item id="62794" />
+	<item id="62795" />
+	<item id="62796" />
+	<item id="62797" />
+	<item id="62798" />
+	<item id="62799" />
+	<item id="62800" />
+	<item id="62802" />
+	<item id="62804" />
+	<item id="62806" />
+	<item id="62808" />
+	<item id="62809" />
+	<item id="62810" />
+	<item id="62811" />
+	<item id="62813" />
+	<item id="62816" />
+	<item id="62828" />
+	<item id="62829" />
+	<item id="62830" />
+	<item id="62831" />
+	<item id="62832" />
+	<item id="62833" />
+	<item id="62834" />
+	<item id="62835" />
+	<item id="62836" />
+	<item id="62837" />
+	<item id="62838" />
+	<item id="62839" />
+	<item id="62840" />
+	<item id="62841" />
+	<item id="62842" />
+	<item id="62843" />
+	<item id="62844" />
+	<item id="62845" />
+	<item id="62846" />
+	<item id="62847" />
+	<item id="62848" />
+	<item id="62850" />
+	<item id="62852" />
+	<item id="62854" />
+	<item id="62855" />
+	<item id="62856" />
+	<item id="62857" />
+	<item id="62858" />
+	<item id="62859" />
+	<item id="62860" />
+	<item id="62861" />
+	<item id="62862" />
+	<item id="62863" />
+	<item id="62864" />
+	<item id="62865" />
+	<item id="62867" />
+	<item id="62868" />
+	<item id="62870" />
+	<item id="62871" />
+	<item id="62874" />
+	<item id="62880" />
+	<item id="62881" />
+	<item id="62886" />
+	<item id="62887" />
+	<item id="62888" />
+	<item id="62889" />
+	<item id="62892" />
+	<item id="62893" />
+	<item id="62894" />
+	<item id="62895" />
+	<item id="62896" />
+	<item id="62897" />
+	<item id="62898" />
+	<item id="62899" />
+	<item id="62900" />
+	<item id="62901" />
+	<item id="62902" />
+	<item id="62906" />
+	<item id="62907" />
+	<item id="62908" />
+	<item id="62909" />
+	<item id="62910" />
+	<item id="62911" />
+	<item id="62912" />
+	<item id="62913" />
+	<item id="62914" />
+	<item id="62915" />
+	<item id="62916" />
+	<item id="62917" />
+	<item id="62918" />
+	<item id="62919" />
+	<item id="62920" />
+	<item id="62921" />
+	<item id="62922" />
+	<item id="62923" />
+	<item id="62924" />
+	<item id="62925" />
+	<item id="62926" />
+	<item id="62927" />
+	<item id="62928" />
+	<item id="62929" />
+	<item id="62930" />
+	<item id="62931" />
+	<item id="62932" />
+	<item id="62933" />
+	<item id="62934" />
+	<item id="62935" />
+	<item id="62936" />
+	<item id="62937" />
+	<item id="62938" />
+	<item id="62940" />
+	<item id="62941" />
+	<item id="62943" />
+	<item id="62944" />
+	<item id="62946" />
+	<item id="62947" />
+	<item id="62948" />
+	<item id="62949" />
+	<item id="62950" />
+	<item id="62952" />
+	<item id="62953" />
+	<item id="62954" />
+	<item id="62955" />
+	<item id="62956" />
+	<item id="62958" />
+	<item id="62961" />
+	<item id="62962" />
+	<item id="62963" />
+	<item id="62964" name="stairs" />
+	<item id="62965" name="stairs">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="62970" name="stairs" />
+	<item id="62971" name="stairs">
+		<attribute key="floorchange" value="south" />
+	</item>
+	<item id="62972" />
+	<item id="62973" />
+	<item id="62974" />
+	<item id="62975" />
+	<item id="62976" />
+	<item id="62977" />
+	<item id="62978" />
+	<item id="62979" />
+	<item id="62980" />
+	<item id="62981" />
+	<item id="62982" />
+	<item id="62983" />
+	<item id="62984" />
+	<item id="62985" />
+	<item id="62986" />
+	<item id="62987" />
+	<item id="62988" />
+	<item id="62989" />
+	<item id="62990" />
+	<item id="62991" />
+	<item id="62992" />
+	<item id="62993" />
+	<item id="62994" />
+	<item id="62995" />
+	<item id="62997" />
+	<item id="62998" />
+	<item id="62999" />
+	<item id="63000" />
+	<item id="63001" />
+	<item id="63002" />
+	<item id="63003" />
+	<item id="63004" />
+	<item id="63005" />
+	<item id="63006" />
+	<item id="63007" />
+	<item id="63008" />
+	<item id="63009" />
+	<item id="63010" />
+	<item id="63011" />
+	<item id="63012" />
+	<item id="63013" />
+	<item id="63014" />
+	<item id="63015" />
+	<item id="63016" />
+	<item id="63017" />
+	<item id="63018" />
+	<item id="63019" />
+	<item id="63022" />
+	<item id="63023" />
+	<item id="63025" />
+	<item id="63027" />
+	<item id="63028" />
+	<item id="63029" />
+	<item id="63030" />
+	<item id="63031" />
+	<item id="63032" />
+	<item id="63033" />
+	<item id="63034" />
+	<item id="63035" />
+	<item id="63036" />
+	<item id="63037" />
+	<item id="63038" />
+	<item id="63039" />
+	<item id="63040" />
+	<item id="63041" />
+	<item id="63042" />
+	<item id="63043" />
+	<item id="63044" />
+	<item id="63045" />
+	<item id="63046" />
+	<item id="63047" />
+	<item id="63048" />
+	<item id="63049" />
+	<item id="63050" />
+	<item id="63051" />
+	<item id="63052" />
+	<item id="63053" />
+	<item id="63054" />
+	<item id="63055" />
+	<item id="63057" />
+	<item id="63058" />
+	<item id="63059" />
+	<item id="63061" />
+	<item id="63067" />
+	<item id="63072" />
+	<item id="63074" />
+	<item id="63076" />
+	<item id="63081" />
+	<item id="63087" />
+	<item id="63088" />
+	<item id="63089" />
+	<item id="63090" />
+	<item id="63091" />
+	<item id="63092" />
+	<item id="63093" />
+	<item id="63094" />
+	<item id="63095" />
+	<item id="63096" />
+	<item id="63097" />
+	<item id="63098" />
+	<item id="63099" />
+	<item id="63105" />
+	<item id="63106" />
+	<item id="63107" />
+	<item id="63108" />
+	<item id="63109" />
+	<item id="63110" />
+	<item id="63111" />
+	<item id="63117" />
+	<item id="63118" />
+	<item id="63119" />
+	<item id="63120" />
+	<item id="63129" name="stairs" />
+	<item id="63130" name="stairs">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="63133" name="stairs" />
+	<item id="63134" name="stairs">
+		<attribute key="floorchange" value="south" />
+	</item>
+	<item id="63165" />
+	<item id="63177" />
+	<item id="63178" />
+	<item id="63179" />
+	<item id="63180" />
+	<item id="63181" />
+	<item id="63182" />
+	<item id="63183" />
+	<item id="63184" />
+	<item id="63185" />
+	<item id="63186" />
+	<item id="63187" />
+	<item id="63188" />
+	<item id="63189" />
+	<item id="63232" />
+	<item id="63233" />
+	<item id="63234" />
+	<item id="63235" />
+	<item id="63236" />
+	<item id="63237" />
+	<item id="63238" />
+	<item id="63239" />
+	<item id="63240" />
+	<item id="63241" />
+	<item id="63242" />
+	<item id="63243" />
+	<item id="63244" />
+	<item id="63245" />
+	<item id="63246" />
+	<item id="63247" />
+	<item id="63249" />
+	<item id="63252" />
+	<item id="63253" />
+	<item id="63254" />
+	<item id="63255" />
+	<item id="63256" />
+	<item id="63257" />
+	<item id="63258" />
+	<item id="63259" />
+	<item id="63260" />
+	<item id="63265" />
+	<item id="63266" />
+	<item id="63267" />
+	<item id="63268" />
+	<item id="63269" />
+	<item id="63270" />
+	<item id="63271" />
+	<item id="63272" />
+	<item id="63273" />
+	<item id="63274" />
+	<item id="63275" />
+	<item id="63276" />
+	<item id="63277" />
+	<item id="63288" />
+	<item id="63289" />
+	<item id="63294" />
+	<item id="63308" />
+	<item id="63309" />
+	<item id="63310" />
+	<item id="63311" />
+	<item id="63312" />
+	<item id="63313" />
+	<item id="63314" />
+	<item id="63315" />
+	<item id="63316" />
+	<item id="63317" />
+	<item id="63321" />
+	<item id="63322" />
+	<item id="63323" />
+	<item id="63324" />
+	<item id="63325" />
+	<item id="63326" />
+	<item id="63327" />
+	<item id="63328" />
+	<item id="63329" />
+	<item id="63330" />
+	<item id="63331" />
+	<item id="63332" />
+	<item id="63333" />
+	<item id="63334" />
+	<item id="63335" />
+	<item id="63336" />
+	<item id="63337" />
+	<item id="63338" />
+	<item id="63339" />
+	<item id="63340" />
+	<item id="63341" />
+	<item id="63342" />
+	<item id="63343" />
+	<item id="63344" />
+	<item id="63345" />
+	<item id="63346" />
+	<item id="63347" />
+	<item id="63348" />
+	<item id="63349" />
+	<item id="63350" />
+	<item id="63351" />
+	<item id="63352" />
+	<item id="63353" />
+	<item id="63354" />
+	<item id="63358" />
+	<item id="63359" />
+	<item id="63360" />
+	<item id="63361" />
+	<item id="63362" />
+	<item id="63363" />
+	<item id="63364" />
+	<item id="63365" />
+	<item id="63366" />
+	<item id="63368" />
+	<item id="63369" />
+	<item id="63370" />
+	<item id="63371" />
+	<item id="63372" name="hole">
+		<attribute key="floorchange" value="down" />
+	</item>
+	<item id="63373" />
+	<item id="63374" name="vine" />
+	<item id="63375" />
+	<item id="63376" />
+	<item id="63377" />
+	<item id="63378" />
+	<item id="63379" />
+	<item id="63380" />
+	<item id="63382" />
+	<item id="63383" />
+	<item id="63384" />
+	<item id="63385" />
+	<item id="63386" />
+	<item id="63387" />
+	<item id="63388" />
+	<item id="63389" />
+	<item id="63390" />
+	<item id="63391" />
+	<item id="63392" />
+	<item id="63393" />
+	<item id="63394" />
+	<item id="63395" />
+	<item id="63396" />
+	<item id="63397" />
+	<item id="63398" />
+	<item id="63399" />
+	<item id="63400" />
+	<item id="63401" />
+	<item id="63402" />
+	<item id="63403" />
+	<item id="63404" />
+	<item id="63405" />
+	<item id="63406" />
+	<item id="63407" />
+	<item id="63408" />
+	<item id="63409" />
+	<item id="63410" />
+	<item id="63411" />
+	<item id="63412" />
+	<item id="63413" />
+	<item id="63414" />
+	<item id="63415" />
+	<item id="63416" />
+	<item id="63417" />
+	<item id="63418" />
+	<item id="63419" />
+	<item id="63420" />
+	<item id="63421" />
+	<item id="63422" />
+	<item id="63423" />
+	<item id="63424" />
+	<item id="63425" />
+	<item id="63426" />
+	<item id="63427" />
+	<item id="63428" />
+	<item id="63429" />
+	<item id="63430" />
+	<item id="63431" />
+	<item id="63432" />
+	<item id="63433" />
+	<item id="63434" />
+	<item id="63435" />
+	<item id="63436" />
+	<item id="63437" />
+	<item id="63438" />
+	<item id="63439" />
+	<item id="63440" />
+	<item id="63441" />
+	<item id="63442" />
+	<item id="63443" />
+	<item id="63444" />
+	<item id="63445" />
+	<item id="63446" />
+	<item id="63447" />
+	<item id="63448" />
+	<item id="63449" />
+	<item id="63450" />
+	<item id="63451" />
+	<item id="63452" />
+	<item id="63453" />
+	<item id="63454" />
+	<item id="63455" />
+	<item id="63456" />
+	<item id="63457" />
+	<item id="63458" />
+	<item id="63459" />
+	<item id="63461" />
+	<item id="63462" />
+	<item id="63463" />
+	<item id="63464" />
+	<item id="63465" />
+	<item id="63466" />
+	<item id="63467" />
+	<item id="63468" />
+	<item id="63469" />
+	<item id="63470" />
+	<item id="63471" />
+	<item id="63472" />
+	<item id="63473" />
+	<item id="63474" />
+	<item id="63475" />
+	<item id="63476" />
+	<item id="63477" />
+	<item id="63478" />
+	<item id="63479" />
+	<item id="63480" />
+	<item id="63481" />
+	<item id="63482" />
+	<item id="63483" />
+	<item id="63484" />
+	<item id="63485" />
+	<item id="63492" />
+	<item id="63493" />
+	<item id="63495" />
+	<item id="63496" />
+	<item id="63497" />
+	<item id="63500" />
+	<item id="63507" />
+	<item id="63516" />
+	<item id="63518" />
+	<item id="63519" />
+	<item id="63520" />
+	<item id="63521" />
+	<item id="63522" />
+	<item id="63523" />
+	<item id="63524" />
+	<item id="63525" />
+	<item id="63526" />
+	<item id="63527" />
+	<item id="63528" />
+	<item id="63529" />
+	<item id="63530" />
+	<item id="63531" />
+	<item id="63532" />
+	<item id="63533" />
+	<item id="63534" />
+	<item id="63593" />
+	<item id="63594" />
+	<item id="63597" />
+	<item id="63598" />
+	<item id="63599" />
+	<item id="63600" />
+	<item id="63601" />
+	<item id="63602" />
+	<item id="63603" />
+	<item id="63604" />
+	<item id="63605" />
+	<item id="63606" />
+	<item id="63607" />
+	<item id="63610" />
+	<item id="63611" />
+	<item id="63613" />
+	<item id="63614" />
+	<item id="63615" />
+	<item id="63616" />
+	<item id="63617" />
+	<item id="63618" />
+	<item id="63619" />
+	<item id="63623" />
+	<item id="63627" />
+	<item id="63628" />
+	<item id="63629" />
+	<item id="63630" />
+	<item id="63631" />
+	<item id="63632" />
+	<item id="63633" />
+	<item id="63634" />
+	<item id="63637" />
+	<item id="63638" />
+	<item id="63639" />
+	<item id="63641" />
+	<item id="63644" />
+	<item id="63645" />
+	<item id="63646" />
+	<item id="63649" />
+	<item id="63652" />
+	<item id="63653" />
+	<item id="63654" />
+	<item id="63655" />
+	<item id="63659" />
+	<item id="63661" />
+	<item id="63664" />
+	<item id="63728" />
+	<item id="63729" name="werecrocodile tongue">
+		<attribute key="showcount" value="0" />
+		<attribute key="weight" value="280" />
+	</item>
+	<item id="63730" name="weretiger tooth">
+		<attribute key="showcount" value="0" />
+		<attribute key="weight" value="280" />
+	</item>
+	<item id="63741" />
+	<item id="63744" />
+	<item id="63745" />
+	<item id="63746" />
+	<item id="63757" article="a" name="dead werepanther">
+		<attribute key="containersize" value="30" />
+		<attribute key="duration" value="300" />
+		<attribute key="fluidsource" value="blood" />
+	</item>
+	<item id="63760" />
+	<item id="63772" />
+	<item id="63773" />
+	<item id="63774" />
+	<item id="63775" />
+	<item id="63776" />
+	<item id="63777" />
+	<item id="63783" />
+	<item id="63784" />
+	<item id="63786" />
+	<item id="63787" />
+	<item id="63788" />
+	<item id="63789" />
+	<item id="63790" />
+	<item id="63792" />
+	<item id="63794" />
+	<item id="63796" />
+	<item id="63798" />
+	<item id="63800" />
+	<item id="63803" />
+	<item id="63804" />
+	<item id="63805" />
+	<item id="63806" />
+	<item id="63807" />
+	<item id="63809" />
+	<item id="63810" />
+	<item id="63812" />
+	<item id="63891" article="a" name="sacrificial plate" />
+	<item id="63902" article="a" name="crack">
+		<attribute key="description" value="You see to be able to fit through there" />
+	</item>
+	<item id="63904" />
+	<item id="63918" />
+	<item id="63931" />
+	<item id="63932" />
+	<item id="63933" />
+	<item id="63940" />
+	<item id="63942" />
+	<item id="63943" />
+	<item id="63945" />
+	<item id="63952" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="63953" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="63960" />
+	<item id="63970" />
+	<item id="63971" />
+	<item id="63972" />
+	<item id="63973" />
+	<item id="63974" />
+	<item id="63975" />
+	<item id="63976" />
+	<item id="63977" />
+	<item id="63978" />
+	<item id="63979" />
+	<item id="63980" />
+	<item id="63981" />
+	<item id="63982" />
+	<item id="63983" />
+	<item id="63985" />
+	<item id="63987" />
+	<item id="63989" />
+	<item id="63990" />
+	<item id="63993" />
+	<item id="63995" />
+	<item id="63997" />
+	<item id="63999" />
+	<item id="64000" />
+	<item id="64001" />
+	<item id="64002" />
+	<item id="64003" />
+	<item id="64004" />
+	<item id="64005" />
+	<item id="64006" />
+	<item id="64009" />
+	<item id="64010" />
+	<item id="64011" />
+	<item id="64027" />
+	<item id="64069" />
+	<item id="64153" />
+	<item id="64154" />
+	<item id="64155" />
+	<item id="64236" />
+	<item id="64237" />
+	<item id="64239" />
+	<item id="64246" />
+	<item id="64248" />
+	<item id="64249" />
+	<item id="64251" />
+	<item id="64256" />
+	<item id="64257" />
+	<item id="64258" />
+	<item id="64260" />
+	<item id="64261" />
+	<item id="64263" />
+	<item id="64288" />
+	<item id="64289" />
+	<item id="64294" />
+	<item id="64296" />
+	<item id="64297" />
+	<item id="64298" />
+	<item id="64299" />
+	<item id="64300" />
+	<item id="64301" />
+	<item id="64302" />
+	<item id="64303" />
+	<item id="64304" />
+	<item id="64305" />
+	<item id="64307" />
+	<item id="64308" />
+	<item id="64309" />
+	<item id="64310" />
+	<item id="64316" />
+	<item id="64317" />
+	<item id="64318" />
+	<item id="64320" />
+	<item id="64321" />
+	<item id="64322" />
+	<item id="64323" />
+	<item id="64324" />
+	<item id="64325" />
+	<item id="64326" />
+	<item id="64327" />
+	<item id="64350" />
+	<item id="64353" />
+	<item id="64354" />
+	<item id="64370" />
+	<item id="64371" />
+	<item id="64372" />
+	<item id="64374" />
+	<item id="64375" />
+	<item id="64376" />
+	<item id="64377" />
+	<item id="64378" />
+	<item id="64379" />
+	<item id="64380" />
+	<item id="64381" />
+	<item id="64382" />
+	<item id="64383" />
+	<item id="64384" />
+	<item id="64385" />
+	<item id="64401" />
+	<item id="64402" />
+	<item id="64403" />
+	<item id="64404" />
+	<item id="64405" />
+	<item id="64406" />
+	<item id="64407" />
+	<item id="64410" />
+	<item id="64411" />
+	<item id="64412" />
+	<item id="64413" />
+	<item id="64415" />
+	<item id="64416" />
+	<item id="64422" />
+	<item id="64425" />
+	<item id="64427" />
+	<item id="64428" />
+	<item id="64429" />
+	<item id="64430" />
+	<item id="64431" />
+	<item id="64476" />
+	<item id="64477" />
+	<item id="64478" />
+	<item id="64479" />
+	<item id="64480" />
+	<item id="64481" />
+	<item id="64482" />
+	<item id="64483" />
+	<item id="64484" />
+	<item id="64485" />
+	<item id="64486" />
+	<item id="64487" />
+	<item id="64488" />
+	<item id="64489" />
+	<item id="64490" />
+	<item id="64491" />
+	<item id="64492" />
+	<item id="64493" />
+	<item id="64494" />
+	<item id="64495" />
+	<item id="64496" />
+	<item id="64497" />
+	<item id="64498" />
+	<item id="64499" />
+	<item id="64500" />
+	<item id="64501" />
+	<item id="64502" />
+	<item id="64503" />
+	<item id="64504" />
+	<item id="64505" />
+	<item id="64506" />
+	<item id="64507" />
+	<item id="64508" />
+	<item id="64509" />
+	<item id="64510" />
+	<item id="64511" />
+	<item id="64512" />
+	<item id="64513" />
+	<item id="64514" />
+	<item id="64525" />
+	<item id="64529" />
+	<item id="64530" />
+	<item id="64553" />
+	<item id="64557" />
+	<item id="64559" />
+	<item id="64560" />
+	<item id="64562" />
+	<item id="64563" />
+	<item id="64566" />
+	<item id="64567" />
+	<item id="64569" />
+	<item id="64576" />
+	<item id="64577" />
+	<item id="64578" />
+	<item id="64579" />
+	<item id="64580" />
+	<item id="64581" />
+	<item id="64582" />
+	<item id="64583" />
+	<item id="64585" />
+	<item id="64586" />
+	<item id="64587" />
+	<item id="64591" />
+	<item id="64592" />
+	<item id="64593" />
+	<item id="64594" />
+	<item id="64595" />
+	<item id="64596" />
+	<item id="64597" />
+	<item id="64599" />
+	<item id="64618" />
+	<item id="64626" />
+	<item id="64629" />
+	<item id="64631" />
+	<item id="64638" article="a" name="knight pedestal" />
+	<item id="64639" article="a" name="paladin pedestal" />
+	<item id="64640" article="a" name="sorcerer pedestal" />
+	<item id="64641" article="a" name="druid pedestal" />
+	<item id="64650" />
+	<item id="64654" article="a" name="dead dragolisk">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="duration" value="300" />
+		<attribute key="containersize" value="10" />
+	</item>
+	<item id="64656" article="a" name="dead wardragon">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="duration" value="300" />
+		<attribute key="containersize" value="10" />
+	</item>
+	<item id="64663" article="a" name="dead mega dragon">
+		<attribute key="fluidsource" value="blood" />
+		<attribute key="duration" value="300" />
+		<attribute key="containersize" value="10" />
+	</item>
+	<item id="64679" />
+	<item id="64695" />
+	<item id="64696" />
+	<item id="64697" />
+	<item id="64699" />
+	<item id="64700" />
+	<item id="64703" />
+	<item id="64705" />
+	<item id="64719" />
+	<item id="64720" />
+	<item id="64724" />
+	<item id="64726" />
+	<item id="64732" />
+	<item id="64733" />
+	<item id="64734" />
+	<item id="64735" />
+	<item id="64756" />
+	<item id="64763" article="an" name="arrow pointing left" />
+	<item id="64764" article="an" name="arrow pointing up" />
+	<item id="64768" />
+	<item id="64775" />
+	<item id="64779" />
+	<item id="64783" />
+	<item id="64784" />
+	<item id="64785" />
+	<item id="64786" />
+	<item id="64787" />
+	<item id="64788" />
+	<item id="64789" />
+	<item id="64790" />
+	<item id="64791" />
+	<item id="64792" />
+	<item id="64793" />
+	<item id="64794" />
+	<item id="64795" />
+	<item id="64796" />
+	<item id="64797" />
+	<item id="64798" />
+	<item id="64799" />
+	<item id="64800" />
+	<item id="64801" />
+	<item id="64802" />
+	<item id="64803" />
+	<item id="64804" />
+	<item id="64805" />
+	<item id="64808" />
+	<item id="64809" />
+	<item id="64810" />
+	<item id="64811" />
+	<item id="64812" />
+	<item id="64814" />
+	<item id="64815" />
+	<item id="64816" />
+	<item id="64817" />
+	<item id="64818" />
+	<item id="64819" />
+	<item id="64820" />
+	<item id="64821" />
+	<item id="64822" />
+	<item id="64823" />
+	<item id="64824" />
+	<item id="64825" />
+	<item id="64826" />
+	<item id="64835" />
+	<item id="64836" />
+	<item id="64837" />
+	<item id="64838" />
+	<item id="64839" />
+	<item id="64840" />
+	<item id="64841" />
+	<item id="64842" />
+	<item id="64843" />
+	<item id="64844" />
+	<item id="64845" />
+	<item id="64846" />
+	<item id="64849" />
+	<item id="64850" />
+	<item id="64852" />
+	<item id="64853" />
+	<item id="64854" />
+	<item id="64855" />
+	<item id="64856" />
+	<item id="64857" />
+	<item id="64860" />
+	<item id="64861" />
+	<item id="64862" />
+	<item id="64863" />
+	<item id="64864" />
+	<item id="64865" />
+	<item id="64866" />
+	<item id="64867" />
+	<item id="64868" />
+	<item id="64869" />
+	<item id="64870" />
+	<item id="64871" />
+	<item id="64872" />
+	<item id="64873" />
+	<item id="64874" />
+	<item id="64875" />
+	<item id="64876" />
+	<item id="64877" />
+	<item id="64878" />
+	<item id="64879" />
+	<item id="64881" />
+	<item id="64883" />
+	<item id="64884" />
+	<item id="64885" />
+	<item id="64886" />
+	<item id="64887" />
+	<item id="64890" />
+	<item id="64891" />
+	<item id="64893" />
+	<item id="64895" article="a" name="ramp" />
+	<item id="64896" article="a" name="ramp">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="64897" article="a" name="ramp" />
+	<item id="64898" article="a" name="ramp">
+		<attribute key="floorchange" value="west" />
+	</item>
+	<item id="64903" />
+	<item id="64904" />
+	<item id="64905" />
+	<item id="64906" />
+	<item id="64907" />
+	<item id="64908" />
+	<item id="64909" />
+	<item id="64910" />
+	<item id="64911" />
+	<item id="64912" />
+	<item id="64913" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="64915" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="64916" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="64917" article="an" name="open door">
+		<attribute key="type" value="door" />
+	</item>
+	<item id="64918" article="an" name="open door">
+		<attribute key="type" value="door" />
+	</item>
+	<item id="64919" />
+	<item id="64920" />
+	<item id="64921" />
+	<item id="64922" />
+	<item id="64924" />
+	<item id="64925" />
+	<item id="64926" />
+	<item id="64927" />
+	<item id="64928" />
+	<item id="64929" />
+	<item id="64931" />
+	<item id="64932" />
+	<item id="64933" />
+	<item id="64934" />
+	<item id="64939" />
+	<item id="64940" />
+	<item id="64941" article="a" name="ramp" />
+	<item id="64942" article="a" name="ramp">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="64943" article="a" name="ramp">
+		<attribute key="floorchange" value="west" />
+	</item>
+	<item id="64944" article="a" name="ramp" />
+	<item id="64951" />
+	<item id="64952" />
+	<item id="64953" />
+	<item id="64954" />
+	<item id="64955" />
+	<item id="64956" />
+	<item id="64963" />
+	<item id="64964" />
+	<item id="64965" />
+	<item id="64966" />
+	<item id="64969" />
+	<item id="64971" />
+	<item id="64973" />
+	<item id="64975" />
+	<item id="64978" />
+	<item id="64979" />
+	<item id="64980" />
+	<item id="64981" />
+	<item id="64983" />
+	<item id="64984" />
+	<item id="64985" />
+	<item id="64986" />
+	<item id="64987" />
+	<item id="64988" />
+	<item id="64989" />
+	<item id="64990" />
+	<item id="64991" />
+	<item id="64992" />
+	<item id="64993" />
+	<item id="64994" />
+	<item id="64995" />
+	<item id="64996" />
+	<item id="64997" />
+	<item id="64998" />
+	<item id="64999" />
+	<item id="65000" />
+	<item id="65001" />
+	<item id="65002" />
+	<item id="65003" />
+	<item id="65004" />
+	<item id="65005" />
+	<item id="65006" />
+	<item id="65007" />
+	<item id="65008" />
+	<item id="65009" />
+	<item id="65010" />
+	<item id="65011" />
+	<item id="65012" />
+	<item id="65013" />
+	<item id="65014" />
+	<item id="65015" />
+	<item id="65017" />
+	<item id="65018" />
+	<item id="65019" />
+	<item id="65021" />
+	<item id="65022" />
+	<item id="65023" />
+	<item id="65024" />
+	<item id="65025" />
+	<item id="65026" />
+	<item id="65027" />
+	<item id="65028" />
+	<item id="65029" />
+	<item id="65030" />
+	<item id="65031" />
+	<item id="65032" />
+	<item id="65033" />
+	<item id="65034" />
+	<item id="65035" />
+	<item id="65036" />
+	<item id="65037" />
+	<item id="65038" />
+	<item id="65039" />
+	<item id="65040" />
+	<item id="65041" />
+	<item id="65042" />
+	<item id="65043" />
+	<item id="65044" />
+	<item id="65045" />
+	<item id="65046" />
+	<item id="65047" />
+	<item id="65049" />
+	<item id="65050" />
+	<item id="65051" />
+	<item id="65052" />
+	<item id="65053" />
+	<item id="65054" />
+	<item id="65056" />
+	<item id="65057" />
+	<item id="65058" />
+	<item id="65059" />
+	<item id="65060" />
+	<item id="65061" />
+	<item id="65062" />
+	<item id="65063" />
+	<item id="65064" />
+	<item id="65065" />
+	<item id="65066" />
+	<item id="65067" />
+	<item id="65076" />
+	<item id="65077" />
+	<item id="65078" />
+	<item id="65079" />
+	<item id="65080" />
+	<item id="65081" />
+	<item id="65082" />
+	<item id="65083" />
+	<item id="65084" />
+	<item id="65085" />
+	<item id="65086" />
+	<item id="65087" />
+	<item id="65088" />
+	<item id="65089" />
+	<item id="65090" />
+	<item id="65091" />
+	<item id="65092" />
+	<item id="65093" />
+	<item id="65095" />
+	<item id="65096" />
+	<item id="65098" />
+	<item id="65099" />
+	<item id="65100" />
+	<item id="65101" />
+	<item id="65102" />
+	<item id="65103" />
+	<item id="65105" />
+	<item id="65106" />
+	<item id="65107" />
+	<item id="65112" />
+	<item id="65113" />
+	<item id="65114" />
+	<item id="65115" />
+	<item id="65116" />
+	<item id="65117" />
+	<item id="65118" />
+	<item id="65119" />
+	<item id="65120" />
+	<item id="65121" />
+	<item id="65122" />
+	<item id="65123" />
+	<item id="65124" />
+	<item id="65125" />
+	<item id="65126" />
+	<item id="65127" />
+	<item id="65128" />
+	<item id="65129" />
+	<item id="65130" />
+	<item id="65131" />
+	<item id="65132" />
+	<item id="65133" />
+	<item id="65134" />
+	<item id="65135" />
+	<item id="65136" />
+	<item id="65137" />
+	<item id="65138" />
+	<item id="65139" />
+	<item id="65140" />
+	<item id="65141" />
+	<item id="65145" />
+	<item id="65146" />
+	<item id="65147" />
+	<item id="65148" />
+	<item id="65149" />
+	<item id="65150" />
+	<item id="65153" article="a" name="ramp" />
+	<item id="65154" article="a" name="ramp">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="65155" article="a" name="ramp" />
+	<item id="65156" article="a" name="ramp">
+		<attribute key="floorchange" value="west" />
+	</item>
+	<item id="65159" article="a" name="ramp" />
+	<item id="65160" article="a" name="ramp">
+		<attribute key="floorchange" value="south" />
+	</item>
+	<item id="65162" />
+	<item id="65163" />
+	<item id="65164" />
+	<item id="65165" />
+	<item id="65166" />
+	<item id="65167" />
+	<item id="65168" />
+	<item id="65169" />
+	<item id="65170" />
+	<item id="65171" />
+	<item id="65172" />
+	<item id="65173" />
+	<item id="65174" />
+	<item id="65175" />
+	<item id="65176" />
+	<item id="65177" />
+	<item id="65178" />
+	<item id="65179" />
+	<item id="65180" />
+	<item id="65181" />
+	<item id="65182" />
+	<item id="65183" />
+	<item id="65184" />
+	<item id="65185" />
+	<item id="65186" />
+	<item id="65187" />
+	<item id="65188" />
+	<item id="65189" />
+	<item id="65191" />
+	<item id="65192" />
+	<item id="65193" />
+	<item id="65194" />
+	<item id="65195" />
+	<item id="65196" />
+	<item id="65198" />
+	<item id="65201" />
+	<item id="65203" />
+	<item id="65204" />
+	<item id="65205" />
+	<item id="65206" />
+	<item id="65207" />
+	<item id="65208" />
+	<item id="65209" />
+	<item id="65210" />
+	<item id="65211" />
+	<item id="65212" />
+	<item id="65213" />
+	<item id="65214" />
+	<item id="65215" />
+	<item id="65216" />
+	<item id="65217" />
+	<item id="65220" />
+	<item id="65221" />
+	<item id="65222" />
+	<item id="65223" />
+	<item id="65224" />
+	<item id="65225" />
+	<item id="65226" />
+	<item id="65227" />
+	<item id="65228" />
+	<item id="65230" />
+	<item id="65231" />
+	<item id="65232" />
+	<item id="65233" />
+	<item id="65234" />
+	<item id="65235" />
+	<item id="65236" />
+	<item id="65237" />
+	<item id="65238" />
+	<item id="65239" />
+	<item id="65240" />
+	<item id="65241" />
+	<item id="65242" />
+	<item id="65243" />
+	<item id="65244" />
+	<item id="65245" />
+	<item id="65246" />
+	<item id="65247" />
+	<item id="65248" />
+	<item id="65249" />
+	<item id="65250" />
+	<item id="65251" />
+	<item id="65252" />
+	<item id="65253" />
+	<item id="65254" />
+	<item id="65265" />
+	<item id="65268" />
+	<item id="65269" />
+	<item id="65271" />
+	<item id="65272" />
+	<item id="65273" />
+	<item id="65274" />
+	<item id="65275" />
+	<item id="65276" />
+	<item id="65277" />
+	<item id="65278" />
+	<item id="65279" />
+	<item id="65280" />
+	<item id="65281" />
+	<item id="65282" />
+	<item id="65283" />
+	<item id="65284" />
+	<item id="65285" />
+	<item id="65286" />
+	<item id="65287" />
+	<item id="65289" />
+	<item id="65290" />
+	<item id="65291" />
+	<item id="65292" />
+	<item id="65293" />
+	<item id="65294" />
+	<item id="65295" />
+	<item id="65296" />
+	<item id="65297" />
+	<item id="65298" />
+	<item id="65299" />
+	<item id="65300" />
+	<item id="65301" />
+	<item id="65305" />
+	<item id="65309" />
+	<item id="65316" />
+	<item id="65317" />
+	<item id="65359" />
+	<item id="65360" />
+	<item id="65361" />
+	<item id="65364" />
+	<item id="65371" />
+	<item id="65374" />
+	<item id="65383" />
+	<item id="65389" />
+	<item id="65394" article="a" name="ramp" />
+	<item id="65395" article="a" name="ramp">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="65396" article="a" name="ramp" />
+	<item id="65397" article="a" name="ramp">
+		<attribute key="floorchange" value="west" />
+	</item>
+	<item id="65398" article="a" name="ramp" />
+	<item id="65399" article="a" name="ramp">
+		<attribute key="floorchange" value="east" />
+	</item>
+	<item id="65400" article="a" name="ramp" />
+	<item id="65401" article="a" name="ramp">
+		<attribute key="floorchange" value="south" />
+	</item>
+	<item id="65403" />
+	<item id="65404" />
+	<item id="65405" />
+	<item id="65406" />
+	<item id="65407" />
+	<item id="65408" />
+	<item id="65409" />
+	<item id="65410" />
+	<item id="65411" />
+	<item id="65418" />
+	<item id="65424" />
+	<item id="65425" />
+	<item id="65426" />
+	<item id="65427" />
+	<item id="65428" />
+	<item id="65429" />
+	<item id="65430" />
+	<item id="65431" />
+	<item id="65432" />
+	<item id="65433" />
+	<item id="65436" />
+	<item id="65437" />
+	<item id="65438" />
+	<item id="65439" />
+	<item id="65440" />
+	<item id="65441" />
+	<item id="65442" />
+	<item id="65443" />
+	<item id="65444" />
+	<item id="65445" />
+	<item id="65446" />
+	<item id="65447" />
+	<item id="65448" />
+	<item id="65449" />
+	<item id="65450" />
+	<item id="65451" />
+	<item id="65452" />
+	<item id="65453" />
+	<item id="65454" />
+	<item id="65455" />
+	<item id="65456" />
+	<item id="65457" />
+	<item id="65458" />
+	<item id="65459" />
+	<item id="65460" />
+	<item id="65461" />
+	<item id="65462" />
+	<item id="65463" />
+	<item id="65464" />
+	<item id="65465" />
+	<item id="65466" />
+	<item id="65467" />
+	<item id="65468" />
+	<item id="65469" />
+	<item id="65470" />
+	<item id="65471" />
+	<item id="65472" />
+	<item id="65473" />
+	<item id="65474" />
+	<item id="65475" />
+	<item id="65476" />
+	<item id="65477" />
+	<item id="65478" />
+	<item id="65479" />
+	<item id="65480" />
+	<item id="65481" />
+	<item id="65482" />
+	<item id="65483" />
+	<item id="65484" />
+	<item id="65485" />
+	<item id="65486" />
+	<item id="65487" />
+	<item id="65488" />
+	<item id="65490" />
+	<item id="65491" />
+	<item id="65492" />
+	<item id="65531" />
+	<item id="65532" />
+	<item id="65533" />
+	<item id="65534" />
+	<item id="65535" />
+	<item id="15536" />
+	<item id="15537" />
+	<item id="15538" />
+	<item id="15539" />
+	<item id="15540" />
+	<item id="15541" />
+	<item id="15542" />
+	<item id="15543" />
+	<item id="15544" />
+	<item id="15545" />
+	<item id="15546" />
+	<item id="15547" />
+	<item id="15548" />
+	<item id="15549" />
+	<item id="15550" />
+	<item id="15551" />
+	<item id="15552" />
+	<item id="15553" />
+	<item id="15554" />
+	<item id="15555" />
+	<item id="15556" />
+	<item id="15557" />
+	<item id="15558" />
+	<item id="15559" />
+	<item id="15560" />
+	<item id="15562" />
+	<item id="15563" />
+	<item id="15564" />
+	<item id="15565" />
+	<item id="15566" />
+	<item id="15567" />
+	<item id="15568" />
+	<item id="15569" />
+	<item id="15570" />
+	<item id="15571" />
+	<item id="15572" />
+	<item id="15573" />
+	<item id="15574" />
+	<item id="15575" />
+	<item id="15577" />
+	<item id="15578" />
+	<item id="15580" />
+	<item id="15581" />
+	<item id="15587" />
+	<item id="15588" />
+	<item id="15589" />
+	<item id="15590" />
+	<item id="15591" />
+	<item id="15594" />
+	<item id="15595" />
+	<item id="15596" />
+	<item id="15597" />
+	<item id="15598" />
+	<item id="15599" />
+	<item id="15602" />
+	<item id="15604" />
+	<item id="15612" />
+	<item id="15613" />
+	<item id="15614" />
+	<item id="15615" />
+	<item id="15616" />
+	<item id="15617" />
+	<item id="15630" />
+	<item id="15631" />
+	<item id="15632" />
+	<item id="15633" />
+	<item id="15634" />
+	<item id="15658" />
+	<item id="15661" />
+	<item id="15662" />
+	<item id="15663" />
+	<item id="15664" />
+	<item id="15665" />
+	<item id="15666" />
+	<item id="15667" />
+	<item id="15668" />
+	<item id="15669" />
+	<item id="15670" />
+	<item id="15671" />
+	<item id="15672" />
+	<item id="15673" />
+	<item id="15674" />
+	<item id="15675" />
+	<item id="15676" />
+	<item id="15677" />
+	<item id="15678" />
+	<item id="15679" />
+	<item id="15680" />
+	<item id="15681" />
+	<item id="15682" />
+	<item id="15683" />
+	<item id="15684" />
+	<item id="15685" />
+	<item id="15686" />
+	<item id="15687" />
+	<item id="15688" />
+	<item id="15689" />
+	<item id="15690" />
+	<item id="15691" />
+	<item id="15692" />
+	<item id="15693" />
+	<item id="15694" />
+	<item id="15695" />
+	<item id="15696" />
+	<item id="15697" />
+	<item id="15698" />
+	<item id="15699" />
+	<item id="15700" />
+	<item id="15701" />
+	<item id="15702" />
+	<item id="15703" />
+	<item id="15704" />
+	<item id="15705" />
+	<item id="15707" />
+	<item id="15708" />
+	<item id="15709" />
+	<item id="15710" />
+	<item id="15711" />
+	<item id="15712" />
+	<item id="15713" />
+	<item id="15714" />
+	<item id="15715" />
+	<item id="15716" />
+	<item id="15717" />
+	<item id="15718" />
+	<item id="15719" />
+	<item id="15720" />
+	<item id="15721" />
+	<item id="15722" />
+	<item id="15723" />
+	<item id="15724" />
+	<item id="15727" />
+	<item id="15728" />
+	<item id="15729" />
+	<item id="15730" />
+	<item id="15731" />
+	<item id="15733" />
+	<item id="15734" />
+	<item id="15736" />
+	<item id="15743" />
+	<item id="15754" />
+	<item id="15756" />
+	<item id="15759" />
+	<item id="15760" />
+	<item id="15761" />
+	<item id="15762" />
+	<item id="15763" />
+	<item id="15765" />
+	<item id="15766" />
+	<item id="15767" />
+	<item id="15768" />
+	<item id="15769" />
+	<item id="15777" />
+	<item id="15778" />
+	<item id="15780" />
+	<item id="15781" />
+	<item id="15782" />
+	<item id="15783" />
+	<item id="15784" />
+	<item id="15785" />
+	<item id="15786" />
+	<item id="15787" />
+	<item id="15788" />
+	<item id="15789" />
+	<item id="15790" />
+	<item id="15791" />
+	<item id="15792" />
+	<item id="15793" />
+	<item id="15794" />
+	<item id="15796" />
+	<item id="15797" />
+	<item id="15798" />
+	<item id="15799" />
+	<item id="15800" />
+	<item id="15802" />
+	<item id="15803" />
+	<item id="15804" />
+	<item id="15805" />
+	<item id="15806" />
+	<item id="15807" />
+	<item id="15808" />
+	<item id="15809" />
+	<item id="15810" />
+	<item id="15811" />
+	<item id="15812" />
+	<item id="15813" />
+	<item id="15814" />
+	<item id="15815" />
+	<item id="15816" />
+	<item id="15817" />
+	<item id="15818" />
+	<item id="15819" />
+	<item id="15820" />
+	<item id="15821" />
+	<item id="15822" />
+	<item id="15823" />
+	<item id="15824" />
+	<item id="15825" />
+	<item id="15826" />
+	<item id="15827" />
+	<item id="15828" />
+	<item id="15829" />
+	<item id="15830" />
+	<item id="15831" />
+	<item id="15832" />
+	<item id="15833" />
+	<item id="15834" />
+	<item id="15835" />
+	<item id="15836" />
+	<item id="15837" />
+	<item id="15838" />
+	<item id="15839" />
+	<item id="15840" />
+	<item id="15841" />
+	<item id="15842" />
+	<item id="15843" />
+	<item id="15844" />
+	<item id="15845" />
+	<item id="15846" />
+	<item id="15847" />
+	<item id="15848" />
+	<item id="15849" />
+	<item id="15850" />
+	<item id="15851" />
+	<item id="15852" />
+	<item id="15853" />
+	<item id="15854" />
+	<item id="15855" />
+	<item id="15856" />
+	<item id="15857" />
+	<item id="15858" />
+	<item id="15859" />
+	<item id="15860" />
+	<item id="15861" />
+	<item id="15862" />
+	<item id="15863" />
+	<item id="15864" />
+	<item id="15865" />
+	<item id="15866" />
+	<item id="15867" />
+	<item id="15868" />
+	<item id="15870" />
+	<item id="15871" />
+	<item id="15872" />
+	<item id="15873" />
+	<item id="15874" />
+	<item id="15875" />
+	<item id="15876" />
+	<item id="16629" />
+	<item id="16630" />
+	<item id="16631" />
+	<item id="16632" />
+	<item id="16633" />
+	<item id="16634" />
+	<item id="16635" />
+	<item id="16636" />
+	<item id="16637" />
+	<item id="16638" />
+	<item id="16639" />
+	<item id="16640" />
+	<item id="16641" />
+	<item id="16643" />
+	<item id="16644" />
+	<item id="16645" />
+	<item id="16646" />
+	<item id="17367" article="a" name="large obelisk" />
+	<item id="18101" />
+	<item id="18104" />
+	<item id="18121" />
+	<item id="18122" />
+	<item id="18123" />
+	<item id="18124" />
+	<item id="18125" />
+	<item id="18126" />
+	<item id="18127" />
+	<item id="18128" />
+	<item id="18129" />
+	<item id="18130" />
+	<item id="18131" />
+	<item id="18132" />
+	<item id="18133" />
+	<item id="18134" />
+	<item id="18135" />
+	<item id="18136" />
+	<item id="18137" />
+	<item id="18138" />
+	<item id="18139" />
+	<item id="18140" />
+	<item id="18141" />
+	<item id="18142" />
+	<item id="18143" />
+	<item id="18144" />
+	<item id="18145" />
+	<item id="18146" />
+	<item id="18147" />
+	<item id="18148" />
+	<item id="18149" />
+	<item id="18150" />
+	<item id="18151" />
+	<item id="18152" />
+	<item id="18153" />
+	<item id="18154" />
+	<item id="18155" />
+	<item id="18156" />
+	<item id="18157" />
+	<item id="18158" />
+	<item id="18159" />
+	<item id="18160" />
+	<item id="18161" />
+	<item id="18162" />
+	<item id="18163" />
+	<item id="18164" />
+	<item id="18165" />
+	<item id="18166" />
+	<item id="18167" />
+	<item id="18168" />
+	<item id="18169" />
+	<item id="18170" />
+	<item id="18171" />
+	<item id="18172" />
+	<item id="18173" />
+	<item id="18174" />
+	<item id="18175" />
+	<item id="18176" />
+	<item id="18177" />
+	<item id="18182" />
+	<item id="18183" />
+	<item id="18189" />
+	<item id="18193" />
+	<item id="18214" />
+	<item id="18215" />
+	<item id="18216" />
+	<item id="18217" />
+	<item id="18218" />
+	<item id="18219" />
+	<item id="18220" />
+	<item id="18221" />
+	<item id="18222" />
+	<item id="18223" />
+	<item id="18224" />
+	<item id="18225" />
+	<item id="18226" />
+	<item id="18227" />
+	<item id="18228" />
+	<item id="18229" />
+	<item id="18230" />
+	<item id="18231" />
+	<item id="18232" />
+	<item id="18233" />
+	<item id="18234" />
+	<item id="18236" />
+	<item id="18237" />
+	<item id="18242" />
+	<item id="18243" />
+	<item id="18244" />
+	<item id="18245" />
+	<item id="18246" />
+	<item id="18278" />
+	<item id="18279" />
+	<item id="18281" />
+	<item id="18284" />
+	<item id="18285" />
+	<item id="18286" />
+	<item id="18287" />
+	<item id="18288" />
+	<item id="18289" />
+	<item id="18290" />
+	<item id="18291" />
+	<item id="18292" />
+	<item id="18293" />
+	<item id="18294" />
+	<item id="18295" />
+	<item id="18372" />
+	<item id="18373" />
+	<item id="18374" />
+	<item id="18375" />
+	<item id="18384" />
+	<item id="18393" article="a" name="dead quara raider">
+		<attribute key="containersize" value="30" />
+		<attribute key="duration" value="300" />
+		<attribute key="fluidsource" value="blood" />
+	</item>
+	<item id="18407" />
+	<item id="18408" />
+	<item id="18409" />
+	<item id="18410" />
+	<item id="18411" />
+	<item id="18412" />
+	<item id="18421" />
+	<item id="18422" />
+	<item id="18425" />
+	<item id="18453" />
+	<item id="18454" />
+	<item id="18455" />
+	<item id="18456" />
+	<item id="18457" />
+	<item id="18458" />
+	<item id="18459" />
+	<item id="18460" />
+	<item id="18461" />
+	<item id="18462" />
+	<item id="18463" />
+	<item id="18464" />
+	<item id="18465" />
+	<item id="18466" />
+	<item id="18468" />
+	<item id="18469" />
+	<item id="18470" />
+	<item id="18471" />
+	<item id="18472" />
+	<item id="18473" />
+	<item id="18474" />
+	<item id="18478" />
+	<item id="18479" />
+	<item id="18484" />
+	<item id="18485" />
+	<item id="18487" />
+	<item id="18488" />
+	<item id="18489" />
+	<item id="18490" />
+	<item id="18491" />
+	<item id="18492" />
+	<item id="18493" article="a" name="ladder" />
+	<item id="18494" article="a" name="ladder" />
+	<item id="18495" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="18496" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="18499" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="18500" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="18503" />
+	<item id="18504" />
+	<item id="18524" article="an" name="open door">
+		<attribute key="type" value="door" />
+	</item>
+	<item id="18526" article="an" name="open door">
+		<attribute key="type" value="door" />
+	</item>
+	<item id="18528" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="18529" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="18536" />
+	<item id="18537" />
+	<item id="18540" />
+	<item id="18541" />
+	<item id="18545" />
+	<item id="18546" />
+	<item id="18547" />
+	<item id="18548" />
+	<item id="18549" />
+	<item id="18550" />
+	<item id="18551" />
+	<item id="18552" />
+	<item id="18553" />
+	<item id="18554" />
+	<item id="18557" />
+	<item id="18558" />
+	<item id="18559" />
+	<item id="18560" />
+	<item id="18561" />
+	<item id="18562" />
+	<item id="18563" />
+	<item id="18564" />
+	<item id="18565" />
+	<item id="18566" />
+	<item id="18567" />
+	<item id="18568" />
+	<item id="18569" />
+	<item id="18570" />
+	<item id="18571" />
+	<item id="18572" />
+	<item id="18573" />
+	<item id="18580" />
+	<item id="18581" />
+	<item id="18582" />
+	<item id="18583" />
+	<item id="18586" />
+	<item id="19042" />
+	<item id="19044" />
+	<item id="19046" />
+	<item id="19047" />
+	<item id="19048" />
+	<item id="19049" />
+	<item id="19050" />
+	<item id="19051" />
+	<item id="19052" />
+	<item id="19053" />
+	<item id="19054" />
+	<item id="19055" />
+	<item id="19056" />
+	<item id="19057" />
+	<item id="19058" />
+	<item id="19059" />
+	<item id="19060" />
+	<item id="19061" />
+	<item id="19062" />
+	<item id="19063" />
+	<item id="19064" />
+	<item id="19065" />
+	<item id="19066" />
+	<item id="19067" />
+	<item id="19068" />
+	<item id="19069" />
+	<item id="19070" />
+	<item id="19071" />
+	<item id="19101" />
+	<item id="19140" />
+	<item id="19154" />
+	<item id="19155" />
+	<item id="19161" article="a" name="stairs">
+		<attribute key="floorchange" value="down" />
+	</item>
+	<item id="19282" article="a" name="dark wall" />
+	<item id="19283" article="a" name="dark wall" />
+	<item id="19284" article="a" name="dark wall" />
+	<item id="19285" article="a" name="dark wall" />
+	<item id="19286" article="a" name="window" />
+	<item id="19287" article="a" name="ruined dark wall" />
+	<item id="19288" article="a" name="dark wall" />
+	<item id="19289" article="a" name="dark wall" />
+	<item id="19290" article="a" name="dark wall" />
+	<item id="19291" />
+	<item id="19292" article="a" name="window" />
+	<item id="19293" article="a" name="dark wall" />
+	<item id="19294" article="a" name="dark wall" />
+	<item id="19295" />
+	<item id="19296" />
+	<item id="19297" article="a" name="dark wall" />
+	<item id="19300" article="a" name="dark wall" />
+	<item id="19301" article="a" name="dark wall" />
+	<item id="19302" />
+	<item id="19303" />
+	<item id="19304" />
+	<item id="19305" />
+	<item id="19306" />
+	<item id="19307" />
+	<item id="19308" />
+	<item id="19310" />
+	<item id="19312" />
+	<item id="19315" />
+	<item id="19316" />
+	<item id="19318" article="a" name="dark wall" />
+	<item id="19319" article="a" name="dark wall" />
+	<item id="19320" article="a" name="dark wall" />
+	<item id="19321" article="a" name="dark wall" />
+	<item id="19322" />
+	<item id="19323" />
+	<item id="19324" />
+	<item id="19326" />
+	<item id="19327" />
+	<item id="19328" />
+	<item id="19330" article="a" name="dark floor" />
+	<item id="19333" article="a" name="dark floor" />
+	<item id="19334" article="a" name="dark floor" />
+	<item id="19335" article="a" name="dark floor" />
+	<item id="19336" article="a" name="dark floor" />
+	<item id="19337" article="a" name="dark floor" />
+	<item id="19338" article="a" name="dark floor" />
+	<item id="19339" article="a" name="dark floor" />
+	<item id="19340" article="a" name="dark floor" />
+	<item id="19341" article="a" name="dark floor" />
+	<item id="19343" article="a" name="dark floor" />
+	<item id="19344" article="a" name="dark floor" />
+	<item id="19345" article="a" name="dark floor" />
+	<item id="19346" article="a" name="dark floor" />
+	<item id="19347" article="a" name="dark floor" />
+	<item id="19348" article="a" name="dark floor" />
+	<item id="19349" article="a" name="dark floor" />
+	<item id="19350" article="a" name="dark floor" />
+	<item id="19351" article="a" name="dark floor" />
+	<item id="19352" article="a" name="dark floor" />
+	<item id="19353" article="a" name="dark floor" />
+	<item id="19354" article="a" name="dark floor" />
+	<item id="19355" article="a" name="dark floor" />
+	<item id="19356" article="a" name="dark floor" />
+	<item id="19357" article="a" name="dark floor" />
+	<item id="19358" article="a" name="dark floor" />
+	<item id="19359" article="a" name="dark floor" />
+	<item id="19362" />
+	<item id="19376" article="a" name="demonic summoning circle" />
+	<item id="19377" article="a" name="demonic summoning circle" />
+	<item id="19378" article="a" name="demonic summoning circle" />
+	<item id="19379" article="a" name="demonic summoning circle" />
+	<item id="19380" />
+	<item id="19381" />
+	<item id="19382" />
+	<item id="19383" />
+	<item id="19384" />
+	<item id="19385" />
+	<item id="19386" />
+	<item id="19387" />
+	<item id="19388" article="a" name="demonic summoning circle" />
+	<item id="19389" article="a" name="demonic summoning circle" />
+	<item id="19390" article="a" name="demonic summoning circle" />
+	<item id="19391" article="a" name="demonic summoning circle" />
+	<item id="19392" article="a" name="demonic summoning circle" />
+	<item id="19393" article="a" name="demonic summoning circle" />
+	<item id="19394" article="a" name="demonic summoning circle" />
+	<item id="19395" article="a" name="demonic summoning circle" />
+	<item id="19396" article="a" name="demonic trench" />
+	<item id="19397" article="a" name="demonic trench" />
+	<item id="19398" article="a" name="demonic trench" />
+	<item id="19399" article="a" name="demonic trench" />
+	<item id="19400" article="a" name="demonic trench" />
+	<item id="19401" article="a" name="demonic trench" />
+	<item id="19402" article="a" name="demonic trench" />
+	<item id="19403" article="a" name="demonic trench" />
+	<item id="19404" />
+	<item id="19405" article="a" name="sacrificial stone" />
+	<item id="19406" article="a" name="sacrificial altar" />
+	<item id="19407" article="a" name="sacrificial altar" />
+	<item id="19409" />
+	<item id="19410" name="stone with a crude rune" />
+	<item id="19411" name="stone with a crude rune" />
+	<item id="19412" name="stone with a crude rune" />
+	<item id="19413" name="stone with a crude rune" />
+	<item id="19414" />
+	<item id="19416" />
+	<item id="19417" />
+	<item id="19418" />
+	<item id="19419" />
+	<item id="19420" />
+	<item id="19421" />
+	<item id="19422" />
+	<item id="19423" />
+	<item id="19424" article="a" name="window" />
+	<item id="19425" article="a" name="window" />
+	<item id="19426" />
+	<item id="19427" />
+	<item id="19428" />
+	<item id="19429" />
+	<item id="19430" />
+	<item id="19431" />
+	<item id="19432" />
+	<item id="19433" />
+	<item id="19434" />
+	<item id="19435" />
+	<item id="19436" />
+	<item id="19437" />
+	<item id="19438" />
+	<item id="19439" />
+	<item id="19440" />
+	<item id="19441" />
+	<item id="19442" />
+	<item id="19443" />
+	<item id="19444" />
+	<item id="19445" />
+	<item id="19446" />
+	<item id="19447" />
+	<item id="19448" />
+	<item id="19449" />
+	<item id="19450" />
+	<item id="19451" />
+	<item id="19452" />
+	<item id="19453" article="a" name="demonic ritual" />
+	<item id="19454" article="a" name="demonic ritual" />
+	<item id="19455" article="a" name="demonic ritual" />
+	<item id="19456" article="a" name="demonic ritual" />
+	<item id="19457" article="a" name="demonic ritual" />
+	<item id="19458" article="a" name="demonic ritual" />
+	<item id="19459" article="a" name="demonic ritual" />
+	<item id="19460" article="a" name="demonic ritual" />
+	<item id="19461" article="a" name="demonic ritual" />
+	<item id="19462" article="a" name="demonic ritual" />
+	<item id="19463" article="a" name="demonic ritual" />
+	<item id="19464" article="a" name="demonic ritual" />
+	<item id="19465" article="a" name="demonic ritual" />
+	<item id="19466" article="a" name="demonic ritual" />
+	<item id="19467" article="a" name="demonic ritual" />
+	<item id="19468" article="a" name="demonic ritual" />
+	<item id="19469" article="a" name="demonic ritual" />
+	<item id="19470" article="a" name="demonic ritual" />
+	<item id="19471" article="a" name="demonic ritual" />
+	<item id="19472" article="a" name="demonic ritual" />
+	<item id="19475" />
+	<item id="19478" />
+	<item id="19479" />
+	<item id="19480" />
+	<item id="19481" />
+	<item id="19482" />
+	<item id="19483" />
+	<item id="19484" />
+	<item id="19487" />
+	<item id="19488" />
+	<item id="19489" />
+	<item id="19490" />
+	<item id="19493" />
+	<item id="19494" />
+	<item id="19504" article="a" name="demon mist" />
+	<item id="19505" article="a" name="demon mist" />
+	<item id="19506" article="a" name="demon mist" />
+	<item id="19507" article="a" name="demon mist" />
+	<item id="19508" article="a" name="demon mist" />
+	<item id="19509" article="a" name="demon mist" />
+	<item id="19510" article="a" name="demon mist" />
+	<item id="19511" article="a" name="demon mist" />
+	<item id="19512" article="a" name="demon mist" />
+	<item id="19513" article="a" name="demon mist" />
+	<item id="19514" article="a" name="demon mist" />
+	<item id="19515" article="a" name="demon mist" />
+	<item id="19517" article="a" name="demon mist" />
+	<item id="19518" article="a" name="demon mist" />
+	<item id="19520" article="an" name="inferniarch bow">
+		<attribute key="weapontype" value="distance" />
+		<attribute key="slottype" value="two-handed" />
+		<attribute key="ammotype" value="arrow" />
+		<attribute key="attack" value="7" />
+		<attribute key="hitchance" value="5" />
+		<attribute key="range" value="6" />
+		<attribute key="weight" value="5600" />
+		<attribute key="absorbpercentearth" value="5" />
+		<attribute key="skilldist" value="2" />
+	</item>
+	<item id="19522" article="an" name="inferniarch arbalest">
+		<attribute key="weapontype" value="distance" />
+		<attribute key="slottype" value="two-handed" />
+		<attribute key="ammotype" value="bolt" />
+		<attribute key="range" value="8" />
+		<attribute key="attack" value="8" />
+		<attribute key="hitchance" value="6" />
+		<attribute key="absorbpercentice" value="4" />
+		<attribute key="skilldist" value="2" />
+		<attribute key="weight" value="4000" />
+	</item>
+	<item id="19523" article="an" name="inferniarch battleaxe">
+		<attribute key="weapontype" value="axe" />
+		<attribute key="attack" value="8" />
+		<attribute key="elementfire" value="44" />
+		<attribute key="defense" value="31" />
+		<attribute key="extradef" value="3" />
+		<attribute key="skillaxe" value="3" />
+		<attribute key="weight" value="6700" />
+	</item>
+	<item id="19524" article="an" name="inferniarch greataxe">
+		<attribute key="weapontype" value="axe" />
+		<attribute key="slottype" value="two-handed" />
+		<attribute key="attack" value="8" />
+		<attribute key="elementfire" value="48" />
+		<attribute key="defense" value="33" />
+		<attribute key="extradef" value="3" />
+		<attribute key="skillaxe" value="4" />
+		<attribute key="weight" value="8500" />
+	</item>
+	<item id="19525" article="an" name="inferniarch flail">
+		<attribute key="weapontype" value="club" />
+		<attribute key="attack" value="8" />
+		<attribute key="elementdeath" value="44" />
+		<attribute key="defense" value="31" />
+		<attribute key="extradef" value="3" />
+		<attribute key="skillclub" value="3" />
+		<attribute key="weight" value="6500" />
+	</item>
+	<item id="19526" article="an" name="inferniarch warhammer">
+		<attribute key="weapontype" value="club" />
+		<attribute key="slottype" value="two-handed" />
+		<attribute key="attack" value="8" />
+		<attribute key="elementice" value="48" />
+		<attribute key="defense" value="33" />
+		<attribute key="extradef" value="4" />
+		<attribute key="skillclub" value="4" />
+		<attribute key="weight" value="8600" />
+	</item>
+	<item id="19527" article="an" name="inferniarch blade">
+		<attribute key="weapontype" value="sword" />
+		<attribute key="attack" value="8" />
+		<attribute key="elementfire" value="44" />
+		<attribute key="defense" value="31" />
+		<attribute key="extradef" value="3" />
+		<attribute key="skillsword" value="3" />
+		<attribute key="weight" value="6400" />
+	</item>
+	<item id="19528" article="an" name="inferniarch wand">
+		<attribute key="weapontype" value="wand" />
+		<attribute key="shoottype" value="death" />
+		<attribute key="magiclevelpoints" value="3" />
+		<attribute key="absorbpercentearth" value="5" />
+		<attribute key="range" value="5" />
+		<attribute key="weight" value="2400" />
+	</item>
+	<item id="19529" article="an" name="inferniarch rod">
+		<attribute key="weapontype" value="wand" />
+		<attribute key="shoottype" value="earth" />
+		<attribute key="magiclevelpoints" value="3" />
+		<attribute key="absorbpercentdeath" value="5" />
+		<attribute key="range" value="5" />
+		<attribute key="weight" value="2200" />
+	</item>
+	<item id="19530" article="an" name="inferniarch slayer">
+		<attribute key="weapontype" value="sword" />
+		<attribute key="slottype" value="two-handed" />
+		<attribute key="attack" value="8" />
+		<attribute key="elementenergy" value="48" />
+		<attribute key="defense" value="33" />
+		<attribute key="extradef" value="4" />
+		<attribute key="skillsword" value="4" />
+		<attribute key="weight" value="8600" />
+	</item>
+	<item id="19535" />
+	<item id="19536" />
+	<item id="19537" />
+	<item id="19538" />
+	<item id="19539" />
+	<item id="19540" />
+	<item id="19541" />
+	<item id="19542" />
+	<item id="19543" />
+	<item id="19544" />
+	<item id="19545" />
+	<item id="19546" />
+	<item id="19547" />
+	<item id="19549" />
+	<item id="19550" />
+	<item id="19551" />
+	<item id="19552" />
+	<item id="19553" />
+	<item id="19554" />
+	<item id="19555" />
+	<item id="19556" />
+	<item id="19557" />
+	<item id="19558" />
+	<item id="19559" />
+	<item id="19560" />
+	<item id="19561" />
+	<item id="19562" />
+	<item id="19595" />
+	<item id="19596" />
+	<item id="19597" />
+	<item id="19598" />
+	<item id="19600" />
+	<item id="19601" />
+	<item id="19602" />
+	<item id="19603" />
+	<item id="19604" />
+	<item id="19605" />
+	<item id="19606" />
+	<item id="19607" />
+	<item id="19608" />
+	<item id="19609" />
+	<item id="19610" />
+	<item id="19611" />
+	<item id="19612" />
+	<item id="19613" />
+	<item id="19614" />
+	<item id="19615" />
+	<item id="19616" />
+	<item id="19617" />
+	<item id="19618" />
+	<item id="19619" />
+	<item id="19620" />
+	<item id="19621" />
+	<item id="19622" />
+	<item id="19623" />
+	<item id="19624" />
+	<item id="19625" />
+	<item id="19626" />
+	<item id="19627" />
+	<item id="19628" />
+	<item id="19629" />
+	<item id="19630" />
+	<item id="19631" />
+	<item id="19632" />
+	<item id="19633" article="a" name="demon claw mark" />
+	<item id="19634" article="a" name="demon claw mark" />
+	<item id="19635" article="a" name="demon claw mark" />
+	<item id="19636" article="a" name="demon claw mark" />
+	<item id="19637" article="a" name="demon claw mark" />
+	<item id="19638" article="a" name="demon claw mark" />
+	<item id="19639" article="a" name="demon claw mark" />
+	<item id="19640" article="a" name="demon claw mark" />
+	<item id="19645" article="a" name="demon claw mark" />
+	<item id="19646" article="a" name="demon claw mark" />
+	<item id="19647" article="a" name="demon claw mark" />
+	<item id="19648" article="a" name="demon claw mark" />
+	<item id="19649" article="a" name="demon claw mark" />
+	<item id="19650" article="a" name="demon claw mark" />
+	<item id="19651" article="a" name="dark wall" />
+	<item id="19652" />
+	<item id="19653" />
+	<item id="19655" article="a" name="dark wall" />
+	<item id="19656" article="a" name="ramp" />
+	<item id="19657" article="a" name="ramp">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="19658" article="a" name="ramp" />
+	<item id="19659" article="a" name="ramp">
+		<attribute key="floorchange" value="west" />
+	</item>
+	<item id="19660" article="a" name="ramp" />
+	<item id="19661" article="a" name="ramp">
+		<attribute key="floorchange" value="east" />
+	</item>
+	<item id="19664" article="a" name="ruined dark wall" />
+	<item id="19666" article="a" name="ruined dark wall" />
+	<item id="19667" article="a" name="ruined dark wall" />
+	<item id="19668" article="a" name="ruined dark wall" />
+	<item id="19669" article="a" name="ruined dark wall" />
+	<item id="19670" article="a" name="ruined dark wall" />
+	<item id="19671" article="a" name="ruined dark wall" />
+	<item id="19672" article="a" name="ruined dark wall" />
+	<item id="19673" article="a" name="ruined dark wall" />
+	<item id="19674" article="a" name="ruined dark wall" />
+	<item id="19675" article="a" name="ruined dark wall" />
+	<item id="19677" article="a" name="ruined dark wall" />
+	<item id="19679" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="19681" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="19682" article="an" name="open door">
+		<attribute key="type" value="door" />
+	</item>
+	<item id="19683" article="an" name="open door">
+		<attribute key="type" value="door" />
+	</item>
+	<item id="19684" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="19685" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="19686" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="19687" article="a" name="closed door">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="19688" article="an" name="open door">
+		<attribute key="type" value="door" />
+	</item>
+	<item id="19689" article="an" name="open door">
+		<attribute key="type" value="door" />
+	</item>
+	<item id="19690" />
+	<item id="19691" />
+	<item id="19692" />
+	<item id="19693" />
+	<item id="19694" />
+	<item id="19698" />
+	<item id="19699" />
+	<item id="19700" />
+	<item id="19701" />
+	<item id="19702" />
+	<item id="19704" />
+	<item id="19705" />
+	<item id="19708" />
+	<item id="19710" />
+	<item id="19711" />
+	<item id="19712" />
+	<item id="19713" />
+	<item id="19714" />
+	<item id="19716" />
+	<item id="19717" />
+	<item id="19722" />
+	<item id="19723" />
+	<item id="19724" />
+	<item id="19725" />
+	<item id="19731" />
+	<item id="19733" />
+	<item id="19735" />
+	<item id="19736" />
+	<item id="19737" />
+	<item id="19738" />
+	<item id="19739" />
+	<item id="19742" />
+	<item id="19743" />
+	<item id="19750" />
+	<item id="19751" />
+	<item id="19752" />
+	<item id="19753" />
+	<item id="19754" />
+	<item id="19756" />
+	<item id="19757" />
+	<item id="19758" />
+	<item id="19759" />
+	<item id="19760" />
+	<item id="19761" />
+	<item id="19762" />
+	<item id="19763" />
+	<item id="19764" />
+	<item id="19765" />
+	<item id="19766" />
+	<item id="19767" />
+	<item id="19768" />
+	<item id="19769" />
+	<item id="19770" />
+	<item id="19771" />
+	<item id="19772" />
+	<item id="19773" />
+	<item id="19774" />
+	<item id="19775" />
+	<item id="19776" />
+	<item id="19778" article="a" name="stair">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="19779" />
+	<item id="19780" />
+	<item id="19783" />
+	<item id="19787" />
+	<item id="19791" />
+	<item id="19795" />
+	<item id="19799" />
+	<item id="19802" />
+	<item id="19803" />
+	<item id="19804" />
+	<item id="19805" />
+	<item id="19806" />
+	<item id="19807" />
+	<item id="19808" />
+	<item id="19809" />
+	<item id="19810" />
+	<item id="19811" />
+	<item id="19812" />
+	<item id="19813" />
+	<item id="19814" />
+	<item id="19815" />
+	<item id="19816" />
+	<item id="19817" />
+	<item id="19818" />
+	<item id="19819" />
+	<item id="19820" />
+	<item id="19821" />
+	<item id="19822" />
+	<item id="19823" />
+	<item id="19824" />
+	<item id="19825" />
+	<item id="19826" />
+	<item id="19827" />
+	<item id="19829" />
+	<item id="19830" />
+	<item id="19831" />
+	<item id="19832" />
+	<item id="19833" />
+	<item id="19834" />
+	<item id="19835" />
+	<item id="19836" />
+	<item id="19837" />
+	<item id="19838" />
+	<item id="19839" />
+	<item id="19840" />
+	<item id="19841" />
+	<item id="19842" />
+	<item id="19843" />
+	<item id="19844" />
+	<item id="19845" />
+	<item id="19846" />
+	<item id="19847" />
+	<item id="19848" />
+	<item id="19849" />
+	<item id="19850" />
+	<item id="19853" />
+	<item id="19856" />
+	<item id="19857" />
+	<item id="19895" />
+	<item id="19896" />
+	<item id="19897" />
+	<item id="19898" />
+	<item id="19899" />
+	<item id="19900" />
+	<item id="19903" />
+	<item id="19905" />
+	<item id="19906" />
+	<item id="19908" />
+	<item id="19912" />
+	<item id="19913" />
+	<item id="19915" />
+	<item id="19916" />
+	<item id="19917" />
+	<item id="19918" />
+	<item id="19919" />
+	<item id="19920" />
+	<item id="19921" />
+	<item id="19922" />
+	<item id="19923" />
+	<item id="19924" />
+	<item id="19925" />
+	<item id="19926" />
+	<item id="19927" />
+	<item id="19928" />
+	<item id="19929" />
+	<item id="19930" />
+	<item id="19931" />
+	<item id="19932" />
+	<item id="19933" />
+	<item id="19934" />
+	<item id="19935" />
+	<item id="19936" />
+	<item id="19937" article="a" name="ramp">
+		<attribute key="floorchange" value="north" />
+	</item>
+	<item id="19942" />
+	<item id="19943" />
+	<item id="19947" />
+	<item id="19948" />
+	<item id="19949" />
+	<item id="19950" />
+	<item id="19951" />
+	<item id="19952" />
+	<item id="19953" />
+	<item id="19954" />
+	<item id="19955" />
+	<item id="19956" />
+	<item id="19957" />
+	<item id="19958" />
+	<item id="19959" />
+	<item id="19960" />
+	<item id="19961" />
+	<item id="19962" />
+	<item id="19963" />
+	<item id="19964" />
+	<item id="19965" />
+	<item id="19966" />
+	<item id="19967" />
+	<item id="19968" />
+	<item id="19969" />
+	<item id="19970" />
+	<item id="19971" />
+	<item id="19972" />
+	<item id="19973" />
+	<item id="19974" />
+	<item id="19975" />
+	<item id="19976" />
+	<item id="19977" />
+	<item id="19978" />
+	<item id="20068" />
+	<item id="20071" article="a" name="trapdoor">
+		<attribute key="floorchange" value="down" />
+	</item>
+	<item id="20073" />
+	<item id="20074" />
+	<item id="20075" />
+	<item id="20076" />
+	<item id="20077" />
+	<item id="20078" />
+	<item id="20079" />
+	<item id="20080" />
+	<item id="20081" />
+	<item id="20082" article="a" name="trapdoor">
+		<attribute key="floorchange" value="down" />
+	</item>
+	<item id="20083" article="a" name="trapdoor">
+		<attribute key="floorchange" value="down" />
+	</item>
+	<item id="20086" />
+	<item id="20087" />
+	<item id="20088" />
+	<item id="20089" />
+	<item id="20090" />
+	<item id="20091" />
+	<item id="20092" />
+	<item id="20093" />
+	<item id="20094" />
+	<item id="20095" />
+	<item id="20096" />
+	<item id="20097" />
+	<item id="20098" />
+	<item id="20099" />
+	<item id="20100" />
+	<item id="20102" article="a" name="dead sugar cube" />
+	<item id="20111" />
+	<item id="20114" />
+	<item id="20115" />
+	<item id="20116" />
+	<item id="20120" />
+	<item id="20121" article="a" name="water trapdoor">
+		<attribute key="floorchange" value="down" />
+	</item>
+	<item id="20122" article="a" name="ladder" />
+	<item id="20123" article="a" name="ladder" />
+	<item id="20131" />
+	<item id="20133" />
+	<item id="20135" />
+	<item id="20138" article="a" name="closed gate">
+		<attribute key="type" value="door" />
+		<attribute key="blockprojectile" value="1" />
+	</item>
+	<item id="20139" />
+	<item id="20140" />
+	<item id="20141" />
+	<item id="20142" />
+	<item id="20143" />
+	<item id="20171" name="jo staff">
+		<attribute key="attack" value="18" />
+		<attribute key="defense" value="12" />
+		<attribute key="skillfist" value="1" />
+		<attribute key="slottype" value="two-handed" />
+		<attribute key="weight" value="2100" />
+	</item>
+	<item id="20185" name="jade legs">
+		<attribute key="armor" value="5" />
+		<attribute key="skillfist" value="1" />
+		<attribute key="magiclevelpoints" value="1" />
+		<attribute key="absorbpercentice" value="4" />
+		<attribute key="weight" value="3700" />
+		<attribute key="slottype" value="legs" />
+	</item>
+	<item id="20197" />
+	<item id="20198" />
+	<item id="20225" />
+	<item id="20226" />
+	<item id="20227" />
+	<item id="20228" />
+	<item id="20230" />
+	<item id="20231" />
+	<item id="20232" />
+	<item id="20242" />
+	<item id="20243" />
+	<item id="20244" />
+	<item id="20246" />
+	<item id="20247" />
+	<item id="20248" />
+	<item id="20249" />
+	<item id="20296" article="a" name="skill trainer">
+		<attribute key="description" value="Use this statue to train your fist fighting and shielding skill offline." />
+	</item>
+	<item id="20308" article="a" name="monk pedestal" />
+	<item id="20315" />
+	<item id="20316" />
+	<item id="20317" />
+	<item id="20318" />
+	<item id="20319" />
+	<item id="20320" />
+	<item id="20321" />
+	<item id="20322" />
+	<item id="20323" />
+	<item id="20324" />
+	<item id="20340" />
+	<item id="20441" />
+	<item id="21721" article="an" name="ink splash soul core">
+		<attribute key="description" value="Offers a soul to the Soulpit. Combine with an exalted core to turn it into a lesser soul core." />
+		<attribute key="weight" value="100" />
+	</item>
+	<item id="21977" />
+	<!-- FOLGAOT ITENS TIBIA15 FIM -->
 </items>
