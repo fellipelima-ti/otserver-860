@@ -174,7 +174,8 @@ end
 -- sozinho (os arquivos novos carregam no comeco). Se o site nao responder, o cliente abre normalmente.
 loadModules()
 
-local abertura, aberturaLogo, aberturaTexto
+local abertura, aberturaLogo, aberturaTexto, aberturaEmblema
+local aberturaInicio = g_clock.millis()
 local aberturaAtualizando = false
 local aberturaPodeSumir = false
 
@@ -184,6 +185,9 @@ local function aberturaAlfa(alfa)
     end
     abertura:setBackgroundColor(string.format('#0b0204%02x', math.floor(alfa * 255)))
     aberturaLogo:setImageColor(string.format('#ffffff%02x', math.floor(alfa * 255)))
+    if aberturaEmblema then
+        aberturaEmblema:setImageColor(string.format('#ffffff%02x', math.floor(alfa * 255)))
+    end
     aberturaTexto:setColor(string.format('#e8d7b0%02x', math.floor(alfa * 255)))
 end
 
@@ -200,7 +204,7 @@ local function aberturaSumir()
         end
         if passo >= 15 then
             abertura:destroy()
-            abertura, aberturaLogo, aberturaTexto = nil, nil, nil
+            abertura, aberturaLogo, aberturaTexto, aberturaEmblema = nil, nil, nil, nil
             return
         end
         aberturaAlfa(1 - passo / 15)
@@ -226,7 +230,23 @@ pcall(function()
     aberturaTexto:addAnchor(AnchorRight, 'parent', AnchorRight)
     aberturaTexto:addAnchor(AnchorTop, 'prev', AnchorBottom)
     aberturaTexto:setMarginTop(16)
-    aberturaTexto:setText('')
+    aberturaTexto:setText('Carregando...')
+    -- emblema do FolgaOt girando enquanto o cliente abre
+    aberturaEmblema = g_ui.createWidget('UIWidget', abertura)
+    aberturaEmblema:setSize({width = 96, height = 96})
+    aberturaEmblema:addAnchor(AnchorHorizontalCenter, 'parent', AnchorHorizontalCenter)
+    aberturaEmblema:addAnchor(AnchorTop, 'prev', AnchorBottom)
+    aberturaEmblema:setMarginTop(18)
+    aberturaEmblema:setImageSource('/images/folgaot_emblema')
+    local angulo = 0
+    local function girar()
+        if aberturaEmblema then
+            angulo = (angulo + 6) % 360
+            aberturaEmblema:setRotation(angulo)
+            scheduleEvent(girar, 30)
+        end
+    end
+    girar()
     aberturaAlfa(1)
     abertura:raise()
     -- janelas que aparecem depois (login) sobem sozinhas: o logo volta para cima enquanto estiver na tela
@@ -352,7 +372,15 @@ if Services.folgaotAtualizacao and Services.folgaotAtualizacao ~= '' and HTTP an
     end, 5000)
 end
 
-scheduleEvent(function()
-    aberturaPodeSumir = true
-    aberturaSumir()
-end, 3800)
+-- o logo so some quando o cliente terminou de abrir: graficos carregados (pelo menos 7 s de abertura; no maximo 20 s)
+local function aberturaConferir()
+    local tempo = g_clock.millis() - aberturaInicio
+    local carregado = modules.game_things and modules.game_things.isLoaded and modules.game_things.isLoaded()
+    if (tempo >= 7000 and carregado) or tempo >= 20000 then
+        aberturaPodeSumir = true
+        aberturaSumir()
+        return
+    end
+    scheduleEvent(aberturaConferir, 200)
+end
+scheduleEvent(aberturaConferir, 200)
