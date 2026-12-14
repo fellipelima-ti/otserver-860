@@ -143,6 +143,8 @@ fi
 # empilhavel/fluido iguais ao items.otb do servidor (senao o mapa se desencontra) e o santuario de imbuement sem "usar com"
 python3 "$DIR/../tools/ajustar_appearances.py" "$G" sincronizar "$DIR/../data/items/items.otb"
 python3 "$DIR/../tools/ajustar_appearances.py" "$G" semmultiuse 25060
+# desenho proprio da LootFOC (item 57360 no servidor, 53074 no cliente)
+python3 "$DIR/../tools/ajustar_appearances.py" "$G" desenho 53074 "$DIR/folgaot_sprites/mochila_lootfoc.png"
 # os graficos antigos (8.60) nao sao mais usados, mas a pasta data/things/860 tem que existir: a tela de login so oferece
 # as versoes que tem pasta ali; so com a 1525 ela escolhia o protocolo 15 e tentava entrar por HTTP ("Failed to connect")
 rm -rf "$DEST/data/things/860"

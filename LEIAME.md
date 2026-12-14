@@ -847,10 +847,11 @@ Rodar de novo atualiza o servidor (o banco não é apagado).
 quantidade e chance), com busca por monstro ou item. Os dados e as imagens ficam em `site/bestiario/`; depois de mudar
 monstros ou loot, gere de novo com `python3 tools/gerar_bestiario.py <Tibia.dat> <Tibia.spr>` e rode o `./instalar-site.sh`.
 
-**Desenho da LootFOC:** item 57360 no servidor. Com os gráficos do Tibia 15 o cliente usa o desenho da *adventurer backpack*
-(53074 no cliente; o 37360 do Tibia 15 é uma cadeira). O desenho próprio antigo (saco vermelho e preto com o F dourado) continua em
-`cliente/folgaot_sprites/mochila_lootfoc.png` e só servia no cliente 8.60 (`tools/sprite_item_novo.py`). As LootFOCs antigas (jewelled backpack)
-viram a mochila nova quando o jogador loga, com tudo dentro. Imagem grande para o site: `site/templates/folgaot/images/lootfoc.png`.
+**Desenho da LootFOC:** a LootFOC tem desenho próprio (saco medieval vermelho e preto com o F dourado do FolgaOt): item 57360 no
+servidor e 53074 no cliente. O desenho fica em `cliente/folgaot_sprites/mochila_lootfoc.png` (32x32) e o `montar-cliente.sh` cria
+uma folha de sprites nova nos gráficos do Tibia 15 com ele (`tools/ajustar_appearances.py ... desenho 53074 <png>`). As LootFOCs
+antigas (jewelled backpack) viram a mochila nova quando o jogador loga, com tudo dentro. Imagem grande para o site:
+`site/templates/folgaot/images/lootfoc.png`.
 
 **Página Itens** (menu Biblioteca): todos os equipamentos do jogo separados por categoria (capacetes, armaduras, calças,
 botas, escudos, espadas, machados, clavas, distância, munição, varinhas, amuletos, anéis e mochilas), com imagem, ataque,

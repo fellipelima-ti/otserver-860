@@ -5,6 +5,9 @@ FolgaOt - ajusta o appearances-*.dat dos graficos do Tibia 15 (pasta data/things
 Uso:
   python3 tools/ajustar_appearances.py <pasta com appearances-*.dat> semmultiuse 25060 [outros ids...]
       tira a marcacao "usar com" (multiuse) dos itens (ex.: santuario de imbuement, para o clique abrir a janela direto)
+  python3 tools/ajustar_appearances.py <pasta com appearances-*.dat> desenho 53074 cliente/folgaot_sprites/mochila_lootfoc.png
+      troca o desenho do item (id do cliente) por uma imagem 32x32 propria: cria uma folha de sprites nova
+      (sprites-folgaot-<id>.bmp.lzma), poe no catalog-content.json e aponta o item para ela
   python3 tools/ajustar_appearances.py <pasta com appearances-*.dat> sincronizar data/items/items.otb
       deixa empilhavel / fluido / poca (as marcacoes que fazem o servidor mandar a quantidade do item) igual ao
       items.otb do servidor. Sem isso o cliente le um byte a mais ou a menos e o mapa se desencontra
@@ -183,7 +186,98 @@ def sincronizar(obj, quer):
 	return bytes(saida) if mudou else None
 
 
+def folha_cip(pasta, rgba):
+	"""folha de sprites do Tibia 15 (BMP 384x384 de 32 bits em LZMA, com o cabecalho da CipSoft) com a imagem 32x32 na 1a casa"""
+	import json
+	import lzma
+	import struct
+	cat = json.load(open(os.path.join(pasta, 'catalog-content.json')))
+	modelo = next(x['file'] for x in cat if x['type'] == 'sprite' and x.get('spritetype') == 0)
+	raw = open(os.path.join(pasta, modelo), 'rb').read()
+	p = raw[32]
+	dic = struct.unpack('<I', raw[33:37])[0]
+	filtro = [{'id': lzma.FILTER_LZMA1, 'dict_size': dic, 'lc': p % 9, 'lp': (p // 9) % 5, 'pb': (p // 9) // 5}]
+	bmp = lzma.decompress(raw[45:], format=lzma.FORMAT_RAW, filters=filtro)
+	ini = struct.unpack('<I', bmp[10:14])[0]
+	lado = 384
+	px = bytearray(b'\xff\x00\xff\x00' * (lado * lado))  # magenta = transparente (BGRA)
+	for y in range(32):
+		for x in range(32):
+			r, g, b, a = rgba[(y * 32 + x) * 4:(y * 32 + x) * 4 + 4]
+			if a < 128:
+				continue
+			linha = lado - 1 - y  # o BMP guarda de baixo para cima
+			o = (linha * lado + x) * 4
+			px[o:o + 4] = bytes((b, g, r, 255))
+	novo_bmp = bmp[:ini] + bytes(px)
+	novo_bmp = novo_bmp[:2] + struct.pack('<I', len(novo_bmp)) + novo_bmp[6:]
+	dados = lzma.compress(novo_bmp, format=lzma.FORMAT_RAW, filters=filtro)
+	corpo = bytes([p]) + struct.pack('<I', dic) + struct.pack('<Q', len(dados)) + dados
+	tam = enc_varint(len(corpo))
+	cab = b'\x70\x0a\xfa\x80\x24' + tam
+	return b'\x00' * (32 - len(cab)) + cab + corpo
+
+
+def trocar_desenho(pasta, oid, imagem):
+	import json
+	from PIL import Image
+	im = Image.open(imagem).convert('RGBA')
+	if im.size != (32, 32):
+		im = im.resize((32, 32), Image.LANCZOS)
+	cat_arq = os.path.join(pasta, 'catalog-content.json')
+	cat = json.load(open(cat_arq))
+	nome = 'sprites-folgaot-%d.bmp.lzma' % oid
+	cat = [x for x in cat if x.get('file') != nome]
+	primeiro = max(x['lastspriteid'] for x in cat if x['type'] == 'sprite') + 1
+	open(os.path.join(pasta, nome), 'wb').write(folha_cip(pasta, im.tobytes()))
+	cat.append({'type': 'sprite', 'file': nome, 'spritetype': 0, 'firstspriteid': primeiro, 'lastspriteid': primeiro + 143, 'area': 0})
+	json.dump(cat, open(cat_arq, 'w'), indent=1)
+	for arq in [a for a in glob.glob(os.path.join(pasta, 'appearances-*.dat')) if not a.endswith('.lzma')]:
+		d = open(arq, 'rb').read()
+		saida = bytearray()
+		achou = False
+		for f, t, v, raw in campos(d):
+			if f == 1 and t == 2 and not achou:
+				pid = next((v2 for f2, t2, v2, r2 in campos(v) if f2 == 1), 0)
+				if pid == oid:
+					obj = bytearray()
+					for f2, t2, v2, r2 in campos(v):
+						if f2 == 2 and t2 == 2:
+							grupo = bytearray()
+							for f3, t3, v3, r3 in campos(v2):
+								if f3 == 3 and t3 == 2:
+									info = bytearray()
+									for f4, t4, v4, r4 in campos(v3):
+										if f4 == 5 and t4 == 0:
+											info += enc_varint(5 << 3) + enc_varint(primeiro)
+										elif f4 == 5 and t4 == 2:
+											n, q = 0, 0
+											while q < len(v4):
+												_, q = varint(v4, q)
+												n += 1
+											info += campo_bytes(5, enc_varint(primeiro) * n)
+										else:
+											info += r4
+									grupo += campo_bytes(3, bytes(info))
+								else:
+									grupo += r3
+							obj += campo_bytes(2, bytes(grupo))
+						else:
+							obj += r2
+					saida += campo_bytes(1, bytes(obj))
+					achou = True
+					continue
+			saida += raw
+		if not achou:
+			sys.exit('item %d nao encontrado no %s' % (oid, arq))
+		open(arq, 'wb').write(saida)
+	print('item %d com o desenho de %s (sprite %d, folha %s)' % (oid, imagem, primeiro, nome))
+
+
 def main():
+	if len(sys.argv) == 5 and sys.argv[2] == 'desenho':
+		trocar_desenho(sys.argv[1], int(sys.argv[3]), sys.argv[4])
+		return
 	if len(sys.argv) == 4 and sys.argv[2] == 'sincronizar':
 		esperado = ler_otb(sys.argv[3])
 		for arq in [a for a in glob.glob(os.path.join(sys.argv[1], 'appearances-*.dat')) if not a.endswith('.lzma')]:
