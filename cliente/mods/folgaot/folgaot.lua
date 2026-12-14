@@ -60,10 +60,18 @@ end
 -- Montarias: o servidor so manda montaria para quem se identifica como FolgaOt (CLIENTOS_FOLGAOT = 20)
 -- e o OTClient precisa do recurso GamePlayerMounts ligado no 8.60.
 local CLIENTOS_FOLGAOT = 20
+-- com os graficos do Tibia 15 (data/things/1525) o cliente se identifica como 21 e recebe os efeitos do Tibia atual em 2 bytes
+local CLIENTOS_FOLGAOT15 = 21
+local function temGraficos15()
+	return g_resources.fileExists('/data/things/1525/catalog-content.json')
+end
 
 local function ligarMontarias(versao)
 	if versao and versao > 0 and versao < 870 then
 		g_game.enableFeature(GamePlayerMounts)
+		if temGraficos15() then
+			g_game.enableFeature(GameMagicEffectU16)
+		end
 	end
 end
 
@@ -260,7 +268,7 @@ function init()
 	connect(g_game, { onTextMessage = cooldownRunaDaMensagem })
 	adicionarMagias()
 	ajustarAvatares()
-	g_game.setCustomOs(CLIENTOS_FOLGAOT)
+	g_game.setCustomOs(temGraficos15() and CLIENTOS_FOLGAOT15 or CLIENTOS_FOLGAOT)
 	connect(g_game, { onClientVersionChange = ligarMontarias })
 	ligarMontarias(g_game.getClientVersion())
 	limparInterface()

@@ -786,6 +786,10 @@ efeito do servidor já são os do Tibia atual, então o mapa e os itens aparecem
   quando o patch muda, ou pelo botão "Run workflow") e fica no Release `cliente-otclient` do repositório.
 - O `montar-cliente.sh` (e o `publicar-cliente.sh`) baixa esse `.exe`, aplica a parte Lua do patch nos módulos e baixa os gráficos do
   repositório `dudantas/tibia-client` (branch version-15.25, ~100 MB).
+- Efeitos e projéteis do Tibia atual (184 efeitos, até o id 303, e 57 projéteis): o cliente com os gráficos 15 se identifica como
+  sistema 21 (`CLIENTOS_FOLGAOT15`) e recebe o efeito com 2 bytes; quem ainda usa o cliente 8.60 recebe um efeito parecido
+  (`efeitoParecido` em `src/protocolgame.cpp`). Os nomes novos (`CONST_ME_PINK_ENERGY_SPARK`, `CONST_ANI_DIAMONDARROW`...) valem no Lua
+  e nos arquivos de monstro.
 - `tools/ajustar_appearances.py`: `sincronizar` deixa empilhável/fluido/poça iguais ao `items.otb` (no Tibia 15 ~200 itens, como ossos e lixo, viraram empilháveis; sem isso o mapa se desencontra) e `semmultiuse` tira o "usar com".
 
 - Atalhos como no Tibia atual: a barra de ações usa F1–F12 e Shift+F1–F12 (barra 1) e Ctrl+F1–F12 (barra 2), com chat ligado ou

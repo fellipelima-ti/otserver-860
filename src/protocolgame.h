@@ -167,7 +167,7 @@ class ProtocolGame final : public Protocol
 		void sendFYIBox(const std::string& message);
 
 		void sendDistanceShoot(const Position& from, const Position& to, uint8_t type);
-		void sendMagicEffect(const Position& pos, uint8_t type);
+		void sendMagicEffect(const Position& pos, uint16_t type);
 		void sendCreatureHealth(const Creature* creature);
 		void sendSkills();
 		void sendPing();
@@ -297,6 +297,7 @@ class ProtocolGame final : public Protocol
 
 		bool debugAssertSent = false;
 		bool mountProtocol = false; // FolgaOt: OTClient com o mod folgaot (CLIENTOS_FOLGAOT)
+		bool graficos15 = false; // FolgaOt: cliente com os graficos do Tibia 15 (CLIENTOS_FOLGAOT15)
 		bool acceptPackets = false;
 };
 

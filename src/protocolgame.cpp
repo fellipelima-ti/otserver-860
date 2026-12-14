@@ -330,7 +330,8 @@ void ProtocolGame::onRecvFirstMessage(NetworkMessage& msg)
 	}
 
 	OperatingSystem_t operatingSystem = static_cast<OperatingSystem_t>(msg.get<uint16_t>());
-	mountProtocol = (operatingSystem == CLIENTOS_FOLGAOT);
+	mountProtocol = (operatingSystem == CLIENTOS_FOLGAOT || operatingSystem == CLIENTOS_FOLGAOT15);
+	graficos15 = (operatingSystem == CLIENTOS_FOLGAOT15);
 	version = msg.get<uint16_t>();
 
 	if (!Protocol::RSA_decrypt(msg)) {
@@ -1730,35 +1731,67 @@ void ProtocolGame::sendPing()
 	writeToOutputBuffer(msg);
 }
 
+// FolgaOt: efeito/projetil do Tibia atual para quem ainda usa o cliente 8.60 (sem os desenhos novos)
+static uint16_t efeitoParecido(uint16_t tipo)
+{
+	switch (tipo) {
+		case CONST_ME_PINK_ENERGY_SPARK: return CONST_ME_PURPLEENERGY;
+		case CONST_ME_BLACK_BLOOD: return CONST_ME_MORTAREA;
+		case CONST_ME_GHOST_SMOKE: case CONST_ME_PURPLESMOKE: case CONST_ME_REDSMOKE: case CONST_ME_BLACKSMOKE: return CONST_ME_SMOKE;
+		case CONST_ME_BLUE_GHOST: return CONST_ME_YALAHARIGHOST;
+		case CONST_ME_ROOTS: return CONST_ME_SMALLPLANTS;
+		case CONST_ME_YELLOW_ENERGY_SPARK: return CONST_ME_YELLOWENERGY;
+		case CONST_ME_WHITE_ENERGY_SPARK: return CONST_ME_HOLYAREA;
+		case CONST_ME_GREENSMOKE: return CONST_ME_POISONAREA;
+		case CONST_ME_STORM: return CONST_ME_ENERGYAREA;
+		case CONST_ME_GREEN_ENERGY_SPARK: return CONST_ME_GREEN_RINGS;
+		default: return CONST_ME_MAGIC_BLUE;
+	}
+}
+
+static uint8_t projetilParecido(uint8_t tipo)
+{
+	switch (tipo) {
+		case CONST_ANI_GLOOTHSPEAR: case CONST_ANI_DIAMONDARROW: case CONST_ANI_SPECTRALBOLT: case CONST_ANI_TARSALARROW:
+		case CONST_ANI_VORTEXBOLT: case CONST_ANI_PRISMATICBOLT: case CONST_ANI_CRYSTALLINEARROW: case CONST_ANI_DRILLBOLT:
+		case CONST_ANI_ENVENOMEDARROW: case CONST_ANI_SIMPLEARROW: return CONST_ANI_ARROW;
+		default: return CONST_ANI_ENERGY;
+	}
+}
+
 void ProtocolGame::sendDistanceShoot(const Position& from, const Position& to, uint8_t type)
 {
 	NetworkMessage msg;
 	msg.addByte(0x85);
 	msg.addPosition(from);
 	msg.addPosition(to);
-	// FolgaOt: projeteis novos (pacote de sprites estendido) so para o OTClient com o mod
-	if (!mountProtocol && type > CONST_ANI_EXPLOSION) {
-		type = CONST_ANI_ENERGY;
+	// FolgaOt: projeteis do Tibia atual so para o cliente com os graficos do Tibia 15; os outros recebem um parecido
+	if (!graficos15 && type > CONST_ANI_EXPLOSION) {
+		type = projetilParecido(type);
 	}
 	msg.addByte(type);
 	writeToOutputBuffer(msg);
 }
 
-void ProtocolGame::sendMagicEffect(const Position& pos, uint8_t type)
+void ProtocolGame::sendMagicEffect(const Position& pos, uint16_t type)
 {
 	if (!canSee(pos)) {
 		return;
 	}
 
-	// FolgaOt: efeitos novos (pacote de sprites estendido) so para o OTClient com o mod
-	if (!mountProtocol && type > CONST_ME_DRAGONHEAD) {
-		type = CONST_ME_MAGIC_BLUE;
+	// FolgaOt: efeitos do Tibia atual (2 bytes) so para o cliente com os graficos do Tibia 15; os outros recebem um parecido
+	if (!graficos15 && type > CONST_ME_DRAGONHEAD) {
+		type = efeitoParecido(type);
 	}
 
 	NetworkMessage msg;
 	msg.addByte(0x83);
 	msg.addPosition(pos);
-	msg.addByte(type);
+	if (graficos15) {
+		msg.add<uint16_t>(type);
+	} else {
+		msg.addByte(static_cast<uint8_t>(type));
+	}
 	writeToOutputBuffer(msg);
 }
 

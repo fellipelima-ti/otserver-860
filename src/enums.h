@@ -143,6 +143,7 @@ enum OperatingSystem_t : uint8_t {
 	CLIENTOS_OTCLIENT_MAC = 12,
 
 	CLIENTOS_FOLGAOT = 20, // OTClient com o mod folgaot (entende montarias)
+	CLIENTOS_FOLGAOT15 = 21, // o mesmo, com os graficos do Tibia 15 (efeitos com 2 bytes)
 };
 
 enum SpellGroup_t : uint8_t {
