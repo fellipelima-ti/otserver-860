@@ -2086,6 +2086,16 @@ Item* Player::getCorpse(Creature* lastHitCreature, Creature* mostDamageCreature)
 	return corpse;
 }
 
+void Player::updateBaseSpeed()
+{
+	if (!hasFlag(PlayerFlag_SetMaxSpeed)) {
+		// FolgaOt: velocidadePorcento no config.lua
+		baseSpeed = (vocation->getBaseSpeed() + (2 * (level - 1))) * static_cast<uint32_t>(g_config.getNumber(ConfigManager::VELOCIDADE_PORCENTO)) / 100;
+	} else {
+		baseSpeed = PLAYER_MAX_SPEED;
+	}
+}
+
 void Player::addCombatExhaust(uint32_t ticks)
 {
 	Condition* condition = Condition::createCondition(CONDITIONID_DEFAULT, CONDITION_EXHAUST_COMBAT, ticks, 0);

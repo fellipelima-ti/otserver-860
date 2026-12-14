@@ -565,14 +565,19 @@ SpellGroup_t Spell::getEffectiveGroup() const
 
 void Spell::addCooldowns(Player* player) const
 {
-	if (cooldown > 0) {
-		player->addCondition(Condition::createCondition(CONDITIONID_DEFAULT, CONDITION_SPELLCOOLDOWN, cooldown, 0, false, getCooldownKey()));
+	// recargaMagiasPorcento no config.lua: vale para a recarga da magia e a do grupo secundario (focus, crippling...);
+	// o grupo principal (2 s ataque, 1 s cura) fica como no Tibia
+	const int32_t porcento = g_config.getNumber(ConfigManager::RECARGA_MAGIAS_PORCENTO);
+	const uint32_t recarga = static_cast<uint32_t>(static_cast<uint64_t>(cooldown) * porcento / 100);
+	if (recarga > 0) {
+		player->addCondition(Condition::createCondition(CONDITIONID_DEFAULT, CONDITION_SPELLCOOLDOWN, recarga, 0, false, getCooldownKey()));
 	}
 	if (groupCooldown > 0) {
 		player->addCondition(Condition::createCondition(CONDITIONID_DEFAULT, CONDITION_SPELLGROUPCOOLDOWN, groupCooldown, 0, false, getEffectiveGroup()));
 	}
-	if (secondaryGroup != SPELLGROUP_NONE && secondaryGroupCooldown > 0) {
-		player->addCondition(Condition::createCondition(CONDITIONID_DEFAULT, CONDITION_SPELLGROUPCOOLDOWN, secondaryGroupCooldown, 0, false, secondaryGroup));
+	const uint32_t recargaGrupo2 = static_cast<uint32_t>(static_cast<uint64_t>(secondaryGroupCooldown) * porcento / 100);
+	if (secondaryGroup != SPELLGROUP_NONE && recargaGrupo2 > 0) {
+		player->addCondition(Condition::createCondition(CONDITIONID_DEFAULT, CONDITION_SPELLGROUPCOOLDOWN, recargaGrupo2, 0, false, secondaryGroup));
 	}
 }
 

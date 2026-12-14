@@ -823,13 +823,23 @@ efeito do servidor já são os do Tibia atual, então o mapa e os itens aparecem
 
 ## Corpos dos monstros (tempo para sumir)
 
-Os corpos seguem as etapas do Tibia atual: corpo fresco 10 s, depois 5 min, 5 min e 1 min (cerca de 11 min no total). Antes, as
-etapas vindas das conversões estavam embaralhadas e alguns corpos levavam até 70 min (rotworm 55 min, dragon 40 min).
+Os corpos seguem as etapas do Tibia atual, mais rápidas: corpo fresco 5 s, depois 1 min 30 s, 1 min 30 s e 30 s (cerca de
+3,5 min no total; no Tibia são 11 min). Antes, as etapas vindas das conversões estavam embaralhadas e alguns corpos levavam até
+70 min (rotworm 55 min, dragon 40 min). Os monstros do Canary que caíam com o corpo de outro bicho (corpo padrão da raça, porque o
+cliente 8.60 não desenhava o original) voltaram ao corpo original (83 monstros; 247 corpos novos no items.otb).
 
-- `tools/corpos_tibia.py <items.xml do Canary> aplicar`: refaz `duration` e `decayTo` das etapas de todos os corpos usados por
-  monstros, com os tempos do Canary (ponte pelo client id do `items.otb`). Rode de novo se importar monstros novos.
+- `tools/corpos_tibia.py <items.xml do Canary> aplicar --porcento 30`: refaz `duration` e `decayTo` das etapas de todos os corpos
+  usados por monstros, com os tempos do Canary × porcento (ponte pelo client id do `items.otb`). Rode de novo se importar monstros
+  novos. Sem `--porcento` fica igual ao Tibia.
 - Corpos sem decomposição no `items.xml` (Dark Knight, bosses de Ferumbras, Lava Lurker... o mesmo item serve de enfeite no mapa)
-  somem 10 min depois da morte do monstro (`src/creature.cpp`).
+  somem 3 min depois da morte do monstro (`src/creature.cpp`).
+
+## Recarga das magias e velocidade (config.lua)
+
+- `recargaMagiasPorcento = 50`: a recarga de cada magia e dos grupos secundários (focus, crippling...) fica com 50% da do Tibia
+  atual; o grupo de ataque (2 s) e o de cura (1 s) não mudam. O cliente recebe o valor (opcode 214) e mostra o tempo certo na barra.
+- `velocidadePorcento = 130`: velocidade dos personagens +30% (no Tibia: 220 + 2 por level). O teto passou de 1500 para 2000.
+- Mudou o valor? Basta reiniciar o servidor (`systemctl restart helblazer`).
 
 ## Magias (como no Tibia atual)
 

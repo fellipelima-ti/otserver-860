@@ -2,12 +2,14 @@
 """
 FolgaOt - tempo dos corpos dos monstros igual ao do Tibia atual.
 
-Uso: python3 tools/corpos_tibia.py <items.xml do Canary> [aplicar]
+Uso: python3 tools/corpos_tibia.py <items.xml do Canary> [aplicar] [--porcento N]
 
 Para cada corpo usado por um monstro (data/monster), pega a sequencia de etapas do Canary (ids do cliente, igual ao
 Tibia: ex. 10 s fresco, 5 min, 5 min, 1 min e some) e escreve no nosso data/items/items.xml as mesmas etapas com
 os nossos ids (ponte pelo client id do items.otb): "duration" e "decayTo" de cada etapa.
 Sem "aplicar" so mostra o que mudaria. Pode rodar de novo.
+--porcento N: cada etapa dura N% da do Tibia (minimo 30 s; o corpo fresco, 10 s no Tibia, fica 5 s). O FolgaOt usa 30:
+cerca de 3 minutos no total (5 s, 1 min 30 s, 1 min 30 s, 30 s) em vez dos 11 do Tibia.
 """
 import glob
 import os
@@ -58,6 +60,18 @@ def corpos_dos_monstros():
 	return corpos
 
 
+PORCENTO = int(sys.argv[sys.argv.index('--porcento') + 1]) if '--porcento' in sys.argv else 100
+
+
+def tempo(d):
+	"""duracao de uma etapa com o --porcento"""
+	if PORCENTO == 100 or not d:
+		return d
+	if d <= 10:
+		return 5
+	return max(30, d * PORCENTO // 100)
+
+
 def main():
 	if len(sys.argv) < 2:
 		print(__doc__)
@@ -90,10 +104,11 @@ def main():
 			pulados.append(corpo)
 			continue
 		for i, (c, d, prox) in enumerate(etapas):
+			d = tempo(d)
 			s = ids[i]
 			seguinte = ids[i + 1] if i + 1 < len(ids) else 0
-			if nos[s][2]:
-				pulados.append(s)
+			if nos[s][2] or nos[s][1].get('type') == 'magicfield':
+				pulados.append(s)  # faixa (fromid/toid) ou campo de magia (o poison gas tambem e campo de runa)
 				continue
 			valor = (d, seguinte)
 			if s in novo and novo[s] != valor:

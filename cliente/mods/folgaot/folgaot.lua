@@ -78,6 +78,12 @@ end
 -- Vocacao: o protocolo 8.60 nao manda a vocacao; o servidor manda pelo opcode 210 (data/scripts/helblazer/vocacao_cliente.lua).
 -- Sem isso a barra de atalhos achava que o jogador nao tinha vocacao e mostrava todas as magias apagadas.
 local OPCODE_VOCACAO = 210
+-- recarga das magias em % da do Tibia (o servidor manda no opcode 214: recargaMagiasPorcento do config.lua)
+local OPCODE_RECARGA = 214
+FolgaOtRecargaPorcento = 100
+local function receberRecarga(protocol, opcode, buffer)
+	FolgaOtRecargaPorcento = tonumber(buffer) or 100
+end
 FolgaOtVocacao = 0
 local getVocacaoOriginal
 
@@ -123,7 +129,7 @@ local function cooldownDaFala(name, level, mode, text, channelId, pos)
 		return
 	end
 	if spell.exhaustion and spell.exhaustion > 0 then
-		signalcall(g_game.onSpellCooldown, spell.id, spell.exhaustion)
+		signalcall(g_game.onSpellCooldown, spell.id, math.floor(spell.exhaustion * FolgaOtRecargaPorcento / 100))
 	end
 	for grupo, tempo in pairs(spell.group or {}) do
 		if tempo and tempo > 0 then
@@ -263,6 +269,7 @@ function init()
 	atalhosTibiaAtual()
 	trocarGetVocation()
 	ProtocolGame.registerExtendedOpcode(OPCODE_VOCACAO, receberVocacao)
+	ProtocolGame.registerExtendedOpcode(OPCODE_RECARGA, receberRecarga)
 	connect(g_game, { onGameEnd = zerarVocacao })
 	connect(g_game, { onTalk = cooldownDaFala })
 	connect(g_game, { onTextMessage = cooldownRunaDaMensagem })
@@ -286,6 +293,7 @@ function terminate()
 	disconnect(g_game, { onTextMessage = cooldownRunaDaMensagem })
 	tirarMagias()
 	pcall(ProtocolGame.unregisterExtendedOpcode, OPCODE_VOCACAO)
+	pcall(ProtocolGame.unregisterExtendedOpcode, OPCODE_RECARGA)
 	if getVocacaoOriginal then
 		LocalPlayer.getVocation = getVocacaoOriginal
 		getVocacaoOriginal = nil

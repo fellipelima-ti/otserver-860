@@ -17,7 +17,12 @@ local login = CreatureEvent("FolgaOtVocacaoCliente")
 function login.onLogin(player)
 	local id = player:getId()
 	addEvent(function()
-		folgaotEnviarVocacao(Player(id))
+		local p = Player(id)
+		folgaotEnviarVocacao(p)
+		-- recarga das magias em % (config.lua: recargaMagiasPorcento): o cliente mostra o tempo certo na barra
+		if p then
+			p:sendExtendedOpcode(214, tostring(configManager.getNumber(configKeys.RECARGA_MAGIAS_PORCENTO)))
+		end
 	end, 1000)
 	return true
 end

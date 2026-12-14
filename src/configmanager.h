@@ -139,6 +139,9 @@ class ConfigManager
 			LIGHT_NIGHT_COLOR,
 			LIGHT_DAWN_COLOR,
 
+			RECARGA_MAGIAS_PORCENTO, // FolgaOt
+			VELOCIDADE_PORCENTO, // FolgaOt
+
 			LAST_INTEGER_CONFIG /* this must be the last one */
 		};
 

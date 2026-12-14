@@ -30,7 +30,7 @@ monster.Bestiary = {
 monster.health = 1520
 monster.maxHealth = 1520
 monster.race = "blood"
-monster.corpse = 5999
+monster.corpse = 62053
 monster.speed = 105
 monster.manaCost = 0
 

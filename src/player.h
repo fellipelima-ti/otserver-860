@@ -98,7 +98,7 @@ struct Skill {
 
 using MuteCountMap = std::map<uint32_t, uint32_t>;
 
-static constexpr int32_t PLAYER_MAX_SPEED = 1500;
+static constexpr int32_t PLAYER_MAX_SPEED = 2000; // FolgaOt: era 1500 (velocidadePorcento no config.lua)
 static constexpr int32_t PLAYER_MIN_SPEED = 10;
 
 class Player final : public Creature, public Cylinder
@@ -1205,13 +1205,7 @@ class Player final : public Creature, public Cylinder
 		int32_t getStepSpeed() const override {
 			return std::max<int32_t>(PLAYER_MIN_SPEED, std::min<int32_t>(PLAYER_MAX_SPEED, getSpeed()));
 		}
-		void updateBaseSpeed() {
-			if (!hasFlag(PlayerFlag_SetMaxSpeed)) {
-				baseSpeed = vocation->getBaseSpeed() + (2 * (level - 1));
-			} else {
-				baseSpeed = PLAYER_MAX_SPEED;
-			}
-		}
+		void updateBaseSpeed();
 
 		bool isPromoted() const;
 
