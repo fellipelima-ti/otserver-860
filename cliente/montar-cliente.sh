@@ -140,6 +140,9 @@ else
 	echo "$ASSETS_COMMIT" > "$G/.commit"
 	echo "   $(ls "$G" | grep -c '^sprites-') folhas de sprites instaladas."
 fi
+# empilhavel/fluido iguais ao items.otb do servidor (senao o mapa se desencontra) e o santuario de imbuement sem "usar com"
+python3 "$DIR/../tools/ajustar_appearances.py" "$G" sincronizar "$DIR/../data/items/items.otb"
+python3 "$DIR/../tools/ajustar_appearances.py" "$G" semmultiuse 25060
 # os graficos antigos (8.60) nao sao mais usados
 rm -rf "$DEST/data/things/860"
 

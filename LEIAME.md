@@ -786,7 +786,7 @@ efeito do servidor já são os do Tibia atual, então o mapa e os itens aparecem
   quando o patch muda, ou pelo botão "Run workflow") e fica no Release `cliente-otclient` do repositório.
 - O `montar-cliente.sh` (e o `publicar-cliente.sh`) baixa esse `.exe`, aplica a parte Lua do patch nos módulos e baixa os gráficos do
   repositório `dudantas/tibia-client` (branch version-15.25, ~100 MB).
-- `tools/ajustar_appearances.py`: muda marcações dos itens no `appearances-*.dat` (ex.: tirar o "usar com").
+- `tools/ajustar_appearances.py`: `sincronizar` deixa empilhável/fluido/poça iguais ao `items.otb` (no Tibia 15 ~200 itens, como ossos e lixo, viraram empilháveis; sem isso o mapa se desencontra) e `semmultiuse` tira o "usar com".
 
 - Atalhos como no Tibia atual: a barra de ações usa F1–F12 e Shift+F1–F12 (barra 1) e Ctrl+F1–F12 (barra 2), com chat ligado ou
   desligado (o `montar-cliente.sh` ajusta o `cipsoft-default-options-minimal.json`). O gerenciador antigo (Ctrl+K) não cria mais teclas
