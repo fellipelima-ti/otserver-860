@@ -143,8 +143,11 @@ fi
 # empilhavel/fluido iguais ao items.otb do servidor (senao o mapa se desencontra) e o santuario de imbuement sem "usar com"
 python3 "$DIR/../tools/ajustar_appearances.py" "$G" sincronizar "$DIR/../data/items/items.otb"
 python3 "$DIR/../tools/ajustar_appearances.py" "$G" semmultiuse 25060
-# os graficos antigos (8.60) nao sao mais usados
+# os graficos antigos (8.60) nao sao mais usados, mas a pasta data/things/860 tem que existir: a tela de login so oferece
+# as versoes que tem pasta ali; so com a 1525 ela escolhia o protocolo 15 e tentava entrar por HTTP ("Failed to connect")
 rm -rf "$DEST/data/things/860"
+mkdir -p "$DEST/data/things/860"
+echo "FolgaOt: versao 8.60 (os graficos ficam em data/things/1525)" > "$DEST/data/things/860/LEIAME.txt"
 
 VERSAO_FOLGAOT="$(git -c safe.directory='*' -C "$DIR/.." log -1 --format='%h %cd' --date=format:'%d/%m/%Y %H:%M' 2>/dev/null || echo '?')"
 echo "$VERSAO_FOLGAOT" > "$DEST/folgaot-versao.txt"
