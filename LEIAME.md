@@ -681,6 +681,13 @@ de chance de loot extra. Ao matar, chance de ovo primal (pise logo; se demorar e
 Fungosaurus) e, raramente, o Plunder Patriarch. Em grupo vale o menor nível dos membros na área.
 Para subir o nível máximo: derrotar o boss **The Primal Menace** (portal no saguão de Gnomprona, sala igual à dos outros
 bosses) jogando no nível máximo; na luta ele chama feras primais que viram Fungosaurus.
+**Tibia 15 (dezembro/2026):** com os gráficos do Tibia 15 vieram as áreas do Canary que antes ficavam de fora por falta de
+desenho: `tools/estender_itens15.py` pôs no servidor os 4.185 itens do Tibia 15 usados no mapa do Canary (marcações tiradas do
+appearances; cliente até 45535 = +20000, acima = −30000), o `importar_mapa_todo.py` trouxe mais 312.814 pisos (Marapur, Candia,
+Silvertides, Moonfall e as áreas de caça novas) e o `importar_monstros.py --so-novos --bloco "MONSTROS CANARY 3"` trouxe 49
+monstros (Inferniarchs, Boar Man, Crape Man, Rhindeer, Carnivostrich, Mega Dragon, Darklight...) com 3.623 spawns.
+A cidade 24 (Rathleton), que tinha casas mas não estava no mapa, voltou.
+
 Comandos: `!hazard`, `!hazard <nível>`. Script: `data/scripts/helblazer/hazard.lua`.
 
 Com os gráficos do Tibia 15 os monstros do Canary usam a aparência original (os primais, Naga, Makara, Doctor Marrow...;

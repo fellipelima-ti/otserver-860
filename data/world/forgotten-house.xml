@@ -1193,4 +1193,18 @@
 	<house name="Cliffside" houseid="23693" entryx="33763" entryy="32803" entryz="4" rent="600000" townid="7" size="203" />
 	<house name="House of the Rising Moon" houseid="23694" entryx="33812" entryy="32805" entryz="6" rent="1000000" townid="7" size="340" />
 	<!-- MAPA CANARY FIM -->
+	<!-- MAPA CANARY 2 INICIO -->
+	<house name="Prima Arbor" houseid="22654" entryx="32687" entryy="31686" entryz="7" rent="400000" townid="10" size="200" />
+	<house name="Stronghold" houseid="23159" entryx="33255" entryy="31867" entryz="6" rent="800000" townid="16" size="194" />
+	<house name="Aureate Court 5" houseid="23197" entryx="32774" entryy="31200" entryz="7" rent="600000" townid="18" size="138" />
+	<house name="Luminous Arc 5" houseid="23212" entryx="32858" entryy="31199" entryz="7" rent="800000" townid="18" size="145" />
+	<house name="Harbour Promenade 1" houseid="23217" entryx="32780" entryy="31259" entryz="6" rent="800000" townid="18" size="137" />
+	<house name="Haggler's Hangout 7" houseid="23220" entryx="32614" entryy="32728" entryz="7" rent="400000" townid="13" size="155" />
+	<house name="Big Game Hunter's Lodge" houseid="23221" entryx="32627" entryy="32731" entryz="7" rent="600000" townid="13" size="164" />
+	<house name="Pirate Shipwreck 1" houseid="23388" entryx="33278" entryy="32422" entryz="7" rent="800000" townid="15" size="187" />
+	<house name="Pirate Shipwreck 2" houseid="23389" entryx="33281" entryy="32431" entryz="7" rent="800000" townid="15" size="276" />
+	<house name="The Yeah Beach Project" houseid="23461" entryx="32294" entryy="32555" entryz="6" rent="150000" townid="12" size="155" />
+	<house name="Caveman Shelter" houseid="23673" entryx="33007" entryy="31426" entryz="6" rent="150000" townid="29" size="137" />
+	<house name="Eastern House of Tranquility" houseid="23674" entryx="33389" entryy="31453" entryz="4" rent="200000" townid="29" size="313" />
+	<!-- MAPA CANARY 2 FIM -->
 </houses>
