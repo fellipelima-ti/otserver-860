@@ -63,9 +63,9 @@ class Sprites15:
 		self.cache = {}
 		self.cid = mapa_cliente(otb)
 		arq = [a for a in glob.glob(os.path.join(pasta, 'appearances-*.dat')) if not a.endswith('.lzma')][0]
-		self.objs, self.roupas = {}, {}
+		self.objs, self.roupas, self.efeitos, self.projeteis = {}, {}, {}, {}
 		for f, t, v, raw in campos(open(arq, 'rb').read()):
-			if f not in (1, 2):
+			if f not in (1, 2, 3, 4):
 				continue
 			oid, grupos = 0, []
 			for f2, t2, v2, r2 in campos(v):
@@ -77,6 +77,10 @@ class Sprites15:
 				continue
 			if f == 1:
 				self.objs[oid] = _info(grupos[0])
+			elif f == 3:
+				self.efeitos[oid] = _info(grupos[0])
+			elif f == 4:
+				self.projeteis[oid] = _info(grupos[0])
 			else:
 				# criatura: o grupo andando (fixed_frame_group 1) se tiver, senao o parado
 				andando = [g for g in grupos if any(f3 == 1 and v3 == 1 for f3, t3, v3, r3 in campos(g))]
@@ -156,3 +160,40 @@ class Sprites15:
 						c, px = cor_tibia(cores[k]), bp[x, y]
 						bp[x, y] = (px[0] * c[0] // 255, px[1] * c[1] // 255, px[2] * c[2] // 255, px[3])
 		return base
+
+
+class SpritesMagia15(Sprites15):
+	"""o que o tools/gerar_magias.py usa: roupas, efeitos e projeteis do Tibia 15"""
+
+	def _desenho(self, info, fase=0, ax=0, ay=0):
+		pw, ph, pd, layers, ids, fases = info
+		i = ((((fase % fases) * pd + 0) * ph + ay % ph) * pw + ax % pw) * layers
+		return self.sprite(ids[i] if i < len(ids) else 0)
+
+	def efeito(self, ef, quadro, x, y):
+		info = self.efeitos.get(ef)
+		if not info:
+			return None
+		chave = ('e', ef, quadro % info[5], x % info[0], y % info[1])
+		if chave not in self.cache_desenho:
+			self.cache_desenho[chave] = self._desenho(info, quadro, x, y)
+		return self.cache_desenho[chave]
+
+	def quadros_efeito(self, ef):
+		info = self.efeitos.get(ef)
+		return info[5] if info else 0
+
+	def projetil(self, pr, dx, dy):
+		info = self.projeteis.get(pr)
+		if not info:
+			return None
+		ax = 0 if dx < 0 else (2 if dx > 0 else 1)
+		ay = 0 if dy < 0 else (2 if dy > 0 else 1)
+		return self._desenho(info, 0, ax, ay)
+
+	def roupa(self, look, cores, direcao):
+		return self.quadro(look, cores, 0, direcao)
+
+	def __init__(self, pasta, otb='data/items/items.otb'):
+		super().__init__(pasta, otb)
+		self.cache_desenho = {}

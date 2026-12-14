@@ -4,6 +4,8 @@ FolgaOt - gera os dados e as imagens da pagina "Magias" do site.
 
 Uso (na pasta do servidor):
   python3 tools/gerar_magias.py <Tibia.dat> <Tibia.spr> <spell-icons-32x32.png> <modules/gamelib/spells.lua>
+  python3 tools/gerar_magias.py <pasta data/things/1525> <spell-icons-32x32.png> <modules/gamelib/spells.lua>
+      (graficos do Tibia 15, tools/sprites15.py)
   (os dois ultimos vem do OTClient: data/images/game/spells/ e modules/gamelib/)
 
 Le todas as magias do servidor (data/spells/spells.xml e data/scripts/spells/*.lua), com level, mana, vocacoes,
@@ -346,10 +348,14 @@ def descricao(m):
 
 
 def main():
-	if len(sys.argv) < 5:
+	graficos15 = len(sys.argv) >= 4 and os.path.isdir(sys.argv[1])
+	if len(sys.argv) < 5 and not graficos15:
 		print(__doc__)
 		sys.exit(1)
-	dat, spr, folha_icones, spells_lua = sys.argv[1:5]
+	if graficos15:
+		dat, (folha_icones, spells_lua), spr = sys.argv[1], sys.argv[2:4], None
+	else:
+		dat, spr, folha_icones, spells_lua = sys.argv[1:5]
 	os.makedirs(SAIDA + '/img', exist_ok=True)
 	for f in glob.glob(SAIDA + '/img/*'):
 		os.remove(f)
@@ -381,7 +387,11 @@ def main():
 			vistas.add(chave)
 			magias.append(m)
 
-	s = SpritesMagia(dat, spr)
+	if graficos15:
+		from sprites15 import SpritesMagia15
+		s = SpritesMagia15(dat)
+	else:
+		s = SpritesMagia(dat, spr)
 	icones = Image.open(folha_icones).convert('RGBA')
 	n_icones = icones.width // T
 	por_palavras = icones_cliente(spells_lua)
