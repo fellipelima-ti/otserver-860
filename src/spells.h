@@ -127,16 +127,19 @@ class Spell : public BaseSpell
 		Spell() = default;
 
 		bool configureSpell(const pugi::xml_node& node);
+		uint32_t getCooldownKey() const;
+		SpellGroup_t getEffectiveGroup() const;
+		void addCooldowns(Player* player) const;
 		const std::string& getName() const {
 			return name;
 		}
 		void setName(std::string n) {
 			name = n;
 		}
-		uint8_t getId() const {
+		uint16_t getId() const {
 			return spellId;
 		}
-		void setId(uint8_t id) {
+		void setId(uint16_t id) {
 			spellId = id;
 		}
 
@@ -309,7 +312,7 @@ class Spell : public BaseSpell
 		uint32_t magLevel = 0;
 		int32_t range = -1;
 
-		uint8_t spellId = 0;
+		uint16_t spellId = 0;
 
 		bool selfTarget = false;
 		bool needTarget = false;

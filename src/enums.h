@@ -151,6 +151,12 @@ enum SpellGroup_t : uint8_t {
 	SPELLGROUP_HEALING = 2,
 	SPELLGROUP_SUPPORT = 3,
 	SPELLGROUP_SPECIAL = 4,
+	// FolgaOt: grupos secundarios do Tibia atual (mesmos numeros do Canary)
+	SPELLGROUP_CRIPPLING = 6,
+	SPELLGROUP_FOCUS = 7,
+	SPELLGROUP_ULTIMATESTRIKES = 8,
+	SPELLGROUP_GREATBEAMS = 9,
+	SPELLGROUP_BURSTSOFNATURE = 10,
 };
 
 enum SpellType_t : uint8_t {
@@ -354,7 +360,9 @@ enum ConditionType_t {
 	CONDITION_CURSED = 1 << 22,
 	CONDITION_EXHAUST_COMBAT = 1 << 23, // unused
 	CONDITION_EXHAUST_HEAL = 1 << 24, // unused
-	CONDITION_PACIFIED = 1 << 25
+	CONDITION_PACIFIED = 1 << 25,
+	CONDITION_SPELLCOOLDOWN = 1 << 26, // FolgaOt: recarga de cada magia (subId = id da magia)
+	CONDITION_SPELLGROUPCOOLDOWN = 1 << 27, // FolgaOt: recarga do grupo (subId = grupo)
 };
 
 enum ConditionId_t : int8_t {

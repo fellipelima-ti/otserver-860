@@ -33,17 +33,100 @@ local AREA_ALVO2 = {
 	{0, 1, 1, 1, 0},
 }
 
-local proximoId = 240
+-- Valores oficiais do Tibia atual (Canary): id da magia, grupo e grupo secundario, recarga da magia e do grupo,
+-- level e mana. O que nao esta aqui (magias da planilha que nao existem no Canary) usa os valores da lista abaixo.
+-- Avatares ficam sem "cd" aqui: no FolgaOt a recarga deles e de 15 minutos.
+local OFICIAL = {
+	["Chill Out"] = {id = 173, grupo = "attack", grupoCd = 2000, cd = 4000, level = 1, mana = 8},
+	["Mud Attack"] = {id = 174, grupo = "attack", grupoCd = 2000, cd = 2000, level = 1, mana = 6},
+	["Physical Strike"] = {id = 148, grupo = "attack", grupoCd = 2000, cd = 2000, level = 16, mana = 20},
+	["Strong Ice Wave"] = {id = 43, grupo = "attack", grupoCd = 2000, cd = 8000, level = 40, mana = 170},
+	["Strong Terra Strike"] = {id = 153, grupo = "attack", grupo2 = "special", grupoCd = 2000, grupo2Cd = 8000, cd = 8000, level = 70, mana = 60},
+	["Strong Ice Strike"] = {id = 152, grupo = "attack", grupo2 = "special", grupoCd = 2000, grupo2Cd = 8000, cd = 8000, level = 80, mana = 60},
+	["Ultimate Terra Strike"] = {id = 157, grupo = "attack", grupo2 = "ultimatestrikes", grupoCd = 2000, grupo2Cd = 30000, cd = 30000, level = 90, mana = 100},
+	["Ultimate Ice Strike"] = {id = 156, grupo = "attack", grupo2 = "ultimatestrikes", grupoCd = 2000, grupo2Cd = 30000, cd = 30000, level = 100, mana = 100},
+	["Ice Burst"] = {id = 262, grupo = "attack", grupo2 = "burstsofnature", grupoCd = 2000, grupo2Cd = 22000, cd = 22000, level = 300, mana = 230},
+	["Terra Burst"] = {id = 263, grupo = "attack", grupo2 = "burstsofnature", grupoCd = 2000, grupo2Cd = 22000, cd = 22000, level = 300, mana = 230},
+	["Apprentice's Strike"] = {id = 169, grupo = "attack", grupoCd = 2000, cd = 2000, level = 8, mana = 6},
+	["Buzz"] = {id = 177, grupo = "attack", grupoCd = 2000, cd = 2000, level = 1, mana = 6},
+	["Scorch"] = {id = 178, grupo = "attack", grupoCd = 2000, cd = 4000, level = 1, mana = 8},
+	["Great Fire Wave"] = {id = 240, grupo = "attack", grupoCd = 2000, cd = 4000, level = 38, mana = 120},
+	["Lightning"] = {id = 149, grupo = "attack", grupo2 = "special", grupoCd = 2000, grupo2Cd = 8000, cd = 8000, level = 55, mana = 60},
+	["Great Death Beam"] = {id = 260, grupo = "attack", grupo2 = "greatbeams", grupoCd = 2000, grupo2Cd = 6000, cd = 10000, level = 300, mana = 140},
+	["Strong Flame Strike"] = {id = 150, grupo = "attack", grupo2 = "special", grupoCd = 2000, grupo2Cd = 8000, cd = 8000, level = 70, mana = 60},
+	["Strong Energy Strike"] = {id = 151, grupo = "attack", grupo2 = "special", grupoCd = 2000, grupo2Cd = 8000, cd = 8000, level = 80, mana = 60},
+	["Ultimate Flame Strike"] = {id = 154, grupo = "attack", grupo2 = "ultimatestrikes", grupoCd = 2000, grupo2Cd = 30000, cd = 30000, level = 90, mana = 100},
+	["Ultimate Energy Strike"] = {id = 155, grupo = "attack", grupo2 = "ultimatestrikes", grupoCd = 2000, grupo2Cd = 30000, cd = 30000, level = 100, mana = 100},
+	["Lesser Front Sweep"] = {id = 271, grupo = "attack", grupoCd = 2000, cd = 6000, level = 1, mana = 6},
+	["Brutal Strike"] = {id = 61, grupo = "attack", grupoCd = 2000, cd = 6000, level = 16, mana = 30},
+	["Front Sweep"] = {id = 59, grupo = "attack", grupoCd = 2000, cd = 6000, level = 70, mana = 200},
+	["Annihilation"] = {id = 62, grupo = "attack", grupoCd = 2000, cd = 30000, level = 110, mana = 300},
+	["Executioner's Throw"] = {id = 261, grupo = "attack", grupoCd = 2000, cd = 18000, level = 300, mana = 225},
+	["Lesser Ethereal Spear"] = {id = 270, grupo = "attack", grupoCd = 2000, cd = 2000, level = 1, mana = 6},
+	["Strong Ethereal Spear"] = {id = 57, grupo = "attack", grupoCd = 2000, cd = 8000, level = 90, mana = 55},
+	["Divine Grenade"] = {id = 258, grupo = "attack", grupoCd = 2000, level = 300, mana = 160},
+	["Envenom"] = {id = 142, grupo = "attack", grupoCd = 2000, cd = 40000, level = 50, mana = 30},
+	["Inflict Wound"] = {id = 141, grupo = "attack", grupoCd = 2000, cd = 30000, level = 40, mana = 30},
+	["Holy Flash"] = {id = 143, grupo = "attack", grupoCd = 2000, cd = 40000, level = 70, mana = 30},
+	["Ignite"] = {id = 138, grupo = "attack", grupoCd = 2000, cd = 30000, level = 26, mana = 30},
+	["Electrify"] = {id = 140, grupo = "attack", grupoCd = 2000, cd = 30000, level = 34, mana = 30},
+	["Curse"] = {id = 139, grupo = "attack", grupoCd = 2000, cd = 40000, level = 75, mana = 30},
+	["Magic Patch"] = {id = 174, grupo = "healing", grupoCd = 1000, cd = 1000, level = 1, mana = 6},
+	["Bruise Bane"] = {id = 170, grupo = "healing", grupoCd = 1000, cd = 1000, level = 1, mana = 10},
+	["Wound Cleansing"] = {id = 123, grupo = "healing", grupoCd = 1000, cd = 1000, level = 8, mana = 40},
+	["Fair Wound Cleansing"] = {id = 239, grupo = "healing", grupoCd = 1000, cd = 1000, level = 300, mana = 90},
+	["Intense Wound Cleansing"] = {id = 158, grupo = "healing", grupoCd = 1000, cd = 600000, level = 80, mana = 200},
+	["Salvation"] = {id = 36, grupo = "healing", grupoCd = 1000, cd = 1000, level = 60, mana = 210},
+	["Restoration"] = {id = 241, grupo = "healing", grupoCd = 1000, cd = 6000, level = 300, mana = 260},
+	["Nature's Embrace"] = {id = 242, grupo = "healing", grupoCd = 1000, cd = 60000, level = 300, mana = 400},
+	["Recovery"] = {id = 159, grupo = "healing", grupoCd = 1000, cd = 60000, level = 50, mana = 75},
+	["Intense Recovery"] = {id = 160, grupo = "healing", grupoCd = 1000, level = 100, mana = 165},
+	["Cure Electrification"] = {id = 146, grupo = "healing", grupoCd = 1000, cd = 6000, level = 22, mana = 30},
+	["Cure Burning"] = {id = 145, grupo = "healing", grupoCd = 1000, cd = 6000, level = 30, mana = 30},
+	["Cure Bleeding"] = {id = 144, grupo = "healing", grupoCd = 1000, cd = 6000, level = 45, mana = 30},
+	["Cure Curse"] = {id = 147, grupo = "healing", grupoCd = 1000, cd = 6000, level = 80, mana = 40},
+	["Cancel Magic Shield"] = {id = 245, grupo = "support", grupoCd = 2000, cd = 2000, level = 14, mana = 50},
+	["Divine Empowerment"] = {id = 268, grupo = "support", grupoCd = 2000, cd = 32000, level = 300, mana = 500},
+	["Chivalrous Challenge"] = {id = 237, grupo = "support", grupoCd = 2000, cd = 2000, level = 150, mana = 80},
+	["Divine Dazzle"] = {id = 238, grupo = "support", grupoCd = 2000, cd = 16000, level = 250, mana = 80},
+	["Expose Weakness"] = {id = 243, grupo = "support", grupo2 = "crippling", grupoCd = 2000, grupo2Cd = 12000, cd = 12000, level = 275, mana = 400},
+	["Sap Strength"] = {id = 244, grupo = "support", grupo2 = "crippling", grupoCd = 2000, grupo2Cd = 12000, cd = 12000, level = 275, mana = 300},
+	["Avatar of Nature"] = {id = 267, grupo = "support", grupoCd = 2000, level = 300, mana = 2200},
+	["Avatar of Steel"] = {id = 264, grupo = "support", grupoCd = 2000, level = 300, mana = 800},
+	["Avatar of Light"] = {id = 265, grupo = "support", grupoCd = 2000, level = 300, mana = 1500},
+	["Avatar of Storm"] = {id = 266, grupo = "support", grupoCd = 2000, level = 300, mana = 2200},
+	["Summon Druid Familiar"] = {grupo = "support", grupoCd = 2000, level = 200, mana = 3000},
+	["Summon Knight Familiar"] = {grupo = "support", grupoCd = 2000, level = 200, mana = 1000},
+	["Summon Paladin Familiar"] = {grupo = "support", grupoCd = 2000, level = 200, mana = 2000},
+	["Summon Sorcerer Familiar"] = {grupo = "support", grupoCd = 2000, level = 200, mana = 3000},
+	["Find Fiend"] = {id = 248, grupo = "support", grupoCd = 2000, cd = 2000, level = 25, mana = 20},
+	["Light Magic Missile Rune"] = {grupo = "support", grupoCd = 2000, cd = 2000, level = 15, mana = 120},
+	["Conjure Wand of Darkness"] = {id = 92, grupo = "support", grupoCd = 2000, cd = 1800000, level = 41, mana = 250},
+}
+
+local proximoId = 300 -- magias sem id oficial (fora da faixa do Tibia atual)
 local function registrar(spell, cfg)
+	local o = OFICIAL[cfg[1]] or {}
 	spell:name(cfg[1])
 	spell:words(cfg[2])
-	spell:level(cfg[3])
-	spell:mana(cfg[4])
-	spell:cooldown(cfg[5])
-	spell:groupCooldown(cfg.grupoCd or 1000)
-	spell:group(cfg.grupo or "attack")
-	spell:id(proximoId)
-	proximoId = proximoId + 1
+	spell:level(o.level or cfg[3])
+	spell:mana(o.mana or cfg[4])
+	spell:cooldown(o.cd or cfg[5])
+	local grupo = o.grupo or cfg.grupo or "attack"
+	local grupoCd = o.grupoCd or cfg.grupoCd or (grupo == "healing" and 1000 or 2000)
+	if o.grupo2 then
+		spell:group(grupo, o.grupo2)
+		spell:groupCooldown(grupoCd, o.grupo2Cd or 0)
+	else
+		spell:group(grupo)
+		spell:groupCooldown(grupoCd)
+	end
+	if o.id then
+		spell:id(o.id)
+	else
+		spell:id(proximoId)
+		proximoId = proximoId + 1
+	end
 	spell:needLearn(false)
 	spell:isPremium(false)
 	spell:isAggressive(cfg.agressiva ~= false)
@@ -414,27 +497,30 @@ for _, d in ipairs({
 	registrar(s, {nome, palavras, level, mana, cd, vocs = vv, grupo = "support", proprio = true})
 end
 
--- Auras (debuff nos monstros em volta; efeito em magias_efeitos.lua)
+-- Expose Weakness e Sap Strength (como no Tibia atual): area 3x3 em volta do alvo (ou do sorcerer, sem alvo),
+-- 16 s; exposto = +5% de dano recebido, enfraquecido = -10% de dano causado (efeito em magias_efeitos.lua)
 for _, a in ipairs({
-	{"Aura of Exposed Weakness", "exori moe tempo", "exposto", CONST_ME_MAGIC_RED},
-	{"Aura of Sapped Strength", "exori kor tempo", "enfraquecido", CONST_ME_SMALLCLOUDS},
+	{"Expose Weakness", "exori moe", 400, "exposto", CONST_ME_MORTAREA, "crippling"},
+	{"Sap Strength", "exori kor", 300, "enfraquecido", CONST_ME_SMALLCLOUDS, "crippling"},
 }) do
-	local nome, palavras, tipo, efeito = unpack(a)
+	local nome, palavras, mana, tipo, efeito = unpack(a)
 	local s = Spell(SPELL_INSTANT)
 	function s.onCastSpell(creature, variant)
-		local pos = creature:getPosition()
-		local n = 0
-		for _, alvo in ipairs(Game.getSpectators(pos, false, false, 3, 3, 3, 3)) do
-			if alvo:isMonster() and not alvo:getMaster() then
-				FolgaotMarcarMonstro(alvo, tipo, 12)
-				alvo:getPosition():sendMagicEffect(efeito)
-				n = n + 1
+		local alvo = creature:getTarget()
+		local pos = (alvo and alvo:isMonster()) and alvo:getPosition() or creature:getPosition()
+		for _, m in ipairs(Game.getSpectators(pos, false, false, 1, 1, 1, 1)) do
+			if m:isMonster() and not m:getMaster() then
+				FolgaotMarcarMonstro(m, tipo, 16)
 			end
 		end
-		pos:sendMagicEffect(efeito)
+		for dx = -1, 1 do
+			for dy = -1, 1 do
+				Position(pos.x + dx, pos.y + dy, pos.z):sendMagicEffect(efeito)
+			end
+		end
 		return true
 	end
-	registrar(s, {nome, palavras, 175, 300, 20000, vocs = vocs("sorcerer"), grupo = "support", proprio = true})
+	registrar(s, {nome, palavras, 275, mana, 12000, vocs = vocs("sorcerer"), grupo = "support", proprio = true})
 end
 
 -- Avatares como no Canary (estagio maximo da Wheel), cooldown de 15 minutos no FolgaOt: 15 s transformado, 15% menos dano recebido,
@@ -533,7 +619,7 @@ end
 
 -- Conjurar
 for _, cj in ipairs({
-	{"Light Magic Missile", "adori min vis", 15, 120, 2260, 2287, 10, vocs("druid", "sorcerer")},
+	{"Light Magic Missile Rune", "adori min vis", 15, 120, 2260, 2287, 10, vocs("druid", "sorcerer")},
 	{"Conjure Wand of Darkness", "exevo gran mort", 41, 250, 0, 2188, 1, vocs("sorcerer")},
 }) do
 	local nome, palavras, level, mana, de, para, qtd, vv = unpack(cj)

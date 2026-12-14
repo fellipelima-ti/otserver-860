@@ -1,8 +1,8 @@
 --[[
 	FolgaOt - efeitos das magias novas que precisam de evento (data/scripts/spells/tibia_atual.lua)
 	- Avatar (uteta res ...), como no Canary: por 15 s recebe 15% menos dano e todo ataque e critico (+15% de dano)
-	- Aura of Exposed Weakness: monstro marcado recebe 15% mais dano dos jogadores
-	- Aura of Sapped Strength: monstro marcado causa 15% menos dano nos jogadores
+	- Expose Weakness: monstro marcado recebe 5% mais dano dos jogadores
+	- Sap Strength: monstro marcado causa 10% menos dano nos jogadores
 	- Gift of Life (passiva, level 300+): uma vez a cada 30 min, um golpe mortal deixa 20% da vida
 ]]
 
@@ -63,8 +63,8 @@ function auraMonstro.onHealthChange(creature, attacker, primaryDamage, primaryTy
 	end
 	local m = marcados[creature:getId()]
 	if m and ativo(m.exposto) and attacker and (attacker:isPlayer() or (attacker:getMaster() and attacker:getMaster():isPlayer())) then
-		primaryDamage = math.floor(primaryDamage * 1.15)
-		secondaryDamage = math.floor(secondaryDamage * 1.15)
+		primaryDamage = math.floor(primaryDamage * 1.05)
+		secondaryDamage = math.floor(secondaryDamage * 1.05)
 	end
 	primaryDamage, secondaryDamage = critico(creature, attacker, primaryDamage, secondaryDamage)
 	return primaryDamage, primaryType, secondaryDamage, secondaryType
@@ -87,7 +87,7 @@ function jogador.onHealthChange(creature, attacker, primaryDamage, primaryType, 
 	if attacker and attacker:isMonster() then
 		local m = marcados[attacker:getId()]
 		if m and ativo(m.enfraquecido) then
-			fator = fator * 0.85
+			fator = fator * 0.9
 		end
 	end
 	primaryDamage = math.floor(primaryDamage * fator)

@@ -128,14 +128,14 @@ end
 -- esta (a janela de magias quebra se mudar), mas as buscas por palavras/id passam a conhece-las: assim o atalho com
 -- o texto da magia mostra o cooldown dela.
 local MAGIAS_FOLGAOT = {
-	{230, "Golpe da Lua Vermelha", "exori lua", 6000, 1, {4, 8}},
-	{231, "Grito do Guerreiro", "utito folga", 30000, 3, {4, 8}},
-	{232, "Chuva de Flechas", "exevo flecha", 8000, 1, {3, 7}},
-	{233, "Luz Divina", "exura folga", 10000, 2, {3, 7}},
-	{234, "Tempestade Eletrica", "exevo folga vis", 30000, 1, {1, 5}},
-	{235, "Explosao Rubra", "exori folga flam", 4000, 1, {1, 5}},
-	{236, "Raizes da Terra", "exevo folga tera", 30000, 1, {2, 6}},
-	{237, "Bencao da Floresta", "exura gran folga", 10000, 2, {2, 6}},
+	{400, "Golpe da Lua Vermelha", "exori lua", 6000, 1, {4, 8}},
+	{401, "Grito do Guerreiro", "utito folga", 30000, 3, {4, 8}},
+	{402, "Chuva de Flechas", "exevo flecha", 8000, 1, {3, 7}},
+	{403, "Luz Divina", "exura folga", 10000, 2, {3, 7}},
+	{404, "Tempestade Eletrica", "exevo folga vis", 30000, 1, {1, 5}},
+	{405, "Explosao Rubra", "exori folga flam", 4000, 1, {1, 5}},
+	{406, "Raizes da Terra", "exevo folga tera", 30000, 1, {2, 6}},
+	{407, "Bencao da Floresta", "exura gran folga", 10000, 2, {2, 6}},
 }
 local magiaPorPalavras, magiaPorId = {}, {}
 for _, m in ipairs(MAGIAS_FOLGAOT) do

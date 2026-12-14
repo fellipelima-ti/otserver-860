@@ -1198,6 +1198,8 @@ void LuaScriptInterface::registerFunctions()
 	registerEnum(CONDITION_CURSED)
 	registerEnum(CONDITION_EXHAUST_COMBAT)
 	registerEnum(CONDITION_EXHAUST_HEAL)
+	registerEnum(CONDITION_SPELLCOOLDOWN)
+	registerEnum(CONDITION_SPELLGROUPCOOLDOWN)
 	registerEnum(CONDITION_PACIFIED)
 
 	registerEnum(CONDITIONID_DEFAULT)
@@ -14746,7 +14748,7 @@ int LuaScriptInterface::luaSpellId(lua_State* L)
 		if (lua_gettop(L) == 1) {
 			lua_pushnumber(L, spell->getId());
 		} else {
-			spell->setId(getNumber<uint8_t>(L, 2));
+			spell->setId(getNumber<uint16_t>(L, 2));
 			pushBoolean(L, true);
 		}
 	} else {
@@ -14803,7 +14805,7 @@ int LuaScriptInterface::luaSpellGroup(lua_State* L)
 			}
 		} else {
 			SpellGroup_t primaryGroup = getNumber<SpellGroup_t>(L, 2);
-			SpellGroup_t secondaryGroup = getNumber<SpellGroup_t>(L, 2);
+			SpellGroup_t secondaryGroup = getNumber<SpellGroup_t>(L, 3);
 			if (primaryGroup && secondaryGroup) {
 				spell->setGroup(primaryGroup);
 				spell->setSecondaryGroup(secondaryGroup);

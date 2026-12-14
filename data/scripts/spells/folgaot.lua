@@ -33,7 +33,7 @@ local function registrar(spell, cfg)
 	spell:level(cfg.level)
 	spell:mana(cfg.mana)
 	spell:cooldown(cfg.cooldown)
-	spell:groupCooldown(cfg.grupoCooldown or 2000)
+	spell:groupCooldown(cfg.grupoCooldown or (cfg.grupo == "healing" and 1000 or 2000))
 	spell:needLearn(false)
 	spell:isAggressive(cfg.agressiva ~= false)
 	spell:isSelfTarget(cfg.alvoProprio or false)
@@ -68,7 +68,7 @@ function s.onCastSpell(creature, variant)
 	creature:getPosition():sendMagicEffect(EF_CRITICO)
 	return golpeLua:execute(creature, variant)
 end
-registrar(s, {nome = "Golpe da Lua Vermelha", palavras = "exori lua", id = 230, level = 450, mana = 400, cooldown = 6000, vocacoes = KNIGHT})
+registrar(s, {nome = "Golpe da Lua Vermelha", palavras = "exori lua", id = 400, level = 450, mana = 400, cooldown = 6000, vocacoes = KNIGHT})
 
 -- Grito do Guerreiro: +20% de skill de combate corpo a corpo por 12 segundos
 local grito = Combat()
@@ -86,7 +86,7 @@ function s.onCastSpell(creature, variant)
 	creature:say("RAAAAH!", TALKTYPE_MONSTER_SAY)
 	return grito:execute(creature, variant)
 end
-registrar(s, {nome = "Grito do Guerreiro", palavras = "utito folga", grupo = "support", id = 231, level = 450, mana = 400, cooldown = 30000, agressiva = false, alvoProprio = true, vocacoes = KNIGHT})
+registrar(s, {nome = "Grito do Guerreiro", palavras = "utito folga", grupo = "support", id = 401, level = 450, mana = 400, cooldown = 30000, agressiva = false, alvoProprio = true, vocacoes = KNIGHT})
 
 -- ===================== PALADIN =====================
 
@@ -110,7 +110,7 @@ s = Spell(SPELL_INSTANT)
 function s.onCastSpell(creature, variant)
 	return chuva:execute(creature, variant)
 end
-registrar(s, {nome = "Chuva de Flechas", palavras = "exevo flecha", id = 232, level = 450, mana = 600, cooldown = 8000, alcance = 6, vocacoes = PALADIN})
+registrar(s, {nome = "Chuva de Flechas", palavras = "exevo flecha", id = 402, level = 450, mana = 600, cooldown = 8000, alcance = 6, vocacoes = PALADIN})
 
 -- Luz Divina: cura forte em si mesmo
 local luz = Combat()
@@ -130,7 +130,7 @@ s = Spell(SPELL_INSTANT)
 function s.onCastSpell(creature, variant)
 	return luz:execute(creature, variant)
 end
-registrar(s, {nome = "Luz Divina", palavras = "exura folga", grupo = "healing", id = 233, level = 450, mana = 500, cooldown = 10000, agressiva = false, alvoProprio = true, vocacoes = PALADIN})
+registrar(s, {nome = "Luz Divina", palavras = "exura folga", grupo = "healing", id = 403, level = 450, mana = 500, cooldown = 10000, agressiva = false, alvoProprio = true, vocacoes = PALADIN})
 
 -- ===================== SORCERER =====================
 
@@ -152,7 +152,7 @@ function s.onCastSpell(creature, variant)
 	creature:getPosition():sendMagicEffect(EF_TROVAO)
 	return tempestade:execute(creature, variant)
 end
-registrar(s, {nome = "Tempestade Eletrica", palavras = "exevo folga vis", id = 234, level = 450, mana = 1400, cooldown = 30000, vocacoes = SORCERER})
+registrar(s, {nome = "Tempestade Eletrica", palavras = "exevo folga vis", id = 404, level = 450, mana = 1400, cooldown = 30000, vocacoes = SORCERER})
 
 -- Explosao Rubra: golpe de fogo forte no alvo, que explode em volta dele (circulo 2)
 local explosao = Combat()
@@ -172,7 +172,7 @@ s = Spell(SPELL_INSTANT)
 function s.onCastSpell(creature, variant)
 	return explosao:execute(creature, variant)
 end
-registrar(s, {nome = "Explosao Rubra", palavras = "exori folga flam", id = 235, level = 450, mana = 500, cooldown = 4000, alcance = 5, vocacoes = SORCERER})
+registrar(s, {nome = "Explosao Rubra", palavras = "exori folga flam", id = 405, level = 450, mana = 500, cooldown = 4000, alcance = 5, vocacoes = SORCERER})
 
 -- ===================== DRUID =====================
 
@@ -197,7 +197,7 @@ s = Spell(SPELL_INSTANT)
 function s.onCastSpell(creature, variant)
 	return raizes:execute(creature, variant)
 end
-registrar(s, {nome = "Raizes da Terra", palavras = "exevo folga tera", id = 236, level = 450, mana = 1300, cooldown = 30000, vocacoes = DRUID})
+registrar(s, {nome = "Raizes da Terra", palavras = "exevo folga tera", id = 406, level = 450, mana = 1300, cooldown = 30000, vocacoes = DRUID})
 
 -- Bencao da Floresta: cura forte em si mesmo e tira veneno/paralisia
 local bencao = Combat()
@@ -218,4 +218,4 @@ function s.onCastSpell(creature, variant)
 	creature:removeCondition(CONDITION_POISON)
 	return bencao:execute(creature, variant)
 end
-registrar(s, {nome = "Bencao da Floresta", palavras = "exura gran folga", grupo = "healing", id = 237, level = 450, mana = 600, cooldown = 10000, agressiva = false, alvoProprio = true, vocacoes = DRUID})
+registrar(s, {nome = "Bencao da Floresta", palavras = "exura gran folga", grupo = "healing", id = 407, level = 450, mana = 600, cooldown = 10000, agressiva = false, alvoProprio = true, vocacoes = DRUID})

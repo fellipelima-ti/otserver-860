@@ -500,6 +500,29 @@ bool Spell::configureSpell(const pugi::xml_node& node)
 		aggressive = booleanString(attr.as_string());
 	}
 
+	// FolgaOt: recarga como no Tibia atual (por magia + por grupo)
+	if ((attr = node.attribute("spellid"))) {
+		spellId = pugi::cast<uint16_t>(attr.value());
+	}
+
+	if ((attr = node.attribute("group"))) {
+		group = stringToSpellGroup(attr.as_string());
+	}
+
+	if ((attr = node.attribute("secondarygroup"))) {
+		secondaryGroup = stringToSpellGroup(attr.as_string());
+	}
+
+	if ((attr = node.attribute("groupcooldown"))) {
+		groupCooldown = pugi::cast<uint32_t>(attr.value());
+	} else {
+		groupCooldown = (group == SPELLGROUP_ATTACK || (group == SPELLGROUP_NONE && aggressive)) ? 2000 : 1000;
+	}
+
+	if ((attr = node.attribute("secondarygroupcooldown"))) {
+		secondaryGroupCooldown = pugi::cast<uint32_t>(attr.value());
+	}
+
 	for (auto vocationNode : node.children()) {
 		if (!(attr = vocationNode.attribute("name"))) {
 			continue;
@@ -521,6 +544,36 @@ bool Spell::configureSpell(const pugi::xml_node& node)
 		}
 	}
 	return true;
+}
+
+uint32_t Spell::getCooldownKey() const
+{
+	if (spellId != 0) {
+		return spellId;
+	}
+	// magia sem id: usa o nome (fora da faixa dos ids)
+	return 0x10000 + static_cast<uint32_t>(std::hash<std::string>{}(asLowerCaseString(name)) % 0x7FFF0000);
+}
+
+SpellGroup_t Spell::getEffectiveGroup() const
+{
+	if (group != SPELLGROUP_NONE) {
+		return group;
+	}
+	return aggressive ? SPELLGROUP_ATTACK : SPELLGROUP_HEALING;
+}
+
+void Spell::addCooldowns(Player* player) const
+{
+	if (cooldown > 0) {
+		player->addCondition(Condition::createCondition(CONDITIONID_DEFAULT, CONDITION_SPELLCOOLDOWN, cooldown, 0, false, getCooldownKey()));
+	}
+	if (groupCooldown > 0) {
+		player->addCondition(Condition::createCondition(CONDITIONID_DEFAULT, CONDITION_SPELLGROUPCOOLDOWN, groupCooldown, 0, false, getEffectiveGroup()));
+	}
+	if (secondaryGroup != SPELLGROUP_NONE && secondaryGroupCooldown > 0) {
+		player->addCondition(Condition::createCondition(CONDITIONID_DEFAULT, CONDITION_SPELLGROUPCOOLDOWN, secondaryGroupCooldown, 0, false, secondaryGroup));
+	}
 }
 
 bool Spell::playerSpellCheck(Player* player) const
@@ -554,15 +607,11 @@ bool Spell::playerSpellCheck(Player* player) const
 	}
 
 	if (!player->hasFlag(PlayerFlag_HasNoExhaustion)) {
-		bool exhaust = false;
-		if (aggressive) {
-			if (player->hasCondition(CONDITION_EXHAUST_COMBAT)) {
-				exhaust = true;
-			}
-		} else {
-			if (player->hasCondition(CONDITION_EXHAUST_HEAL)) {
-				exhaust = true;
-			}
+		// FolgaOt: como no Tibia atual, cada magia tem a sua recarga e o grupo dela tem outra
+		bool exhaust = player->hasCondition(CONDITION_SPELLCOOLDOWN, getCooldownKey())
+			|| player->hasCondition(CONDITION_SPELLGROUPCOOLDOWN, getEffectiveGroup());
+		if (!exhaust && secondaryGroup != SPELLGROUP_NONE) {
+			exhaust = player->hasCondition(CONDITION_SPELLGROUPCOOLDOWN, secondaryGroup);
 		}
 
 		if (exhaust) {
@@ -747,13 +796,7 @@ void Spell::postCastSpell(Player* player, bool finishedCast /*= true*/, bool pay
 {
 	if (finishedCast) {
 		if (!player->hasFlag(PlayerFlag_HasNoExhaustion)) {
-			if (cooldown > 0) {
-				if (aggressive) {
-					player->addCombatExhaust(cooldown);
-				} else {
-					player->addHealExhaust(cooldown);
-				}
-			}
+			addCooldowns(player);
 
 			if (!player->hasFlag(PlayerFlag_NotGainInFight)) {
 				if (aggressive) {
@@ -861,7 +904,7 @@ bool InstantSpell::playerCastInstant(Player* player, std::string& param)
 			target = playerTarget;
 			if (!target || target->getHealth() <= 0) {
 				if (!casterTargetOrDirection) {
-					player->addHealExhaust(cooldown);
+					addCooldowns(player);
 					player->sendCancelMessage(ret);
 					g_game.addMagicEffect(player->getPosition(), CONST_ME_POFF);
 					return false;
