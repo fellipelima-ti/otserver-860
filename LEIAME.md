@@ -831,6 +831,9 @@ mas o *exori gran con* só volta em 8 s. Antes, no 8.60, a recarga de uma magia 
 - Servidor: condições `CONDITION_SPELLCOOLDOWN` (subId = id da magia) e `CONDITION_SPELLGROUPCOOLDOWN` (subId = grupo).
 - `data/spells/spells.xml`: atributos `spellid`, `group`, `secondarygroup`, `groupcooldown` e `secondarygroupcooldown`.
 - `data/scripts/spells/tibia_atual.lua`: tabela `OFICIAL` com os valores do Canary (id, grupos, recargas, level e mana); avatares com 15 min.
+- Só magias que existem no Tibia 2025: as da planilha que não existem (Forked Thorns, Forked Glacier, Death Echo, Shield Bash,
+  Shield Slam, Ethereal Barrage, Divine Barrage, Shared Conservation, Elemental Synthesis, Divine Defiance, Master of Decay/
+  Flames/Thunder) ficam de fora (`FORA_DO_TIBIA` em `tibia_atual.lua`).
 - Expose Weakness (*exori moe*) e Sap Strength (*exori kor*) do sorcerer: +5% de dano recebido / -10% de dano causado nos monstros, 16 s.
 
 ## Hospedagem (VPS)

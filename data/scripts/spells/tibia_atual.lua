@@ -105,7 +105,17 @@ local OFICIAL = {
 }
 
 local proximoId = 300 -- magias sem id oficial (fora da faixa do Tibia atual)
+-- magias da planilha que nao existem no Tibia 2025: ficam de fora (as magias sao iguais as do Tibia atual)
+local FORA_DO_TIBIA = {
+	["Forked Thorns"] = true, ["Forked Glacier"] = true, ["Death Echo"] = true, ["Shield Bash"] = true, ["Shield Slam"] = true,
+	["Ethereal Barrage"] = true, ["Divine Barrage"] = true, ["Shared Conservation"] = true, ["Elemental Synthesis"] = true,
+	["Divine Defiance"] = true, ["Master of Decay"] = true, ["Master of Flames"] = true, ["Master of Thunder"] = true,
+}
+
 local function registrar(spell, cfg)
+	if FORA_DO_TIBIA[cfg[1]] then
+		return
+	end
 	local o = OFICIAL[cfg[1]] or {}
 	spell:name(cfg[1])
 	spell:words(cfg[2])
