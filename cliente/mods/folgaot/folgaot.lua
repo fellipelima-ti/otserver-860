@@ -3,7 +3,7 @@
 -- 2) Esconde o que nao usamos: painel de baixo (boosted/eventos de servidor web) e links de Discord/YouTube.
 --    Login no centro da tela.
 -- 3) Nome FolgaOt no titulo da janela.
--- 4) Montarias (precisa do pacote de sprites estendido em data/things/860).
+-- 4) Montarias (desenhos dos graficos do Tibia 15 em data/things/1525).
 
 local VERSAO_GRAFICOS = 1 -- aumente para aplicar os padroes de novo em todos os jogadores
 

@@ -6,10 +6,11 @@
 #           Para um cliente de amigo: sudo ./cliente/montar-cliente.sh /mnt/c/FolgaOt-amigo SEU_IP_PUBLICO
 #
 # Faz tudo:
-#  1) baixa o OTClient Redemption 4.2 para Windows (OpenGL)
-#  2) baixa as pastas data, modules e mods da mesma versao (o .exe sozinho nao abre)
+#  1) baixa o OTClient Redemption 4.2 do FolgaOt para Windows (OpenGL), compilado com o patch dos graficos do
+#     Tibia 15 (cliente/otclient/*.patch) pelo workflow .github/workflows/cliente-otclient.yml (Release "cliente-otclient")
+#  2) baixa as pastas data, modules e mods da mesma versao (o .exe sozinho nao abre) e aplica o patch nelas
 #  3) aplica o visual do FolgaOt (init.lua, mods/folgaot, fundo)
-#  4) baixa o pacote de sprites estendido (com montarias) em data/things/860
+#  4) baixa os graficos do Tibia 15.25 (assets) em data/things/1525
 # Pode rodar de novo para atualizar: o que for do FolgaOt e sobrescrito.
 set -euo pipefail
 
@@ -20,11 +21,12 @@ SERVIDOR_IP="${2:-127.0.0.1}"
 SERVIDOR_IP="$(printf '%s' "$SERVIDOR_IP" | sed -E 's#^[a-zA-Z]+://##; s#[/[:space:]].*$##; s#:[0-9]+$##')"
 SERVIDOR_PORTA="${3:-7171}"   # porta de login (loginProtocolPort do config.lua)
 VERSAO="4.2"
-EXE_URL="https://github.com/mehah/otclient/releases/download/$VERSAO/otclient-windows-solution-opengl.zip"
+EXE_URL="${FOLGAOT_EXE_URL:-https://github.com/fellipelima-ti/otserver-860/releases/download/cliente-otclient/otclient-folgaot-windows.zip}"
 SRC_URL="https://github.com/mehah/otclient"
-SPRITES_URL="https://github.com/Brunowots/OTClient-V8-Realmap/raw/4bc6262c5e5f24b98638a317ad9f85b1d8977cf0/data/things/860.rar"
-# Para usar um 860.rar ja baixado: FOLGAOT_SPRITES=/caminho/860.rar sudo -E ./cliente/montar-cliente.sh
-# ou uma pasta com Tibia.dat/.spr/.otfi: FOLGAOT_SPRITES_DIR=/caminho sudo -E ./cliente/montar-cliente.sh
+# graficos do Tibia 15.25 (mesmos ids de item/roupa/efeito do servidor; o protocolo continua 8.60)
+ASSETS_REPO="https://github.com/dudantas/tibia-client"
+ASSETS_COMMIT="eb9a6fc8722ff8e0250e687b56bbfc42c8bd67bb"  # branch version-15.25
+# Para usar uma pasta assets ja baixada: FOLGAOT_ASSETS_DIR=/caminho/assets sudo -E ./cliente/montar-cliente.sh
 
 if [ "$(id -u)" -ne 0 ]; then
 	echo "Rode com sudo: sudo ./cliente/montar-cliente.sh"
@@ -41,12 +43,20 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$DEST"
 
-echo ">> [2/5] Baixando o OTClient $VERSAO (executavel para Windows)..."
-curl -sSfL -o "$TMP/otc.zip" "$EXE_URL"
-unzip -o -q "$TMP/otc.zip" 'otclient_gl_x64.exe' -d "$DEST"
+echo ">> [2/5] Baixando o OTClient $VERSAO do FolgaOt (executavel para Windows, com os graficos do Tibia 15)..."
+if ! curl -sSfL -o "$TMP/otc.zip" "$EXE_URL"; then
+	echo "ERRO: nao achei o executavel em $EXE_URL"
+	echo "      Ele e gerado pelo workflow 'Cliente OTClient FolgaOt' do GitHub (Actions) - rode o workflow e tente de novo."
+	exit 1
+fi
+unzip -o -q "$TMP/otc.zip" -d "$DEST"
 
 echo ">> [3/5] Baixando as pastas data, modules e mods do OTClient $VERSAO..."
 git clone -q --depth 1 -b "$VERSAO" "$SRC_URL" "$TMP/src" 2> /dev/null
+# a parte Lua do patch (carregar os graficos do Tibia 15 com o protocolo 8.60)
+for pt in "$DIR"/otclient/*.patch; do
+	git -C "$TMP/src" apply --include='modules/*' --include='data/*' --include='mods/*' "$pt"
+done
 for p in data modules mods init.lua; do
 	cp -r "$TMP/src/$p" "$DEST/"
 done
@@ -87,26 +97,29 @@ fi
 rm -rf "$DEST/mods/game_bot"
 echo "   bot do cliente removido (o Assistente FolgaOt faz cura, combate, suporte e cavebot)"
 
-echo ">> [5/5] Pacote de sprites estendido (com montarias, ~51 MB)..."
-mkdir -p "$DEST/data/things/860"
-if [ -f "$DEST/data/things/860/Tibia.spr" ] && [ "$(stat -c %s "$DEST/data/things/860/Tibia.spr")" -gt 200000000 ]; then
-	echo "   ja instalado, mantendo."
+echo ">> [5/5] Graficos do Tibia 15.25 (~100 MB)..."
+G="$DEST/data/things/1525"
+mkdir -p "$G"
+if [ -f "$G/.commit" ] && [ "$(cat "$G/.commit")" = "$ASSETS_COMMIT" ]; then
+	echo "   ja instalados, mantendo."
 else
-	if [ -n "${FOLGAOT_SPRITES_DIR:-}" ] && [ -f "$FOLGAOT_SPRITES_DIR/Tibia.spr" ]; then
-		mkdir -p "$TMP/860" && cp "$FOLGAOT_SPRITES_DIR"/Tibia.* "$TMP/860/"
-	elif [ -n "${FOLGAOT_SPRITES:-}" ] && [ -f "$FOLGAOT_SPRITES" ]; then
-		cp "$FOLGAOT_SPRITES" "$TMP/860.rar"
+	if [ -n "${FOLGAOT_ASSETS_DIR:-}" ] && [ -f "$FOLGAOT_ASSETS_DIR/catalog-content.json" ]; then
+		A="$FOLGAOT_ASSETS_DIR"
 	else
-		curl -sSfL -o "$TMP/860.rar" "$SPRITES_URL"
+		git init -q "$TMP/assets"
+		git -C "$TMP/assets" remote add origin "$ASSETS_REPO"
+		git -C "$TMP/assets" sparse-checkout set --no-cone 'assets/catalog-content.json' 'assets/appearances-*.dat' 'assets/staticdata-*.dat' 'assets/sprites-*.bmp.lzma'
+		git -C "$TMP/assets" fetch -q --depth 1 --filter=blob:none origin "$ASSETS_COMMIT"
+		git -C "$TMP/assets" checkout -q FETCH_HEAD
+		A="$TMP/assets/assets"
 	fi
-	[ -f "$TMP/860.rar" ] && bsdtar -xf "$TMP/860.rar" -C "$TMP"
-	cp "$TMP/860/Tibia.dat" "$TMP/860/Tibia.spr" "$TMP/860/Tibia.otfi" "$DEST/data/things/860/"
+	rm -rf "$G" && mkdir -p "$G"
+	cp "$A"/catalog-content.json "$A"/appearances-*.dat "$A"/staticdata-*.dat "$A"/sprites-*.bmp.lzma "$G/"
+	echo "$ASSETS_COMMIT" > "$G/.commit"
+	echo "   $(ls "$G" | grep -c '^sprites-') folhas de sprites instaladas."
 fi
-# itens com desenho proprio do FolgaOt (o servidor ja conhece esses ids no items.otb)
-# mochila da LootFOC: item 37360 do cliente (57360 no servidor), com as marcacoes da jewelled backpack
-python3 "$DIR/../tools/sprite_item_novo.py" "$DEST/data/things/860" "$DIR/folgaot_sprites/mochila_lootfoc.rgba" 5801 37360
-# santuario de imbuement (25060): sem "usar com", para o clique abrir a janela direto (igual ao items.otb do servidor)
-python3 "$DIR/../tools/ajustar_dat.py" "$DEST/data/things/860" multiuse 25060
+# os graficos antigos (8.60) nao sao mais usados
+rm -rf "$DEST/data/things/860"
 
 VERSAO_FOLGAOT="$(git -c safe.directory='*' -C "$DIR/.." log -1 --format='%h %cd' --date=format:'%d/%m/%Y %H:%M' 2>/dev/null || echo '?')"
 echo "$VERSAO_FOLGAOT" > "$DEST/folgaot-versao.txt"

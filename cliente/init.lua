@@ -10,7 +10,7 @@ Services = {
     --createAccount = "http://localhost/clientcreateaccount.php", --./client_entergame -- createAccount.lua
     --getCoinsUrl = "http://localhost/?subtopic=shop&step=terms", --./game_market
     clientAssets = {
-        enabled = false, -- FolgaOt: 8.60 usa o Tibia.dat/Tibia.spr em data/things/860
+        enabled = false, -- FolgaOt: os graficos do Tibia 15.25 vem do montar-cliente.sh (data/things/1525)
         repository = "dudantas/tibia-client",
         installSounds = true,
         strictManifestSha256 = true,

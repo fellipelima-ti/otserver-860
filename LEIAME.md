@@ -776,6 +776,29 @@ valem. A estátua é criada pelo servidor ao ligar; posição, tempos e "só VIP
 | `/coins Nome, 1000` | dá FolgaCoins (FOC) |
 | `/i crystal coin, 100` | cria um item (aqui: 100 crystal coins) |
 
+## Gráficos do Tibia atual (cliente)
+
+O cliente usa os gráficos do Tibia 15.25 (assets em `data/things/1525`) com o protocolo 8.60 do servidor. Os ids de item, roupa e
+efeito do servidor já são os do Tibia atual, então o mapa e os itens aparecem certos (só 48 itens do mapa, de enfeite, não existem no 15).
+
+- O OTClient Redemption 4.2 precisa de um patch (`cliente/otclient/folgaot-graficos15.patch`): o recurso `GameProtobufAssets` faz o
+  cliente 8.60 ler os gráficos novos. O `.exe` é compilado pelo GitHub Actions (`.github/workflows/cliente-otclient.yml`, roda sozinho
+  quando o patch muda, ou pelo botão "Run workflow") e fica no Release `cliente-otclient` do repositório.
+- O `montar-cliente.sh` (e o `publicar-cliente.sh`) baixa esse `.exe`, aplica a parte Lua do patch nos módulos e baixa os gráficos do
+  repositório `dudantas/tibia-client` (branch version-15.25, ~100 MB).
+- `tools/ajustar_appearances.py`: muda marcações dos itens no `appearances-*.dat` (ex.: tirar o "usar com").
+
+## Magias (como no Tibia atual)
+
+Cada magia tem a sua recarga e a do grupo dela (ataque, cura, suporte e os grupos secundários focus, crippling, special,
+ultimate strikes e great beams), como no Tibia atual: depois de um *exori gran con* você pode usar outra magia de ataque 2 s depois,
+mas o *exori gran con* só volta em 8 s. Antes, no 8.60, a recarga de uma magia bloqueava todas as outras do mesmo tipo.
+
+- Servidor: condições `CONDITION_SPELLCOOLDOWN` (subId = id da magia) e `CONDITION_SPELLGROUPCOOLDOWN` (subId = grupo).
+- `data/spells/spells.xml`: atributos `spellid`, `group`, `secondarygroup`, `groupcooldown` e `secondarygroupcooldown`.
+- `data/scripts/spells/tibia_atual.lua`: tabela `OFICIAL` com os valores do Canary (id, grupos, recargas, level e mana); avatares com 15 min.
+- Expose Weakness (*exori moe*) e Sap Strength (*exori kor*) do sorcerer: +5% de dano recebido / -10% de dano causado nos monstros, 16 s.
+
 ## Hospedagem (VPS)
 
 Recomendado: VPS com Ubuntu 22.04/24.04, **8 GB de RAM**, 2–4 vCPU, 50 GB NVMe, datacenter em São Paulo.
@@ -792,9 +815,9 @@ Rodar de novo atualiza o servidor (o banco não é apagado).
 quantidade e chance), com busca por monstro ou item. Os dados e as imagens ficam em `site/bestiario/`; depois de mudar
 monstros ou loot, gere de novo com `python3 tools/gerar_bestiario.py <Tibia.dat> <Tibia.spr>` e rode o `./instalar-site.sh`.
 
-**Desenho da LootFOC:** a LootFOC tem desenho próprio (saco medieval vermelho e preto com o F dourado do FolgaOt): item 57360 no
-servidor e 37360 no cliente. O desenho fica em `cliente/folgaot_sprites/mochila_lootfoc.png` (e `.rgba`, 32x32), e o
-`montar-cliente.sh` põe o item no Tibia.dat/Tibia.spr com `tools/sprite_item_novo.py` (se o cliente já tiver o item com outro desenho, ele troca o desenho). As LootFOCs antigas (jewelled backpack)
+**Desenho da LootFOC:** item 57360 no servidor. Com os gráficos do Tibia 15 o cliente usa o desenho da *adventurer backpack*
+(53074 no cliente; o 37360 do Tibia 15 é uma cadeira). O desenho próprio antigo (saco vermelho e preto com o F dourado) continua em
+`cliente/folgaot_sprites/mochila_lootfoc.png` e só servia no cliente 8.60 (`tools/sprite_item_novo.py`). As LootFOCs antigas (jewelled backpack)
 viram a mochila nova quando o jogador loga, com tudo dentro. Imagem grande para o site: `site/templates/folgaot/images/lootfoc.png`.
 
 **Página Itens** (menu Biblioteca): todos os equipamentos do jogo separados por categoria (capacetes, armaduras, calças,
