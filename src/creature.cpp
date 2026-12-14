@@ -769,6 +769,19 @@ bool Creature::dropCorpse(Creature* lastHitCreature, Creature* mostDamageCreatur
 		if (corpse) {
 			g_game.internalAddItem(tile, corpse, INDEX_WHEREEVER, FLAG_NOLIMIT);
 			g_game.startDecay(corpse);
+
+			// FolgaOt: corpo de monstro sem decomposicao no items.xml (o mesmo item serve de enfeite no mapa)
+			// some depois de 10 minutos, para nao acumular corpos
+			if (getMonster() && Item::items[corpse->getID()].decayTime == 0 && !corpse->isRemoved()) {
+				corpse->incrementReferenceCounter();
+				g_scheduler.addEvent(createSchedulerTask(10 * 60 * 1000, [corpse]() {
+					Cylinder* parent = corpse->getParent();
+					if (!corpse->isRemoved() && parent && parent == corpse->getTile()) {
+						g_game.internalRemoveItem(corpse);
+					}
+					g_game.ReleaseItem(corpse);
+				}));
+			}
 		}
 
 		//scripting event - onDeath

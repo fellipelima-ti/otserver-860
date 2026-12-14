@@ -793,6 +793,16 @@ efeito do servidor já são os do Tibia atual, então o mapa e os itens aparecem
   vazias que roubavam essas teclas da barra (`cliente/mods/folgaot/folgaot.lua`). Quem já tinha a barra configurada pode voltar ao
   padrão em Opções > Hotkeys.
 
+## Corpos dos monstros (tempo para sumir)
+
+Os corpos seguem as etapas do Tibia atual: corpo fresco 10 s, depois 5 min, 5 min e 1 min (cerca de 11 min no total). Antes, as
+etapas vindas das conversões estavam embaralhadas e alguns corpos levavam até 70 min (rotworm 55 min, dragon 40 min).
+
+- `tools/corpos_tibia.py <items.xml do Canary> aplicar`: refaz `duration` e `decayTo` das etapas de todos os corpos usados por
+  monstros, com os tempos do Canary (ponte pelo client id do `items.otb`). Rode de novo se importar monstros novos.
+- Corpos sem decomposição no `items.xml` (Dark Knight, bosses de Ferumbras, Lava Lurker... o mesmo item serve de enfeite no mapa)
+  somem 10 min depois da morte do monstro (`src/creature.cpp`).
+
 ## Magias (como no Tibia atual)
 
 Cada magia tem a sua recarga e a do grupo dela (ataque, cura, suporte e os grupos secundários focus, crippling, special,
