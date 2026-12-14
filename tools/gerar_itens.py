@@ -4,6 +4,7 @@ FolgaOt - gera os dados e as imagens da pagina "Itens" do site.
 
 Uso (na pasta do servidor):
   python3 tools/gerar_itens.py <Tibia.dat> <Tibia.spr>
+  python3 tools/gerar_itens.py <pasta data/things/1525>      (graficos do Tibia 15, tools/sprites15.py)
 
 Le todos os equipamentos do servidor (data/items/items.xml: slotType e weaponType), com ataque, defesa, armadura,
 alcance, bonus de skill, protecoes e o level/vocacao para usar (data/movements/movements.xml, data/weapons/weapons.xml
@@ -102,11 +103,15 @@ def requisitos():
 		vocs = {VOCS[v.lower()] for v in re.findall(r'<vocation name="([^"]+)"', m.group(4) or '') if v.lower() in VOCS}
 		juntar(int(m.group(1)), int(lv.group(1)) if lv else 0, vocs)
 	novos = open('data/scripts/movements/folgaot_itens_novos.lua', encoding='latin-1').read()
+	if os.path.exists('data/scripts/movements/folgaot_itens_tibia15.lua'):
+		novos += open('data/scripts/movements/folgaot_itens_tibia15.lua', encoding='latin-1').read()
 	for m in re.finditer(r'registrar\("equip", "\w+", (\d+), \{([^}]*)\}, \{([^}]*)\}\)', novos):
 		vocs = {VOCS[v.lower()] for v in re.findall(r'"([^"]+)"', m.group(2)) if v.lower() in VOCS}
 		for i in re.findall(r'\d+', m.group(3)):
 			juntar(int(i), int(m.group(1)), vocs)
 	var = open('data/scripts/weapons/folgaot_varinhas_novas.lua', encoding='latin-1').read()
+	if os.path.exists('data/scripts/weapons/folgaot_varinhas_tibia15.lua'):
+		var += open('data/scripts/weapons/folgaot_varinhas_tibia15.lua', encoding='latin-1').read()
 	for m in re.finditer(r'varinha\((\d+), (\d+), \d+, \d+, \d+, "\w*", \{([^}]*)\}\)', var):
 		vocs = {VOCS[v.lower()] for v in re.findall(r'"([^"]+)"', m.group(3)) if v.lower() in VOCS}
 		juntar(int(m.group(1)), int(m.group(2)), vocs)
@@ -120,6 +125,8 @@ def danos_varinhas():
 	for m in re.finditer(r'<wand id="(\d+)"[^>]*?min="(\d+)" max="(\d+)" type="(\w+)"', t):
 		d[int(m.group(1))] = (int(m.group(2)), int(m.group(3)), m.group(4))
 	var = open('data/scripts/weapons/folgaot_varinhas_novas.lua', encoding='latin-1').read()
+	if os.path.exists('data/scripts/weapons/folgaot_varinhas_tibia15.lua'):
+		var += open('data/scripts/weapons/folgaot_varinhas_tibia15.lua', encoding='latin-1').read()
 	for m in re.finditer(r'varinha\((\d+), \d+, \d+, (\d+), (\d+), "(\w*)"', var):
 		d[int(m.group(1))] = (int(m.group(2)), int(m.group(3)), m.group(4))
 	return d
@@ -156,10 +163,14 @@ def num(a, k):
 
 
 def main():
-	if len(sys.argv) < 3:
+	if len(sys.argv) < 2 or (len(sys.argv) < 3 and not os.path.isdir(sys.argv[1])):
 		print(__doc__)
 		sys.exit(1)
-	s = Sprites(sys.argv[1], sys.argv[2])
+	if os.path.isdir(sys.argv[1]):
+		from sprites15 import Sprites15
+		s = Sprites15(sys.argv[1])
+	else:
+		s = Sprites(sys.argv[1], sys.argv[2])
 	os.makedirs(SAIDA + '/img', exist_ok=True)
 	for f in glob.glob(SAIDA + '/img/*'):
 		os.remove(f)
