@@ -686,7 +686,9 @@ desenho: `tools/estender_itens15.py` pôs no servidor os 4.185 itens do Tibia 15
 appearances; cliente até 45535 = +20000, acima = −30000), o `importar_mapa_todo.py` trouxe mais 312.814 pisos (Marapur, Candia,
 Silvertides, Moonfall e as áreas de caça novas) e o `importar_monstros.py --so-novos --bloco "MONSTROS CANARY 3"` trouxe 49
 monstros (Inferniarchs, Boar Man, Crape Man, Rhindeer, Carnivostrich, Mega Dragon, Darklight...) com 3.623 spawns.
-A cidade 24 (Rathleton), que tinha casas mas não estava no mapa, voltou.
+A cidade 24 (Rathleton), que tinha casas mas não estava no mapa, voltou. NPCs das áreas novas: `tools/converter_npcs_canary.py` (aceita a pasta
+data/things/1525) trouxe 27 NPCs (spawns no bloco "NPCS CANARY 2"). Atenção: rodar o conversor de novo refaz todos os NPCs
+já convertidos e desfaz ajustes feitos à mão (Captain Haba, Aurita...): guarde só os arquivos novos, como foi feito aqui.
 
 Comandos: `!hazard`, `!hazard <nível>`. Script: `data/scripts/helblazer/hazard.lua`.
 

@@ -3,7 +3,7 @@
 FolgaOt - converte NPCs do Canary (opentibiabr) para o nosso TFS 1.5.
 
 Uso (na pasta do servidor, depois de tools/portar_quests_canary.py):
-  python3 tools/converter_npcs_canary.py <pasta do canary> <Tibia.dat do cliente> [roupas_vazias.pkl]
+  python3 tools/converter_npcs_canary.py <pasta do canary> <Tibia.dat do cliente ou pasta data/things/1525> [roupas_vazias.pkl]
 
 - Pega os NPCs do Canary que nao temos (pelo nome e pelo lugar: a ate 3 sqm de um NPC nosso e o mesmo, so com o nome
   traduzido) e cujo lugar no mapa do Canary existe no nosso mapa;
@@ -33,7 +33,7 @@ SPAWN = 'data/world/forgotten-spawn.xml'
 MAPA = 'data/world/forgotten.otbm'
 BASE_NOVOS = 62000
 # dependem de coisas do Canary que nao temos (TOWNS_LIST, arquivos extras, tabelas de itens do Dawnport)
-PULAR = {'alesar', 'captain dreadnought', 'oressa', 'towncryer'}
+PULAR = {'alesar', 'captain dreadnought', 'oressa', 'towncryer', 'charos'}
 
 CONTEXTOS = [
 	r'getItemById\(\s*', r'Game\.createItem\(\s*', r':createItem\(\s*', r'transform\(\s*', r':removeItem\(\s*',
@@ -72,8 +72,15 @@ def outfits_por_nome(corpo):
 def main():
 	canary, dat = sys.argv[1], sys.argv[2]
 	vazias = pickle.load(open(sys.argv[3], 'rb')) if len(sys.argv) > 3 else set()
-	with open(dat, 'rb') as f:
-		max_outfit = struct.unpack('<IHHHH', f.read(12))[2]
+	if os.path.isdir(dat):  # pasta dos graficos do Tibia 15 (data/things/1525)
+		import importlib.util
+		spec = importlib.util.spec_from_file_location('im', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'importar_monstros.py'))
+		im = importlib.util.module_from_spec(spec)
+		spec.loader.exec_module(im)
+		max_outfit = im.max_roupa(dat)
+	else:
+		with open(dat, 'rb') as f:
+			max_outfit = struct.unpack('<IHHHH', f.read(12))[2]
 	_, _, c2s, _ = ler_otb('data/items/items.otb')
 
 	def conv(n):

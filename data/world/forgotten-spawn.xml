@@ -235901,4 +235901,87 @@
 		<monster name="Wandering Pillar" x="0" y="0" z="15" spawntime="60" />
 	</spawn>
 	<!-- MONSTROS CANARY 3 FIM -->
+	<!-- NPCS CANARY 2 INICIO -->
+	<spawn centerx="31986" centery="32157" centerz="7" radius="2">
+		<npc name="An Orc Guard" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="32216" centery="31700" centerz="7" radius="2">
+		<npc name="Arkarra" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33021" centery="32109" centerz="6" radius="2">
+		<npc name="Bob The Worker" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33028" centery="32097" centerz="6" radius="2">
+		<npc name="Chuck The Worker" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="32190" centery="32293" centerz="7" radius="2">
+		<npc name="Cledwyn" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="32197" centery="32292" centerz="6" radius="2">
+		<npc name="Emael" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="32940" centery="32030" centerz="7" radius="2">
+		<npc name="Eustacio" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33348" centery="31687" centerz="7" radius="2">
+		<npc name="Gladys" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33030" centery="32103" centerz="6" radius="2">
+		<npc name="Jack The Worker" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33066" centery="32530" centerz="6" radius="2">
+		<npc name="Jean Pierre" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="32204" centery="32292" centerz="6" radius="2">
+		<npc name="Jorge" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="32193" centery="32297" centerz="6" radius="2">
+		<npc name="Kepar" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="32024" centery="32195" centerz="7" radius="2">
+		<npc name="Lee'Delle" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="32226" centery="31704" centerz="7" radius="2">
+		<npc name="Lothar" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="32015" centery="32197" centerz="7" radius="2">
+		<npc name="Loui" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33778" centery="32837" centerz="6" radius="2">
+		<npc name="Nipuna" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="33016" centery="32100" centerz="6" radius="2">
+		<npc name="Norman The Foreman" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="32883" centery="32113" centerz="6" radius="2">
+		<npc name="Ottokar" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="32318" centery="31937" centerz="7" radius="2">
+		<npc name="Penny" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="32071" centery="31882" centerz="5" radius="2">
+		<npc name="Plunderpurse" x="0" y="0" z="5" spawntime="60" />
+	</spawn>
+	<spawn centerx="32209" centery="32297" centerz="7" radius="2">
+		<npc name="Rotem Valos" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33312" centery="31836" centerz="7" radius="2">
+		<npc name="Servant Sentry" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33277" centery="31756" centerz="5" radius="2">
+		<npc name="Sister Of Jack" x="0" y="0" z="5" spawntime="60" />
+	</spawn>
+	<spawn centerx="33822" centery="32773" centerz="4" radius="2">
+		<npc name="Sundara" x="0" y="0" z="4" spawntime="60" />
+	</spawn>
+	<spawn centerx="32200" centery="32304" centerz="6" radius="2">
+		<npc name="Yana" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="32022" centery="32202" centerz="6" radius="2">
+		<npc name="Zerbrus" x="0" y="0" z="6" spawntime="60" />
+	</spawn>
+	<spawn centerx="32192" centery="32299" centerz="7" radius="2">
+		<npc name="Zethra" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<!-- NPCS CANARY 2 FIM -->
 </spawns>
