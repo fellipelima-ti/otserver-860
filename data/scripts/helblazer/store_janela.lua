@@ -315,10 +315,24 @@ local function montar()
 	end
 	ofertas["Casa"] = nil
 
-	-- Outfits completos (com os 2 addons, para os dois sexos)
+	-- Outfits completos (com os 2 addons, para os dois sexos), divididos por letra: cada categoria vai numa mensagem
+	-- para o cliente e ela tem tamanho maximo (8 KB)
 	categoria("Outfits", 14, CAT_MONTARIA)
+	local faixasOutfit = {{"Outfits A-C", "a", "c"}, {"Outfits D-G", "d", "g"}, {"Outfits H-P", "h", "p"}, {"Outfits Q-Z", "q", "z"}}
+	for _, f in ipairs(faixasOutfit) do
+		categoria(f[1], 14, CAT_MONTARIA, "Outfits")
+	end
+	local function faixaOutfit(nome)
+		local letra = nome:sub(1, 1):lower()
+		for _, f in ipairs(faixasOutfit) do
+			if letra >= f[2] and letra <= f[3] then
+				return f[1]
+			end
+		end
+		return faixasOutfit[#faixasOutfit][1]
+	end
 	for _, o in ipairs(SC.outfits or {}) do
-		oferta("Outfits", CAT_MONTARIA, "Outfit " .. o[1], o[2], o[4], 1,
+		oferta(faixaOutfit(o[1]), CAT_MONTARIA, "Outfit " .. o[1], o[2], o[4], 1,
 			"Outfit " .. o[1] .. " completo, com os 2 addons, para personagem masculino e feminino.\n\nTroque na janela de outfits (Ctrl+O).",
 			function(player)
 				if player:hasOutfit(o[2], 3) and player:hasOutfit(o[3], 3) then
@@ -330,6 +344,8 @@ local function montar()
 				return true
 			end)
 	end
+	-- a categoria "Outfits" so agrupa as subcategorias
+	ofertas["Outfits"] = nil
 
 	-- Utilidades
 	categoria("Utilidades", 17, CAT_EXTRA)
@@ -364,7 +380,7 @@ local function montar()
 
 	-- Montarias (divididas por letra: a mensagem para o cliente tem tamanho maximo)
 	categoria("Montarias", 14, CAT_MONTARIA)
-	local faixas = {{"Montarias A-D", "a", "d"}, {"Montarias E-L", "e", "l"}, {"Montarias M-R", "m", "r"}, {"Montarias S-Z", "s", "z"}}
+	local faixas = {{"Montarias A-B", "a", "b"}, {"Montarias C-F", "c", "f"}, {"Montarias G-L", "g", "l"}, {"Montarias M-R", "m", "r"}, {"Montarias S-T", "s", "t"}, {"Montarias U-Z", "u", "z"}}
 	for _, f in ipairs(faixas) do
 		categoria(f[1], 14, CAT_MONTARIA, "Montarias")
 	end

@@ -799,6 +799,10 @@ efeito do servidor já são os do Tibia atual, então o mapa e os itens aparecem
   sistema 21 (`CLIENTOS_FOLGAOT15`) e recebe o efeito com 2 bytes; quem ainda usa o cliente 8.60 recebe um efeito parecido
   (`efeitoParecido` em `src/protocolgame.cpp`). Os nomes novos (`CONST_ME_PINK_ENERGY_SPARK`, `CONST_ANI_DIAMONDARROW`...) valem no Lua
   e nos arquivos de monstro.
+- Roupas e montarias do Tibia 15: +98 roupas (outfits.xml, entre `TIBIA 15 INICIO/FIM`) e +33 montarias (ids 204-236).
+  As montarias entram sozinhas na Store; das roupas, as de Store do Canary entram na Store (preço do Canary / 3) e as de
+  quest que nenhuma quest daqui dá também (350 FOC). Na Store, Outfits e Montarias são divididos por letra: cada categoria
+  vai numa mensagem para o cliente e ela tem no máximo 8 KB (`Player.sendExtendedOpcode` avisa no console se passar).
 - `tools/ajustar_appearances.py`: `sincronizar` deixa empilhável/fluido/poça iguais ao `items.otb` (no Tibia 15 ~200 itens, como ossos e lixo, viraram empilháveis; sem isso o mapa se desencontra) e `semmultiuse` tira o "usar com".
 
 - Atalhos como no Tibia atual: a barra de ações usa F1–F12 e Shift+F1–F12 (barra 1) e Ctrl+F1–F12 (barra 2), com chat ligado ou

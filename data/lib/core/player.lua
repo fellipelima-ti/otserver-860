@@ -111,6 +111,11 @@ function Player.sendExtendedOpcode(self, opcode, buffer)
 		return false
 	end
 
+	-- FolgaOt: texto maior que 8 KB nao cabe (o servidor nao grava a string e o cliente leria lixo ate o fim do pacote)
+	if #buffer > 8190 then
+		print(string.format("[Aviso] sendExtendedOpcode %d: mensagem de %d bytes (maximo 8190) nao foi enviada para %s", opcode, #buffer, self:getName()))
+		return false
+	end
 	local networkMessage = NetworkMessage()
 	networkMessage:addByte(0x32)
 	networkMessage:addByte(opcode)
