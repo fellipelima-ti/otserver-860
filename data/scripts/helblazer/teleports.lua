@@ -38,6 +38,18 @@ HELBLAZER_DESTINOS = {
 	{ nome = "dragons",  pos = Position(151, 577, 6),  level = 70,  preco = 500 },
 	{ nome = "vampires", pos = Position(146, 488, 13), level = 80,  preco = 500 },
 	{ nome = "demons",   pos = Position(193, 649, 13), level = 130, preco = 1000 },
+	-- Hunts do Tibia atual (areas novas com os graficos do Tibia 15)
+	{ nome = "iksupan", pos = Position(34041, 31815, 9), level = 60, preco = 300 },
+	{ nome = "candia", pos = Position(33396, 32147, 8), level = 150, preco = 1000 },
+	{ nome = "rhindeers", pos = Position(33765, 32572, 7), level = 250, preco = 1500 },
+	{ nome = "sineaters", pos = Position(33831, 32361, 7), level = 300, preco = 2000 },
+	{ nome = "wardragons", pos = Position(33256, 31123, 13), level = 300, preco = 2000 },
+	{ nome = "marapur", pos = Position(33727, 32520, 10), level = 350, preco = 2500 },
+	{ nome = "inferniarchs", pos = Position(33836, 32347, 9), level = 400, preco = 3000 },
+	{ nome = "carcacas", pos = Position(34054, 31705, 14), level = 650, preco = 5000 },
+	{ nome = "fungos", pos = Position(33874, 31711, 14), level = 650, preco = 5000 },
+	{ nome = "darklight", pos = Position(33851, 31874, 14), level = 700, preco = 5000 },
+	{ nome = "pilares", pos = Position(34043, 31877, 14), level = 700, preco = 5000 },
 }
 
 -- ===================== Portais fisicos =====================
