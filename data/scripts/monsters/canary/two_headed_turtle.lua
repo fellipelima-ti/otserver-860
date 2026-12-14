@@ -5,7 +5,7 @@ local monster = {}
 monster.description = "a two-headed turtle"
 monster.experience = 2930
 monster.outfit = {
-	lookType = 1054, -- a original do Canary nao tem desenho no nosso cliente
+	lookType = 1535,
 }
 
 monster.raceId = 2258

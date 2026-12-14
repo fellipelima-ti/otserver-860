@@ -5,7 +5,7 @@ local monster = {}
 monster.description = "The Monster"
 monster.experience = 30000
 monster.outfit = {
-	lookType = 357,
+	lookType = 1600,
 }
 
 monster.bosstiary = {

@@ -683,8 +683,8 @@ Para subir o nível máximo: derrotar o boss **The Primal Menace** (portal no sa
 bosses) jogando no nível máximo; na luta ele chama feras primais que viram Fungosaurus.
 Comandos: `!hazard`, `!hazard <nível>`. Script: `data/scripts/helblazer/hazard.lua`.
 
-Monstros do Canary cuja aparência está em branco no nosso Tibia.spr (os primais, Naga, Makara...) usam uma aparência
-parecida (`APARENCIA_SUBSTITUTA` em `tools/importar_monstros.py`), e os que não tinham corpo desenhável ganharam um
+Com os gráficos do Tibia 15 os monstros do Canary usam a aparência original (os primais, Naga, Makara, Doctor Marrow...;
+antes usavam uma parecida), e os que não tinham corpo desenhável ganharam um
 corpo do 8.60 da mesma raça (`CORPO_PADRAO`); sem corpo, o monstro não dava loot.
 
 ## Imbuements
@@ -799,6 +799,8 @@ efeito do servidor já são os do Tibia atual, então o mapa e os itens aparecem
   sistema 21 (`CLIENTOS_FOLGAOT15`) e recebe o efeito com 2 bytes; quem ainda usa o cliente 8.60 recebe um efeito parecido
   (`efeitoParecido` em `src/protocolgame.cpp`). Os nomes novos (`CONST_ME_PINK_ENERGY_SPARK`, `CONST_ANI_DIAMONDARROW`...) valem no Lua
   e nos arquivos de monstro.
+- Avatares (Steel, Light, Nature, Storm) com a roupa de avatar do Tibia atual e familiares com a aparência oficial
+  (Grovebeast, Skullfrost, Emberwing, Thundergiant).
 - Roupas e montarias do Tibia 15: +98 roupas (outfits.xml, entre `TIBIA 15 INICIO/FIM`) e +33 montarias (ids 204-236).
   As montarias entram sozinhas na Store; das roupas, as de Store do Canary entram na Store (preço do Canary / 3) e as de
   quest que nenhuma quest daqui dá também (350 FOC). Na Store, Outfits e Montarias são divididos por letra: cada categoria

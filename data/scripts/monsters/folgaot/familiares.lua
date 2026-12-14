@@ -1,9 +1,10 @@
 -- FolgaOt: familiares invocados pelas magias "Summon ... Familiar" (data/scripts/spells/tibia_atual.lua)
 local FAMILIARES = {
-	{"Familiar do Druida", 52, COMBAT_ICEDAMAGE, CONST_ANI_SMALLICE, CONST_ME_ICEATTACK},
-	{"Familiar do Cavaleiro", 73, COMBAT_PHYSICALDAMAGE, nil, CONST_ME_DRAWBLOOD},
-	{"Familiar do Paladino", 129, COMBAT_HOLYDAMAGE, CONST_ANI_SMALLHOLY, CONST_ME_HOLYDAMAGE},
-	{"Familiar do Feiticeiro", 130, COMBAT_FIREDAMAGE, CONST_ANI_FIRE, CONST_ME_FIREATTACK},
+	-- aparencias oficiais do Tibia atual: Grovebeast, Skullfrost, Emberwing e Thundergiant
+	{"Familiar do Druida", 993, COMBAT_ICEDAMAGE, CONST_ANI_SMALLICE, CONST_ME_ICEATTACK},
+	{"Familiar do Cavaleiro", 991, COMBAT_PHYSICALDAMAGE, nil, CONST_ME_DRAWBLOOD},
+	{"Familiar do Paladino", 992, COMBAT_HOLYDAMAGE, CONST_ANI_SMALLHOLY, CONST_ME_HOLYDAMAGE},
+	{"Familiar do Feiticeiro", 994, COMBAT_FIREDAMAGE, CONST_ANI_FIRE, CONST_ME_FIREATTACK},
 }
 
 for _, f in ipairs(FAMILIARES) do
@@ -12,7 +13,7 @@ for _, f in ipairs(FAMILIARES) do
 	local monster = {}
 	monster.description = "um " .. nome:lower()
 	monster.experience = 0
-	monster.outfit = {lookType = look, lookHead = 79, lookBody = 94, lookLegs = 79, lookFeet = 94}
+	monster.outfit = {lookType = look}
 	monster.health = 3000
 	monster.maxHealth = 3000
 	monster.race = "blood"

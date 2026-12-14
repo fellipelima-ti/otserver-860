@@ -3,7 +3,7 @@
 FolgaOt - traz monstros do Canary (opentibiabr) e os spawns deles nas cidades importadas.
 
 Uso (na pasta do servidor, depois de tools/estender_itens.py e tools/cidades_canary.sh):
-  python3 tools/importar_monstros.py <pasta do canary> <Tibia.dat do cliente> --area x0 y0 x1 y1 [--area ...]
+  python3 tools/importar_monstros.py <pasta do canary> <Tibia.dat do cliente ou pasta data/things/1525> --area x0 y0 x1 y1 [--area ...]
   python3 tools/importar_monstros.py <pasta do canary> <Tibia.dat do cliente> --monstro "Sphinx" [--monstro ...]
 
 - Para cada monstro que aparece nos spawns do Canary dentro das areas:
@@ -30,9 +30,7 @@ SAIDA = 'data/scripts/monsters/canary'
 SPAWN = 'data/world/forgotten-spawn.xml'
 # corpo do 8.60 por raca (behemoth, giant spider, lich, demon, energy elemental)
 # aparencias que existem no Tibia.dat mas estao em branco no Tibia.spr do nosso cliente: trocadas por uma parecida
-APARENCIA_SUBSTITUTA = {'Gore Horn': 1213, 'Hulking Prehemoth': 1039, 'Sabretooth': 1040, 'Emerald Tortoise': 1052, 'Two-Headed Turtle': 1054, 'Undertaker': 1272, 'Nighthunter': 1046, 'Stalking Stalk': 1364, 'Mantosaurus': 1125, 'Headpecker': 1188, 'Noxious Ripptor': 1129, 'Gorerilla': 1313, 'Shrieking Cry-Stal': 1365, 'Mercurial Menace': 1314, 'Sulphider': 1344, 'Sulphur Spouter': 1412, 'Fungosaurus': 1309, 'Plunder Patriarch': 1260, 'The Primal Menace': 1214, 'Jungle Moa': 1190, 'Parder': 1290, 'Makara': 1396, 'Foam Stalker': 1397, 'Naga Archer': 1183, 'Naga Warrior': 1184,
-	# Cradle of Monsters (aparencias de 2023 que o nosso cliente nao tem)
-	'Doctor Marrow': 130, 'The Monster': 357}
+APARENCIA_SUBSTITUTA = {}  # com os graficos do Tibia 15 o cliente desenha todas as aparencias do Canary
 # monstro que e um objeto (lookTypeEx) com item que o nosso cliente nao desenha: id do NOSSO servidor no lugar
 ITEM_SUBSTITUTO = {'Alchemist Container': 5513}  # distilling machine
 CORPO_PADRAO = {'blood': 5999, 'venom': 5977, 'undead': 6028, 'fire': 5995, 'energy': 8966}
@@ -185,6 +183,21 @@ def achar_arquivos(canary):
 	return arq
 
 
+def max_roupa(dat):
+	"""maior roupa que o cliente desenha: Tibia.dat (8.60) ou a pasta dos graficos do Tibia 15 (appearances-*.dat)"""
+	if os.path.isdir(dat):
+		import glob
+		from ajustar_appearances import campos
+		arq = [x for x in glob.glob(os.path.join(dat, 'appearances-*.dat')) if not x.endswith('.lzma')][0]
+		maior = 0
+		for f, t, v, raw in campos(open(arq, 'rb').read()):
+			if f == 2:
+				maior = max(maior, next((v2 for f2, t2, v2, r2 in campos(v) if f2 == 1), 0))
+		return maior
+	with open(dat, 'rb') as f:
+		return struct.unpack('<IHHHH', f.read(12))[2]
+
+
 def main():
 	ap = argparse.ArgumentParser()
 	ap.add_argument('canary')
@@ -195,8 +208,7 @@ def main():
 	a = ap.parse_args()
 	if a.monstro:
 		arquivos = achar_arquivos(a.canary)
-		with open(a.dat, 'rb') as f:
-			conv = Conversor(a.canary, struct.unpack('<IHHHH', f.read(12))[2])
+		conv = Conversor(a.canary, max_roupa(a.dat))
 		os.makedirs(SAIDA, exist_ok=True)
 		for nome in a.monstro:
 			original, texto = arquivos[nome.lower()]
@@ -209,8 +221,7 @@ def main():
 			print('  %s -> %s/%s' % (original, SAIDA, f))
 		if not a.area:
 			return
-	with open(a.dat, 'rb') as f:
-		max_outfit = struct.unpack('<IHHHH', f.read(12))[2]
+	max_outfit = max_roupa(a.dat)
 
 	spawns = []
 	for sp in ET.parse(a.canary + '/data-otservbr-global/world/otservbr-monster.xml').getroot():

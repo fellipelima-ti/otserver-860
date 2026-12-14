@@ -525,12 +525,12 @@ end
 
 -- Avatares como no Canary (estagio maximo da Wheel), cooldown de 15 minutos no FolgaOt: 15 s transformado, 15% menos dano recebido,
 -- todo ataque e critico (+15% de dano), level 300, recarga de 15 minutos. Efeitos: data/scripts/helblazer/magias_efeitos.lua
--- (o cliente nao tem as roupas de avatar do Tibia atual: vira um monstro epico do tema de cada vocacao)
+-- Com os graficos do Tibia 15 o personagem vira o avatar de verdade (mesmas roupas do Canary)
 for _, a in ipairs({
-	{"Avatar of Nature", "uteta res dru", vocs("druid"), 1121, 2200},  -- Plagueroot
-	{"Avatar of Steel", "uteta res eq", vocs("knight"), 1213, 800},    -- Gore Horn
-	{"Avatar of Light", "uteta res sac", vocs("paladin"), 1197, 1500}, -- Urmahlullu the Immaculate
-	{"Avatar of Storm", "uteta res ven", vocs("sorcerer"), 290, 2200}, -- Energy Overlord
+	{"Avatar of Nature", "uteta res dru", vocs("druid"), 1596, 2200},
+	{"Avatar of Steel", "uteta res eq", vocs("knight"), 1593, 800},
+	{"Avatar of Light", "uteta res sac", vocs("paladin"), 1594, 1500},
+	{"Avatar of Storm", "uteta res ven", vocs("sorcerer"), 1595, 2200},
 }) do
 	local nome, palavras, vv, look, manaAvatar = unpack(a)
 	local s = Spell(SPELL_INSTANT)
