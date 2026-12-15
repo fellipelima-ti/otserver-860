@@ -185,6 +185,7 @@ $folgaUri = trim(explode('?', URI)[0] ?? '', '/');
 			<h3>Só no FolgaOt</h3>
 			<a class="fo-link" href="<?php echo getLink('vip'); ?>">&#9813; VIP e cidade VIP Rhyves</a>
 			<a class="fo-link" href="<?php echo getLink('bazar'); ?>">&#9878; Bazar de personagens</a>
+			<a class="fo-link" href="<?php echo getLink('mercado'); ?>">&#9878; Mercado: itens a venda</a>
 			<a class="fo-link" href="<?php echo getLink('eventos'); ?>">&#9790; Invasões e Lua Vermelha</a>
 			<a class="fo-link" href="<?php echo getLink('rankings'); ?>">&#9819; Rankings: bosses, arena, conquistas</a>
 			<a class="fo-link" href="<?php echo getLink('bosses'); ?>">&#9760; Bosses com baú de recompensa</a>

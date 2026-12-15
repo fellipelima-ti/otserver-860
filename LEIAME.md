@@ -843,6 +843,13 @@ Undead Cavebear, Zushuka, as hordas de orcs, minotauros, piratas, dragões... Ca
 em média 3x mais espaçado que no Canary (uma raid a cada ~25 min no servidor). GM: `Game.startRaid("Orshabaal")`.
 `tools/importar_raids.py <pasta do canary>` refaz a lista (só entra raid com todos os monstros e o lugar no nosso mapa).
 
+## Mercado no site
+
+Página **Mercado** (Comunidade): todas as ofertas do Mercado do jogo (tabela `player_shop_items`), com imagem, nome, quantidade,
+preço (gold ou coins) e vendedor, busca, filtro de moeda e ordem por preço, mais as últimas vendas. Só consulta: comprar e vender
+continua no depot (`!mercado`). Nomes e imagens de todos os itens que podem ser pegos: `python3 tools/gerar_mercado.py <assets do
+Tibia 15>` (grava `site/mercado/`; as imagens que já existem na página Itens são reaproveitadas). `./instalar-site.sh` publica.
+
 ## Tutorial do cliente (Tibia 15)
 
 `!tutorial` (`data/scripts/helblazer/tutorial15.lua`): 7 páginas com a barra de ações (F1–F12, Shift, Ctrl), magias e recarga,

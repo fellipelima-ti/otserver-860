@@ -71,6 +71,12 @@ if [ -d "$DIR/site/itens" ]; then
 	cp -r "$DIR/site/itens" "$SITE/folgaot-itens"
 	chown -R www-data:www-data "$SITE/folgaot-itens" 2> /dev/null || true
 fi
+# pagina Mercado: nomes e imagens gerados por tools/gerar_mercado.py
+if [ -d "$DIR/site/mercado" ]; then
+	rm -rf "$SITE/folgaot-mercado"
+	cp -r "$DIR/site/mercado" "$SITE/folgaot-mercado"
+	chown -R www-data:www-data "$SITE/folgaot-mercado" 2> /dev/null || true
+fi
 # pagina Magias: dados, icones e animacoes gerados por tools/gerar_magias.py
 if [ -d "$DIR/site/magias" ]; then
 	rm -rf "$SITE/folgaot-magias"
@@ -290,6 +296,11 @@ INSERT INTO myaac_settings (name, \`key\`, value) VALUES ('core', 'template', 'f
 	if [ -z "$(mysql "$DB_NOME" -N -e "SELECT id FROM myaac_menu WHERE template = 'folgaot' AND link = 'eventos'")" ]; then
 		mysql "$DB_NOME" -e "INSERT INTO myaac_menu (template, name, link, blank, color, category, ordering, enabled)
 			SELECT 'folgaot', 'Eventos', 'eventos', 0, '', category, ordering, 1 FROM myaac_menu WHERE template = 'folgaot' AND link = 'bosses' LIMIT 1;"
+	fi
+	# menu Comunidade: Mercado (depois do Leilao de casas)
+	if [ -z "$(mysql "$DB_NOME" -N -e "SELECT id FROM myaac_menu WHERE template = 'folgaot' AND link = 'mercado'")" ]; then
+		mysql "$DB_NOME" -e "INSERT INTO myaac_menu (template, name, link, blank, color, category, ordering, enabled)
+			SELECT 'folgaot', 'Mercado', 'mercado', 0, '', category, ordering, 1 FROM myaac_menu WHERE template = 'folgaot' AND link = 'leilao' LIMIT 1;"
 	fi
 	# menu Comunidade: Bazar de personagens (depois do Leilao de casas)
 	if [ -z "$(mysql "$DB_NOME" -N -e "SELECT id FROM myaac_menu WHERE template = 'folgaot' AND link = 'bazar'")" ]; then
