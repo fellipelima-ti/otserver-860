@@ -843,6 +843,14 @@ Undead Cavebear, Zushuka, as hordas de orcs, minotauros, piratas, dragões... Ca
 em média 3x mais espaçado que no Canary (uma raid a cada ~25 min no servidor). GM: `Game.startRaid("Orshabaal")`.
 `tools/importar_raids.py <pasta do canary>` refaz a lista (só entra raid com todos os monstros e o lugar no nosso mapa).
 
+## Eventos sazonais
+
+Ligam e desligam sozinhos pela data (`data/scripts/helblazer/eventos_sazonais.lua`):
+Halloween (20/10–05/11), Natal (10/12–06/01), Páscoa (1 semana antes e depois do domingo de Páscoa) e Orcsoberfest (25/09–10/10).
+Durante o evento todo monstro pode deixar os itens do evento no corpo (doces, bengala de doce, presentes, ovos, cerveja...)
+e a cada 45 min uma horda com o chefe do evento aparece em volta do templo de uma cidade (some em 30 min).
+`!sazonal` mostra o evento atual e o próximo. GM: `/sazonal horda`.
+
 ## Recarga das magias e velocidade (config.lua)
 
 - `recargaMagiasPorcento = 50`: a recarga de cada magia e dos grupos secundários (focus, crippling...) fica com 50% da do Tibia
