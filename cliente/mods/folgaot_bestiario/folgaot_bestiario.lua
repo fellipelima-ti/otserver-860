@@ -209,9 +209,67 @@ local function desenharCharms(d)
   end
 end
 
+-- ------------------------------------------------------------------ ponte para a Cyclopedia oficial (game_cyclopedia)
+-- A Cyclopedia do OTClient pede o Bestiary e os Charms por mensagens do protocolo do Tibia atual, que o nosso
+-- servidor 8.60 nao tem. Aqui essas chamadas viram acoes cy_* deste opcode, e as respostas do servidor voltam para
+-- a Cyclopedia pelos mesmos eventos que o protocolo novo dispararia.
+local originais = {}
+local PONTE = {
+  requestBestiary = function() enviar('cy_bestiario') end,
+  requestBestiaryOverview = function(nome, busca, lista)
+    if busca or (type(lista) == 'table' and #lista > 0) then
+      enviar('cy_overview', {classe = 'Result', ids = lista or {}})
+    else
+      enviar('cy_overview', {classe = nome})
+    end
+  end,
+  requestBestiarySearch = function(raceId) enviar('cy_monstro', {id = raceId}) end,
+  BuyCharmRune = function(a, b, c)
+    if b == 1 then enviar('cy_charm', {id = a, acao = 1, raceId = c})
+    elseif b == 2 then enviar('cy_charm', {id = a, acao = 2})
+    else enviar('cy_charm', {id = a, acao = 0}) end
+  end,
+  sendStatusTrackerBestiary = function() end,
+}
+
+local function ligarPonte()
+  for nome, f in pairs(PONTE) do
+    if originais[nome] == nil then originais[nome] = g_game[nome] or false end
+    g_game[nome] = f
+  end
+end
+
+local function desligarPonte()
+  for nome, f in pairs(originais) do
+    g_game[nome] = f or nil
+  end
+  originais = {}
+end
+
+local function ponte(acao, d)
+  if acao == 'cy_racas' then signalcall(g_game.onParseBestiaryRaces, d)
+  elseif acao == 'cy_charms' then
+    signalcall(g_game.onUpdateBestiaryCharmsData, d)
+    -- o 8.60 nao manda o saldo do banco: o ouro da Cyclopedia vem junto com os charms
+    local cy = modules.game_cyclopedia
+    local ui = cy and cy.controllerCyclopedia and cy.controllerCyclopedia.ui
+    if ui and ui.GoldBase and d.ouro and cy.Cyclopedia.formatGold then
+      ui.GoldBase.Value:setText(cy.Cyclopedia.formatGold(d.ouro))
+    end
+  elseif acao == 'cy_overview' then signalcall(g_game.onParseBestiaryOverview, d.nome or 'Result', d.lista or {}, 0)
+  elseif acao == 'cy_monstro' then signalcall(g_game.onUpdateBestiaryMonsterData, d)
+  else return false end
+  return true
+end
+
 local function onOpcode(protocol, opcode, buffer)
   local ok, p = pcall(function() return json.decode(buffer) end)
-  if not ok or type(p) ~= 'table' or not janela then return end
+  if not ok or type(p) ~= 'table' then return end
+  if type(p.action) == 'string' and p.action:sub(1, 3) == 'cy_' then
+    ponte(p.action, p.data or {})
+    return
+  end
+  if not janela then return end
   local d = p.data or {}
   if p.action == 'lista' then desenharLista(d)
   elseif p.action == 'detalhe' then desenharDetalhe(d)
@@ -223,11 +281,18 @@ local function onOpcode(protocol, opcode, buffer)
 end
 
 function alternar()
+  -- com a Cyclopedia oficial carregada, o botao abre o Bestiary dela; senao, a nossa janela
+  local cy = modules.game_cyclopedia
+  if not janela and cy and cy.toggle and g_game.getClientVersion() < 1310 then
+    cy.toggle('bestiary')
+    return
+  end
   if janela then fechar() else abrirJanela() end
 end
 
 function init()
   ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
+  ligarPonte()
   connect(g_game, { onGameStart = avisar, onGameEnd = fechar })
   if modules.game_mainpanel and modules.game_mainpanel.addToggleButton then
     botao = modules.game_mainpanel.addToggleButton('bestiarioButton', tr('Bestiario e Charms'), '/images/options/bestiaryTracker', alternar, false, 99997)
@@ -237,6 +302,7 @@ end
 
 function terminate()
   ProtocolGame.unregisterExtendedOpcode(OPCODE, onOpcode)
+  desligarPonte()
   disconnect(g_game, { onGameStart = avisar, onGameEnd = fechar })
   fechar()
   if botao then botao:destroy() botao = nil end

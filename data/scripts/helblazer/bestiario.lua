@@ -411,6 +411,150 @@ local function tirar(player, k)
 	return true, "Charm " .. CHARMS[k].nome .. " tirado. Pode coloca-lo em outro monstro."
 end
 
+-- ------------------------------------------------------------------ ponte para a Cyclopedia oficial do cliente
+-- O cliente 15 traz a Cyclopedia do OTClient (Bestiary e Charms), que no Tibia atual fala com o servidor por
+-- mensagens que o protocolo 8.60 nao tem. O mod folgaot_cyclopedia_ponte troca essas mensagens por este opcode
+-- (acoes cy_*) e entrega as respostas para a Cyclopedia no formato dela. As racas vem de FOLGAOT_RACAS.
+local CHARM_ID = {ferida = 0, chama = 1, veneno = 2, gelo = 3, choque = 4, maldicao = 5, esquiva = 8, adrenalina = 9,
+	estripar = 14, golpebaixo = 15, divino = 16}
+local CHARM_POR_ID = {}
+for k, id in pairs(CHARM_ID) do
+	CHARM_POR_ID[id] = k
+end
+local racaNome = {} -- raceId -> nome minusculo
+local classes = {}  -- classe -> {nomes}
+local function montarRacas()
+	if next(racaNome) or not FOLGAOT_RACAS then
+		return
+	end
+	for nome, r in pairs(FOLGAOT_RACAS) do
+		local mt = MonsterType(nome)
+		if conta(mt) then
+			racaNome[r.r] = nome
+			classes[r.c] = classes[r.c] or {}
+			table.insert(classes[r.c], nome)
+		end
+	end
+end
+
+local function nivelRaca(guid, nome)
+	local mt = MonsterType(nome)
+	local n = (mortes[guid] or {})[nome] or 0
+	if n <= 0 then
+		return 0, n
+	end
+	local total = meta(mt)
+	return etapa(n, total) + 1, n
+end
+
+local function cyRacas(player)
+	montarRacas()
+	local guid = player:getGuid()
+	local l = {}
+	for classe, nomes in pairs(classes) do
+		local conhecidos = 0
+		for _, nome in ipairs(nomes) do
+			if ((mortes[guid] or {})[nome] or 0) > 0 then
+				conhecidos = conhecidos + 1
+			end
+		end
+		l[#l + 1] = {bestClass = classe, count = #nomes, unlockedCount = conhecidos}
+	end
+	table.sort(l, function(a, b) return a.bestClass < b.bestClass end)
+	return l
+end
+
+local function cyLinha(guid, nome)
+	return {id = FOLGAOT_RACAS[nome].r, currentLevel = (nivelRaca(guid, nome)), creatureAnimusMasteryBonus = 0}
+end
+
+local function cyOverview(player, classe, ids)
+	montarRacas()
+	local guid = player:getGuid()
+	local l = {}
+	if type(ids) == "table" and #ids > 0 then
+		for _, id in ipairs(ids) do
+			local nome = racaNome[tonumber(id)]
+			if nome then
+				l[#l + 1] = cyLinha(guid, nome)
+			end
+		end
+	else
+		local nomes = classes[classe or ""] or {}
+		table.sort(nomes)
+		for _, nome in ipairs(nomes) do
+			l[#l + 1] = cyLinha(guid, nome)
+		end
+	end
+	return l
+end
+
+local ORDEM_EL = {COMBAT_PHYSICALDAMAGE, COMBAT_FIREDAMAGE, COMBAT_EARTHDAMAGE, COMBAT_ENERGYDAMAGE, COMBAT_ICEDAMAGE,
+	COMBAT_HOLYDAMAGE, COMBAT_DEATHDAMAGE, COMBAT_HEALING}
+local function cyMonstro(player, id)
+	montarRacas()
+	local nome = racaNome[tonumber(id) or 0]
+	local mt = nome and MonsterType(nome)
+	if not mt then
+		return nil
+	end
+	local guid = player:getGuid()
+	local r = FOLGAOT_RACAS[nome]
+	local nivel, n = nivelRaca(guid, nome)
+	local total, pts = meta(mt)
+	local d = {id = r.r, ocorrence = r.o or 0, difficulty = r.s or 0, killCounter = n,
+		thirdDifficulty = math.ceil(total / 10), secondUnlock = math.ceil(total / 2), lastProgressKillCount = total,
+		currentLevel = nivel, maxHealth = 0, experience = 0, speed = 0, armor = 0, mitigation = 0, charmValue = pts,
+		attackMode = 0, combat = {}, loot = {}, location = r.l or "", AnimusMasteryPoints = 0, AnimusMasteryBonus = 0}
+	if nivel >= 2 then
+		d.maxHealth, d.experience, d.speed, d.armor = mt:maxHealth(), mt:experience(), mt:baseSpeed(), mt:armor()
+		d.mitigation = math.floor(mt:defense() / 10)
+		local tem = false
+		for _, a in ipairs(mt:getAttackList()) do
+			if a.range and a.range > 1 then
+				tem = true
+			end
+		end
+		d.attackMode = tem and 1 or 0
+	end
+	if nivel >= 3 then
+		local el = mt:getElementList()
+		for i, tipo in ipairs(ORDEM_EL) do
+			d.combat[i] = 100 - (el[tipo] or 0)
+		end
+		for _, l in ipairs(mt:getLoot()) do
+			local it = ItemType(l.itemId)
+			if it and it:getId() ~= 0 and #d.loot < 40 then
+				local c = l.chance / 1000 -- em %
+				local dif = c >= 25 and 0 or (c >= 5 and 1 or (c >= 1 and 2 or (c >= 0.2 and 3 or 4)))
+				d.loot[#d.loot + 1] = {itemId = it:getClientId(), name = it:getName(), diffculty = dif, type = 0, stackable = it:isStackable() and 1 or 0}
+			end
+		end
+	end
+	return d
+end
+
+local function cyCharms(player)
+	montarRacas()
+	local guid = player:getGuid()
+	local l = {}
+	for _, k in ipairs(ORDEM) do
+		local ch = CHARMS[k]
+		local m = (charms[guid] or {})[k]
+		l[#l + 1] = {id = CHARM_ID[k], name = "", description = ch.texto .. ".", unlockPrice = ch.custo, unlocked = m ~= nil,
+			asignedStatus = m ~= nil and m ~= "", raceId = (m and m ~= "" and FOLGAOT_RACAS[m]) and FOLGAOT_RACAS[m].r or 0,
+			removeRuneCost = 0, tier = 0}
+	end
+	local completos = {}
+	for nome, n in pairs(mortes[guid] or {}) do
+		local mt = MonsterType(nome)
+		if FOLGAOT_RACAS[nome] and conta(mt) and n >= meta(mt) then
+			completos[#completos + 1] = FOLGAOT_RACAS[nome].r
+		end
+	end
+	return {points = pontos(player), resetAllCharmsCost = 0, finishedMonsters = completos, charms = l, ouro = player:getMoney() + player:getBankBalance()}
+end
+
 -- ------------------------------------------------------------------ janela (opcode) e comandos
 local comJanela = {}
 local function enviar(player, acao, dados)
@@ -453,6 +597,29 @@ function evento.onExtendedOpcode(player, opcode, buffer)
 		responder(player, usar(player, d.charm, d.monstro))
 	elseif p.action == "tirar" then
 		responder(player, tirar(player, d.charm))
+	-- Cyclopedia oficial (mod folgaot_cyclopedia_ponte)
+	elseif p.action == "cy_bestiario" then
+		enviar(player, "cy_racas", cyRacas(player))
+		enviar(player, "cy_charms", cyCharms(player))
+	elseif p.action == "cy_overview" then
+		enviar(player, "cy_overview", {nome = d.classe or "Result", lista = cyOverview(player, d.classe, d.ids)})
+	elseif p.action == "cy_monstro" then
+		local m = cyMonstro(player, d.id)
+		if m then
+			enviar(player, "cy_monstro", m)
+		end
+	elseif p.action == "cy_charm" then
+		local k = CHARM_POR_ID[tonumber(d.id) or -1]
+		local ok, msg = false, "Charm desconhecido."
+		if k and d.acao == 0 then
+			ok, msg = desbloquear(player, k)
+		elseif k and d.acao == 1 then
+			ok, msg = usar(player, k, racaNome[tonumber(d.raceId) or 0] or "")
+		elseif k and d.acao == 2 then
+			ok, msg = tirar(player, k)
+		end
+		responder(player, ok, msg)
+		enviar(player, "cy_charms", cyCharms(player))
 	end
 	return true
 end
