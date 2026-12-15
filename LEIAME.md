@@ -1120,3 +1120,13 @@ Licença GPL-2.0 (veja `LICENSE`). O `key.pem` é a chave RSA padrão do OT, a m
   - troca automatica de bonus e prey travado.
 - **Rodape:** os coringas e o ouro (mao + banco) aparecem nele.
 - **Tarefas de caca:** o botao antigo agora se chama "Tarefas de caca" e abre direto as Tarefas de caca e a Loja de tarefas.
+
+## Thais decorada para a inauguracao
+
+- **O que e:** `data/scripts/helblazer/decoracao_thais.lua` enfeita Thais quando o servidor liga. Nada e gravado no mapa.
+- **Enfeites:**
+  - varais de bandeirinhas coloridas e estandartes reais por cima das ruas e pracas a ceu aberto (cerca de 1.600);
+  - serpentinas, fitas e fogos no chao, inclusive no templo e nas lojas (cerca de 370);
+  - baloes, lampioes e festoes nas paredes viradas para a rua (cerca de 220).
+- **Regras:** so em pisos livres, nunca em casas nem em escadas, e nada bloqueia passagem. Os enfeites tem o action id 46990, e os jogadores nao conseguem move-los nem pega-los.
+- **Desligar:** `DECORACAO.ativa = false` no arquivo (vale ao reiniciar), ou `/decoracao off` e `/decoracao on` no jogo (GM). A densidade de cada tipo tambem fica na tabela `DECORACAO`.
