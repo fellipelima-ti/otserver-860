@@ -235984,4 +235984,16 @@
 		<npc name="Zethra" x="0" y="0" z="7" spawntime="60" />
 	</spawn>
 	<!-- NPCS CANARY 2 FIM -->
+	<spawn centerx="33339" centery="32125" centerz="7" radius="1">
+		<npc name="Marinheiro Folga" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33843" centery="32853" centerz="7" radius="1">
+		<npc name="Marinheiro Folga" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33777" centery="32842" centerz="7" radius="1">
+		<npc name="Marinheiro Folga" x="0" y="0" z="7" spawntime="60" />
+	</spawn>
+	<spawn centerx="33798" centery="32755" centerz="5" radius="1">
+		<npc name="Marinheiro Folga" x="0" y="0" z="5" spawntime="60" />
+	</spawn>
 </spawns>

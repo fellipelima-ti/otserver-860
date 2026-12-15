@@ -823,6 +823,17 @@ efeito do servidor já são os do Tibia atual, então o mapa e os itens aparecem
   vazias que roubavam essas teclas da barra (`cliente/mods/folgaot/folgaot.lua`). Quem já tinha a barra configurada pode voltar ao
   padrão em Opções > Hotkeys.
 
+## Conteúdo do Tibia atual que faltava (dezembro)
+
+- Marinheiro Folga leva também a **Candia, Marapur, Silvertides e Moonfall** (chegada no templo de cada uma).
+- **Rotten Blood** (Ichgahal, Murcion, Chagorz, Vemiath e Bakragore), **Timira the Many-Headed** (Marapur) e **The Primal
+  Ordeal** (Magma Bubble, The Primal Menace) portados do Canary com os monstros. A camada de compatibilidade ganhou
+  `Zone:getItems()` e `ZoneEvent` (entrar/sair de zona).
+- Varredura visual do mapa: `tools/auditar_visual.py <assets do Tibia 15>` (itens sem desenho, água com coisa por cima, pisos
+  sem chão; resumo em `docs/auditoria_visual.md`). Corrigidos 48 pisos com água antiga sem desenho (porto de Thais, poças de
+  Darashia) e 81 emendas de costa entre o mapa antigo e o importado (agora iguais ao Tibia).
+  `tools/otbm_escrita.py` ganhou `editar_itens` (troca/tira itens de um piso sem mexer no resto).
+
 ## Bênçãos como no Tibia
 
 Cada bênção é comprada no NPC dela: Eremo (Wisdom of Solitude), Kawill ou Pydar (Spark of the Phoenix), Edala (Fire of the

@@ -54,6 +54,7 @@ largarLoot:register()
 -- playerOnThink: a cada segundo para cada jogador online
 local pensar = GlobalEvent("CanaryPlayerOnThink")
 function pensar.onThink(interval)
+	if folgaotZoneEventsTick then pcall(folgaotZoneEventsTick) end
 	local lista = CanaryCallbacks.playerOnThink
 	if #lista == 0 then return true end
 	for _, player in ipairs(Game.getPlayers()) do

@@ -1038,6 +1038,13 @@ QC_EVENTOS = {
 	["zamulosh3"] = {"ZamuloshClone"},
 	["zugurosh"] = {"InquisitionBossDeath"},
 	["kroazur"] = {"ThreatenedDreamsNightmareMonstersDeath"},
+	["bakragore"] = {"RottenBloodBakragoreDeath"},
+	["chagorz"] = {"RottenBloodBossDeath"},
+	["ichgahal"] = {"RottenBloodBossDeath"},
+	["magma bubble"] = {"MagmaBubbleDeath", "ThePrimeOrdealBossDeath"},
+	["murcion"] = {"RottenBloodBossDeath"},
+	["the primal menace"] = {"ThePrimalMenaceDeath", "ThePrimeOrdealBossDeath"},
+	["vemiath"] = {"RottenBloodBossDeath"},
 }
 
 QS = {
@@ -1985,6 +1992,8 @@ QS = {
 	["Storage.Quest.U11_40.ThreatenedDreams.Mission02.SunCatcherPos03"] = 52717,
 	["Storage.Quest.U11_40.ThreatenedDreams.Mission02.SunCatcherPos04"] = 52718,
 	["Storage.Quest.U11_40.ThreatenedDreams.Mission02.SunCatcherPos05"] = 52719,
+	["Storage.Quest.U12_90.PrimalOrdeal.Bosses.MagmaBubbleKilled"] = 52720,
+	["Storage.Quest.U12_90.PrimalOrdeal.Bosses.ThePrimalMenaceKilled"] = 52721,
 }
 
 -- FolgaOt: QS["X"] e um numero, mas varios scripts do Canary usam X.Sub (tabela de storages).

@@ -235,3 +235,107 @@ def editar_mapa(caminho, adicionar=None, remover_blocos=(), remover_towns=(), re
 	out += d[L.p:]
 	open(caminho, 'wb').write(out)
 	return feitos
+
+
+def editar_itens(caminho, regras):
+	"""Troca ou tira itens de pisos que ja existem, sem mexer no resto do piso (marcacoes, casa, outros itens).
+	regras = {(x, y, z): {'tirar': {ids}, 'trocar': {id_velho: id_novo}}}. Devolve quantos pisos mudaram."""
+	por_bloco = defaultdict(dict)
+	for (x, y, z), r in regras.items():
+		por_bloco[(x & 0xFF00, y & 0xFF00, z)][(x & 0xFF, y & 0xFF)] = r
+	L = Leitor(caminho)
+	d = L.d
+	out = bytearray(d[:4])
+	L.p += 2
+	out += bytes([START, 0]) + escapar(L.props_ate_filho())
+	L.p += 2
+	out += bytes([START, T_MAPDATA]) + escapar(L.props_ate_filho())
+	feitos = 0
+
+	def ler_u16_cru(p):
+		"""le um u16 com escapes a partir de p; devolve (valor, p depois)."""
+		vals = []
+		while len(vals) < 2:
+			b = d[p]
+			if b == 0xFD:
+				vals.append(d[p + 1])
+				p += 2
+			else:
+				vals.append(b)
+				p += 1
+		return vals[0] | (vals[1] << 8), p
+
+	while d[L.p] == START:
+		tipo = d[L.p + 1]
+		if tipo != T_TILEAREA:
+			out += L.pular_no_cru()
+			continue
+		ini = L.p
+		L.p += 2
+		base = struct.unpack('<HHB', L.ler_props(5))
+		L.p = ini
+		if base not in por_bloco:
+			out += L.pular_no_cru()
+			continue
+		alvos = por_bloco[base]
+		L.p += 2
+		out += bytes([START, T_TILEAREA]) + escapar(L.props_ate_filho())
+		while d[L.p] == START:
+			txy = _props_tile(L)
+			if txy not in alvos:
+				out += L.pular_no_cru()
+				continue
+			r = alvos[txy]
+			tirar, trocar = r.get('tirar', set()), r.get('trocar', {})
+			ttipo = d[L.p + 1]
+			L.p += 2
+			pr = L.props_ate_filho()
+			novo = bytearray(pr[:2])
+			i = 2
+			if ttipo == T_HOUSETILE:
+				novo += pr[2:6]
+				i = 6
+			while i < len(pr):
+				a = pr[i]
+				if a == A_FLAGS:
+					novo += pr[i:i + 5]
+					i += 5
+				elif a == A_ITEM:
+					iid = struct.unpack('<H', pr[i + 1:i + 3])[0]
+					i += 3
+					if iid in tirar:
+						continue
+					novo += bytes([A_ITEM]) + u16(trocar.get(iid, iid))
+				else:
+					novo += pr[i:]
+					break
+			corpo = bytearray([START, ttipo]) + escapar(bytes(novo))
+			while d[L.p] == START:
+				cru = L.pular_no_cru()
+				if cru[1] == T_ITEM:
+					b = bytearray()
+					q = 2
+					while len(b) < 2:
+						if cru[q] == 0xFD:
+							b.append(cru[q + 1])
+							q += 2
+						else:
+							b.append(cru[q])
+							q += 1
+					iid = b[0] | (b[1] << 8)
+					if iid in tirar:
+						continue
+					if iid in trocar:
+						cru = bytes([START, T_ITEM]) + escapar(u16(trocar[iid])) + cru[q:]
+				corpo += cru
+			assert d[L.p] == END
+			L.p += 1
+			corpo += bytes([END])
+			out += corpo
+			feitos += 1
+		assert d[L.p] == END
+		out += bytes([END])
+		L.p += 1
+	out += d[L.p:]
+	open(caminho, 'wb').write(out)
+	return feitos

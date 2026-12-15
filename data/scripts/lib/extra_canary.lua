@@ -815,3 +815,66 @@ if not Monster.setMoveLocked then
 		return true
 	end
 end
+
+-- ------------------------------------------------------------------ Zone:getItems e ZoneEvent (Primal Ordeal: Magma Bubble)
+if Zone then
+	local Z = getmetatable(Zone("__folgaot_teste__")).__index
+	if not Z.getItems then
+		function Z:getItems()
+			local l = {}
+			for _, p in ipairs(self:getPositions()) do
+				local t = Tile(p)
+				for _, it in ipairs(t and t:getItems() or {}) do l[#l + 1] = it end
+				local g = t and t:getGround()
+				if g then l[#l + 1] = g end
+			end
+			return l
+		end
+	end
+end
+
+-- ZoneEvent(zona): afterEnter/afterLeave(zona, criatura) para jogadores, conferido a cada segundo
+-- (data/scripts/quests_canary/extra_canary_eventos.lua chama folgaotZoneEventsTick)
+if not ZoneEvent then
+	local eventos = {}
+	local ZE = {}
+	ZE.__index = ZE
+	function ZE:register() end
+	ZoneEvent = function(zona)
+		local e = setmetatable({zona = zona, dentro = {}}, ZE)
+		eventos[#eventos + 1] = e
+		return e
+	end
+	function folgaotZoneEventsTick()
+		for _, e in ipairs(eventos) do
+			local agora = {}
+			for _, p in ipairs(e.zona:getPlayers()) do
+				agora[p:getId()] = true
+				if not e.dentro[p:getId()] and e.afterEnter then
+					pcall(e.afterEnter, e.zona, p)
+				end
+			end
+			for cid in pairs(e.dentro) do
+				if not agora[cid] and e.afterLeave then
+					local p = Player(cid)
+					if p then pcall(e.afterLeave, e.zona, p) end
+				end
+			end
+			e.dentro = agora
+		end
+	end
+end
+
+-- icones de criatura do cliente do Canary (o nosso cliente nao tem): nao fazem nada
+CreatureIconCategory_Quests = CreatureIconCategory_Quests or 0
+CreatureIconQuests_GreenShield = CreatureIconQuests_GreenShield or 0
+CreatureIconQuests_RedShield = CreatureIconQuests_RedShield or 0
+if not Player.setIcon then
+	function Player:setIcon() return true end
+	function Player:removeIcon() return true end
+	function Player:getIcon() return nil end
+end
+if not Creature.setIcon then
+	function Creature:setIcon() return true end
+	function Creature:removeIcon() return true end
+end
