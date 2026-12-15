@@ -128,6 +128,68 @@ local function mortes(player)
 	return d
 end
 
+-- ------------------------------------------------------------------ Cyclopedia oficial do cliente (aba Character)
+-- O mod folgaot_cyclopedia troca os pedidos requestCharacterInfo da Cyclopedia do OTClient por cy_char e entrega
+-- as respostas a ela no formato do protocolo do Tibia atual.
+local function cyGeral(player)
+	local level = player:getLevel()
+	local base, prox = Game.getExperienceForLevel(level), Game.getExperienceForLevel(level + 1)
+	local comida = player:getCondition(CONDITION_REGENERATION, CONDITIONID_DEFAULT)
+	local d = {
+		level = level,
+		levelPercent = prox > base and math.floor((player:getExperience() - base) * 100 / (prox - base)) or 0,
+		baseExpGain = 100, XpBoostPercent = 0, XpBoostBonusRemainingTime = 0,
+		maxHealth = player:getMaxHealth(), mana = player:getMaxMana(), soul = player:getSoul(),
+		speed = player:getSpeed(), staminaMinutes = player:getStamina(),
+		regenerationCondition = comida and math.floor(comida:getTicks() / 1000) or 0,
+		offlineTrainingTime = 0,
+		magicLevel = player:getMagicLevel(), baseMagicLevel = player:getBaseMagicLevel(),
+		magicLevelPercent = 0,
+		skills = {},
+	}
+	local voc = player:getVocation()
+	local preciso = voc:getRequiredManaSpent(player:getBaseMagicLevel() + 1)
+	if preciso and preciso > 0 then
+		d.magicLevelPercent = math.floor(player:getManaSpent() * 10000 / preciso)
+	end
+	for skill = SKILL_FIST, SKILL_FISHING do
+		d.skills[#d.skills + 1] = {player:getEffectiveSkillLevel(skill), player:getSkillLevel(skill), player:getSkillPercent(skill) * 100}
+	end
+	return d
+end
+
+local function cyMortes(player)
+	local d = {}
+	local r = um("SELECT `time`, `level`, `killed_by`, `is_player`, `mostdamage_by` FROM `player_deaths` WHERE `player_id` = "
+		.. player:getGuid() .. " ORDER BY `time` DESC LIMIT 23")
+	if r then
+		repeat
+			local por, mais = result.getString(r, "killed_by"), result.getString(r, "mostdamage_by")
+			local causa = string.format("Died at Level %d by %s", result.getNumber(r, "level"), por)
+			if mais ~= "" and mais ~= por then
+				causa = causa .. " and " .. mais
+			end
+			d[#d + 1] = {timestamp = result.getNumber(r, "time"), cause = causa .. "."}
+		until not result.next(r)
+		result.free(r)
+	end
+	return d
+end
+
+local function cyKills(player)
+	local d = {}
+	local r = um(string.format("SELECT d.`time`, d.`level`, p.`name` FROM `player_deaths` d JOIN `players` p ON p.`id` = d.`player_id` WHERE d.`is_player` = 1 AND (d.`killed_by` = %s OR d.`mostdamage_by` = %s) ORDER BY d.`time` DESC LIMIT 23",
+		db.escapeString(player:getName()), db.escapeString(player:getName())))
+	if r then
+		repeat
+			d[#d + 1] = {timestamp = result.getNumber(r, "time"), status = 0,
+				description = string.format("Killed %s at Level %d.", result.getString(r, "name"), result.getNumber(r, "level"))}
+		until not result.next(r)
+		result.free(r)
+	end
+	return d
+end
+
 -- todas as conquistas, em partes de ate LIMITE bytes: {id, nome, grau, pontos, descricao, tem, folgaot}
 local function enviarConquistas(player)
 	local ids = {}
@@ -181,6 +243,15 @@ function ext.onExtendedOpcode(player, opcode, buffer)
 		enviar(player, "mortes", mortes(player))
 	elseif acao == "conquistas" then
 		enviarConquistas(player)
+	elseif acao == "cy_char" then
+		local t = type(p.data) == "table" and p.data.t or ""
+		if t == "geral" then
+			enviar(player, "cy_geral", cyGeral(player))
+		elseif t == "mortes" then
+			enviar(player, "cy_mortes", cyMortes(player))
+		elseif t == "kills" then
+			enviar(player, "cy_kills", cyKills(player))
+		end
 	end
 end
 ext:register()

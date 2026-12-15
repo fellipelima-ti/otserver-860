@@ -1096,3 +1096,14 @@ Licença GPL-2.0 (veja `LICENSE`). O `key.pem` é a chave RSA padrão do OT, a m
 - **Bosses:** Jaul, Tanjis e Obujos nascem a cada 30 min. Quem matou o boss e terminou a missao abre o bau dele uma vez por morte; o bau da trofeu, gold e chance de item raro.
 - **Codigo:** do Canary, em `data/scripts/quests_canary/deeplings_worldchange`. O Canary nao tinha quem iniciasse nem avancasse as etapas, e a estatua travava a quest; o Navigator (`data/npc/scripts/canary/navigator.lua`) agora conduz a missao. Os portais dos bosses do Canary nao existem no mapa e ficaram de fora.
 - **Storage:** 52722.
+
+## Cyclopedia oficial do Tibia 2025 no cliente
+
+- **O que e:** o cliente 15 traz a Cyclopedia do OTClient, que se descarregava em servidores abaixo do 13.10. A copia em `cliente/modules/game_cyclopedia/game_cyclopedia.lua` nao se descarrega mais (procure FolgaOt no arquivo).
+- **Ponte:** como o protocolo 8.60 nao tem as mensagens da Cyclopedia, os mods trocam as chamadas dela por acoes `cy_*` dos nossos opcodes, e o servidor responde no formato que a Cyclopedia espera:
+  - **Bestiary e Charms** (opcode 205, `folgaot_bestiario` e `bestiario.lua`): classes e racas do Tibia (`FOLGAOT_RACAS`), progresso, status, resistencias, loot por raridade e charms (desbloquear, colocar, tirar).
+  - **Bosstiary** (opcode 205, `bosstiario.lua`): os mesmos limites do Tibia (Bane 25/100/300, Archfoe 5/20/60, Nemesis 1/3/5).
+  - **Character** (opcode 215, `folgaot_cyclopedia` e `cyclopedia.lua`): General Stats, Recent Deaths e Recent PvP Kills.
+  - **Rodape:** o ouro (mao + banco) e os pontos de charm, ja que o 8.60 nao manda saldo.
+- **Sem dados (ficam vazias):** Boss Slots, Houses e as subabas de combate do 14.10, itens, roupas e store, porque o FolgaOt nao tem esses sistemas.
+- **Botoes:** o do bestiario abre a Cyclopedia. A nossa janela antiga de conquistas e recordes continua no botao "Conquistas e recordes (FolgaOt)" (Ctrl+Shift+C).

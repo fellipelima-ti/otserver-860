@@ -246,6 +246,17 @@ function evento.onExtendedOpcode(player, opcode, buffer)
 		player:sendExtendedOpcode(BT.opcode, json.encode({action = "blista", data = listaBosses(player, d.busca, d.pagina)}))
 	elseif p.action == "bdetalhe" then
 		player:sendExtendedOpcode(BT.opcode, json.encode({action = "bdetalhe", data = detalheBoss(player, d.nome) or {erro = "Boss desconhecido."}}))
+	elseif p.action == "cy_bosstiary" then
+		-- Cyclopedia oficial (mod folgaot_bestiario): {raceId, mortes, categoria 0 bane / 1 archfoe / 2 nemesis}
+		local l = {}
+		local ms = mortes[player:getGuid()] or {}
+		for nome, c in pairs(lista) do
+			local r = FOLGAOT_RACAS_BOSS and FOLGAOT_RACAS_BOSS[nome]
+			if r and MonsterType(nome) then
+				l[#l + 1] = {r.r, ms[nome] or 0, c - 1}
+			end
+		end
+		player:sendExtendedOpcode(BT.opcode, json.encode({action = "cy_bosstiary", data = {b = l, pontos = totalPontos(player)}}))
 	end
 	return true
 end

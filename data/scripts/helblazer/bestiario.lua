@@ -601,6 +601,8 @@ function evento.onExtendedOpcode(player, opcode, buffer)
 	elseif p.action == "cy_bestiario" then
 		enviar(player, "cy_racas", cyRacas(player))
 		enviar(player, "cy_charms", cyCharms(player))
+	elseif p.action == "cy_ouro" then
+		enviar(player, "cy_ouro", {ouro = player:getMoney() + player:getBankBalance(), pontos = pontos(player)})
 	elseif p.action == "cy_overview" then
 		enviar(player, "cy_overview", {nome = d.classe or "Result", lista = cyOverview(player, d.classe, d.ids)})
 	elseif p.action == "cy_monstro" then

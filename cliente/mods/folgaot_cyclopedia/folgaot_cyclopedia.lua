@@ -141,10 +141,38 @@ local function trocarAba(nova)
   enviar(nova)
 end
 
+-- ------------------------------------------------------------------ ponte para a Cyclopedia oficial (aba Character)
+-- A Cyclopedia do OTClient pede os dados do personagem com requestCharacterInfo, que o servidor 8.60 nao entende.
+-- Aqui os pedidos que o FolgaOt sabe responder viram cy_char deste opcode; os outros (combate do 14.10, itens,
+-- roupas, store) ficam sem resposta e a subaba fica vazia.
+local originalCharInfo = nil
+
+local function pedirCharInfo(id, tipo, quantos, pagina)
+  local T = CyclopediaCharacterInfoTypes or {}
+  if tipo == T.GeneralStats then enviar('cy_char', {t = 'geral'})
+  elseif tipo == T.RecentDeaths then enviar('cy_char', {t = 'mortes'})
+  elseif tipo == T.RecentPVPKills then enviar('cy_char', {t = 'kills'})
+  elseif tipo == T.Badges then
+    local p = g_game.getLocalPlayer()
+    signalcall(g_game.onParseCyclopediaCharacterBadges, true, true, p and p:isPremium() or false, '', {})
+  end
+end
+
+local function ponte(acao, d)
+  if acao == 'cy_geral' then signalcall(g_game.onParseCyclopediaCharacterGeneralStats, d, d.skills or {})
+  elseif acao == 'cy_mortes' then signalcall(g_game.onCyclopediaCharacterRecentDeaths, d)
+  elseif acao == 'cy_kills' then signalcall(g_game.onCyclopediaCharacterRecentKills, d)
+  end
+end
+
 local function onOpcode(protocol, opcode, buffer)
   local ok, p = pcall(function() return json.decode(buffer) end)
   if not ok or type(p) ~= 'table' then return end
   local d = p.data or {}
+  if type(p.action) == 'string' and p.action:sub(1, 3) == 'cy_' then
+    ponte(p.action, d)
+    return
+  end
   if p.action == 'abrir' then
     if not janela then alternar() end
     return
@@ -200,15 +228,18 @@ end
 
 function init()
   ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
+  originalCharInfo = g_game.requestCharacterInfo
+  g_game.requestCharacterInfo = pedirCharInfo
   connect(g_game, {onGameEnd = fechar})
   if modules.game_mainpanel and modules.game_mainpanel.addToggleButton then
-    botao = modules.game_mainpanel.addToggleButton('cyclopediaFolgaButton', tr('Cyclopedia'), '/images/options/button_questlog', alternar, false, 99993)
+    botao = modules.game_mainpanel.addToggleButton('cyclopediaFolgaButton', tr('Conquistas e recordes (FolgaOt)'), '/images/options/button_questlog', alternar, false, 99993)
   end
   g_keyboard.bindKeyDown('Ctrl+Shift+C', alternar)
 end
 
 function terminate()
   ProtocolGame.unregisterExtendedOpcode(OPCODE, onOpcode)
+  if originalCharInfo then g_game.requestCharacterInfo = originalCharInfo end
   disconnect(g_game, {onGameEnd = fechar})
   g_keyboard.unbindKeyDown('Ctrl+Shift+C')
   fechar()

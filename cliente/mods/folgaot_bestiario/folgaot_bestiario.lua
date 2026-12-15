@@ -13,7 +13,11 @@ local function enviar(acao, d)
   end
 end
 
-local function avisar() enviar('ola') end
+local ligarAbertura
+local function avisar()
+  enviar('ola')
+  if ligarAbertura then ligarAbertura() end
+end
 
 local function formatar(n)
   local s = tostring(math.floor(tonumber(n) or 0))
@@ -230,6 +234,10 @@ local PONTE = {
     else enviar('cy_charm', {id = a, acao = 0}) end
   end,
   sendStatusTrackerBestiary = function() end,
+  requestBosstiaryInfo = function() enviar('cy_bosstiary') end,
+  -- o FolgaOt nao tem os boss slots do Tibia atual: a aba fica vazia em vez de pedir ao servidor
+  requestBossSlootInfo = function() end,
+  requestBossSlotAction = function() end,
 }
 
 local function ligarPonte()
@@ -246,18 +254,43 @@ local function desligarPonte()
   originais = {}
 end
 
+-- o 8.60 nao manda o saldo do banco nem os pontos de charm: o rodape da Cyclopedia recebe os nossos
+local function mostrarOuro(ouro, pontos)
+  local cy = modules.game_cyclopedia
+  local ui = cy and cy.controllerCyclopedia and cy.controllerCyclopedia.ui
+  if not ui or not cy.Cyclopedia or not cy.Cyclopedia.formatGold then return end
+  if ui.GoldBase and ouro then ui.GoldBase.Value:setText(cy.Cyclopedia.formatGold(ouro)) end
+  if ui.CharmsBase and pontos then ui.CharmsBase.Value:setText(cy.Cyclopedia.formatGold(pontos)) end
+end
+
+-- cada vez que a Cyclopedia abre, pede o ouro e os pontos de charm
+local showOriginal = nil
+function ligarAbertura()
+  local cy = modules.game_cyclopedia
+  if showOriginal or not cy or not cy.show then return end
+  showOriginal = cy.show
+  cy.show = function(...)
+    local r = showOriginal(...)
+    enviar('cy_ouro')
+    return r
+  end
+end
+
 local function ponte(acao, d)
   if acao == 'cy_racas' then signalcall(g_game.onParseBestiaryRaces, d)
   elseif acao == 'cy_charms' then
     signalcall(g_game.onUpdateBestiaryCharmsData, d)
-    -- o 8.60 nao manda o saldo do banco: o ouro da Cyclopedia vem junto com os charms
-    local cy = modules.game_cyclopedia
-    local ui = cy and cy.controllerCyclopedia and cy.controllerCyclopedia.ui
-    if ui and ui.GoldBase and d.ouro and cy.Cyclopedia.formatGold then
-      ui.GoldBase.Value:setText(cy.Cyclopedia.formatGold(d.ouro))
-    end
+    mostrarOuro(d.ouro)
+  elseif acao == 'cy_ouro' then
+    mostrarOuro(d.ouro, d.pontos)
   elseif acao == 'cy_overview' then signalcall(g_game.onParseBestiaryOverview, d.nome or 'Result', d.lista or {}, 0)
   elseif acao == 'cy_monstro' then signalcall(g_game.onUpdateBestiaryMonsterData, d)
+  elseif acao == 'cy_bosstiary' then
+    local l = {}
+    for _, b in ipairs(d.b or {}) do
+      l[#l + 1] = {raceId = b[1], kills = b[2], category = b[3], isTrackerActived = 0}
+    end
+    signalcall(g_game.onParseSendBosstiary, l)
   else return false end
   return true
 end
@@ -293,6 +326,7 @@ end
 function init()
   ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
   ligarPonte()
+  ligarAbertura()
   connect(g_game, { onGameStart = avisar, onGameEnd = fechar })
   if modules.game_mainpanel and modules.game_mainpanel.addToggleButton then
     botao = modules.game_mainpanel.addToggleButton('bestiarioButton', tr('Bestiario e Charms'), '/images/options/bestiaryTracker', alternar, false, 99997)
@@ -303,6 +337,8 @@ end
 function terminate()
   ProtocolGame.unregisterExtendedOpcode(OPCODE, onOpcode)
   desligarPonte()
+  if showOriginal and modules.game_cyclopedia then modules.game_cyclopedia.show = showOriginal end
+  showOriginal = nil
   disconnect(g_game, { onGameStart = avisar, onGameEnd = fechar })
   fechar()
   if botao then botao:destroy() botao = nil end
