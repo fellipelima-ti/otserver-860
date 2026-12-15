@@ -153,6 +153,7 @@ local function pedirCharInfo(id, tipo, quantos, pagina)
   elseif tipo == T.RecentDeaths then enviar('cy_char', {t = 'mortes'})
   elseif tipo == T.RecentPVPKills then enviar('cy_char', {t = 'kills'})
   elseif tipo == T.Badges then enviar('cy_char', {t = 'badges'})
+  elseif tipo == T.CombatStats then enviar('cy_char', {t = 'combate'})
   elseif tipo == T.ItemSummary then enviar('cy_char', {t = 'itens'})
   elseif tipo == T.OutfitsAndMounts then enviar('cy_char', {t = 'aparencias'})
   end
@@ -227,6 +228,18 @@ local function ponte(acao, d)
     for i, m in ipairs(d.montarias or {}) do montarias[i] = {mountId = m[1], name = m[2]} end
     signalcall(g_game.onParseCyclopediaCharacterAppearances, cor, roupas, montarias, {})
   elseif acao == 'cy_casas' then mostrarCasas(d)
+  elseif acao == 'cy_combate' then
+    local dados = {weaponElement = d.danoElemento > 0 and d.tipoElemento or 0, weaponMaxHitChance = d.ataque or 0,
+      weaponElementDamage = d.danoElemento or 0, weaponElementType = d.tipoElemento or 0,
+      defense = d.defesa or 0, armor = d.armadura or 0, haveBlessings = d.bencaos or 0}
+    local extras = {{0, (d.critico or 0) * 100}, {1, (d.danoCritico or 0) * 100}, {2, (d.vida or 0) * 100}, {3, (d.mana or 0) * 100}}
+    -- protecao por elemento: positivo = valor * 100; negativo = 65535 - |valor| * 100 (como no protocolo do Tibia)
+    local protecoes = {}
+    for _, p in ipairs(d.protecoes or {}) do
+      local v = p[2] >= 0 and p[2] * 100 or 65535 + p[2] * 100
+      protecoes[#protecoes + 1] = {p[1], v}
+    end
+    signalcall(g_game.onParseCyclopediaCharacterCombatStats, dados, 0, extras, {}, {}, protecoes, {})
   end
 end
 

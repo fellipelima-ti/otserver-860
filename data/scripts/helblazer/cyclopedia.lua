@@ -301,6 +301,58 @@ local function cyCasas(player, cidade)
 	return d
 end
 
+-- Combat Stats: ataque e elemento da arma, defesa, armadura, protecoes por elemento, bencaos, critico e leech
+-- indice do absorbPercent do TFS (1 a 12) -> indice do elemento no cliente (Cyclopedia.clientCombat)
+local ABSORB_CLIENTE = {[1] = 0, [2] = 3, [3] = 2, [4] = 1, [6] = 9, [7] = 10, [8] = 7, [9] = 8, [10] = 4, [11] = 5, [12] = 6}
+local ELEMENTO_CLIENTE = {[COMBAT_PHYSICALDAMAGE] = 0, [COMBAT_FIREDAMAGE] = 1, [COMBAT_EARTHDAMAGE] = 2, [COMBAT_ENERGYDAMAGE] = 3,
+	[COMBAT_ICEDAMAGE] = 4, [COMBAT_HOLYDAMAGE] = 5, [COMBAT_DEATHDAMAGE] = 6}
+local function cyCombate(player)
+	local d = {ataque = 0, elemento = 0, danoElemento = 0, tipoElemento = 0, defesa = 0, armadura = 0, bencaos = 0, protecoes = {}}
+	local absorve = {}
+	for slot = 1, 10 do
+		local it = player:getSlotItem(slot)
+		if it then
+			local t = ItemType(it:getId())
+			d.armadura = d.armadura + t:getArmor()
+			if slot == CONST_SLOT_LEFT or slot == CONST_SLOT_RIGHT then
+				d.defesa = math.max(d.defesa, t:getDefense() + t:getExtraDefense())
+				if t:getAttack() > d.ataque then
+					d.ataque = t:getAttack()
+					local el = t:getElementType()
+					if el and el ~= COMBAT_NONE and t:getElementDamage() > 0 then
+						d.tipoElemento = ELEMENTO_CLIENTE[el] or 0
+						d.danoElemento = math.floor(t:getElementDamage() * 100 / math.max(1, t:getAttack() + t:getElementDamage()))
+						d.ataque = t:getAttack() + t:getElementDamage()
+					end
+				end
+			end
+			-- a protecao so vale no slot certo (anel, amuleto e armadura no corpo); a mochila nao conta
+			if slot ~= CONST_SLOT_BACKPACK then
+				local ab = t:getAbilities()
+				for i, v in pairs(ab and ab.absorbPercent or {}) do
+					if v ~= 0 and ABSORB_CLIENTE[i] then
+						absorve[ABSORB_CLIENTE[i]] = (absorve[ABSORB_CLIENTE[i]] or 0) + v
+					end
+				end
+			end
+		end
+	end
+	for el, v in pairs(absorve) do
+		d.protecoes[#d.protecoes + 1] = {el, v}
+	end
+	table.sort(d.protecoes, function(a, b) return a[1] < b[1] end)
+	for b = 1, 6 do -- este servidor tem 6 bencaos (hasBlessing(7) em diante da erro)
+		if player:hasBlessing(b) then
+			d.bencaos = d.bencaos + 1
+		end
+	end
+	d.critico = player:getSpecialSkill(SPECIALSKILL_CRITICALHITCHANCE)
+	d.danoCritico = player:getSpecialSkill(SPECIALSKILL_CRITICALHITAMOUNT)
+	d.vida = player:getSpecialSkill(SPECIALSKILL_LIFELEECHAMOUNT)
+	d.mana = player:getSpecialSkill(SPECIALSKILL_MANALEECHAMOUNT)
+	return d
+end
+
 -- todas as conquistas, em partes de ate LIMITE bytes: {id, nome, grau, pontos, descricao, tem, folgaot}
 local function enviarConquistas(player)
 	local ids = {}
@@ -368,6 +420,8 @@ function ext.onExtendedOpcode(player, opcode, buffer)
 			enviar(player, "cy_aparencias", cyAparencias(player))
 		elseif t == "casas" then
 			enviar(player, "cy_casas", {cidade = p.data.cidade or "", casas = cyCasas(player, p.data.cidade)})
+		elseif t == "combate" then
+			enviar(player, "cy_combate", cyCombate(player))
 		elseif t == "badges" then
 			local vip = helblazerEhVip and helblazerEhVip(player) or false
 			enviar(player, "cy_badges", {vip = vip, titulo = vip and "VIP do FolgaOt" or ""})

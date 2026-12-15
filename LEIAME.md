@@ -1103,10 +1103,10 @@ Licença GPL-2.0 (veja `LICENSE`). O `key.pem` é a chave RSA padrão do OT, a m
 - **Ponte:** como o protocolo 8.60 nao tem as mensagens da Cyclopedia, os mods trocam as chamadas dela por acoes `cy_*` dos nossos opcodes, e o servidor responde no formato que a Cyclopedia espera:
   - **Bestiary e Charms** (opcode 205, `folgaot_bestiario` e `bestiario.lua`): classes e racas do Tibia (`FOLGAOT_RACAS`), progresso, status, resistencias, loot por raridade e charms (desbloquear, colocar, tirar).
   - **Bosstiary** (opcode 205, `bosstiario.lua`): os mesmos limites do Tibia (Bane 25/100/300, Archfoe 5/20/60, Nemesis 1/3/5).
-  - **Character** (opcode 215, `folgaot_cyclopedia` e `cyclopedia.lua`): General Stats, estado da conta (VIP aparece como Premium), Recent Deaths, Recent PvP Kills, Item Summary (equipados, mochila e depots) e Appearances (roupas e montarias liberadas).
+  - **Character** (opcode 215, `folgaot_cyclopedia` e `cyclopedia.lua`): General Stats, Combat Stats (ataque e elemento da arma, defesa, armadura, protecoes por elemento, bencaos, critico e leech), estado da conta (VIP aparece como Premium), Recent Deaths, Recent PvP Kills, Item Summary (equipados, mochila e depots) e Appearances (roupas e montarias liberadas).
   - **Houses** (opcode 215): as casas do jogador ou de uma cidade, com tamanho, camas, aluguel, dono e o leilao do site. Os botoes de lance, mudanca e transferencia mandam para o site. A aba le uma tabela `HOUSE` que o cliente nao traz; ela e montada com as nossas casas.
   - **Rodape:** o ouro (mao + banco) e os pontos de charm, ja que o 8.60 nao manda saldo.
-- **Sem dados (ficam vazias):** Boss Slots, Combat Stats, as subabas de combate do 14.10 e Store Summary, porque o FolgaOt nao tem esses sistemas.
+- **Sem dados (ficam vazias):** Boss Slots, as subabas de combate do 14.10 e Store Summary, porque o FolgaOt nao tem esses sistemas.
 - **Botoes:** o do bestiario abre a Cyclopedia. A nossa janela antiga de conquistas e recordes continua no botao "Conquistas e recordes (FolgaOt)" (Ctrl+Shift+C).
 
 ## Janela de Prey oficial do Tibia 2025
