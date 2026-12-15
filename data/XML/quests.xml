@@ -1295,6 +1295,234 @@
 			<missionstate id="1" description="Voce pegou esta recompensa." />
 		</mission>
 	</quest>
+	<quest name="Bigfoot's Burden" startstorageid="52657" startstoragevalue="1">
+		<mission name="Looking for Gnomerik" storageid="52657" startvalue="1" endvalue="2" description="The dwarf Xelvar has sent you to meet the gnome Gnomerik. He can recruit you to the Bigfoot Company. Use the teleporter near Xelvar to enter the gnomish base and start looking for Gnomerik." />
+		<mission name="A New Recruit" storageid="52657" startvalue="3" endvalue="4" description="You have found the gnomish recruiter and are ready to become a Bigfoot." />
+		<mission name="Recruitment: A Test in Gnomology" storageid="52657" startvalue="5" endvalue="7">
+			<missionstate id="5" description="Pass Gnomerik's test by answering his questions. If you fail to get a high enough score drink a mushroom beer and start again." />
+			<missionstate id="6" description="You have passed the gnomish psychology test and can proceed to the medical exam. Talk to Gnomespector about your next examination." />
+		</mission>
+		<mission name="Recruitment: Medical Examination" storageid="52657" startvalue="8" endvalue="9" description="Walk through the g-ray apparatus for your g-raying." />
+		<mission name="Recruitment: Ear Examination" storageid="52657" startvalue="10" endvalue="12">
+			<missionstate id="10" description="You have been g-rayed. It has been an ... unexpected experience. Now you are ready for your ear examination. Walk up to doctor Gnomedix and wait for him to finish your ear examination." />
+			<missionstate id="11" description="You passed the ear examination. Well, at least most of you did. Now talk to Gnomaticus about your next test. " />
+		</mission>
+		<mission name="Recruitment: Gnomish Warfare" storageid="52660" startvalue="0" endvalue="5" description="Recruitment: Gnomish Warfare" />
+		<mission name="Recruitment: Gnomish Warfare" storageid="52657" startvalue="15" endvalue="16" description="You are now ready for your endurance test. Talk to Gnomewart about it." />
+		<mission name="Recruitment: Endurance Test" storageid="52657" startvalue="17" endvalue="20">
+			<missionstate id="17" description="Enter the lower chamber for your endurance test. Reach the teleporter north of the hall." />
+			<missionstate id="18" description="You have passed the endurance test. Report back to Gnomewart." />
+			<missionstate id="19" description="You passed the endurance test and are ready to talk to Gnomelvis about your soul melody." />
+		</mission>
+		<mission name="Recruitment: Soul Melody" storageid="52657" startvalue="21" endvalue="23">
+			<missionstate id="21" description="Find your personal soul melody by trial and error. Create the complete soul melody of seven notes and then report to Gnomelvis. Red notes indicate a failure." />
+			<missionstate id="22" description="You found your very own soul melody. You should talk to Gnomelvis about it!" />
+		</mission>
+		<mission name="Recruitment" storageid="62052" startvalue="1" endvalue="2" description="You are now a true member of the Bigfoot company." />
+		<mission name="Gnome Reputation" storageid="52658" startvalue="0" endvalue="999999" description="Gnome Reputation" />
+		<mission name="Daily Minor: Crystal Keeper" storageid="52659" startvalue="0" endvalue="5" description="Daily Minor: Crystal Keeper" />
+		<mission name="Daily Minor: Raiders of the Lost Spark" storageid="52632" startvalue="0" endvalue="7" description="Daily Minor: Raiders of the Lost Spark" />
+		<mission name="Daily Minor Plus: Exterminators" storageid="52631" startvalue="0" endvalue="10" description="Daily Minor Plus: Exterminators" />
+		<mission name="Daily Minor Plus: Mushroom Digger" storageid="52655" startvalue="0" endvalue="3" description="Daily Minor Plus: Mushroom Digger" />
+		<mission name="Daily Major: Matchmaker" storageid="52637" startvalue="0" endvalue="1">
+			<missionstate id="0" description="You have to enter the crystal caves and find a crystal that is fitting the crystal you got from the gnomes. Use the crystal on one of the bigger red crystals in the caves to bond them." />
+			<missionstate id="1" description="You have finished this quest for now." />
+		</mission>
+		<mission name="Daily Major: The Tinker's Bell" storageid="52634" startvalue="0" endvalue="4" description="Daily Major: The Tinker's Bell" />
+		<mission name="Daily Major Advanced: Spores" storageid="52661" startvalue="0" endvalue="4" description="Gather spores in the correct order. Your spore gathering list will display the next color you have to look for." />
+		<mission name="Daily Major Advanced: Yet Another Grinding" storageid="52635" startvalue="0" endvalue="2" description="Gather a grindstone from the lava area en report back." />
+		<mission name="Gnomish War Hero (Warzone 1)" storageid="52387" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Deliver the Deathstrike's snippet to gnomission to enter the first warzone for free." />
+			<missionstate id="2" description="You may enter the first warzone without using a mission crystal." />
+		</mission>
+		<mission name="Gnomish War Hero (Warzone 2)" storageid="52388" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Deliver the Gnomevil's hat to gnomission to enter the second warzone for free." />
+			<missionstate id="2" description="You may enter the second warzone without using a mission crystal." />
+		</mission>
+		<mission name="Gnomish War Hero (Warzone 3)" storageid="52389" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Deliver the Abyssador's lash to gnomission to enter the third warzone for free." />
+			<missionstate id="2" description="You may enter the third warzone without using a mission crystal." />
+		</mission>
+	</quest>
+	<quest name="Factions" startstorageid="62007" startstoragevalue="1">
+		<mission name="The Marid and the Efreet - Djinn Greeting" storageid="62007" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Melchior told you the word &amp;quot;Djanni'hah&amp;quot; which can be used to talk to Djinns. Be aware that once you become an ally of one Djinn race, you cannot switch sides anymore." />
+			<missionstate id="2" description="" />
+		</mission>
+		<mission name="The Marid and the Efreet - Marid Faction" storageid="62040" startvalue="1" endvalue="2">
+			<missionstate id="1" description="You have joined the Marid. These friendly, blue Djinns are honest and fair allies. You have pledged eternal loyalty to King Gabel and may enter Asha'daramai freely. Djanni'hah!" />
+			<missionstate id="2" description="" />
+		</mission>
+	</quest>
+	<quest name="Friends and Traders" startstorageid="62140" startstoragevalue="1">
+		<mission name="The Blessed Stake" storageid="62020" startvalue="1" endvalue="12">
+			<missionstate id="1" description="Quentin told you about an old prayer which can bind holy energy to an object. Each of its ten lines has to be recited by a different priest though. Bring Quentin a wooden stake from Gamon to start." />
+			<missionstate id="2" description="You received Quentin's prayer: &quot;Light shall be near - and darkness afar&quot;. Now, bring your stake to Tibra in the Carlin church for the next line of the prayer." />
+			<missionstate id="3" description="You received Tibra's prayer: &quot;Hope may fill your heart - doubt shall be banned&quot;. Now, bring your stake to Maealil in the Elven settlement for the next line of the prayer." />
+			<missionstate id="4" description="You received Maealil's prayer: &quot;Peace may fill your soul - evil shall be cleansed&quot;. Now, bring your stake to Yberius in the Venore temple for the next line of the prayer." />
+			<missionstate id="5" description="You received Yberius' prayer: &quot;Protection will be granted - from dangers at hand&quot;. Now, bring your stake to Isimov in the dwarven settlement for the next line of the prayer." />
+			<missionstate id="6" description="You received Isimov's prayer: &quot;Unclean spirits shall be repelled&quot;. Now, bring your stake to Amanda in Edron for the next line of the prayer." />
+			<missionstate id="7" description="You received Amanda's prayer: &quot;Wicked curses shall be broken&quot;. Now, bring your stake to Kasmir in Darashia for the next line of the prayer." />
+			<missionstate id="8" description="You received Kasmir's prayer: &quot;Let there be honor and humility&quot;. Now, bring your stake to Rahkem in Ankrahmun for the next line of the prayer." />
+			<missionstate id="9" description="You received Rahkem's prayer: &quot;Let there be power and compassion&quot;. Now, bring your stake to Brewster in Port Hope for the next line of the prayer." />
+			<missionstate id="10" description="You received Brewster's prayer: &quot;Your hand shall be guided - your feet shall walk in harmony&quot;. Now, bring your stake to Tyrias in Liberty Bay for the next line of the prayer." />
+			<missionstate id="11" description="You received Tyrias' prayer: &quot;Your mind shall be a vessel for joy, light and wisdom&quot;. He wasn't exactly happy though and said that if you need some mumbo jumbo again, you should rather go to Chondur." />
+			<missionstate id="12" description="Chondur was surprised to hear that you had to travel through all of Tibia to have your wooden stake blessed. He offered you help with the blessing if you should need one again in the future." />
+		</mission>
+	</quest>
+	<quest name="Hot Cuisine" startstorageid="62148" startstoragevalue="1">
+		<mission name="Hot Cuisine" storageid="62149" startvalue="1" endvalue="16">
+			<missionstate id="1" description="You've become the apprentice of Maltre Jean Pierre. The first dish he will teach you to prepare is Rotworm Stew. Bring him the ingredients he told you." />
+			<missionstate id="2" description="You have completed the first dish, the second dish he will teach you to prepare is Hydra Tongue Salad. Bring him the ingredients he told you." />
+			<missionstate id="3" description="You have completed the second dish, the third dish he will teach you to prepare is Roasted Dragon Wings. Bring him the ingredients he told you." />
+			<missionstate id="4" description="You have completed the third dish, the fourth dish he will teach you to prepare is Tropical Fried Terrorbird. Bring him the ingredients he told you." />
+			<missionstate id="5" description="You have completed the fourth dish, the fifth dish he will teach you to prepare is Banana Chocolate Shake. Bring him the ingredients he told you." />
+			<missionstate id="6" description="You have completed the fifth dish, the sixth dish he will teach you to prepare is Veggie Casserole. Bring him the ingredients he told you." />
+			<missionstate id="7" description="You have completed the sixth dish, the seventh dish he will teach you to prepare is Filled Jalapeno Peppers. Bring him the ingredients he told you." />
+			<missionstate id="8" description="You have completed the seventh dish, the eight dish he will teach you to prepare is Blessed Steak. Bring him the ingredients he told you." />
+			<missionstate id="9" description="You have completed the eight dish, the ninth dish he will teach you to prepare is Northern Fishburger. Bring him the ingredients he told you." />
+			<missionstate id="10" description="You have completed the ninth dish, the tenth dish he will teach you to prepare is Carrot Cake. Bring him the ingredients he told you." />
+			<missionstate id="11" description="You have completed the tenth dish. You are now able to obtain the cookbook from Jean Pierre's room upstairs." />
+			<missionstate id="12" description="The eleventh dish he will teach you to prepare is Coconut Shrimp Bake. Bring him the ingredients he told you." />
+			<missionstate id="13" description="You have completed the eleventh dish, the twelfth dish he will teach you to prepare is Blackjack. Bring him the ingredients he told you." />
+			<missionstate id="14" description="You have completed the twelfth dish, the thirteenth dish he will teach you to prepare is Demonic Candy Balls. Bring him the ingredients he told you." />
+			<missionstate id="15" description="You have completed the thirteenth dish, the fourteenth dish he will teach you to prepare is Sweet Mangonaise Elixir. Bring him the ingredients he told you." />
+			<missionstate id="16" description="You have completed all the dishes. You are now able to make all the dishes in any order you want." />
+		</mission>
+	</quest>
+	<quest name="In Service of Yalahar" startstorageid="52592" startstoragevalue="5">
+		<mission name="Mission 01: Something Rotten" storageid="62205" startvalue="1" endvalue="6">
+			<missionstate id="1" description="Palimuth asked you to help with some sewer malfunctions. You will need a Crowbar, there are 4 places where you need to go marked with an X on your map." />
+			<missionstate id="2" description="You cleaned 1 pipe of 4 from the garbage." />
+			<missionstate id="3" description="You cleaned 2 pipes of 4 from the garbage." />
+			<missionstate id="4" description="You cleaned 3 pipes of 4 from the garbage." />
+			<missionstate id="5" description="You cleaned 4 pipes of 4 from the garbage. Go back to Palimuth and report your mission" />
+			<missionstate id="6" description="You cleaned all pipes from the garbage! Go back to Palimuth and ask for mission." />
+		</mission>
+		<mission name="Mission 02: Watching the Watchmen" storageid="62223" startvalue="1" endvalue="8">
+			<missionstate id="1" description="You have to find all 7 guards and give a report to them. You should start by Foreign Quarter or by Trade Quarter and follow the order of the path.." />
+			<missionstate id="2" description="You reported to 1 of 7 guards" />
+			<missionstate id="3" description="You reported to 2 of 7 guards" />
+			<missionstate id="4" description="You reported to 3 of 7 guards" />
+			<missionstate id="5" description="You reported to 4 of 7 guards" />
+			<missionstate id="6" description="You reported to 5 of 7 guards" />
+			<missionstate id="7" description="You reported to 6 of 7 guards" />
+			<missionstate id="8" description="You reported to 7 of 7 guards! Go back to Palimuth and ask for mission." />
+		</mission>
+		<mission name="Mission 03: Death to the Deathbringer" storageid="62206" startvalue="1" endvalue="6">
+			<missionstate id="1" description="Get the notes in Palimuths room and read them. Talk to Palimuth again when you've read the notes." />
+			<missionstate id="2" description="Talk to Azerus the Yalahari in the city centre to get your next mission." />
+			<missionstate id="3" description="Get the notes behind the Yalahari and read them. Talk to Azerus again and ask him for mission when you've read the notes." />
+			<missionstate id="4" description="Ask Palimuth for mission." />
+			<missionstate id="5" description="First you will need to kill the three plague bearers and then get The Alchemists' Formulas. When this have been done head back to either Palimuth (good side) or Yalahari (Azerus) (bad side)." />
+			<missionstate id="6" description="Ask Azerus the Yalahari for a mission." />
+		</mission>
+		<mission name="Mission 04: Good to be Kingpin" storageid="62210" startvalue="1" endvalue="6">
+			<missionstate id="1" description="Ask Palimuth for mission." />
+			<missionstate id="2" description="For this mission you are asked to go to the Trade Quarter and negotiate or threaten Mr. West. Once again you will gain access to the mechanism although if you choose to help Palimuth you should go through the sewers." />
+			<missionstate id="3" description="You decided to help Palimuth, report him your mission." />
+			<missionstate id="4" description="You decided to help Azerus, report him your mission. " />
+			<missionstate id="5" description="Get back to Azerus and report him your mission." />
+			<missionstate id="6" description="Ask Azerus for a mission." />
+		</mission>
+		<mission name="Mission 05: Food or Fight" storageid="62213" startvalue="1" endvalue="8">
+			<missionstate id="1" description="Ask Palimuth for mission." />
+			<missionstate id="2" description="On this mission you are asked to find a druid by the name of Tamerin, on the Arena Quarter. You now have permission to use the gates mechanism." />
+			<missionstate id="3" description="The first is to bring Tamerin a flask of Animal Cure, you can buy this from Siflind on Nibelor (northeast of Svargrond)." />
+			<missionstate id="4" description="now you have to kill Morik the Gladiator and bring his helmet to Tamerin as proof." />
+			<missionstate id="5" description="Report back to Tamerin as he will listen to your request and you can now make your choice: Cattle for Palimuth (good side), Warbeasts for Yalahari (Azerus) (bad side). Then report the one you decided your mission." />
+			<missionstate id="6" description="You decided to help Palimuth, report him your mission." />
+			<missionstate id="7" description="You decided to help Azerus, report him your mission." />
+			<missionstate id="8" description="Ask Azerus for a mission." />
+		</mission>
+		<mission name="Mission 06: Frightening Fuel" storageid="52582" startvalue="1" endvalue="5">
+			<missionstate id="1" description="Ask Palimuth for mission." />
+			<missionstate id="2" description="Yalahari (Azerus) orders you to travel to the Cemetery Quarter and find the Strange Carving. He gives you a Ghost Charm and tells you to charge it with the tormented souls of the ghosts there to be used as an energy source. Palimuth wants the Charged Ghost Charm in order to free those souls. You can new use the Cemetery Quarter mechanism now. Go to the big building in the Cemetery Quarter and use the Ghost Charm on the Strange Carving at the back of the room." />
+			<missionstate id="3" description="Good side: Go to Palimuth, ask him about your mission, and hand in the charm. Bad side: Ask about your mission to Yalahari (Azerus) and give it back." />
+			<missionstate id="4" description="Get back to Azerus and report him your mission." />
+			<missionstate id="5" description="Ask Azerus for a mission." />
+		</mission>
+		<mission name="Mission 07: A Fishy Mission" storageid="52583" startvalue="1" endvalue="5">
+			<missionstate id="1" description="Ask Palimuth for mission." />
+			<missionstate id="2" description="Bad side: Yalahari (Azerus) will send you for a new mission to go to the Sunken Quarter and kill the Quara Leaders, Inky, Splasher and Sharptooth. Good side: Rather than fighting any Quara leaders Palimuth will instead send you to find the cause for the Quaras aggressive behavior. Find Maritima and talk to her about the Quara and she will explain what their problem is." />
+			<missionstate id="3" description="Get back to Palimuth and report him your mission." />
+			<missionstate id="4" description="You killed the Quarabosses. Ask Azerus for a mission." />
+			<missionstate id="5" description="Ask Azerus for a mission." />
+		</mission>
+		<mission name="Mission 08: Dangerous Machinations" storageid="52584" startvalue="1" endvalue="4">
+			<missionstate id="1" description="Ask Palimuth for mission." />
+			<missionstate id="2" description="Bad side: For this mission the Yalahari requests you go to the Factory Quarter and find a pattern crystal, which will be used to supply weapons to help take control of the city. Good side: Palimuth will send you there to use the crystal to supply food for the city." />
+			<missionstate id="3" description="Get back to Azerus and report him your mission." />
+			<missionstate id="4" description="Ask Azerus for a mission." />
+		</mission>
+		<mission name="Mission 09: Decision" storageid="62224" startvalue="1" endvalue="2">
+			<missionstate id="1" description="You now need to decide between supporting Palimuth or the Yalahari's goal. To choose Palimuth's good side go to him, and simply ask him for a mission mission. Likewise, to join the Yalahari (Azerus) (bad side) go to him and say the same." />
+			<missionstate id="2" description="you already decided!" />
+		</mission>
+		<mission name="Mission 10: The Final Battle" storageid="52585" startvalue="1" endvalue="5">
+			<missionstate id="1" description="Palimuth told you that a circle of Yalahari is planning some kind of ritual. They plan to create a portal for some powerful demons and to unleash them in the city to 'purge' it once and for all." />
+			<missionstate id="2" description="The entrance to their inner sanctum has been opened for you. Be prepared for a HARD battle! Better gather some friends to assist you." />
+			<missionstate id="3" description="Report back to whichever principal you have chosen to help and you will receive Yalaharian Outfits." />
+			<missionstate id="4" description="You got the access to the reward room. Choose carefully which reward you pick as you can only take one item." />
+			<missionstate id="5" description="You have completed the Quest!" />
+		</mission>
+	</quest>
+	<quest name="Outfit and Addon Quests" startstorageid="62067" startstoragevalue="1">
+		<mission name="Citizen Addon: Feather Hat" storageid="62138" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Collect a legion helmet, 100 chicken feathers and 50 honeycombs and bring them to either Hanna or Norma to have them make a feather hat addon for you." />
+			<missionstate id="2" description="You got the Citizen Hat Addon!" />
+		</mission>
+		<mission name="Hunter Outfit Quest" storageid="62066" startvalue="1" endvalue="5">
+			<missionstate id="1" description="Elane sends you to Liberty Bay to bring her the Crossbow from the Cult." />
+			<missionstate id="2" description="Bring Elane 100 pieces of lizard leather and 100 pieces of red dragon leather." />
+			<missionstate id="3" description="Bring Elane 5 enchanted chicken wings." />
+			<missionstate id="4" description="Bring Elane one piece of royal steel, draconian steel and hell steel each." />
+			<missionstate id="5" description="You got the Outfit!" />
+		</mission>
+		<mission name="Knight Addon: Helmet" storageid="62232" startvalue="1" endvalue="6">
+			<missionstate id="1" description="Your current task is to bring 100 perfect behemoth fangs to Gregor in Thais." />
+			<missionstate id="2" description="Your current task is to retrieve the helmet of Ramsay the Reckless from Banuta. These pesky apes steal everything they can get their dirty hands on." />
+			<missionstate id="3" description="Your current task is to obtain a flask of warrior's sweat, which can be magicially extracted from headgear worn by a true warrior, but only in small amounts. Djinns are said to be good at this." />
+			<missionstate id="4" description="Your current task is to bring royal steel to Gregor in Thais. Royal steel can only be refined by very skilled smiths." />
+			<missionstate id="5" description="You have delivered all items required for the helmet addon. Go talk to Sam and tell him Gregor sent you. He will be glad to refine your helmet." />
+			<missionstate id="6" description="Sam is currently creating the helmet for you. Be patient and don't forget to check on it later!" />
+		</mission>
+		<mission name="Wizard Outfits Quest" storageid="62253" startvalue="1" endvalue="7">
+			<missionstate id="1" description="Bring Lugri the Medusa shield!" />
+			<missionstate id="2" description="Bring Lugri the Dragon Scale Mail!" />
+			<missionstate id="3" description="Bring Lugri the Crown Legs!" />
+			<missionstate id="4" description="Bring Lugri the Ring of the Sky!" />
+			<missionstate id="5" description="You got the first Outfit Addon!" />
+			<missionstate id="6" description="Bring The Queen Of The Banshees 50 Holy Orchids and she will reward you with the second addon." />
+			<missionstate id="7" description="You got the second Outfit Addon!" />
+		</mission>
+	</quest>
+	<quest name="Sam's Old Backpack" startstorageid="62169" startstoragevalue="1">
+		<mission name="Dwarven Armor Quest" storageid="62169" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Sam sends you to see Kroox in Kazordoon to get a special dwarven armor. Just tell him, his old buddy Sam is sending you." />
+			<missionstate id="2" description="You have the permission to retrive a dwarven armor from the mines. The problem is, some giant spiders made the tunnels where the storage is their new home." />
+			<missionstate id="3" description="You have completed Dwarven Armor Quest!" />
+		</mission>
+	</quest>
+	<quest name="Sea of Light" startstorageid="52609" startstoragevalue="1">
+		<mission name="Mission 1: The Plans" storageid="62242" startvalue="1" endvalue="4">
+			<missionstate id="1" description="Spectulus in Edron has sent you on a mission to find out the whereabouts of a certain inventor. A beggar in Edron seems to know more about this topic than he wants to tell." />
+			<missionstate id="2" description="The beggar turned out to be the inventor himself. You successfully convinced him to give you the only remaining plans of his creation. You should return to Spectulus in Edron to tell him the news." />
+			<missionstate id="3" description="You gave the plans to the astronomer. He began reconstructing the invention as soon as he got ahold of them. It will take a while for him to work out the problem which caused the initial failure." />
+			<missionstate id="4" description="You returned to Speculus who finally worked out the failure of the initial construction. He recapitulated the plans and needs only one item before he can start building the magic device." />
+		</mission>
+		<mission name="Mission 2: The Collector" storageid="62247" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Spectulus asked you to enter the Lost Mines beneath Edron and recover a rare crystal. In exchange for it you will gain access to the lair of the Collector who guards a vital component of the device." />
+			<missionstate id="2" description="Luckily, you survived the horrors of the Lost Mines and recovered a rare crystal. You should visit Spectulus in Edron to seek counsel on what to do next." />
+			<missionstate id="3" description="You returned to astronomer Spectulus and gave him the rare crystal." />
+		</mission>
+		<mission name="Mission 3: The Mirror Crystal" storageid="52608" startvalue="1" endvalue="4">
+			<missionstate id="1" description="In order to access the lair of the Collector, you will need to find the creature's well on an ice isle near Carlin. To donate the rare crystal overcome your greed and use it at the well's pedestal." />
+			<missionstate id="2" description="You offered the rare crystal to the creature and can now enter the Collector's lair. Its crystal chamber cannot be accessed by outsiders. You need to find a way to snatch the Mirror Crystal." />
+			<missionstate id="3" description="The Collector has been defeated. You packed the fragile Mirror Crystal into the device Spectulus gave you. All yo have to do now is to return to the astronomer and to present him your acquisition." />
+			<missionstate id="4" description="It may have been the excitement or simple nervousness but as soon as Spectulus removed the crystal, it somehow slipped. Unfinishable for all eternity, the device left yet another scholar in despair." />
+		</mission>
+	</quest>
 	<quest name="The Ancient Tombs" startstorageid="49503" startstoragevalue="1">
 		<mission name="Omruc's Treasure" storageid="49523" startvalue="1" endvalue="2">
 			<missionstate id="1" description="Now you can start the steps until you reach Omruc's room." />
@@ -1327,6 +1555,322 @@
 			<missionstate id="2" description="You defeated Rahemos and received a Helmet Piece." />
 		</mission>
 	</quest>
+	<quest name="The Ape City" startstorageid="62131" startstoragevalue="1">
+		<mission name="Hairycles' Missions" storageid="52519" startvalue="1" endvalue="18">
+			<missionstate id="1" description="Find whisper moss in the dworc settlement south of Port Hope and bring it back to Hairycles." />
+			<missionstate id="2" description="You have completed the first mission. Hairycles was happy about the whisper moss you gave to him. He might have another mission for you." />
+			<missionstate id="3" description="Hairycles asked you to bring him cough syrup from a human settlement. A healer might know more about this medicine." />
+			<missionstate id="4" description="You have completed the second mission. Hairycles was happy about the cough syrup you gave to him. He might have another mission for you." />
+			<missionstate id="5" description="Hairycles asked you to bring him a magical scroll from the lizard settlement Chor." />
+			<missionstate id="6" description="You have completed the third mission. Hairycles appreciated that you brought the scroll to him and will try to read it. Maybe he has another mission for you later." />
+			<missionstate id="7" description="Since Hairycles was not able to read the scroll you brought him, he asked you dig for a tomb in the desert to the east. Proceed in this tomb until you find an obelisk between red stones and read it." />
+			<missionstate id="8" description="You have completed the fourth mission. Hairycles read your mind and can now translate the lizard scroll. He might have another mission for you." />
+			<missionstate id="9" description="Hairycles wants to create a life charm for the ape people. He needs a hydra egg since it has strong regenerating powers." />
+			<missionstate id="10" description="You have completed the fifth mission. Hairycles attempts to create a might charm for the protection of the ape people. He might have another mission for you later." />
+			<missionstate id="11" description="Hairycles need a witches' cap mushroom which is supposed to be hidden in a dungeon deep under Fibula." />
+			<missionstate id="12" description="You have completed the sixth mission. You brought the witches' cap mushroom back to Hairycles. He might have another mission for you." />
+			<missionstate id="13" description="Hairycles is worried about an ape cult which drinks some strange fluid that the lizards left behind. Go to the old lizard temple under Banuta and destroy three of the casks there with a crowbar." />
+			<missionstate id="14" description="You have completed the seventh mission. You found the old lizard ruins under Banuta and destroyed three of the casks with snake blood. Hairycles might have another mission for you." />
+			<missionstate id="15" description="The apes now need a symbol of their faith. Speak with the blind prophet in a cave to the northeast and go to the Forbidden Land. Find a hair of the giant, holy ape Bong and bring it back." />
+			<missionstate id="16" description="You completed the eighth mission. Hairycles gladly accepted the hair of the ape god which you brought him. He told you to have one final mission for you." />
+			<missionstate id="17" description="Go into the deepest catacombs under Banuta and destroy the monument of the snake god with the hammer that Hairycles gave to you." />
+			<missionstate id="18" description="You successfully destroyed the monument of the snake god. As reward, you can buy sacred statues from Hairycles. If you haven't done so yet, you should also ask him for a shaman outfit." />
+		</mission>
+	</quest>
+	<quest name="The Beginning" startstorageid="62238" startstoragevalue="1">
+		<mission name="The Cockroach Plague" storageid="62238" startvalue="1" endvalue="11">
+			<missionstate id="1" description="You have found a fisherman called Santiago, who has a little problem. Maybe you should talk to him again to find out more." />
+			<missionstate id="2" description="Santiago asked you to go into his house. Upstairs you will find a chest. You can keep what you find inside of it. Once you got that, talk to Santiago again." />
+			<missionstate id="3" description="You have found Santiago's Coat and reported back to him. Your quest is not done yet, you should talk to him a bit more." />
+			<missionstate id="4" description="Santiago gave you a weapon. After equipping it, go to the cellar of his house to find out about the cockroach plague." />
+			<missionstate id="5" description="You brought the cockroach legs to Santiago. He still has something to tell you though." />
+			<missionstate id="6" description="Santiago asked you, if those cockroaches hurt you. You should reply to him!" />
+			<missionstate id="7" description="Santiago has a valuable lesson for you. You should talk to him again." />
+			<missionstate id="8" description="Santiago showed you how some monsters might hurt you. Better to talk to him to learn a way to heal yourself." />
+			<missionstate id="9" description="Santiago gave you some fish! Just 'use' it to eat it and regain health. Afterwards, you should talk to Santiago again." />
+			<missionstate id="10" description="Santiago asked you if you had seen Zirella. Don't let him wait for the answer." />
+			<missionstate id="11" description="You have helped Santiago a lot by killing the cokcroaches in his cellar. In exchange, he gave you equipment and some valuable experience. Well done!" />
+		</mission>
+		<mission name="Collecting Wood" storageid="62297" startvalue="1" endvalue="8">
+			<missionstate id="1" description="You have a vague idea that Zirella might need you for collecting firewood, but you don't know yet where to get it. You should talk to her again." />
+			<missionstate id="2" description="You know that the branches Zirella needs might be gotten from dead trees in the forest south of here, but you don't know the details yet. You should talk to her but there is some information missing. You should talk to Zirella again." />
+			<missionstate id="4" description="You have learned that you can push the branch which you've broken from a dead tree by 'Drag &amp;amp; Drop', but you still need some information. You should talk to Zirella again." />
+			<missionstate id="5" description="You know that you have to 'Use' the branch. Then leftclick with the changed cursor on the cart. Now you just have to tell Zirella that you will help her." />
+			<missionstate id="6" description="Go into the forest south of here and look for trees without leaves. 'Use' one to break a branch from it, then drag &amp;amp; drop the branch back to her cart and 'Use' it with the cart." />
+			<missionstate id="7" description="You have brought a branch to Zirella, congratulations! You should talk to her again for your reward." />
+			<missionstate id="8" description="You have helped Zirella by collecting wood for her. The reward can be found in her house." />
+		</mission>
+	</quest>
+	<quest name="The Djinn War - Efreet Faction" startstorageid="62039" startstoragevalue="1">
+		<mission name="Efreet Mission 1: The Supply Thief" storageid="62009" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Travel to Thais and keep your eyes open for something that might give you a clue on the supply thief." />
+			<missionstate id="2" description="You have found the potential supply thief - Partos in Thais seemed very suspicious. Baa'leal might be interested in this matter." />
+			<missionstate id="3" description="You have reported the case to Baa'leal. He seemed very satisfied and told you that Alesar might have another mission for you." />
+		</mission>
+		<mission name="Efreet Mission 2: The Tear of Daraman" storageid="52499" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Sneak into Ashta'daramai and steal a &amp;quot;Tear of Daraman&amp;quot;. For more information about these gems visit the Efreet library." />
+			<missionstate id="2" description="You have successfully managed to steal a Tear of Daraman from Ashta'daramai. Bring it to Alesar." />
+			<missionstate id="3" description="You have delivered Daraman's Tear. Alesar seemed very satisfied and told you that Malor himself might have another mission for you." />
+		</mission>
+		<mission name="Efreet Mission 3: The Sleeping Lamp" storageid="62006" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Malor asked you to find Fa'hradin's sleeping lamp in the orc fortress at Ulderek's Rock. Then, sneak into Ashta'daramai and exchange Gabel's sleeping lamp with Fa'hradin's lamp." />
+			<missionstate id="2" description="You successfully exchanged the lamps. Malor will be happy to hear about this." />
+			<missionstate id="3" description="The Efreet are very satisfied with your help. King Malor allowed you to trade with Yaman and Alesar." />
+		</mission>
+	</quest>
+	<quest name="The Djinn War - Marid Faction" startstorageid="62008" startstoragevalue="1">
+		<mission name="Marid Mission 1: The Dwarven Kitchen" storageid="62041" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Bring a cookbook of the dwarven kitchen to Bo'ques." />
+			<missionstate id="2" description="You have delivered the cookbook. Bo'ques seemed very satisfied and told you that Fa'hradin might have another mission for you." />
+		</mission>
+		<mission name="Marid Mission 3: The Sleeping Lamp" storageid="62139" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Gabel asked you to find Fa'hradin's sleeping lamp in the orc fortress at Ulderek's Rock. Then, sneak into Mal'ouqhah and exchange Malor's sleeping lamp with Fa'hradin's lamp." />
+			<missionstate id="2" description="You successfully exchanged the lamps. Gabel will be happy to hear about this." />
+			<missionstate id="3" description="The Marid deeply appreciate your help. King Gabel allowed you to trade with Haroun and Nah'bob." />
+		</mission>
+	</quest>
+	<quest name="The Ice Islands Quest" startstorageid="52552" startstoragevalue="1">
+		<mission name="Barbarian Test 1: Barbarian Booze" storageid="49539" startvalue="1" endvalue="3">
+			<missionstate id="1" description="You participate in the drinking challenge. Now you can get the permission for a few sips of barbarian mead in exchange for some honey." />
+			<missionstate id="2" description="Now drink from the bucket until you drink 10 sips in a row without passing out" />
+			<missionstate id="3" description="You have mastered the first task of the barbarian test. If you haven't done so yet, talk to Sven about it." />
+		</mission>
+		<mission name="Barbarian Test 2: The Bear Hugging" storageid="49540" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Somewhere north of Svargrond you will find a lonely bear which you have to hug. You wonder what you were thinking when accepting this quest..." />
+			<missionstate id="2" description="You passed the bear hugging test (and should take a bath). If you haven't done so yet, talk to Sven about it." />
+		</mission>
+		<mission name="Barbarian Test 3: The Mammoth Pushing" storageid="49541" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find a mammoth north-west of Svargrond and knock it over. You wonder whether your mission is becoming a barbarian or rather commiting suicide." />
+			<missionstate id="2" description="You have knocked over a mammoth - though you wonder what this crushing noise at your spine was. If you haven't done so yet, talk to Sven about the mammoth pushing." />
+		</mission>
+		<mission name="The Honorary Barbarian" storageid="49542" startvalue="8" endvalue="8">
+			<missionstate id="8" description="You are now a honorary barbarian and can become a citizen of Svargrond. If you haven't done so yet, you should look for a barbarian in need of help in the north of the town." />
+		</mission>
+		<mission name="Nibelor 2: Ecological Terrorism" storageid="52542" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Siflind send you to travel to a distant land to get ants from an Ant-Hill to perform ecological terrorism on some pirates on Tyrsung. Just use the jug on an anthill." />
+			<missionstate id="2" description="Now head back to Svargrond and go to Buddel, the drunk sailor in southern Svargrond, and ask him to take you to Tyrsung. Now go all the way to the southern shores where you find a outpost. Go to the bottom deck and use the jug with the western mast" />
+			<missionstate id="3" description="Go tell Siflind that you released the ants and aks her for mission!" />
+		</mission>
+		<mission name="Nibelor 3: Artful Sabotage" storageid="52543" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Siflind gave you a Vial of Paint to use on some Baby Seals. Go back to Tyrsung and follow the shore from Buddel south. Use the Vial of Paint on three of these seals." />
+			<missionstate id="2" description="Go tell Siflind that you painted the seals and aks her for mission!" />
+		</mission>
+		<mission name="Nibelor 5: Cure the Dogs" storageid="52544" startvalue="1" endvalue="8">
+			<missionstate id="1" description="To cure Nilsor dogs, bring him the 1st of 7 ingredients: a Part of the Sun Adorer Cactus. Only an ordinary kitchen knife will be precise enough to produce the ingredient weneed." />
+			<missionstate id="2" description="To cure Nilsor dogs, bring him the 2nd of 7 ingredients: Geyser Water in a Waterskin. Use it on a geyser that is NOT active. The water of active geysers is far too hot." />
+			<missionstate id="3" description="To cure Nilsor dogs, bring him the 3rd of 7 ingredients: Fine Sulphur. Use an ordinary kitchen spoon on an inactive lava hole." />
+			<missionstate id="4" description="To cure Nilsor dogs, bring him the 4th of 7 ingredients: the Frostbite Herb. You can find it on mountain peaks. You will need to cut it with a fine kitchen knife." />
+			<missionstate id="5" description="To cure Nilsor dogs, bring him the 5th of 7 ingredients: Purple Kiss Blossom. The purple kiss is a plant that grows in a place called jungle. You will have to use a kitchen knife to harvest its blossom." />
+			<missionstate id="6" description="To cure Nilsor dogs, bring him the 6th of 7 ingredients: the Hydra Tongue. The hydra tongue is a common pest plant in warmer regions. You might find one in a shop." />
+			<missionstate id="7" description="To cure Nilsor dogs, bring him the 7th of 7 ingredients: Spores of a Giant Glimmercap Mushroom. The giant glimmercap mushroom exists in caves and other preferably warm and humid places. Use an ordinary kitchen spoon on a mushroom to collectits spores." />
+			<missionstate id="8" description="You found all ingredients to cure Nilsor dogs, ask him for mission. You can now travel by Dog Sleds to Inukaya." />
+		</mission>
+		<mission name="The Secret of Helheim" storageid="52545" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Hjaern might have a mission for you. So maybe you go and talk to him." />
+			<missionstate id="2" description="Hjaern send you to find someone in Svargrond who can give you a passage to Helheim and seek the reason for the unrest there." />
+			<missionstate id="3" description="You discovered the necromantic altar and should report Hjaern about it." />
+		</mission>
+		<mission name="Formorgar Mines 4: Retaliation" storageid="52546" startvalue="1" endvalue="6">
+			<missionstate id="1" description="Hjaern gave you a spirit charm of cold. Travel to the mines and find four special obelisks to mark them with the charm." />
+			<missionstate id="2" description="1 of 4 obelisks are marked." />
+			<missionstate id="3" description="2 of 4 obelisks are marked." />
+			<missionstate id="4" description="3 of 4 obelisks are marked." />
+			<missionstate id="5" description="Once all 4 obelisks are marked report back to Hjaern." />
+			<missionstate id="6" description="You got the Norseman outfit and you have access to the Yakchal room deep in the Formorgar Mines." />
+		</mission>
+	</quest>
+	<quest name="The Inquisition" startstorageid="49436" startstoragevalue="2">
+		<mission name="Mission 1: Interrogation" storageid="62123" startvalue="1" endvalue="7">
+			<missionstate id="1" description="Your mission is to investigate the 5 guards in Thais regarding the Heretic behavior. Tim, Kulag, Grof, Miles and Walter are their names. If you do well you see a holy sprite on you." />
+			<missionstate id="2" description="You investigated 1 of 5 guards in Thais." />
+			<missionstate id="3" description="You investigated 2 of 5 guards in Thais." />
+			<missionstate id="4" description="You investigated 3 of 5 guards in Thais." />
+			<missionstate id="5" description="You investigated 4 of 5 guards in Thais." />
+			<missionstate id="6" description="You investigated 5 of 5 guards in Thais. Get back to Thais and report your mission to Henricus." />
+			<missionstate id="7" description="You investigated all guards in Thais." />
+		</mission>
+		<mission name="Mission 3: Vampire Hunt" storageid="49434" startvalue="1" endvalue="6">
+			<missionstate id="1" description="Henricus wants you to find the Dwarfish Vampire Hunter, Storkus, located west of the Dwarf Bridge. It's good idea bring your 20 Vampire Dusts with you to save some time." />
+			<missionstate id="2" description="Go Back to Storkus the Dwarf and ask for Mission." />
+			<missionstate id="3" description="Now Storkus wants you to kill a vampire lord, The Count in the Green Claw Swamp, The Count is located near to the Blood Herb Quest. To summon The Count, you must use the coffin in the center of the room. Kill it and bring The Ring of the Count to Storkus." />
+			<missionstate id="4" description="Kill The Count and bring his ring to Storkus the Dwarf and ask for Mission." />
+			<missionstate id="5" description="Return to Henricus and tell him that you finished your job here." />
+			<missionstate id="6" description="Get back to Thais and report your mission to Henricus." />
+		</mission>
+		<mission name="Mission 6: The Demon Ungreez" storageid="49435" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Henricus wants you to kill a demon called Ungreez. Head to Edron Hero Cave and go down a few levels." />
+			<missionstate id="2" description="You killed Ungreez, report your mission to Henricus." />
+			<missionstate id="3" description="You got the the first addon of Demon Hunter Outfit! Ask Henricus for mission to unlock more addons." />
+		</mission>
+	</quest>
+	<quest name="The Postman Missions" startstorageid="62226" startstoragevalue="1">
+		<mission name="Mission 06 - New Uniforms" storageid="62226" startvalue="1" endvalue="13">
+			<missionstate id="1" description="Kevin has asked you to travel to Venore and negotiate with Hugo for new uniforms." />
+			<missionstate id="2" description="Hugo said that his dog ate the last dress pattern they used and he has no clue where Kevin Postner got it from, go ask Kevin." />
+			<missionstate id="3" description="Kevin wants you to ask the great Technomancer Talphion in Kazordoon for the technical details." />
+			<missionstate id="4" description="Talphion will send a copy to Kevin, report back to Kevin." />
+			<missionstate id="5" description="Kevin wants you to ask Queen Eloise of Carlin for the perfect colours." />
+			<missionstate id="6" description="Queen Eloise said she will send some color samples via mail to Kevin, report back to Kevin." />
+			<missionstate id="7" description="Kevin has asked you to go to Noodles and find out what he dislikes the most: mouldy cheese, a piece of fur or a banana skin." />
+			<missionstate id="8" description="Noodles seems to like banana skin, check if he likes dirty fur." />
+			<missionstate id="9" description="Noodles seems to like dirty fur, check if he likes mouldy cheese." />
+			<missionstate id="10" description="Noodles dislikes mouldy cheese! Report back to Kevin." />
+			<missionstate id="11" description="Kevin wants you to tell Hugo that they order those uniforms." />
+			<missionstate id="12" description="Hugo has agreed to make the uniforms, report back to Kevin!" />
+			<missionstate id="13" description="You have reported back that you have completed the mission." />
+		</mission>
+		<mission name="Mission 07 - Measurements" storageid="62037" startvalue="1" endvalue="9">
+			<missionstate id="1" description="Kevin wants you to bring him the measurements of Benjamin, Lokur, Dove, Liane, Chrystal and Olrik." />
+			<missionstate id="2" description="You have received the measurements from 1 of 6 post officers." />
+			<missionstate id="3" description="You have received the measurements from 2 of 6 post officers." />
+			<missionstate id="4" description="You have received the measurements from 3 of 6 post officers." />
+			<missionstate id="5" description="You have received the measurements from 4 of 6 post officers." />
+			<missionstate id="6" description="You have received the measurements from 5 of 6 post officers." />
+			<missionstate id="8" description="You have received all measurements, report back to Kevin!" />
+			<missionstate id="9" description="You have reported back that you have completed the mission." />
+		</mission>
+		<mission name="Mission 08 - Missing Courier" storageid="52497" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Kevin wants you to find the missing courier Waldo or at least his posthorn." />
+			<missionstate id="2" description="You have found Waldos posthorn." />
+			<missionstate id="3" description="You have reported back that you have completed the mission." />
+		</mission>
+		<mission name="Mission 09 - Dear Santa" storageid="52498" startvalue="1" endvalue="4">
+			<missionstate id="1" description="Kevin wants you to deliver som letters to Santa Claus on Vega." />
+			<missionstate id="2" description="You have retrieved the letters, deliver them to Santa Claus on Vega." />
+			<missionstate id="3" description="You have delivered the letters to Santa Claus on Vega." />
+			<missionstate id="4" description="You have reported back that you have completed the mission." />
+		</mission>
+	</quest>
+	<quest name="The Thieves Guild" startstorageid="62197" startstoragevalue="1">
+		<mission name="Mission 4: Bridge Robbery" storageid="62197" startvalue="1" endvalue="8">
+			<missionstate id="1" description="Dorian wants you to find a forger in the outlaw camp, go talk to Snake eye." />
+			<missionstate id="2" description="Snake Eye told you to visit Ahmet in Ankrahmun." />
+			<missionstate id="3" description="Ahmet told you that he will only help a friend and asked you to kill at least one Nomad." />
+			<missionstate id="4" description="You have killed a Nomad, go back to Ahmet!" />
+			<missionstate id="5" description="You have received the forged documents from Ahmet, next is to get a disguise from Percybald in Venore!" />
+			<missionstate id="6" description="You have received the dwarf disguise from Percybald. Now go do the deal with Nurik." />
+			<missionstate id="7" description="You have traded the forged documents for the painting, report back to Dorian." />
+			<missionstate id="8" description="You have delivered the painting to Dorian, ask him for a new mission!" />
+		</mission>
+		<mission name="Mission 6: Fishnapping" storageid="49563" startvalue="1" endvalue="4">
+			<missionstate id="1" description="Dorian wants you to fishnap Theodore Loveless' fish, first you need to get the key to his room. Talk to Chantalle in Liberty Bay." />
+			<missionstate id="2" description="You have received the key for Theodore Loveless' room, time to fishnap his fish!" />
+			<missionstate id="3" description="You have fishnapped Theodore Loveless' fish, deliver it to Dorian." />
+			<missionstate id="4" description="You have delivered the fish to Dorian, ask him for a new mission!" />
+		</mission>
+		<mission name="Mission 8: Message" storageid="49564" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Dorian wants you to deliver a message to his competitors in the dark cathedral." />
+			<missionstate id="2" description="You have put up the message, report back to Dorian." />
+			<missionstate id="3" description="You have reported back that you have completed the mission, Dorian now allows you to trade with Black Bert." />
+		</mission>
+	</quest>
+	<quest name="The Travelling Trader Quest" startstorageid="52558" startstoragevalue="1">
+		<mission name="Mission 2: Delivery" storageid="52558" startvalue="1" endvalue="5">
+			<missionstate id="1" description="Your mission is to get the package from Willard the weapon dealer at Edron." />
+			<missionstate id="2" description="Willard forgot to pick it up from Snake Eye at Outlaw Camp. So he wants you to go and pick it up from Snake Eye." />
+			<missionstate id="3" description="Take the package just next door." />
+			<missionstate id="4" description="Now bring back the package to Rashid." />
+			<missionstate id="5" description="You have completed this mission. Talk with Rashid to continue." />
+		</mission>
+		<mission name="Mission 5: Make a deal" storageid="62264" startvalue="1" endvalue="3">
+			<missionstate id="1" description="This time, Rashid is testing your trading skills to buy a Crimson Sword from Uzgod. But it have to be less than 400 gold coins and the quality has to be perfect." />
+			<missionstate id="2" description="Now bring the sword back to Rashid." />
+			<missionstate id="3" description="You have completed this mission. Talk with Rashid to continue." />
+		</mission>
+	</quest>
+	<quest name="The Explorer Society" startstorageid="52502" startstoragevalue="1">
+		<mission name="Joining the Explorers" storageid="52501" startvalue="1" endvalue="5">
+			<missionstate id="1" description="The mission should be simple to fulfil. You have to seek out Uzgod in Kazordoon and get the pickaxe for us. Or just find dwarven pickaxe on your own..." />
+			<missionstate id="2" description="Get into Dwacatra and get Uzgod's family brooch." />
+			<missionstate id="3" description="Bring family brooch back to Uzgod" />
+			<missionstate id="4" description="Bring the pickaxe back to the Explorer Society representative." />
+			<missionstate id="5" description="You have completed Joining the Explorers" />
+		</mission>
+		<mission name="The Ice Delivery" storageid="52508" startvalue="6" endvalue="8">
+			<missionstate id="6" description="Take this ice pick and use it on a block of ice in the caves beneath Folda. Get some ice and bring it here as fast as you can. If the ice melt away, report on your ice delivery mission anyway." />
+			<missionstate id="7" description="You have 10 minutes before the icicle defrosts. Run back to the Explorer Society representative!" />
+			<missionstate id="8" description="You have completed The Ice Delivery." />
+		</mission>
+		<mission name="The Butterfly Hunt" storageid="52506" startvalue="9" endvalue="17">
+			<missionstate id="9" description="This preparation kit will allow you to collect a PURPLE butterfly you have killed. Just use it on the fresh corpse of a PURPLE butterfly." />
+			<missionstate id="10" description="Return the prepared butterfly to Explorer Society representative." />
+			<missionstate id="11" description="Ask for another butterfly hunt." />
+			<missionstate id="12" description="This preparation kit will allow you to collect a BLUE butterfly you have killed. Just use it on the fresh corpse of a BLUE butterfly." />
+			<missionstate id="13" description="Return the prepared butterfly to Explorer Society representative." />
+			<missionstate id="14" description="Ask for another butterfly hunt." />
+			<missionstate id="15" description="This preparation kit will allow you to collect a RED butterfly you have killed. Just use it on the fresh corpse of a RED butterfly." />
+			<missionstate id="16" description="Return the prepared butterfly to Explorer Society representative." />
+			<missionstate id="17" description="You have completed The Butterfly Hunt." />
+		</mission>
+		<mission name="The Plant Collection" storageid="52514" startvalue="18" endvalue="26">
+			<missionstate id="18" description="Take botanist's container. Use it on a jungle bells plant to collect a sample." />
+			<missionstate id="19" description="Report about your plant collection to Explorer Society representative." />
+			<missionstate id="20" description="Ask for plant collection when you are ready to continue." />
+			<missionstate id="21" description="Use botanist's container on a witches cauldron to collect a sample." />
+			<missionstate id="22" description="Report about your plant collection to Explorer Society representative." />
+			<missionstate id="23" description="Ask for plant collection when you are ready to continue." />
+			<missionstate id="24" description="Use this botanist's container on a giant jungle rose to obtain a sample." />
+			<missionstate id="25" description="Report about your plant collection to Explorer Society representative." />
+			<missionstate id="26" description="You have completed The Plant Collection." />
+		</mission>
+		<mission name="The Lizard Urn" storageid="52511" startvalue="27" endvalue="29">
+			<missionstate id="27" description="In the south-east of Tiquanda is a small settlement of the lizard people. Beneath the newly constructed temple there, the lizards hide the urn. Acquire an ancient urn which is some sort of relic to the lizard people of Tiquanda." />
+			<missionstate id="28" description="Bring the Funeral Urn back to the Explorer Society." />
+			<missionstate id="29" description="You have completed The Lizard Urn." />
+		</mission>
+		<mission name="The Bonelord Secret" storageid="52505" startvalue="30" endvalue="32">
+			<missionstate id="30" description="Travel to the city of Darashia and then head north-east for the pyramid. If any documents are left, you probably find them in the catacombs beneath." />
+			<missionstate id="31" description="Bring the Wrinkled Parchment back to the Explorer Society representative." />
+			<missionstate id="32" description="You have completed The Bonelord Secret." />
+		</mission>
+		<mission name="The Orc Powder" storageid="52513" startvalue="33" endvalue="35">
+			<missionstate id="33" description="As far as we can tell, the orcs maintain some sort of training facility in some hill in the north-east of their city. There you should find lots of their war wolves and hopefully also some of the orcish powder." />
+			<missionstate id="34" description="Bring the Strange Powder to the Explorer Society representative to complete your mission." />
+			<missionstate id="35" description="You have completed The Orc Powder." />
+		</mission>
+		<mission name="The Elven Poetry" storageid="52507" startvalue="36" endvalue="38">
+			<missionstate id="36" description="This mission is easy but nonetheless vital. Travel Hellgate beneath Ab'Dendriel and get the book." />
+			<missionstate id="37" description="Bring back an elven poetry book to the Explorer Society representative." />
+			<missionstate id="38" description="You have completed The Elven Poetry." />
+		</mission>
+		<mission name="The Memory Stone" storageid="52512" startvalue="39" endvalue="41">
+			<missionstate id="39" description="In the ruins of north-western Edron you should be able to find a memory stone. " />
+			<missionstate id="40" description="Bring back a memory stone to the Explorer Society representative." />
+			<missionstate id="41" description="You have completed The Memory Stone." />
+		</mission>
+		<mission name="The Rune Writings" storageid="52515" startvalue="42" endvalue="44">
+			<missionstate id="42" description="Somewhere under the ape infested city of Banuta, one can find dungeons that were once inhabited by lizards. Look there for an atypical structure that would rather fit to Ankrahmun and its Ankrahmun Tombs. Copy the runes you will find on this structure." />
+			<missionstate id="43" description="Report back to the Explorer Society representative." />
+			<missionstate id="44" description="You have completed The Rune Writings." />
+		</mission>
+		<mission name="The Spectral Dress" storageid="52516" startvalue="48" endvalue="50">
+			<missionstate id="48" description="The queen of the banshees lives in the so called Ghostlands, south west of Carlin. Try to get a spectral dress from her." />
+			<missionstate id="49" description="Report to the Explorer Society with the spectral dress." />
+		</mission>
+		<mission name="The Spectral Stone" storageid="52517" startvalue="51" endvalue="55">
+			<missionstate id="51" description="Please travel to our second base and ask them to mail us their latest research reports. Then return here and ask about new missions." />
+			<missionstate id="52" description="Tell our fellow explorer that the papers are in the mail already." />
+			<missionstate id="53" description="Take the spectral essence and use it on the strange carving in this building as well as on the corresponding tile in our second base." />
+			<missionstate id="54" description="Good! Now use the spectral essence on the strange carving in our second base." />
+		</mission>
+		<mission name="The Astral Portals" storageid="52504" startvalue="56" endvalue="56">
+			<missionstate id="56" description="Both carvings are now charged and harmonised. You are able to travel in zero time from one base to the other, but you need to have an orichalcum pearl in your possession to use it as power source." />
+		</mission>
+		<mission name="The Island of Dragons" storageid="52510" startvalue="57" endvalue="59">
+			<missionstate id="57" description="Travel to Okolnir and try to find a proof for the existence of dragon lords there in the old times. I think old Buddel might be able to bring you there." />
+			<missionstate id="58" description="Report back to Lurik with the dragon scale." />
+		</mission>
+		<mission name="The Ice Music" storageid="52509" startvalue="60" endvalue="62">
+			<missionstate id="60" description="There is a cave on Hrodmir, north of the southernmost barbarian camp Krimhorn. In this cave, there are a waterfall and a lot of stalagmites. Take the resonance crystal and use it on the stalagmites in the cave to record the sound of the wind." />
+			<missionstate id="61" description="Report back to Lurik." />
+			<missionstate id="62" description="Now you may use the Astral Bridge from Liberty Bay to Svargrond." />
+		</mission>
+		<mission name="The Undersea Kingdom" storageid="52500" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Captain Max will bring you to Calassa whenever you are ready. Please try to retrieve the missing logbook which must be in one of the sunken shipwrecks." />
+			<missionstate id="2" description="Report about your Calassa mission to Berenice in Liberty Bay." />
+			<missionstate id="3" description="Congratulations, you completed the remaining part of this mission!" />
+		</mission>
+	</quest>
 	<quest name="The Ultimate Challenges" startstorageid="52348" startstoragevalue="1">
 		<mission name="Barbarian Arena - Greenhorn Mode" storageid="52348" startvalue="1" endvalue="2">
 			<missionstate id="1" description="You have to defeat all enemies in this mode." />
@@ -1341,6 +1885,303 @@
 			<missionstate id="2" description="You have defeated all enemies in this mode." />
 		</mission>
 	</quest>
+	<quest name="Tibia Tales" startstorageid="52356" startstoragevalue="1">
+		<mission name="Fish for a Serpent" storageid="62302" startvalue="1" endvalue="5">
+			<missionstate id="1" description="Your first task is to bring 5 fish." />
+			<missionstate id="2" description="Your second task is to bring 5 northern pike." />
+			<missionstate id="3" description="Your third task is to bring 5 green perch." />
+			<missionstate id="4" description="Your forth task is to bring 5 rainbow trout." />
+			<missionstate id="5" description="You bring enough fish to make the bait. Now you're ready for the hunt." />
+		</mission>
+		<mission name="The hunt for the Sea Serpent" storageid="62304" startvalue="1" endvalue="2">
+			<missionstate id="1" description="" />
+			<missionstate id="2" description="You navigated the ship to the right location. You are now able to dive down and explore the caves." />
+		</mission>
+		<mission name="Lion's Rock" storageid="52001" startvalue="1" endvalue="11">
+			<missionstate id="4" description="You have passed the three tests of Lion's Rock and thus lit the three mystical pyramids. You may enter the inner sanctum now. - What other secrets could be hidden down there?" />
+			<missionstate id="5" description="You found a mysterious scroll in the debris of an old amphora. It seems it could help to translate the old temple inscriptions." />
+			<missionstate id="9" description='In the north-west area of the Inner Sanctum, find the southern rectangular room to the south-west. In this room you will find 4 "sun" floor inscriptions as well as a rock in the center. The sun inscriptions represent gem slots.' />
+			<missionstate id="11" description="By solving the gem puzzle you unveiled the last secret of the Lion's Rock. You drew a treasure out of the ornamented fountain in the lower temple areas." />
+		</mission>
+		<mission name="Rest in Hallowed Ground" storageid="62018" startvalue="1" endvalue="5">
+			<missionstate id="1" description="Go to the white raven monastery and ask for some holy water for Amanda." />
+			<missionstate id="2" description="You got the holy water from the white raven monastery. Go back to Amanda and report about your mission." />
+			<missionstate id="3" description="Sanctify every single grave at the unholy graveyard north of Edron with the holy water." />
+			<missionstate id="4" description="You have sanctified all graves at the unholy graveyard of Edron. Report about your mission at Amanda." />
+			<missionstate id="5" description="You helped Amanda by sanctifying the cursed graveyard of Edron." />
+		</mission>
+		<mission name="The Ultimate Booze" storageid="52559" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Boozer in Vernore asked you to bring him some special dwarven brown ale. You may find some in the brewery in Kazordoon." />
+			<missionstate id="2" description="You found the special dwarven brown ale. Bring it to Boozer in Vernore." />
+			<missionstate id="3" description="You have completed The Ultimate Booze Quest!" />
+		</mission>
+		<mission name="Jack to the Future" storageid="62243" startvalue="1" endvalue="11">
+			<missionstate id="1" description="Spectulus told you about a failed experiment he once did, involving an intern named Jack, and asked you to help him rescue Jack. Go to Jack's house and talk to him about Spectulus." />
+			<missionstate id="2" description="You have talked to Jack and found out that he is not remembering the time accident or Spectulus. Return to Spectulus in the Edron Academy to tell him about your findings." />
+			<missionstate id="3" description="Spectulus wants you to trigger Jack's memory. Jack used to like his red cushioned chair, an old globe, a telescope, a large amphora and a rocking horse. Place those in his room and ask him about it." />
+			<missionstate id="4" description="You have talked to Jack about the furniture you placed in his house. Report it back to Spectulus in the Edron Academy." />
+			<missionstate id="5" description="Spectulus sent you once again to his former intern Jack. Explain the incident to the people close to him. Talk to Jack's mother and sister and return to Spectulus to report their reaction." />
+			<missionstate id="6" description="You have talked with Jack's mother and sister. Report it back to Spectulus." />
+			<missionstate id="7" description="Spectulus suggested asking Jack abouthis hobbies. Make Jack leave his hobby be by whateber means it takes. Only by doing this he will be separated from what distracts him from his former self." />
+			<missionstate id="8" description="You found out and destroyed Jack's hobby. Jack is now finally ready and beginning to change. He event seems to start remembering Spectulus and the Academy." />
+			<missionstate id="9" description="Jack is finally remembering Spectulus and the Academy. Report back your mission." />
+			<missionstate id="10" description="Spectulus found out that you were convincing the wrong Jack. His real intern was transported way back to the past. He left a note years ago which, to your misery, reached Spectulus a little too late." />
+		</mission>
+		<mission name="The Cursed Crystal" storageid="52004" startvalue="0" endvalue="4">
+			<missionstate id="0" description="A pirate told you about an evil artifact down in the crystal caves under Nargor.It is a big crystal that affects the caves in a negative manner. Perhaps a jarring,very loud sound could destroy it." />
+			<missionstate id="1" description="You found an old inscription to a mysterious recipe: 'vial of emb... fl... and mix ... a medusa's bl... Then ... the dust of ... crystal ... get Medusa's Ointm... able to unpetrify ...'" />
+			<missionstate id="2" description="You mixed the proper ingredients to create a special salve. The Medusa's Ointment. With this balm you may unpetrify a petrified object." />
+			<missionstate id="3" description="With the Medusa's Ointment you unpetrified a banshee's scream near the evil crystal. Thus the baleful artefact was destroyed. You should return to One-Eyed Joe." />
+			<missionstate id="4" description="You have completed the Quest!" />
+		</mission>
+		<mission name="Hidden Threats" storageid="52674" startvalue="1" endvalue="5">
+			<missionstate id="1" description="You have talked to Corym Ratter. He asked you to find the reason why the amount of  delivered ores is decreasing. You got access to the mine." />
+			<missionstate id="2" description="You have met Corym Servant. He told you the true story of enslaved corym working under  terrible conditions. You have agreed to help him planing a riot. First you have to liberate his comrades." />
+			<missionstate id="3" description="You have found two key fragments. They are quite rusted. It is necessary to remove the  rust before forging them together. You have to find a way to rebuild the key. This might open the doors." />
+			<missionstate id="4" description="With the forged key you have unlocked the three areas. The Corym Servant was very relieved  and asked you to bring 20 units of rare earth." />
+			<missionstate id="5" description="You have brought 20 units of rare earth to Corym Servant. He was very thankful and gave you  a reward. The revolution should now take place as intended." />
+		</mission>
+	</quest>
+	<quest name="Unnatural Selection" startstorageid="52615" startstoragevalue="1">
+		<mission name="Mission 2: All Around the World" storageid="52612" startvalue="1" endvalue="13">
+			<missionstate id="1" description="You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Edron." />
+			<missionstate id="2" description="You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Ab'dendriel." />
+			<missionstate id="3" description="You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Femor Hills." />
+			<missionstate id="4" description="You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Darashia" />
+			<missionstate id="5" description="You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Ankrahmun" />
+			<missionstate id="6" description="You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Port Hope" />
+			<missionstate id="7" description="You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Liberty Bay" />
+			<missionstate id="8" description="You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Yalahar" />
+			<missionstate id="9" description="You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Svargrond" />
+			<missionstate id="10" description="You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Thais" />
+			<missionstate id="11" description="You received the Skull of a Caveman and need to explore the world, letting the skull see everything. You need to stand at the highest place of Carlin" />
+			<missionstate id="12" description="You visited all the highest places with the skull. Turn the skull back to Lazaran and report him your mission!" />
+			<missionstate id="13" description="You turned the skull already back to Lazaran. Ask him for new mission!" />
+		</mission>
+		<mission name="Mission 3: Dance Dance Evolution" storageid="52613" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Lazaran told you to go to Ulala, who is located above Lazaran." />
+			<missionstate id="2" description="Ulala told you to dance to please their god Krunus. On the south mountain in the camp you will find the Krunus altar, there are lots of leaves on the ground." />
+			<missionstate id="3" description="You solved the dance. Head back to Ulala and report your mission!" />
+		</mission>
+		<mission name="Mission 5: Ray of Light" storageid="52614" startvalue="1" endvalue="3">
+			<missionstate id="1" description="The third god which needs to be pleased is called Fasuon. Find the great crystal on top of mountain of Fasuon and pray there for his support!" />
+			<missionstate id="2" description="You already prayed at the great crystal. Report it to Ulala" />
+			<missionstate id="3" description="You have reported back to Ulala that you have completed the mission." />
+		</mission>
+	</quest>
+	<quest name="Oramond" startstorageid="52483" startstoragevalue="1">
+		<mission name="To Take Roots" storageid="52486" startvalue="1" endvalue="3000" description="Five Juicy roots from the outskirts of Rathleton may already help feed the poor. Try to find a city official to deliver them to or go to the Rathleton poor house." />
+	</quest>
+	<quest name="Forgotten Knowledge" startstorageid="52093" startstoragevalue="0">
+		<mission name="Circle of the Black Sphinx" storageid="52093" startvalue="0" endvalue="1522018605">
+			<missionstate id="1" description="You defeated the rogue Lady Tenebris." />
+		</mission>
+		<mission name="Bane of the Cosmic Force" storageid="52096" startvalue="0" endvalue="1522018605">
+			<missionstate id="1" description="You calmed poor, misguided Lloyd. All he wanted was protection from the outside world. Luckily he seems to have learned his lesson... or has he?" />
+		</mission>
+		<mission name="The Desecrated Glade" storageid="52103" startvalue="0" endvalue="1522018605">
+			<missionstate id="1" description="You defeated the Thorn Knight and shattered the root of evil with all your might. The honor of being a guardian of the glade indeed comes with pride as well as responsibility." />
+		</mission>
+		<mission name="The Unwary Mage" storageid="52088" startvalue="0" endvalue="1522018605">
+			<missionstate id="1" description="With help of Ivalisse from the temple of the Astral Shapers in Thais and her father, you averted the Dragon King's menace deep in the Zao Muggy Plains." />
+		</mission>
+		<mission name="Dragon in Distress" storageid="52092" startvalue="0" endvalue="1522018605">
+			<missionstate id="1" description="You saved the Dragon Mother's egg and she melted the ice wall that blocked your way." />
+		</mission>
+		<mission name="Time is a Window" storageid="52104" startvalue="0" endvalue="1522018605">
+			<missionstate id="1" description="You defeated the Time Guardian and are free to return to your own time. For some creatures in this world, it seems neither past nor future are an obstacle." />
+		</mission>
+		<mission name="Final Fight" storageid="52094" startvalue="0" endvalue="1522018605">
+			<missionstate id="1" description="Description Fault." />
+		</mission>
+	</quest>
+	<quest name="The First Dragon" startstorageid="52114" startstoragevalue="1">
+		<mission name="Power" storageid="52109" startvalue="0" endvalue="200" description="Power" />
+		<mission name="Treasure" storageid="52107" startvalue="0" endvalue="20" description="Treasure is the favorite of the dragon lords. Find and take Kalyassa's treasures spread across the world." />
+		<mission name="Knowledge" storageid="52112" startvalue="0" endvalue="1" description="You learned that frost dragon's incitement is the thirst for knowledge, perhaps if you bring some to Gelidrazah's you'll meet him." />
+		<mission name="Life" storageid="52116" startvalue="0" endvalue="3" description="Undead dragons aspires for life. No better way to see life as it grows around the world, is there?" />
+	</quest>
+	<quest name="Cults of Tibia" startstorageid="52150" startstoragevalue="1">
+		<mission name="The Strengthtening of the Minotaurs" storageid="52138" startvalue="0" endvalue="50" description="The Strengthtening of the Minotaurs" />
+		<mission name="The Strengthtening of the Minotaurs" storageid="52139" startvalue="1" endvalue="5">
+			<missionstate id="1" description="Gerimor told you that the naturalist Jamesfrancis is an expert of minotaurs. Right now he is investigating a cave in minocity. But this time something seems to be completely different." />
+			<missionstate id="2" description="Jamesfrancis already entered the inner part of the cave weeks ago but had to flee when the minotaurs became too strong. He gave you the key to investigate this room as well." />
+			<missionstate id="3" description="You found an entrance to the minotaur boss. You killed it and now you have to return to Jamesfrancis." />
+			<missionstate id="4" description="Jamesfrancis sent you to talk with Gerimor about the minotaur cult." />
+			<missionstate id="5" description="You have reported the Druid of Crunor about the minotaur cult." />
+		</mission>
+		<mission name="Patron of Arts" storageid="52144" startvalue="1" endvalue="15">
+			<missionstate id="1" description="The Druid of Cronor gave you the hint that the Thais exhibition has expanded. The new section is called MOTA (Museum of Tibian Arts). It's really worth a visit." />
+			<missionstate id="2" description="Gareth told you how to become a patron of the arts. To fulfil your duty you have to manage some tasks. First you have to investigate the crime scene of a theft in the museum." />
+			<missionstate id="3" description="You found a ransom note, wich requests you to pay some money for the stolen picture to a stonge in Kazordoon. His name is Iwar. Nevertheless I should talk to Gareth first." />
+			<missionstate id="4" description="You told Gareth about the ransom note. He asked you to pay the money to Iwar to get the picture back. In his opinion, there is no alternative." />
+			<missionstate id="5" description="You paid the money to stooge in Kazordoon. You were told that the picture is delivered to Gareth himself." />
+			<missionstate id="6" description="You have to go to Angelo and get a magnifier to investigate all small pictures in the entrance hall of the MOTA. One of them should be a fake." />
+			<missionstate id="7" description="Angelo allowed you to take a magnifier from a crate next to the cave entrance." />
+			<missionstate id="8" description="You've fetched the magnifier from Angelo's crate. You're ready for your job in the museum." />
+			<missionstate id="9" description="Indeed! One of the investigated small pictures is fake. Report to Gareth!" />
+			<missionstate id="10" description="After you told Gareth about the fake painting, he asked you to go to Angelo to get a new picture." />
+			<missionstate id="11" description="Angelo was not willing to give you a new picture. However, they havent found any artefact in the sandy cave yet. Report to Gareth about your failure." />
+			<missionstate id="12" description="Even though you weren't successful in getting a replacement for the fake picture, Gareth gave you access to the last floor of the museum. This area is for patrons only." />
+			<missionstate id="13" description="INTERNAL MESSAGE: THIS NEED QUESTLOG INFORMATION" />
+			<missionstate id="14" description="The Denomintator opened the door for you after you answered his questions to the wanted number. In the end he mentioned the Druid of Conor. Maybe you should pay him a visit." />
+			<missionstate id="15" description="In the end you told the Druid of Crunor about your experiences in the MoTA." />
+		</mission>
+		<mission name="Barkless" storageid="52125" startvalue="1" endvalue="7">
+			<missionstate id="1" description="The members of the Barkless follow a rigid path of hardship and sacrifice. Their cult is located somewhere beneath Ab'dendriel. Whatever happened to their leader, only a true Barkless can find out." />
+			<missionstate id="2" description="You survived the sulphur and tar trial. You accepted the stigma of misfortune and vanity. The hardest part, however, is yet to come. Give your life to the ice... to become true and purified." />
+			<missionstate id="4" description="You broke enough Barkless markings to now reverse the seal held up by the cult object in the ritual chamber. The power you gained feels unnatural and excessive but it seems ther is no other way." />
+			<missionstate id="5" description="Something far more powerful than the beliel of your Barkless brothers and sisters powered the seal to the leader. Whatever the case - find Leiden, or as he's known to his devotees: the &quot;Penitent&quot;." />
+			<missionstate id="6" description="The Leiden you confronted has strayed far from his own original vision of Barkless. What you encountered was more monster than elf and less virtuous than his devotees would have you believe." />
+			<missionstate id="7" description="You returned to Gerimor after putting an end to the mischief of Leyden the Penitent. May the Barkless walk the true path again one day." />
+		</mission>
+		<mission name="Misguided" storageid="52141" startvalue="1" endvalue="5">
+			<missionstate id="1" description="ASD" />
+			<missionstate id="2" description="Below a ruin in the vicinity of the outlaw camp east of Thais a strange figure in ragged clothes hinted at something weird going on in a cave. He seemed too confused to decide whether to stop you." />
+			<missionstate id="4" description="You defeated the cult leader of Misguided by uncovering the true master to pull his strings and freeing this world from its malicious existance. Return to Gerimor to tell him about the victory." />
+			<missionstate id="5" description="You have spoken to Gerimor about your victory." />
+		</mission>
+		<mission name="The Orc Idol" storageid="52149" startvalue="1" endvalue="3">
+			<missionstate id="1" description="ASD" />
+			<missionstate id="2" description="ASD" />
+			<missionstate id="3" description="You returned to Gerimor after facing the being the orcs worshipped. Whatever it was, it did not find the orcs by accident. A far more powerful force seems to have strategically place it here." />
+		</mission>
+		<mission name="The Secret of the Sandy Cave" storageid="52137" startvalue="1" endvalue="10">
+			<missionstate id="1" description="ASD" />
+			<missionstate id="2" description="ASD" />
+			<missionstate id="3" description="In the cave you haven't found one of the missing scientists. However, you have faced a lots of strange mummies and a green oasis at the end." />
+			<missionstate id="4" description="After you informed Angelo about your experiences in the cave, he asked you to go back to analyse the water of the oasis. For that reason you got an analysis tool." />
+			<missionstate id="5" description="You have analysed the water with the help of the analysis tool from Angelo." />
+			<missionstate id="6" description="You informed Angelo about the analyzed water. He gave you a counteragent, wich you have to apply to the oasis." />
+			<missionstate id="7" description="You applied the counteragent to the oasis, just like Angelo had asked you to. But the effect was different from what you had expected. A sandstorm approached and caused create damage to the oasis." />
+			<missionstate id="8" description="You Killed the boss" />
+			<missionstate id="9" description="You reported your victory to Angelo" />
+			<missionstate id="10" description="You have told Gerimor about your stay in the sandy cave. He was not really surprised and felt vindicated that the rumors about a cult in the cave might be true." />
+		</mission>
+		<mission name="Zathroth Remmants" storageid="52134" startvalue="1" endvalue="3">
+			<missionstate id="2" description="ASD" />
+			<missionstate id="3" description="You returned to Gerimor after encounter with the remnants of Zathroth. On one hand its is furtunate that Zathroth indeed wasn't behind all this, but on the other... what is going on there?" />
+		</mission>
+	</quest>
+	<quest name="Dangerous Depths" startstorageid="62119" startstoragevalue="1">
+		<mission name="Dwarves: Home Improvement" storageid="52177" startvalue="1" endvalue="2">
+			<missionstate id="2" description="You drove off the Lost but more are sure to come. Check back with Klom Stonecutter at a later time." />
+		</mission>
+		<mission name="Dwarves: Subterranean Life" storageid="52182" startvalue="1" endvalue="2">
+			<missionstate id="2" description="You helped Klom defend the outpost by cutting down a number of vermin from deep down below. The gnomes don't seem to completely approve of this but everyone appreciates the drop in the enemy's ranks." />
+		</mission>
+		<mission name="Gnomes: Gnomal Warming Measurements" storageid="52201" startvalue="1" endvalue="2">
+			<missionstate id="2" description="You helped Lardoc Bashsmite fighting back the verminous growth in the northern mineshaft. Return to him later to see if he has more work for you." />
+		</mission>
+		<mission name="Gnomes: Ordnance" storageid="52203" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Gnomus sent you to find and rescue the gnome ordnance the outpost is currently waiting for. Travel to the east of the cave system and find the old gnome trail where reinforcements will arrive." />
+			<missionstate id="3" description="You helped Lardoc Bashsmite fighting back the verminous growth in the northern mineshaft. Return to him later to see if he has more work for you." />
+		</mission>
+		<mission name="Gnomes: Uncharted Territory" storageid="52188" startvalue="1" endvalue="2">
+			<missionstate id="2" description="You helped Gnomus chart the area around the deep base. You found traces of what could have been an old civilisation but there's not enough left to draw any conclusion." />
+		</mission>
+		<mission name="Scouts: Explosive Growth" storageid="52216" startvalue="1" endvalue="2">
+			<missionstate id="2" description="You helped Lardoc Bashsmite fighting back the verminous growth in the northern mineshaft. Return to him later to see if he has more work for you." />
+		</mission>
+		<mission name="Scouts: Pesticide" storageid="52210" startvalue="1" endvalue="2">
+			<missionstate id="2" description="You reported back to Lardoc Bashsmite to inform him that the gnome's plan to neutralise diremaw corpses seems to work." />
+		</mission>
+	</quest>
+	<quest name="Adventurers Guild" startstorageid="49570" startstoragevalue="1">
+		<mission name="The Great Dragon Hunt" storageid="49442" startvalue="0" endvalue="2" description="The Great Dragon Hunt" />
+		<mission name="The Lost Brother" storageid="52488" startvalue="1" endvalue="3">
+			<missionstate id="1" description="At the Kha'zeel Mountains you met the merchant Tarun. His brother has gone missing and was last seen following a beautiful woman into a palace. Tarun fears this woman might have been a demon." />
+			<missionstate id="2" description="You found the remains of Tarun's brother containing a message. Go back to Tarun and report his brother's last words." />
+			<missionstate id="3" description="You told Tarun about his brother's sad fate. He was very downhearted but gave you his sincere thanks. The beautiful asuri have taken a young man's life and the happiness of another one." />
+		</mission>
+	</quest>
+	<quest name="The Rookie Guard" startstorageid="62266" startstoragevalue="1">
+		<mission name="Mission 01: A Taste of Things to Come" storageid="62290" startvalue="1" endvalue="1">
+			<missionstate id="1" description="" />
+		</mission>
+		<mission name="Mission 02: Defence!" storageid="62268" startvalue="1" endvalue="5">
+			<missionstate id="1" description="Vascalir promised you some equipment, but first you need to build up some muscles. Find a big pile of stone in a barn to the north and use it to get a heavy stone." />
+			<missionstate id="2" description="You retrieved one stone from the big pile. Climb onto the roof of either Norma's bar, Obi's shop or the academy to find a catapult to use it on." />
+			<missionstate id="3" description="You loaded a stone on one of the catapults. One more to go! Climb onto the roof of either Norma's bar, Obi's shop or the academy to find a catapult to load with a heavy stone." />
+			<missionstate id="4" description="Two of the four catapults on the roofs are loaded. That should be enough to build up a decent defence. Return to Vascalir to turn in your quest." />
+			<missionstate id="5" description="You made sure that Rookgaard's defences are at their best. If the orcs try to enter the village, they won't have an easy time!" />
+		</mission>
+		<mission name="Mission 03: A Rational Request" storageid="62281" startvalue="0" endvalue="5" description="Mission 03: A Rational Request" />
+		<mission name="Mission 04: Home-Brewed" storageid="62270" startvalue="1" endvalue="6">
+			<missionstate id="1" description="Vascalir doesn't have a job for you at the moment. He sent you to Lily in the south-west of town for another mission." />
+			<missionstate id="2" description="Lily gave you a bag with fresh herbs that need to be delivered to Hyacinth outside of the village. Leave the village to the north and walk east to find his little hut up a mountain." />
+			<missionstate id="3" description="You've delivered the fresh herbs to Hyacinth. He still has a reward for you though - make sure to talk to him again!" />
+			<missionstate id="4" description="Hyacinth has another reward for you - make sure to talk to him again with enough space in your inventory." />
+			<missionstate id="5" description="You've delivered the herbs to Hyacinth and got potions and a ring as reward. Save the potions for when you're low on health and wear the ring if you want to regain health faster. Return to Vascalir." />
+			<missionstate id="6" description="You've told Vascalir about your successful delivery. The next mission awaits." />
+		</mission>
+		<mission name="Mission 05: Web of Terror" storageid="62271" startvalue="1" endvalue="6">
+			<missionstate id="1" description="Vascalir sent you to the spider queen's lair to retrieve a web sample. Leave the village to the north and cross the bridge to the north-west to find the lair. Look for greasy blue stones." />
+			<missionstate id="2" description="You've covered yourself in grease. It's a bit disgusting, but the spider queen will not be able to smell you for about two minutes. Enter her cave and USE an intact spider web to retrieve a sample." />
+			<missionstate id="3" description="You retrieved some of the spider queen's web. Return to Vascalir and try not to get caught by the queen on the way out!" />
+			<missionstate id="4" description="The spider queen caught you in her net. If you had a sample of her web, you've lost it. Find a way out of her net and retry!" />
+			<missionstate id="5" description="Vascalir took the sample from you. He still has a studded armor for you - talk to him once you have enough space in your inventory." />
+			<missionstate id="6" description="You've brought the spider queen's web back to Vascalir. This will definitely come in handy later on." />
+		</mission>
+		<mission name="Mission 06: Run Like a Wolf" storageid="62272" startvalue="1" endvalue="7">
+			<missionstate id="1" description="Vascalir sent you to Tom the Tanner, who can be found to the west of the academy. There you will get your next mission." />
+			<missionstate id="2" description="Leave the village to the north and walk north-east into the forest to find the wolves' den that Tom told you about. Hopefully you will find that poacher to take some leather from him!" />
+			<missionstate id="3" description="You've entered the wolves' den - that was a one-way fall, but luckily you didn't get hurt. The poacher you were looking for is dead - but that doesn't mean you can't get some war wolf leather!" />
+			<missionstate id="4" description="You've skinned a war wolf - but you alerted the wolf pack! Run to the exit, quickly!" />
+			<missionstate id="5" description="RUN! You have only a limited time to reach the exit with the war wolf leather!" />
+			<missionstate id="6" description="Phew - you managed to get out of the wolves' den in time. Return to Tom to finish your mission." />
+			<missionstate id="7" description="Tom gave you a pair of leather boots as reward for your good work. Vascalir surely has a new mission for you now." />
+		</mission>
+		<mission name="Mission 07: Attack!" storageid="62273" startvalue="1" endvalue="2">
+			<missionstate id="1" description="While you were gone, trolls have infiltrated the academy and set it on fire! Enter the burning vault deep underground and try to recover the copy of the book of orc language before it's destroyed." />
+			<missionstate id="2" description="You've done all you could - but unfortunately the book is lost. No need to lose heart though - there is still hidden knowledge about the orc language in the village, and the next mission awaits." />
+		</mission>
+		<mission name="Mission 08: Less Risk - More Fun" storageid="62225" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Before getting revenge on the trolls, eliminate the risk of losing money on the way. Paulie has an interesting bonus offer for you if you deposit your money at the bank. Find him below the academy." />
+			<missionstate id="2" description="You've done as Vascalir asked and talked to Paulie. Remember to always leave your gold on your account! That way there's no risk of losing it." />
+		</mission>
+		<mission name="Mission 09: Rock 'n Troll" storageid="62275" startvalue="1" endvalue="10">
+			<missionstate id="1" description="Enter the troll lair to the north of the village and find the new tunnel which the trolls dug and used to infiltrate the Rookgaard academy. There, you need to find a way to destroy it." />
+			<missionstate id="2" description="Open the chests in the tunnel and use the pick on the 5 beams to weaken the structure and make the tunnel collapse." />
+			<missionstate id="3" description="You've weakened one of five beams." />
+			<missionstate id="4" description="You've weakened two of five beams." />
+			<missionstate id="5" description="You've weakened three of five beams." />
+			<missionstate id="6" description="You've weakened four of five beams." />
+			<missionstate id="7" description="You've weakened all the beams! Hurry out of the tunnel before it collapses!" />
+			<missionstate id="8" description="The tunnel collapsed behind you. Time to return to Vascalir." />
+			<missionstate id="9" description="Vascalir rewarded you with experience, but there's still something he has to give you. You should talk to him again." />
+			<missionstate id="10" description="The trolls will not be able to enter the academy via their tunnel again. The village is safe for now - at least from trolls." />
+		</mission>
+		<mission name="Mission 10: Tomb Raiding" storageid="62276" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Leave the village to the north and walk south-east to find the haunted graveyard. Descend into the crypt and find a sarcophagus that might still contain a fleshy bone. Bring it to Vascalir." />
+			<missionstate id="2" description="You've brought the fleshy bone back to Vascalir. Talk to him again to receive your reward." />
+			<missionstate id="3" description="You managed to get a fleshy bone from the crypt! Who knows what Vascalir plans with it - but this is going to be good." />
+		</mission>
+		<mission name="Mission 11: Sweet Poison" storageid="62278" startvalue="1" endvalue="5">
+			<missionstate id="1" description="Leave the village to the north and cross the bridge to the west, then walk south-west to find a wasp lair. Make sure you don't lose the flask Vascalir gave you." />
+			<missionstate id="2" description="You've found the wasp lair. Kill one wasp and use the empty flask on its dead body to retrieve some of its poison." />
+			<missionstate id="3" description="You've retrieved some lethal wasp poison. Bring it back to Vascalir to complete the mission." />
+			<missionstate id="4" description="You brought Vascalir the highly toxic poison. You should talk to him again to receive your reward." />
+			<missionstate id="5" description="You've retrieved highly toxic wasp poison for Vascalir. It's time for your final challenge." />
+		</mission>
+		<mission name="Mission 12: Into The Fortress" storageid="62279" startvalue="1" endvalue="15">
+			<missionstate id="1" description="This is it - the infiltration of the orc fortress and revenge on Kraknaknork awaits. Get the required items from a chest in the academy near the bank." />
+			<missionstate id="2" description="You've got all items you need to finally kill Kraknaknork. Don't lose them, and carefully make your way towards the orc fortress located in the far west of Rookgaard. Leave the village to the north." />
+			<missionstate id="3" description="You've knocked out the unsuspecting orc. USE the orc before it wakes up again to disguise yourself as an orc!" />
+			<missionstate id="4" description="Even your mom wouldn't recognise you. You might not be able to fool all orcs in your disguise, but it should be enough to walk past the orc guarding the entrance." />
+			<missionstate id="5" description="You managed to sneak into the fortress. Use the fleshy bone and click on the elite orc guard with the crosshairs to create a distraction!" />
+			<missionstate id="6" description="The guard is indeed very distracted - he smells delicious. At least to the wild dogs that entered the scene. This is the perfect time to enter the lower levels of the orc fortress." />
+			<missionstate id="7" description="You're inside the orc fortress! Now you need to find a kitchen and something that looks like a soup cauldron. Use the wasp poison on the cauldron to create an evil surprise for Kraknaknork." />
+			<missionstate id="8" description="You &quot;spiced up&quot; Kraknaknork's breakfast. Let's see how strong he still is after his meal. Proceed further into the fortress - and keep your tarantula trap ready." />
+			<missionstate id="9" description="You managed to slow down the furious orc berserker. Now, run through the teleporter while he isn't close to it!" />
+			<missionstate id="10" description="You've entered Kraknaknork's room. Find a way to get rid of the energy barriers." />
+			<missionstate id="11" description="You solved the riddle of the energy barriers. The way to the throne room should be clear - for a short time. Be prepared for a massive fight!" />
+			<missionstate id="12" description="You've entered Kraknaknork's throne room. Fight him! You can back out at any time via the teleporter, but you'll have to start the battle over. Once he is dead, enter the teleporter near his throne." />
+			<missionstate id="13" description="You've vanquished Kraknaknork and found his treasure room. You can probably take a few things from there before you leave - he wouldn't care anymore." />
+			<missionstate id="14" description="With the last bit of Kraknaknork's energy, you were teleported out of the fortress. Time to return to Vascalir victoriously." />
+			<missionstate id="15" description="You've vanquished Kraknaknork and brought peace to the village of Rookgaard. It will soon be time for you to leave for the Isle of Destiny, choose a vocation and enter the open world of Tibia." />
+		</mission>
+	</quest>
 	<quest name="Spirithunters Quest" startstorageid="52624" startstoragevalue="1">
 		<mission name="Method" storageid="52624" startvalue="1" endvalue="2">
 			<missionstate id="1" description="Use the item on the tombstones." />
@@ -1353,6 +2194,17 @@
 		<mission name="Second Mission" storageid="52624" startvalue="4" endvalue="6">
 			<missionstate id="5" description="You need to get more samples of ghosts." />
 			<missionstate id="6" description="You got all the ghost scraps." />
+		</mission>
+	</quest>
+	<quest name="Blood Brothers" startstorageid="62202" startstoragevalue="1">
+		<mission name="Mission 02: Bad Eggs" storageid="62202" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Bake garlic cookies by using the garlic dough on a baking tray before you put it on the oven. Hand out cookies to the citizens and watch their reactions. Report any suspicious people to Julius." />
+			<missionstate id="2" description="You have reported five suspects - probably vamires - to Julius." />
+		</mission>
+		<mission name="Mission 03: His True Face" storageid="62204" startvalue="1" endvalue="3">
+			<missionstate id="1" description="Use the magic words 'alori mort' in front of the suspicious citizens you discovered to hopefully reveal who among them is their leader." />
+			<missionstate id="2" description="" />
+			<missionstate id="3" description="You reported the incident with Armenius to Julius." />
 		</mission>
 	</quest>
 	<quest name="Grave Danger" startstorageid="52303" startstoragevalue="1">

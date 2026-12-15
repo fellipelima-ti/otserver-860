@@ -147,7 +147,11 @@ class Conversor:
 		m = re.search(r'monster\.corpse\s*=\s*(\d+)', texto)
 		if m:
 			sid = self.item(int(m.group(1))) if int(m.group(1)) else 0
-			if not sid:
+			# corpo 0 no Canary: a criatura some sem corpo (cavalos, pilares, ovos...); so poe corpo padrao se tiver loot
+			tem_loot = re.search(r'monster\.loot\s*=\s*\{\s*\{', texto)
+			if not sid and not int(m.group(1)) and not tem_loot:
+				sid = 0
+			elif not sid:
 				# corpo que o nosso cliente nao desenha: um do 8.60 da mesma raca (sem corpo nao tem loot)
 				raca = re.search(r'monster\.race\s*=\s*"(\w+)"', texto)
 				sid = CORPO_PADRAO.get(raca.group(1) if raca else 'blood', CORPO_PADRAO['blood'])

@@ -103,7 +103,14 @@ def quests_do_canary(qs, ja):
 	with tempfile.TemporaryDirectory() as tmp:
 		lua = os.path.join(tmp, 'd.lua')
 		open(lua, 'w').write(DUMP)
-		saida = subprocess.run(['lua5.1', lua, pasta] + sorted(os.listdir(pasta)), capture_output=True, text=True).stdout
+		# o Canary usa o "\\z" do Lua 5.4 (texto quebrado em varias linhas), que o lua5.1 nao entende
+		copia = os.path.join(tmp, 'catalogo')
+		os.makedirs(copia)
+		for f in os.listdir(pasta):
+			if f.endswith('.lua'):
+				t = open(os.path.join(pasta, f), encoding='utf-8', errors='replace').read()
+				open(os.path.join(copia, f), 'w', encoding='utf-8').write(re.sub(r'\\z\s*', '', t))
+		saida = subprocess.run(['lua5.1', lua, copia] + sorted(os.listdir(copia)), capture_output=True, text=True).stdout
 	blocos = []
 	for q in json.loads(saida or '[]'):
 		if q['nome'].lower() in ja:
@@ -137,6 +144,10 @@ def main():
 			for i in range(int(it.get('fromid')), int(it.get('toid')) + 1):
 				nomes[i] = n
 	qs = dict((k, int(v)) for k, v in re.findall(r'\["([^"]+)"\] = (\d+),', open(DADOS, encoding='latin-1').read().split('QS = {')[1]))
+	# storages dos NPCs convertidos do Canary (tools/converter_npcs_canary.py) tambem contam
+	if os.path.exists('tools/npcs_canary_storages.json'):
+		for k, v in json.load(open('tools/npcs_canary_storages.json')).items():
+			qs.setdefault(k, int(v))
 	baus = ler_baus()
 	for b in baus:
 		if b['quest'] == 'The Paradox Tower' and b['pos'][1] == 31900 and b['pos'][2] == 1 and b['pos'][0] in PARADOX:

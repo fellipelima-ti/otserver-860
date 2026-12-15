@@ -17,7 +17,7 @@ monster.outfit = {
 monster.health = 15
 monster.maxHealth = 15
 monster.race = "venom"
-monster.corpse = 5977
+monster.corpse = 0
 monster.speed = 0
 monster.manaCost = 0
 
