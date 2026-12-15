@@ -920,3 +920,19 @@ if not Set then
 		return pairs(self.itens)
 	end
 end
+
+-- ------------------------------------------------------------------ Position.getFreePosition do Canary
+-- um piso livre (com chao, sem bloqueio e sem criatura) sorteado entre duas posicoes; nil se nao achar
+if not Position.getFreePosition then
+	function Position.getFreePosition(de, ate)
+		for _ = 1, 100 do
+			local p = Position(math.random(math.min(de.x, ate.x), math.max(de.x, ate.x)),
+				math.random(math.min(de.y, ate.y), math.max(de.y, ate.y)), math.random(math.min(de.z, ate.z), math.max(de.z, ate.z)))
+			local t = Tile(p)
+			if t and t:getGround() and not t:hasFlag(TILESTATE_BLOCKSOLID) and not t:hasFlag(TILESTATE_FLOORCHANGE) and not t:getTopCreature() then
+				return p
+			end
+		end
+		return nil
+	end
+end

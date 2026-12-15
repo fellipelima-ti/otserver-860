@@ -23,10 +23,10 @@ function spikeTasksStone.onUse(player, item, fromPosition, target, toPosition, i
 
 	local itemId = item:getId()
 
-	if itemId == 19207 then
+	if itemId == 39207 then -- FolgaOt: o Canary comparava com o id de cliente (19207)
 		item:transform(39216)
 		player:setStorageValue(QS["Storage.Quest.U10_20.SpikeTaskQuest.Spike_Middle_Charge_Main"], 1) -- Define o progresso inicial
-	elseif itemId == 19216 then
+	elseif itemId == 39216 then
 		local useCount = player:getStorageValue(QS["Storage.Quest.U10_20.SpikeTaskQuest.Spike_Middle_Charge_Main"])
 		if useCount == -1 then
 			useCount = 0
@@ -43,7 +43,8 @@ function spikeTasksStone.onUse(player, item, fromPosition, target, toPosition, i
 	end
 
 	if math.random(100) > 60 then
-		player:teleportTo(Position.getFreePosition(area[1], area[2]))
+		local livre = Position.getFreePosition(area[1], area[2])
+		if livre then player:teleportTo(livre) end
 	end
 
 	return toPosition:sendMagicEffect(12)

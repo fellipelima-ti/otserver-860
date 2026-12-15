@@ -128,7 +128,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				player:setStorageValue(62101, -1)
 				player:setStorageValue(62102, os.time() + 72000)
 			else
-				npcHandler:say("Gnowful! Step into the transformer and destroy eight monster nests.", npc, creature)
+				npcHandler:say("Gnowful! Step into the transformer and destroy five monster nests.", npc, creature)
 			end
 		elseif MsgContains(message, "killing") then
 			if player:getStorageValue(62103) == -1 then
@@ -227,7 +227,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 
 		if player:getStorageValue(62101) == -1 then
-			npcHandler:say("Our mission for you is to step into the gnomish transformer and then destroy eight monster nests in the caves. If you are interested, I can give you some more information about it. Are you willing to accept this mission?", npc, creature)
+			npcHandler:say("Our mission for you is to step into the gnomish transformer and then destroy five monster nests in the caves. If you are interested, I can give you some more information about it. Are you willing to accept this mission?", npc, creature)
 			talkState[playerId] = "nests"
 		else
 			npcHandler:say("You have already started that mission.", npc, creature)

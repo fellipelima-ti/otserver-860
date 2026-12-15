@@ -1138,3 +1138,16 @@ Licença GPL-2.0 (veja `LICENSE`). O `key.pem` é a chave RSA padrão do OT, a m
 - **Vampires:** 8 vampiros a mais espalhados pela caverna (15 no total). Ficam no bloco "FOLGAOT BALANCEAMENTO" do `forgotten-spawn.xml` e tambem no `tools/spawns_extras.xml`.
 - **Cobranca:** o `!tp` agora cobra da mochila ou do banco.
 - **Guia de hunts:** regerado com `python3 tools/gerar_guia_hunts.py`.
+
+## Testes no jogo (dezembro de 2026): o que foi conferido e corrigido
+
+- **Conferido no cliente:**
+  - Soul Pit: fusao de soul cores, queda de soul core e soul prism dos monstros.
+  - Deeplings: baus de Tanjis e Obujos.
+  - Grizzly Adams: promocao de rank, loja e tarefa dos Drakens com os 4 tipos.
+  - Spike: as 12 tarefas (pacificadores, monte, detector de fantasmas, cogumelos, ninhos disfarcado, cargas com a pedra-ima, entregas aos Gnome Troopers, relatorios disfarcados, lava e as tres de matar) e as entregas ao Gnombold.
+- **Corrigido:**
+  - os 674 itens novos (soul cores, soul prism) vinham do Canary sempre com o artigo "an"; agora "a" ou "an" pelo nome, no `items.xml` e no `tools/estender_itens15.py`;
+  - a loja de NPC do Canary mostrava tudo para todos; agora respeita o storage minimo de cada item (trofeus do Grizzly Adams por rank);
+  - a pedra-ima do Spike comparava com ids de cliente e chamava `Position.getFreePosition`, que nao existia;
+  - o Gnombold falava em oito ninhos, mas a tarefa conta cinco.

@@ -129,13 +129,19 @@ function Npc.isMerchant(self)
 end
 
 -- loja do Canary (npcConfig.shop) na janela de trade do TFS
+-- item com storageKey/storageValue (ex.: trofeus do Grizzly Adams por rank) so aparece e so negocia com quem tem o storage
+local function liberado(player, it)
+	if not it.storageKey or not it.storageValue then return true end
+	return player ~= nil and player:getStorageValue(it.storageKey) >= it.storageValue
+end
+
 local function comprar(cid, itemid, subType, amount, ignoreCap, inBackpacks)
 	local player = Player(cid)
 	local npc = Npc()
 	local loja = npc and C.lojas[npc:getName():lower()] or {}
 	local item
 	for _, it in ipairs(loja) do
-		if it.id == itemid and (it.buy or 0) > 0 then item = it break end
+		if it.id == itemid and (it.buy or 0) > 0 and liberado(player, it) then item = it break end
 	end
 	if not player or not item then
 		return false
@@ -163,7 +169,7 @@ local function vender(cid, itemid, subType, amount, ignoreEquipped)
 	local loja = npc and C.lojas[npc:getName():lower()] or {}
 	local item
 	for _, it in ipairs(loja) do
-		if it.id == itemid and (it.sell or 0) > 0 then item = it break end
+		if it.id == itemid and (it.sell or 0) > 0 and liberado(player, it) then item = it break end
 	end
 	if not player or not item then
 		return false
@@ -187,7 +193,13 @@ function Npc.openShopWindow(self, player, ...)
 		if not loja or #loja == 0 then
 			return false
 		end
-		return openShopWindow(player:getId(), loja, comprar, vender)
+		local visivel = {}
+		for _, it in ipairs(loja) do
+			if liberado(player, it) then
+				visivel[#visivel + 1] = it
+			end
+		end
+		return openShopWindow(player:getId(), visivel, comprar, vender)
 	end
 	return abrirOriginal(self, player, ...)
 end
@@ -261,7 +273,8 @@ B.Game.createNpcType = function(nome)
 		local loja = {}
 		for _, s in ipairs(self.config.shop or {}) do
 			if s.clientId and (s.buy or s.sell) then
-				loja[#loja + 1] = {id = s.clientId, subType = s.count or s.subType or 0, buy = s.buy or 0, sell = s.sell or 0, name = s.itemName or ItemType(s.clientId):getName()}
+				loja[#loja + 1] = {id = s.clientId, subType = s.count or s.subType or 0, buy = s.buy or 0, sell = s.sell or 0, name = s.itemName or ItemType(s.clientId):getName(),
+					storageKey = s.storageKey, storageValue = s.storageValue}
 			end
 		end
 		C.lojas[(self.config.name or nome):lower()] = loja

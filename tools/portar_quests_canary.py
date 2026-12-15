@@ -42,6 +42,8 @@ START = 0xFE
 # ajustes a mao depois da conversao: ids que o regex nao pega, alavancas que no nosso mapa sao outras
 # e pre-requisitos que dependem de conversas com NPC que nao temos (ficam liberados)
 AJUSTES = {
+	# a pedra-ima comparava com o id de cliente (19207/19216) e nao com o do servidor
+	'spike_tasks/actions_lode_stone.lua': [('if itemId == 19207 then', 'if itemId == 39207 then -- FolgaOt: o Canary comparava com o id de cliente (19207)'), ('elseif itemId == 19216 then', 'elseif itemId == 39216 then')],
 	# Killing in the Name of: as bases do Canary batiam nos storages dos nossos baus (49000+); a classe Set esta em data/scripts/lib/extra_canary.lua
 	'lib/killing_in_the_name_of.lua': [('QUESTSTORAGE_BASE = 1500', 'QUESTSTORAGE_BASE = 102700'), ('JOIN_STOR = 100157', 'JOIN_STOR = 103000'),
 		('KILLSSTORAGE_BASE = 65000', 'KILLSSTORAGE_BASE = 102800'), ('REPEATSTORAGE_BASE = 48950', 'REPEATSTORAGE_BASE = 102900'), ('POINTSSTORAGE = 2500', 'POINTSSTORAGE = 102999')],

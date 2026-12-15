@@ -253,8 +253,12 @@ def main():
 		atributos = []
 		if el is not None:
 			for k in ('article', 'name', 'plural'):
-				if el.get(k):
-					cab += ' %s=%s' % (k, quoteattr(el.get(k)))
+				v = el.get(k)
+				if v and k == 'article' and v in ('a', 'an') and el.get('name'):
+					# o items.xml do Canary poe "an" em todos os soul cores: acerta pelo comeco do nome
+					v = 'an' if el.get('name')[0].lower() in 'aeiou' else 'a'
+				if v:
+					cab += ' %s=%s' % (k, quoteattr(v))
 			attrs = list(el.findall('attribute'))
 			for a in el.findall('attribute'):
 				if (a.get('key') or '').lower() == 'script' and 'moveevent' in (a.get('value') or ''):
