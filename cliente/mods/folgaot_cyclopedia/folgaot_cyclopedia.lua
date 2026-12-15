@@ -152,16 +152,81 @@ local function pedirCharInfo(id, tipo, quantos, pagina)
   if tipo == T.GeneralStats then enviar('cy_char', {t = 'geral'})
   elseif tipo == T.RecentDeaths then enviar('cy_char', {t = 'mortes'})
   elseif tipo == T.RecentPVPKills then enviar('cy_char', {t = 'kills'})
-  elseif tipo == T.Badges then
-    local p = g_game.getLocalPlayer()
-    signalcall(g_game.onParseCyclopediaCharacterBadges, true, true, p and p:isPremium() or false, '', {})
+  elseif tipo == T.Badges then enviar('cy_char', {t = 'badges'})
+  elseif tipo == T.ItemSummary then enviar('cy_char', {t = 'itens'})
+  elseif tipo == T.OutfitsAndMounts then enviar('cy_char', {t = 'aparencias'})
   end
+end
+
+-- ------------------------------------------------------------------ aba Houses
+-- A aba Houses le os dados de cada casa numa tabela HOUSE que o cliente nao traz: ela e montada aqui com as casas
+-- do nosso servidor. Lances e transferencias ficam no site (pagina Casas).
+local function cyc() return modules.game_cyclopedia end
+
+local function pedirCasas(cidade)
+  enviar('cy_char', {t = 'casas', cidade = cidade or ''})
+end
+
+local function mostrarCasas(d)
+  local cy = cyc()
+  if not cy or not cy.Cyclopedia or not cy.Cyclopedia.loadHouseList then return end
+  cy.HOUSE = cy.HOUSE or {}
+  local dados, outros = {}, {}
+  for i, x in ipairs(d.casas or {}) do
+    local c = {id = x[1], nome = x[2], aluguel = x[3], sqm = x[4], camas = x[5], dono = x[6], pago = x[7], lance = x[8], fim = x[9], quem = x[10]}
+    cy.HOUSE[c.id] = {name = c.nome, description = '', rent = c.aluguel, beds = c.camas, sqm = c.sqm, GH = 0, shop = 0}
+    local alugada = c.dono ~= ''
+    dados[i - 1] = {houseId = c.id, state = alugada and 2 or 0, paidUntil = c.pago,
+      bidEnd = (not alugada and c.fim > 0) and c.fim or nil, hightestBid = (not alugada and c.lance > 0) and c.lance or nil}
+    outros[i - 1] = {owner = alugada and c.dono or nil, bidName = c.quem ~= '' and c.quem or nil}
+  end
+  pcall(cy.Cyclopedia.loadHouseList, dados, outros)
+end
+
+local function avisoSite()
+  displayInfoBox(tr('Casas'), tr('Lances, mudancas e transferencias de casa sao feitos no site do FolgaOt (pagina Casas) ou com os comandos de casa no jogo.'))
+end
+
+local casasLigadas = false
+local function ligarCasas()
+  local cy = cyc()
+  if casasLigadas or not cy or not cy.Cyclopedia then return end
+  casasLigadas = true
+  -- a aba chama selectTown ao abrir (Own Houses) e ao trocar de cidade
+  local cidadeOriginal = cy.Cyclopedia.selectTown
+  cy.Cyclopedia.selectTown = function(widget, text, tipo)
+    if cidadeOriginal then cidadeOriginal(widget, text, tipo) end
+    pedirCasas((tipo ~= 0 and text) or '')
+  end
+  for _, nome in ipairs({'requestBidHouse', 'requestTransferHouse', 'requestMoveOutHouse', 'requestCancelHouseTransfer',
+      'requestAcceptHouseTransfer', 'requestRejectHouseTransfer'}) do
+    g_game[nome] = avisoSite
+  end
+  g_game.requestShowHouses = function(cidade) pedirCasas(cidade) end
 end
 
 local function ponte(acao, d)
   if acao == 'cy_geral' then signalcall(g_game.onParseCyclopediaCharacterGeneralStats, d, d.skills or {})
   elseif acao == 'cy_mortes' then signalcall(g_game.onCyclopediaCharacterRecentDeaths, d)
   elseif acao == 'cy_kills' then signalcall(g_game.onCyclopediaCharacterRecentKills, d)
+  elseif acao == 'cy_badges' then
+    signalcall(g_game.onParseCyclopediaCharacterBadges, 1, 1, d.vip == true and 1 or 0, d.titulo or '', {})
+  elseif acao == 'cy_itens' then
+    local function lista(l)
+      local r = {}
+      for _, x in ipairs(l or {}) do r[#r + 1] = {itemId = x[1], amount = x[2]} end
+      return r
+    end
+    signalcall(g_game.onUpdateCyclopediaCharacterItemSummary, {inventory = lista(d.inventory), depot = lista(d.depot),
+      store = {}, stash = {}, inbox = {}})
+  elseif acao == 'cy_aparencias' then
+    local c = d.cor or {}
+    local cor = {lookHead = c[1] or 0, lookBody = c[2] or 0, lookLegs = c[3] or 0, lookFeet = c[4] or 0}
+    local roupas, montarias = {}, {}
+    for i, r in ipairs(d.roupas or {}) do roupas[i] = {lookType = r[1], name = r[2], addons = r[3]} end
+    for i, m in ipairs(d.montarias or {}) do montarias[i] = {mountId = m[1], name = m[2]} end
+    signalcall(g_game.onParseCyclopediaCharacterAppearances, cor, roupas, montarias, {})
+  elseif acao == 'cy_casas' then mostrarCasas(d)
   end
 end
 
@@ -230,6 +295,8 @@ function init()
   ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
   originalCharInfo = g_game.requestCharacterInfo
   g_game.requestCharacterInfo = pedirCharInfo
+  connect(g_game, {onGameStart = ligarCasas})
+  if g_game.isOnline() then ligarCasas() end
   connect(g_game, {onGameEnd = fechar})
   if modules.game_mainpanel and modules.game_mainpanel.addToggleButton then
     botao = modules.game_mainpanel.addToggleButton('cyclopediaFolgaButton', tr('Conquistas e recordes (FolgaOt)'), '/images/options/button_questlog', alternar, false, 99993)

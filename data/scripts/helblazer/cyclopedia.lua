@@ -190,6 +190,117 @@ local function cyKills(player)
 	return d
 end
 
+-- Item Summary: itens equipados, na mochila e nos depots (id do cliente, quantidade)
+local function cyItens(player)
+	local soma = {inventory = {}, depot = {}}
+	local function somar(lista, item)
+		local id = ItemType(item:getId()):getClientId()
+		lista[id] = (lista[id] or 0) + math.max(1, item:getCount())
+		if item:isContainer() then
+			for _, dentro in ipairs(item:getItems(true) or {}) do
+				local cid = ItemType(dentro:getId()):getClientId()
+				lista[cid] = (lista[cid] or 0) + math.max(1, dentro:getCount())
+			end
+		end
+	end
+	for slot = 1, 10 do -- cabeca ate a municao
+		local it = player:getSlotItem(slot)
+		if it then
+			somar(soma.inventory, it)
+		end
+	end
+	for _, town in ipairs(Game.getTowns()) do
+		local dp = player:getDepotChest(town:getId(), false)
+		if dp then
+			for _, it in ipairs(dp:getItems() or {}) do
+				somar(soma.depot, it)
+			end
+		end
+	end
+	local d = {}
+	for k, lista in pairs(soma) do
+		d[k] = {}
+		for id, n in pairs(lista) do
+			if id > 0 then
+				d[k][#d[k] + 1] = {id, n}
+			end
+		end
+	end
+	return d
+end
+
+-- Appearances: roupas (do outfits.xml) e montarias que o personagem tem
+local roupasXml = nil
+local function roupas()
+	if roupasXml then
+		return roupasXml
+	end
+	roupasXml = {[0] = {}, [1] = {}}
+	local f = io.open("data/XML/outfits.xml", "r")
+	if f then
+		for linha in f:lines() do
+			local tipo, look, nome = linha:match('<outfit type="(%d)" looktype="(%d+)" name="([^"]+)"')
+			if tipo and not linha:find('enabled="no"') then
+				table.insert(roupasXml[tonumber(tipo)], {tonumber(look), nome})
+			end
+		end
+		f:close()
+	end
+	return roupasXml
+end
+
+local function cyAparencias(player)
+	local o = player:getOutfit()
+	local d = {cor = {o.lookHead, o.lookBody, o.lookLegs, o.lookFeet}, roupas = {}, montarias = {}}
+	for _, r in ipairs(roupas()[player:getSex()] or {}) do
+		if player:hasOutfit(r[1]) then
+			local addons = (player:hasOutfit(r[1], 1) and 1 or 0) + (player:hasOutfit(r[1], 2) and 2 or 0)
+			d.roupas[#d.roupas + 1] = {r[1], r[2], addons}
+		end
+	end
+	for _, m in ipairs(Game.getMounts()) do
+		if player:hasMount(m.id) then
+			d.montarias[#d.montarias + 1] = {m.clientId, m.name}
+		end
+	end
+	return d
+end
+
+-- Houses: as casas de uma cidade (ou as do jogador), com dono, aluguel e o leilao do site
+local function cyCasas(player, cidade)
+	cidade = (cidade or ""):lower()
+	local d = {}
+	local donos, lances = {}, {}
+	local tamanhos = {}
+	local r = um("SELECT h.`id`, h.`bid`, h.`bid_end`, h.`size`, h.`beds`, p.`name` AS dono, b.`name` AS lance FROM `houses` h LEFT JOIN `players` p ON p.`id` = h.`owner` LEFT JOIN `players` b ON b.`id` = h.`highest_bidder`")
+	if r then
+		repeat
+			local id = result.getNumber(r, "id")
+			donos[id] = result.getString(r, "dono")
+			lances[id] = {result.getNumber(r, "bid"), result.getNumber(r, "bid_end"), result.getString(r, "lance")}
+			tamanhos[id] = {result.getNumber(r, "size"), result.getNumber(r, "beds")}
+		until not result.next(r)
+		result.free(r)
+	end
+	for _, h in ipairs(Game.getHouses()) do
+		local town = h:getTown()
+		local nomeCidade = town and town:getName() or ""
+		local minha = h:getOwnerGuid() == player:getGuid()
+		if (cidade == "" and minha) or (cidade ~= "" and nomeCidade:lower() == cidade) then
+			local l = lances[h:getId()] or {0, 0, ""}
+			local t = tamanhos[h:getId()] or {0, 0}
+			-- compacto (cabe numa mensagem): id, nome, aluguel, sqm, camas, dono, pago ate, lance, fim do leilao, quem deu o lance
+			d[#d + 1] = {h:getId(), h:getName(), h:getRent(), math.max(t[1], h:getTileCount()), math.max(t[2], h:getBedCount()),
+				donos[h:getId()] or "", h:getPaidUntil(), l[1], l[2], l[3] or ""}
+		end
+	end
+	table.sort(d, function(a, b) return a[2] < b[2] end)
+	while #d > 150 do
+		table.remove(d)
+	end
+	return d
+end
+
 -- todas as conquistas, em partes de ate LIMITE bytes: {id, nome, grau, pontos, descricao, tem, folgaot}
 local function enviarConquistas(player)
 	local ids = {}
@@ -251,6 +362,15 @@ function ext.onExtendedOpcode(player, opcode, buffer)
 			enviar(player, "cy_mortes", cyMortes(player))
 		elseif t == "kills" then
 			enviar(player, "cy_kills", cyKills(player))
+		elseif t == "itens" then
+			enviar(player, "cy_itens", cyItens(player))
+		elseif t == "aparencias" then
+			enviar(player, "cy_aparencias", cyAparencias(player))
+		elseif t == "casas" then
+			enviar(player, "cy_casas", {cidade = p.data.cidade or "", casas = cyCasas(player, p.data.cidade)})
+		elseif t == "badges" then
+			local vip = helblazerEhVip and helblazerEhVip(player) or false
+			enviar(player, "cy_badges", {vip = vip, titulo = vip and "VIP do FolgaOt" or ""})
 		end
 	end
 end
