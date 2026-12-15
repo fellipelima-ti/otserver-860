@@ -836,6 +836,13 @@ cliente 8.60 não desenhava o original) voltaram ao corpo original (83 monstros;
 - Corpos sem decomposição no `items.xml` (Dark Knight, bosses de Ferumbras, Lava Lurker... o mesmo item serve de enfeite no mapa)
   somem 3 min depois da morte do monstro (`src/creature.cpp`).
 
+## Raids do Tibia
+
+61 raids do Tibia (Canary) em `data/raids/` (bloco "RAIDS CANARY" do `raids.xml`): Orshabaal, Ferumbras, Morgaroth, Ghazbaran,
+Undead Cavebear, Zushuka, as hordas de orcs, minotauros, piratas, dragões... Cada uma acontece sozinha, com aviso para o servidor todo,
+em média 3x mais espaçado que no Canary (uma raid a cada ~25 min no servidor). GM: `Game.startRaid("Orshabaal")`.
+`tools/importar_raids.py <pasta do canary>` refaz a lista (só entra raid com todos os monstros e o lugar no nosso mapa).
+
 ## Recarga das magias e velocidade (config.lua)
 
 - `recargaMagiasPorcento = 50`: a recarga de cada magia e dos grupos secundários (focus, crippling...) fica com 50% da do Tibia
