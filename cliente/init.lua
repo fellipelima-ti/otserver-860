@@ -344,6 +344,8 @@ local function atualizar(dados)
 end
 
 if Services.folgaotAtualizacao and Services.folgaotAtualizacao ~= '' and HTTP and g_http then
+    -- o OTClient espera so 2 s para conectar (HTTP.timeout): pouco para internet lenta
+    HTTP.timeout = math.max(tonumber(HTTP.timeout) or 2, 15)
     aberturaAtualizando = true
     local respondeu = false
     pcall(function()
