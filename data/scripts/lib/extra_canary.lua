@@ -757,3 +757,42 @@ for nome, troca in pairs({
 }) do
 	if _G[nome] == nil then _G[nome] = troca end
 end
+
+-- ------------------------------------------------------------------ mortes em party (tasks de quest: The First Dragon,
+-- Cults of Tibia, Wrath of the Emperor, Bigfoot's Burden...)
+if not Participants then
+	function Participants(player, requireSharedExperience)
+		local party = player:getParty()
+		if not party then
+			return {player}
+		end
+		if requireSharedExperience and not party:isSharedExperienceActive() then
+			return {player}
+		end
+		local members = party:getMembers()
+		table.insert(members, party:getLeader())
+		return members
+	end
+end
+
+if not onDeathForParty then
+	function onDeathForParty(creature, player, func)
+		if not player or not player:isPlayer() then
+			return
+		end
+		for _, participant in ipairs(Participants(player, true)) do
+			func(creature, participant)
+		end
+	end
+end
+
+if not onDeathForDamagingPlayers then
+	function onDeathForDamagingPlayers(creature, func)
+		for key in pairs(creature:getDamageMap()) do
+			local player = Player(key)
+			if player then
+				func(creature, player)
+			end
+		end
+	end
+end

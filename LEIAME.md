@@ -843,6 +843,15 @@ Undead Cavebear, Zushuka, as hordas de orcs, minotauros, piratas, dragões... Ca
 em média 3x mais espaçado que no Canary (uma raid a cada ~25 min no servidor). GM: `Game.startRaid("Orshabaal")`.
 `tools/importar_raids.py <pasta do canary>` refaz a lista (só entra raid com todos os monstros e o lugar no nosso mapa).
 
+## Proficiência de arma
+
+Como a Weapon Proficiency do Tibia atual, simplificada (`data/scripts/helblazer/proficiencia.lua`, tabela
+`folgaot_proficiencia`): cada arma (tipo do item) ganha a experiência dos monstros mortos com ela na mão. São 7 níveis
+(10k, 50k, 200k, 600k, 1,5M, 4M e 10M de experiência); em cada um o jogador escolhe 1 de 2 vantagens: +dano, chance de
+crítico (+50% de dano), roubo de vida/mana, dano em bosses ou dano do crítico. Valem com a arma na mão, contra monstros.
+`!proficiencia` (arma na mão), `!proficiencia escolher <nível> <1/2>`, `!proficiencia trocar` (100k gold por nível),
+`!proficiencia lista`. A tabela `PROFICIENCIA` no começo do arquivo muda os níveis e as vantagens.
+
 ## Cyclopedia do personagem e conquistas
 
 Janela **Cyclopedia** no cliente (botão Cyclopedia, Ctrl+Shift+C ou `!cyclopedia`; mod `cliente/mods/folgaot_cyclopedia`,

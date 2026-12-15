@@ -130,6 +130,7 @@ local COMANDOS = {
 	"  !duelo <nome> - desafia um jogador para um duelo na arena (ninguem perde nada); !duelo aceitar / recusar",
 	"  !missao - a missao do dia (experiencia, gold e coringa de prey); !missao coletar / trocar",
 	"  !conquistas - suas conquistas e pontos",
+	"  !proficiencia - proficiencia da arma na mao (niveis e vantagens); !proficiencia escolher <nivel> <1/2>, trocar, lista",
 	"  !cyclopedia - Cyclopedia do personagem: status, conquistas, mortes e recordes (no cliente: botao Cyclopedia ou Ctrl+Shift+C)",
 	"  !agenda - proximos eventos (invasoes e Lua Vermelha)",
 	"  !guild - nivel da guild; !guild banco / depositar <valor> / sacar <valor> (lider e vices)",

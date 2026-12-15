@@ -105,6 +105,10 @@ local function recordes(player)
 		d[#d + 1] = {"Arena", string.format("%d vitorias, %d derrotas", result.getNumber(r, "vitorias"), result.getNumber(r, "derrotas"))}
 		result.free(r)
 	end
+	local prof = folgaotProficienciaMelhor and folgaotProficienciaMelhor(player)
+	if prof then
+		d[#d + 1] = {"Melhor proficiencia", string.format("%s - nivel %d", prof[1], prof[2])}
+	end
 	d[#d + 1] = {"Mortes", tostring(numero("SELECT COUNT(*) AS `n` FROM `player_deaths` WHERE `player_id` = " .. guid))}
 	d[#d + 1] = {"Recompensa diaria", string.format("%d dia(s) seguidos", folgaotDiarioSequencia and folgaotDiarioSequencia(player) or 0)}
 	return d
