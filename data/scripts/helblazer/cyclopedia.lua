@@ -353,6 +353,28 @@ local function cyCombate(player)
 	return d
 end
 
+-- Store Summary: XP Boost restante, bencaos, espacos de prey, coringas, hirelings e as ultimas compras da Store
+local NOMES_BENCAO = {"Wisdom of Solitude", "Spark of the Phoenix", "Fire of the Suns", "Spiritual Shielding", "Embrace of Tibia", "Twist of Fate"}
+local function cyStore(player)
+	local d = {xp = math.max(0, player:getStorageValue(47060) - os.time()), bencaos = {}, compras = {},
+		coringas = math.max(0, player:getStorageValue(48300)),
+		preyPermanente = player:getStorageValue(48310) == 1 and 1 or 0,
+		hirelings = numero("SELECT COUNT(*) AS `n` FROM `folgaot_hirelings` WHERE `player_id` = " .. player:getGuid())}
+	for b = 1, 6 do
+		if player:hasBlessing(b) then
+			d.bencaos[#d.bencaos + 1] = {NOMES_BENCAO[b], 1}
+		end
+	end
+	local r = um("SELECT `titulo`, `preco` FROM `folgaot_store_historico` WHERE `player_id` = " .. player:getGuid() .. " AND `preco` < 0 ORDER BY `data` DESC LIMIT 25")
+	if r then
+		repeat
+			d.compras[#d.compras + 1] = {result.getString(r, "titulo"), -result.getNumber(r, "preco")}
+		until not result.next(r)
+		result.free(r)
+	end
+	return d
+end
+
 -- todas as conquistas, em partes de ate LIMITE bytes: {id, nome, grau, pontos, descricao, tem, folgaot}
 local function enviarConquistas(player)
 	local ids = {}
@@ -422,6 +444,8 @@ function ext.onExtendedOpcode(player, opcode, buffer)
 			enviar(player, "cy_casas", {cidade = p.data.cidade or "", casas = cyCasas(player, p.data.cidade)})
 		elseif t == "combate" then
 			enviar(player, "cy_combate", cyCombate(player))
+		elseif t == "store" then
+			enviar(player, "cy_store", cyStore(player))
 		elseif t == "badges" then
 			local vip = helblazerEhVip and helblazerEhVip(player) or false
 			enviar(player, "cy_badges", {vip = vip, titulo = vip and "VIP do FolgaOt" or ""})

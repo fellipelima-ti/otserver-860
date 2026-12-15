@@ -154,6 +154,7 @@ local function pedirCharInfo(id, tipo, quantos, pagina)
   elseif tipo == T.RecentPVPKills then enviar('cy_char', {t = 'kills'})
   elseif tipo == T.Badges then enviar('cy_char', {t = 'badges'})
   elseif tipo == T.CombatStats then enviar('cy_char', {t = 'combate'})
+  elseif tipo == T.StoreSummary then enviar('cy_char', {t = 'store'})
   elseif tipo == T.ItemSummary then enviar('cy_char', {t = 'itens'})
   elseif tipo == T.OutfitsAndMounts then enviar('cy_char', {t = 'aparencias'})
   end
@@ -228,6 +229,11 @@ local function ponte(acao, d)
     for i, m in ipairs(d.montarias or {}) do montarias[i] = {mountId = m[1], name = m[2]} end
     signalcall(g_game.onParseCyclopediaCharacterAppearances, cor, roupas, montarias, {})
   elseif acao == 'cy_casas' then mostrarCasas(d)
+  elseif acao == 'cy_store' then
+    local compras = {}
+    for i, c in ipairs(d.compras or {}) do compras[i] = {i, c[1], tostring(c[2]) .. ' coins'} end
+    signalcall(g_game.onParseCyclopediaStoreSummary, d.xp or 0, 0, d.bencaos or {}, d.preyPermanente or 0, d.coringas or 0,
+      false, 0, false, d.hirelings or 0, {}, compras)
   elseif acao == 'cy_combate' then
     local dados = {weaponElement = d.danoElemento > 0 and d.tipoElemento or 0, weaponMaxHitChance = d.ataque or 0,
       weaponElementDamage = d.danoElemento or 0, weaponElementType = d.tipoElemento or 0,
