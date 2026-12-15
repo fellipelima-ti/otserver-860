@@ -141,38 +141,27 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	end
 
-	if talkState[playerId] == "basic" then
-		if MsgContains(message, "yes") then
-			if not player:removeMoney(1000) then
-				talkState[playerId] = nil
-				return npcHandler:say("You do not have that money.", npc, creature)
-			end
+	-- FolgaOt: no Canary, dizer "no" ainda tirava a fama e entregava a roupa
+	local compras = {basic = {1000, 0}, first = {2000, 1}, second = {3000, 2}}
+	local compra = compras[talkState[playerId] or ""]
+	if compra then
+		talkState[playerId] = nil
+		if not MsgContains(message, "yes") then
+			return npcHandler:say("Ok then.", npc, creature)
+		end
+		if player:getFamePoints() < 100 then
+			return npcHandler:say("You are not worthy of a special reward yet.", npc, creature)
+		end
+		if not player:removeMoney(compra[1]) then
+			return npcHandler:say("You do not have that money.", npc, creature)
 		end
 		player:removeFamePoints(100)
-		player:addOutfit(player:getSex() == 0 and 575 or 574)
-		talkState[playerId] = nil
-		return npcHandler:say("Here it is.", npc, creature)
-	elseif talkState[playerId] == "first" then
-		if MsgContains(message, "yes") then
-			if not player:removeMoney(2000) then
-				talkState[playerId] = nil
-				return npcHandler:say("You do not have that money.", npc, creature)
-			end
+		local looktype = player:getSex() == 0 and 575 or 574
+		if compra[2] == 0 then
+			player:addOutfit(looktype)
+		else
+			player:addOutfitAddon(looktype, compra[2])
 		end
-		player:removeFamePoints(100)
-		player:addOutfitAddon(player:getSex() == 0 and 575 or 574, 1)
-		talkState[playerId] = nil
-		return npcHandler:say("Here it is.", npc, creature)
-	elseif talkState[playerId] == "second" then
-		if MsgContains(message, "yes") then
-			if not player:removeMoney(3000) then
-				talkState[playerId] = nil
-				return npcHandler:say("You do not have that money.", npc, creature)
-			end
-		end
-		player:removeFamePoints(100)
-		player:addOutfitAddon(player:getSex() == 0 and 575 or 574, 2)
-		talkState[playerId] = nil
 		return npcHandler:say("Here it is.", npc, creature)
 	end
 	return true

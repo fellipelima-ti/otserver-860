@@ -212,9 +212,43 @@ if not Player.kv then
 		return vazio
 	end
 end
+-- tempo restante em texto ("19 hours, 59 minutes and 58 seconds"), como no Canary
+if not string.diff then
+	function string.diff(segundos)
+		segundos = math.max(0, math.floor(segundos))
+		local partes = {}
+		for _, u in ipairs({{86400, "day"}, {3600, "hour"}, {60, "minute"}, {1, "second"}}) do
+			local n = math.floor(segundos / u[1])
+			segundos = segundos - n * u[1]
+			if n > 0 then
+				partes[#partes + 1] = n .. " " .. u[2] .. (n > 1 and "s" or "")
+			end
+		end
+		if #partes == 0 then
+			return "0 seconds"
+		end
+		local ultimo = table.remove(partes)
+		return #partes > 0 and (table.concat(partes, ", ") .. " and " .. ultimo) or ultimo
+	end
+end
+
+-- pontos de fama do Spike (os mesmos de data/scripts/helblazer/spike.lua)
+FOLGAOT_FAMA_SPIKE = 62309
 if not Player.addFamePoint then
 	function Player.addFamePoint(self)
+		self:setStorageValue(FOLGAOT_FAMA_SPIKE, math.max(0, self:getStorageValue(FOLGAOT_FAMA_SPIKE)) + 1)
+		self:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Voce ganhou um ponto de fama do Spike (" .. self:getFamePoints() .. ").")
 		return true
+	end
+end
+if not Player.getFamePoints then
+	function Player.getFamePoints(self)
+		return math.max(0, self:getStorageValue(FOLGAOT_FAMA_SPIKE))
+	end
+end
+if not Player.removeFamePoints then
+	function Player.removeFamePoints(self, n)
+		self:setStorageValue(FOLGAOT_FAMA_SPIKE, math.max(0, self:getStorageValue(FOLGAOT_FAMA_SPIKE) - n))
 	end
 end
 

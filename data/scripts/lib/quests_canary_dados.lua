@@ -48,6 +48,24 @@ QC_POS = {
 	["aid:4001"] = {aid = 43045, pos = {{Position(32848, 32277, 9), 426}, {Position(32592, 31645, 2), 7493}}},
 	["aid:4002"] = {aid = 43046, pos = {{Position(32854, 32326, 11), 353}}},
 	["aid:4201"] = {aid = 43047, pos = {{Position(33190, 31787, 7), 103}, {Position(33191, 31787, 7), 103}, {Position(33192, 31787, 7), 103}}},
+	["aid:4226"] = {aid = 43778, pos = {{Position(32624, 31853, 11), 39387}}},
+	["aid:4227"] = {aid = 43779, pos = {{Position(32243, 32596, 8), 39387}}},
+	["aid:4228"] = {aid = 43780, pos = {{Position(32234, 32604, 8), 39387}}},
+	["aid:4229"] = {aid = 43781, pos = {{Position(32226, 32595, 8), 39387}}},
+	["aid:4230"] = {aid = 43782, pos = {{Position(32234, 32604, 9), 39387}}},
+	["aid:4231"] = {aid = 43783, pos = {{Position(32242, 32620, 9), 39387}}},
+	["aid:4232"] = {aid = 43784, pos = {{Position(32234, 32604, 10), 39387}}},
+	["aid:4233"] = {aid = 43785, pos = {{Position(32240, 32621, 10), 39387}}},
+	["aid:4234"] = {aid = 43786, pos = {{Position(32234, 32604, 11), 39387}}},
+	["aid:4235"] = {aid = 43787, pos = {{Position(32226, 32598, 11), 39387}}},
+	["aid:4236"] = {aid = 43788, pos = {{Position(32234, 32604, 12), 39387}}},
+	["aid:4237"] = {aid = 43789, pos = {{Position(32238, 32623, 12), 39387}}},
+	["aid:4238"] = {aid = 43790, pos = {{Position(32234, 32604, 13), 39387}}},
+	["aid:4239"] = {aid = 43791, pos = {{Position(32244, 32620, 13), 39387}}},
+	["aid:4240"] = {aid = 43792, pos = {{Position(32234, 32604, 14), 39387}}},
+	["aid:4241"] = {aid = 43793, pos = {{Position(32244, 32587, 14), 39387}}},
+	["aid:4242"] = {aid = 43794, pos = {{Position(32234, 32604, 15), 39387}}},
+	["aid:4243"] = {aid = 43795, pos = {{Position(32223, 32606, 15), 39387}}},
 	["aid:4244"] = {aid = 43048, pos = {{Position(32856, 31056, 9), 8058}}},
 	["aid:4245"] = {aid = 43049, pos = {{Position(32893, 31046, 9), 8058}}},
 	["aid:4254"] = {aid = 43050, pos = {{Position(33130, 31796, 11), 11436}}},
@@ -777,6 +795,7 @@ QC_POS = {
 	["aid:40018"] = {aid = 43774, pos = {{Position(33559, 32203, 9), 0}}},
 	["aid:40019"] = {aid = 43775, pos = {{Position(33505, 32286, 8), 0}}},
 	["aid:40020"] = {aid = 43776, pos = {{Position(33440, 32217, 8), 0}}},
+	["aid:56421"] = {aid = 43777, pos = {{Position(32242, 32611, 11), 1387}}},
 }
 
 QC_EVENTOS = {
@@ -1045,6 +1064,9 @@ QC_EVENTOS = {
 	["murcion"] = {"RottenBloodBossDeath"},
 	["the primal menace"] = {"ThePrimalMenaceDeath", "ThePrimeOrdealBossDeath"},
 	["vemiath"] = {"RottenBloodBossDeath"},
+	["crystalcrusher"] = {"MiddleSpikeDeath"},
+	["demon skeleton"] = {"UpperSpikeDeath"},
+	["drillworm"] = {"LowerSpikeDeath"},
 }
 
 QS = {
@@ -1994,6 +2016,16 @@ QS = {
 	["Storage.Quest.U11_40.ThreatenedDreams.Mission02.SunCatcherPos05"] = 52719,
 	["Storage.Quest.U12_90.PrimalOrdeal.Bosses.MagmaBubbleKilled"] = 52720,
 	["Storage.Quest.U12_90.PrimalOrdeal.Bosses.ThePrimalMenaceKilled"] = 52721,
+	["Storage.Quest.U10_20.SpikeTaskQuest.Spike_Lower_Kill_Main"] = 62095,
+	["Storage.Quest.U10_20.SpikeTaskQuest.Spike_Lower_Lava_Main"] = 62093,
+	["Storage.Quest.U10_20.SpikeTaskQuest.Spike_Middle_Charge_Main"] = 62097,
+	["Storage.Quest.U10_20.SpikeTaskQuest.Spike_Middle_Kill_Main"] = 62103,
+	["Storage.Quest.U10_20.SpikeTaskQuest.Spike_Middle_Mushroom_Main"] = 62099,
+	["Storage.Quest.U10_20.SpikeTaskQuest.Spike_Middle_Nest_Main"] = 62101,
+	["Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Kill_Main"] = 62116,
+	["Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Mound_Main"] = 62112,
+	["Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Pacifier_Main"] = 62110,
+	["Storage.Quest.U10_20.SpikeTaskQuest.Spike_Upper_Track_Main"] = 62114,
 }
 
 -- FolgaOt: QS["X"] e um numero, mas varios scripts do Canary usam X.Sub (tabela de storages).

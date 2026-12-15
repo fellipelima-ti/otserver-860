@@ -1065,3 +1065,13 @@ Licença GPL-2.0 (veja `LICENSE`). O `key.pem` é a chave RSA padrão do OT, a m
 - **Recompensa:** vencer da a **Animus Mastery** do monstro: +1% de experiencia contra ele (+0,1% a cada 10 masteries, ate 4%) e a conquista "Mestre das Almas". Veja com `!animus`.
 - Os ajustes ficam em `SOULPIT` em `data/scripts/helblazer/soulpit.lua`; os dados, na tabela `folgaot_animus`.
 - Os itens (673 soul cores, soul prism e obelisco) foram adicionados ao items.otb/items.xml por `tools/estender_itens15.py`. Por isso a VPS precisa de `./install.sh`.
+
+## Spike Tasks (Tibia atual)
+
+- **Entrada:** `!tp spike` (32243, 32598, 8) ou o portal da Gnomebase (32624, 31853, 11). Os portais entre os andares do Spike pedem level 80 para descer.
+- **Tarefas diarias** (cada uma volta 20 h depois de entregue) com tres gnomos:
+  - **Gnomilly** (andar 9, level 25+): pacificar, cavar montes com a spirit shovel, rastrear com o ghost detector, matar.
+  - **Gnombold** (andar 11, level 50+): cargas geomanticas, fertilizar cogumelos, destruir ninhos, matar.
+  - **Gnomargery** (andar 14, level 80+): entregar suprimentos, relatorios dos gnomos disfarcados, medir a temperatura da lava, matar 7 drillworms.
+- **Recompensa:** cada tarefa entregue da experiencia e 1 ponto de fama do Spike (storage 62309). Com 100 pontos, a **Gnommander** vende a roupa Cave Explorer e os addons (100 de fama mais gold cada).
+- **Codigo:** os scripts vem do Canary (`data/scripts/quests_canary/spike_tasks` e `the_spike_tasks`). Os NPCs usam `data/npc/scripts/canary/gnom*.lua`; fama e `string.diff` ficam em `data/npc/lib/canary_compat.lua`.
