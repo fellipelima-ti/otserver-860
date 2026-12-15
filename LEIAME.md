@@ -1107,3 +1107,16 @@ Licença GPL-2.0 (veja `LICENSE`). O `key.pem` é a chave RSA padrão do OT, a m
   - **Rodape:** o ouro (mao + banco) e os pontos de charm, ja que o 8.60 nao manda saldo.
 - **Sem dados (ficam vazias):** Boss Slots, Houses e as subabas de combate do 14.10, itens, roupas e store, porque o FolgaOt nao tem esses sistemas.
 - **Botoes:** o do bestiario abre a Cyclopedia. A nossa janela antiga de conquistas e recordes continua no botao "Conquistas e recordes (FolgaOt)" (Ctrl+Shift+C).
+
+## Janela de Prey oficial do Tibia 2025
+
+- **Janela:** o cliente usa a janela de Prey do OTClient (botao "Prey Dialog" e o rastreador de prey na lateral), ligada ao nosso Prey (`data/scripts/helblazer/prey.lua`, opcode 206).
+- **Copia ajustada:** `cliente/modules/game_prey/prey.lua` abre a janela quando o mod `folgaot_prey` esta carregado. Ligar a feature GamePrey nao serve: ela muda a leitura de um pacote e o protocolo 8.60 se perde.
+- **Ponte** (`cliente/mods/folgaot_prey`):
+  - escolher um dos 9 monstros;
+  - lista nova (gratis a cada 20 h ou gold);
+  - trocar o bonus (1 coringa);
+  - escolher qualquer monstro da lista completa (5 coringas);
+  - troca automatica de bonus e prey travado.
+- **Rodape:** os coringas e o ouro (mao + banco) aparecem nele.
+- **Tarefas de caca:** o botao antigo agora se chama "Tarefas de caca" e abre direto as Tarefas de caca e a Loja de tarefas.

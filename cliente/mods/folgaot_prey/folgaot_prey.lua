@@ -337,10 +337,74 @@ local function onOpcodeTarefas(protocol, opcode, buffer)
   end
 end
 
+-- ------------------------------------------------------------------ ponte para a janela de Prey oficial (game_prey)
+-- A janela de Prey do OTClient fala com o servidor pelas mensagens de prey do Tibia atual, que o 8.60 nao tem.
+-- Aqui preyRequest e preyAction viram acoes do opcode 206, e o estado do nosso Prey volta para ela pelos mesmos
+-- eventos que o protocolo novo dispararia. Espacos 0 a 2 na janela = 1 a 3 no servidor.
+local TIPO = {dano = 0, defesa = 1, xp = 2, loot = 3}
+local originais = {}
+local PONTE = {
+  preyRequest = function() enviar('estado') end,
+  preyAction = function(slot, acao, opcao)
+    local n = slot + 1
+    if acao == 0 then enviar('lista', {slot = n})
+    elseif acao == 1 then enviar('bonus', {slot = n})
+    elseif acao == 2 then enviar('escolher', {slot = n, n = (opcao or 0) + 1})
+    elseif acao == 3 then enviar('todos', {slot = n})
+    elseif acao == 4 then enviar('monstro', {slot = n, raceId = opcao})
+    elseif acao == 5 then enviar('auto', {slot = n, modo = tostring(opcao or 0)})
+    end
+  end,
+}
+
+local function ponteEstado(d)
+  local player = g_game.getLocalPlayer()
+  if player and ResourceTypes then
+    player:setResourceBalance(ResourceTypes.BANK_BALANCE, d.banco or 0)
+    player:setResourceBalance(ResourceTypes.GOLD_EQUIPPED, d.mao or 0)
+    player:setResourceBalance(ResourceTypes.PREY_WILDCARDS, d.coringas or 0)
+  end
+  local slots = d.slots or {}
+  if slots[1] then signalcall(g_game.onPreyRerollPrice, slots[1].custoLista or 0) end
+  for i, s in ipairs(slots) do
+    local slot = i - 1
+    if not s.liberado then
+      signalcall(g_game.onPreyLocked, slot, 0, s.gratisEm or 0, d.coringas or 0)
+    elseif s.ativo then
+      signalcall(g_game.onPreyActive, slot, s.monstro, outfitDe(s.look) or {}, TIPO[s.bonus] or 4, s.valor or 0,
+        s.estrelas or 0, s.resta or 0, s.gratisEm or 0, d.coringas or 0, s.auto or 0)
+    else
+      local outfits = {}
+      for j = 1, #(s.opcoes or {}) do outfits[j] = outfitDe((s.looks or {})[j]) or {} end
+      signalcall(g_game.onPreySelection, slot, s.opcoes or {}, outfits, s.gratisEm or 0, d.coringas or 0, s.auto or 0)
+    end
+  end
+end
+
+local function ligarPonte()
+  for nome, f in pairs(PONTE) do
+    if originais[nome] == nil then originais[nome] = g_game[nome] or false end
+    g_game[nome] = f
+  end
+end
+
+local function desligarPonte()
+  for nome, f in pairs(originais) do g_game[nome] = f or nil end
+  originais = {}
+end
+
 local function onOpcode(protocol, opcode, buffer)
   local ok, p = pcall(function() return json.decode(buffer) end)
-  if not ok or type(p) ~= 'table' or not janela then return end
+  if not ok or type(p) ~= 'table' then return end
   local d = p.data or {}
+  if p.action == 'estado' then ponteEstado(d)
+  elseif p.action == 'todos' then
+    signalcall(g_game.onPreyListSelection, (d.slot or 1) - 1, d.racas or {}, d.gratisEm or 0, d.coringas or 0, d.auto or 0)
+    return
+  elseif p.action == 'msg' and d.erro and modules.game_prey and modules.game_prey.showMessage then
+    modules.game_prey.showMessage(tr('Prey'), d.texto or '')
+  end
+  if not janela then return end
   if p.action == 'estado' then
     desenhar(d)
   elseif p.action == 'msg' then
@@ -349,11 +413,13 @@ local function onOpcode(protocol, opcode, buffer)
   end
 end
 
+-- a Prey fica na janela oficial (botao Prey Dialog); este botao abre as Tarefas de caca
 function alternar()
   if janela then
     fechar()
     return
   end
+  if modules.game_prey then aba = 'tarefas' end
   janela = g_ui.displayUI('folgaot_prey')
   janela:show()
   janela:raise()
@@ -365,9 +431,10 @@ end
 function init()
   ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
   ProtocolGame.registerExtendedOpcode(OPCODE_TAREFAS, onOpcodeTarefas)
+  ligarPonte()
   connect(g_game, { onGameStart = avisar, onGameEnd = fechar })
   if modules.game_mainpanel and modules.game_mainpanel.addToggleButton then
-    botao = modules.game_mainpanel.addToggleButton('preyFolgaButton', tr('Prey'), '/images/options/button_prey', alternar, false, 99996)
+    botao = modules.game_mainpanel.addToggleButton('preyFolgaButton', tr('Tarefas de caca'), '/images/options/button_prey', alternar, false, 99996)
   end
   if g_game.isOnline() then avisar() end
 end
@@ -375,6 +442,7 @@ end
 function terminate()
   ProtocolGame.unregisterExtendedOpcode(OPCODE, onOpcode)
   ProtocolGame.unregisterExtendedOpcode(OPCODE_TAREFAS, onOpcodeTarefas)
+  desligarPonte()
   disconnect(g_game, { onGameStart = avisar, onGameEnd = fechar })
   fechar()
   if botao then botao:destroy() botao = nil end

@@ -297,6 +297,29 @@ local function trocarBonus(player, slot)
 	return true, string.format("Novo bonus: %s +%d%% (%d estrelas), mais 2 horas.", NOME_BONUS[s.bonus], valor(s.estrelas), s.estrelas)
 end
 
+-- racas do Tibia (FOLGAOT_RACAS) para a janela de Prey oficial do cliente: lista completa e escolha por raceId
+local nomePorRaca = nil
+local function nomeDaRaca(id)
+	if not nomePorRaca then
+		nomePorRaca = {}
+		for nome, r in pairs(FOLGAOT_RACAS or {}) do
+			nomePorRaca[r.r] = nome
+		end
+	end
+	return nomePorRaca[tonumber(id) or 0]
+end
+
+local function racasEscolhiveis()
+	local l = {}
+	for _, c in ipairs(candidatos) do
+		local r = FOLGAOT_RACAS and FOLGAOT_RACAS[c.nome:lower()]
+		if r then
+			l[#l + 1] = r.r
+		end
+	end
+	return l
+end
+
 local function escolherQualquer(player, slot, nome)
 	local guid = player:getGuid()
 	slot = tonumber(slot)
@@ -434,6 +457,7 @@ local function estado(player)
 		end
 	end
 	return {slots = slots, coringas = coringas(player), gold = player:getMoney() + player:getBankBalance(),
+		mao = player:getMoney(), banco = player:getBankBalance(),
 		duracao = P.duracao, listaGratis = P.listaGratis}
 end
 
@@ -475,7 +499,14 @@ function evento.onExtendedOpcode(player, opcode, buffer)
 	elseif p.action == "bonus" then
 		responder(player, trocarBonus(player, d.slot))
 	elseif p.action == "monstro" then
-		responder(player, escolherQualquer(player, d.slot, d.nome))
+		responder(player, escolherQualquer(player, d.slot, d.nome or nomeDaRaca(d.raceId)))
+	elseif p.action == "todos" then
+		-- janela oficial: lista de todos os monstros (escolher um custa 5 coringas)
+		local s = dados[player:getGuid()][tonumber(d.slot) or 0]
+		if s then
+			enviar(player, "todos", {slot = tonumber(d.slot), racas = racasEscolhiveis(), gratisEm = math.max(0, s.gratis - os.time()),
+				coringas = coringas(player), auto = s.auto or 0})
+		end
 	elseif p.action == "auto" then
 		responder(player, definirAuto(player, d.slot, d.modo))
 	end
