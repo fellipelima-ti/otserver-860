@@ -45,6 +45,7 @@ $grupos = [
 		['!transferir', 'passa o refino e a raridade de um item velho da mochila para o novo equipado (!transferir armadura etc.; gasta 1 pergaminho)'],
 		['!bless', 'compra as 5 bênçãos de uma vez (VIP tem 20% de desconto); !bless ver e !bless twist'],
 		['!guia', 'guia do jogador novo'],
+		['!bosses semana', 'ranking semanal de bosses: o Boosted Boss e o Boss do dia valem 3 pontos; os 3 primeiros ganham FolgaCoins na segunda'],
 		['!proficiencia', 'proficiência da arma na mão: 7 níveis, em cada um você escolhe uma vantagem (!proficiencia escolher <nível> <1/2>, trocar, lista)'],
 		['!cyclopedia', 'Cyclopedia do personagem: status, skills, conquistas, mortes e recordes (no cliente: botão Cyclopedia ou Ctrl+Shift+C)'],
 		['!tutorial', 'tutorial do cliente: barra de ações, magias, viagem, loot e sistemas (prêmio no fim)'],

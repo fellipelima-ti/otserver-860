@@ -823,6 +823,12 @@ efeito do servidor já são os do Tibia atual, então o mapa e os itens aparecem
   vazias que roubavam essas teclas da barra (`cliente/mods/folgaot/folgaot.lua`). Quem já tinha a barra configurada pode voltar ao
   padrão em Opções > Hotkeys.
 
+## Arcos de vida e mana em volta do personagem
+
+O OTClient desenha arcos de vida (verde) e mana (azul) em volta do personagem (módulo `game_healthcircle`), que pareciam uma
+"sombra" aparecendo do nada. O `mods/folgaot` desliga os dois na primeira vez que o cliente abre; quem quiser liga de novo nas
+opções do cliente (Health Circle).
+
 ## Corpos dos monstros (tempo para sumir)
 
 Os corpos seguem as etapas do Tibia atual, mais rápidas: corpo fresco 5 s, depois 1 min 30 s, 1 min 30 s e 30 s (cerca de
@@ -851,6 +857,8 @@ Como a Weapon Proficiency do Tibia atual, simplificada (`data/scripts/helblazer/
 crítico (+50% de dano), roubo de vida/mana, dano em bosses ou dano do crítico. Valem com a arma na mão, contra monstros.
 `!proficiencia` (arma na mão), `!proficiencia escolher <nível> <1/2>`, `!proficiencia trocar` (100k gold por nível),
 `!proficiencia lista`. A tabela `PROFICIENCIA` no começo do arquivo muda os níveis e as vantagens.
+No OTClient FolgaOt: janela **Proficiência** (botão, Ctrl+Shift+P ou `!proficiencia`; mod `cliente/mods/folgaot_proficiencia`,
+opcode 216) com a arma na mão, barra de progresso e as vantagens de cada nível em botões.
 
 ## Cyclopedia do personagem e conquistas
 
@@ -880,6 +888,16 @@ andar e viajar, loot, hunts e sistemas, e o que fazer todo dia. `!tutorial proxi
 `data/lib/core/helblazer_sistemas.lua`): gold, poções, FolgaCoins, prey wildcards (dias 3, 5 e 7) e 30 min de XP Boost (dia 6).
 Bônus da área de descanso (protection zone ou casa) pela sequência, como no Tibia: 2 dias vida, 3 mana, 4 stamina, 5 soul
 (`HELBLAZER_DIARIO_DESCANSO`). `!diario info` mostra a sequência, os bônus ativos e o prêmio de cada dia.
+No OTClient FolgaOt: janela **Recompensa diária** (mod `cliente/mods/folgaot_diario`, opcode 217) com os 7 dias, os bônus de
+descanso, o botão Pegar e o tempo para a próxima; abre sozinha no login quando tem recompensa para pegar.
+
+## Boosted Boss e ranking semanal de bosses
+
+`data/scripts/helblazer/boss_boosted.lua`: todo dia um boss do Bosstiary (sorteado entre os que já foram mortos no servidor) é o
+**Boosted Boss**: conta 2 mortes no Bosstiary, o dono do corpo sempre ganha o loot duas vezes e vale 3 pontos no ranking da semana
+(o Boss do dia das salas também vale 3; os outros bosses, 1). Segunda 00:00 os 3 primeiros ganham 30/20/10 FolgaCoins
+(`BOSS_SEMANA.premios`), com aviso no jogo e no Discord. `!boosted` mostra o Boosted Boss; `!bosses semana` o ranking.
+Site: Rankings do FolgaOt > Bosses da semana.
 
 ## Eventos sazonais
 

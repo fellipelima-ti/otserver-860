@@ -1,0 +1,11 @@
+Module
+  name: folgaot_proficiencia
+  description: FolgaOt - proficiencia de arma (niveis e vantagens)
+  author: FolgaOt
+  website: https://github.com/fellipelima-ti/otserver-860
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1010
+  scripts: [ folgaot_proficiencia ]
+  @onLoad: init()
+  @onUnload: terminate()

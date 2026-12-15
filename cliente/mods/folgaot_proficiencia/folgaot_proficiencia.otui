@@ -1,0 +1,126 @@
+ProfNivel < Panel
+  height: 30
+  margin-bottom: 3
+  background-color: #2a221f
+  border-width: 1
+  border-color: #3d2d26
+
+  Label
+    id: titulo
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    width: 120
+    color: #e0aa48
+    text-auto-resize: false
+
+  Button
+    id: op1
+    anchors.left: titulo.right
+    anchors.verticalCenter: parent.verticalCenter
+    width: 190
+    height: 22
+
+  Button
+    id: op2
+    anchors.left: op1.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 6
+    width: 190
+    height: 22
+
+MainWindow
+  id: proficienciaWindow
+  text: Proficiencia de arma
+  size: 560 440
+  @onEscape: modules.folgaot_proficiencia.fechar()
+
+  Item
+    id: arma
+    anchors.top: parent.top
+    anchors.left: parent.left
+    size: 40 40
+    virtual: true
+
+  Label
+    id: nome
+    anchors.top: parent.top
+    anchors.left: arma.right
+    anchors.right: parent.right
+    margin-left: 10
+    margin-top: 2
+    color: #e8d8c0
+    font: verdana-11px-rounded
+    text-auto-resize: false
+
+  ProgressBar
+    id: barra
+    anchors.top: nome.bottom
+    anchors.left: arma.right
+    anchors.right: parent.right
+    margin-left: 10
+    margin-top: 6
+    height: 16
+    background-color: #c08a30
+
+  Label
+    id: ajuda
+    anchors.top: arma.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    text-wrap: true
+    text-auto-resize: true
+    color: #a89a88
+
+  Panel
+    id: niveis
+    anchors.top: ajuda.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    height: 240
+    layout:
+      type: verticalBox
+
+  Label
+    id: armas
+    anchors.top: niveis.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: rodape.top
+    margin-top: 4
+    text-wrap: true
+    text-auto-resize: false
+    color: #a89a88
+
+  Panel
+    id: rodape
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 22
+
+    Button
+      id: trocar
+      text: Refazer escolhas
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      width: 120
+
+    Label
+      id: status
+      anchors.left: trocar.right
+      anchors.right: fechar.left
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 8
+      text-auto-resize: false
+      color: #a89a88
+
+    Button
+      id: fechar
+      text: Fechar
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      width: 80
+      @onClick: modules.folgaot_proficiencia.fechar()

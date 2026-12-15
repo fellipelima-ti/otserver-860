@@ -1,0 +1,11 @@
+Module
+  name: folgaot_diario
+  description: FolgaOt - recompensa diaria (7 dias, bonus da area de descanso)
+  author: FolgaOt
+  website: https://github.com/fellipelima-ti/otserver-860
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1011
+  scripts: [ folgaot_diario ]
+  @onLoad: init()
+  @onUnload: terminate()

@@ -796,3 +796,22 @@ if not onDeathForDamagingPlayers then
 		end
 	end
 end
+
+-- ------------------------------------------------------------------ Monster:setMoveLocked (Grave Danger: Earl Osam, Baeloc/Nictros)
+-- o monstro para de andar (velocidade 0) e volta a velocidade de antes ao destravar
+if not Monster.setMoveLocked then
+	local travados = {}
+	function Monster:setMoveLocked(travar)
+		local id = self:getId()
+		if travar then
+			if not travados[id] then
+				travados[id] = self:getSpeed()
+				self:changeSpeed(-self:getSpeed())
+			end
+		elseif travados[id] then
+			self:changeSpeed(travados[id] - self:getSpeed())
+			travados[id] = nil
+		end
+		return true
+	end
+end

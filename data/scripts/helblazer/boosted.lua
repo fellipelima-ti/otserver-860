@@ -12,6 +12,9 @@ local function anuncio()
 		local bb = HELBLAZER_BOSSES[helblazerBossDoDia()]
 		boss = string.format(" Boss do dia: %s (%s), com recompensa em dobro.", bb.nome, bb.cidade)
 	end
+	if folgaotBoostedBossNome and folgaotBoostedBossNome() then
+		boss = boss .. string.format(" Boosted Boss: %s (loot em dobro, 2 mortes no Bosstiary, 3 pontos no ranking: !bosses semana).", folgaotBoostedBossNome())
+	end
 	return string.format("Criatura do dia: %s (+%d%% de experiencia%s).%s Digite !boosted para ver de novo.",
 		helblazerBoostedHoje(), b.bonusExp, b.lootExtra and " e loot em dobro" or "", boss)
 end

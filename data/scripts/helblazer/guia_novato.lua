@@ -107,7 +107,7 @@ local COMANDOS = {
 	"  !diario - pega a recompensa diaria",
 	"  !task - tasks de caca com recompensa",
 	"  !boosted - criatura do dia (+50% exp e loot em dobro)",
-	"  !bosses - bosses, salas livres e o seu tempo de espera",
+	"  !bosses - bosses, salas livres e o seu tempo de espera; !bosses semana - ranking semanal de bosses (premio em FOC)",
 	"  !autoloot add <item> - poe um item na sua lista de autoloot",
 	"  !autoloot remove <item> - tira um item da lista",
 	"  !autoloot gold - liga/desliga o gold direto para o banco",

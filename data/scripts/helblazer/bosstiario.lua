@@ -98,7 +98,7 @@ local function bossDoDia(nome)
 		return false
 	end
 	local b = HELBLAZER_BOSSES[helblazerBossDoDia()]
-	return b and b.nome:lower() == nome
+	return (b and b.nome:lower() == nome) or (folgaotBoostedBoss and folgaotBoostedBoss() == nome)
 end
 
 local function contar(player, mt)
@@ -134,6 +134,7 @@ function morte.onDeath(creature, corpse, killer, mostDamageKiller, lastHitUnjust
 		if p and not vistos[p:getGuid()] then
 			vistos[p:getGuid()] = true
 			contar(p, mt)
+			if folgaotBossSemanaPonto then folgaotBossSemanaPonto(p, mt:name()) end
 			if folgaotPassePontos then folgaotPassePontos(p, PASSE.pontos.boss, "boss " .. mt:name()) end
 		end
 	end
@@ -306,7 +307,7 @@ function cmd.onSay(player, words, param)
 		return false
 	end
 	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("[Bosstiary] %s (%s): %d mortes, nivel %s. Metas %d/%d/%d mortes = %d/%d/%d pontos. Pontos ganhos: %d.%s",
-		d.nome, d.classe, d.mortes, d.nivelNome, d.metas[1], d.metas[2], d.metas[3], d.pts[1], d.pts[2], d.pts[3], d.pontos, d.doDia and " Boss do dia: conta 2 mortes!" or ""))
+		d.nome, d.classe, d.mortes, d.nivelNome, d.metas[1], d.metas[2], d.metas[3], d.pts[1], d.pts[2], d.pts[3], d.pontos, d.doDia and " Boss do dia / Boosted Boss: conta 2 mortes!" or ""))
 	return false
 end
 cmd:register()

@@ -68,6 +68,7 @@ soulCageDeath:register()
 local fourthTaintBossesDeath = CreatureEvent("FourthTaintBossesPrepareDeath")
 
 function fourthTaintBossesDeath.onPrepareDeath(creature, killer, realDamage)
+	realDamage = realDamage or creature:getHealth() -- o TFS nao passa o dano (so o Canary)
 	if not creature or not killer or not killer:getPlayer() then
 		return true
 	end

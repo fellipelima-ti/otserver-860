@@ -65,6 +65,11 @@ end
 
 function diario.onSay(player, words, param)
 	if param and param:lower():find("info") then
+		if player:isUsingOtClient() then
+			enviar(player, "abrir")
+			enviar(player, "estado", estado(player))
+			return false
+		end
 		info(player)
 		return false
 	end
@@ -113,11 +118,62 @@ function folgaotPegarDiario(player)
 	return diario.onSay(player, "!diario", "")
 end
 
+-- ------------------------------------------------------------------ janela do OTClient FolgaOt (cliente/mods/folgaot_diario, opcode 217)
+local OPCODE = 217
+local function enviar(player, acao, dados)
+	player:sendExtendedOpcode(OPCODE, json.encode({action = acao, data = dados or {}}))
+end
+
+local function estado(player)
+	local dia, seqNova = proximoDia(player)
+	local seq = sequenciaAtiva(player)
+	local t = os.date("*t")
+	local meiaNoite = os.time({year = t.year, month = t.month, day = t.day, hour = 23, min = 59, sec = 59}) + 1
+	local d = {
+		disponivel = dia ~= nil,
+		dia = dia or (seq % #HELBLAZER_DIARIO + 1),
+		hoje = dia and 0 or ((seq - 1) % #HELBLAZER_DIARIO + 1), -- dia que ja pegou hoje
+		sequencia = seq,
+		falta = meiaNoite - os.time(),
+		premios = {},
+		descanso = {},
+	}
+	for i, p in ipairs(HELBLAZER_DIARIO) do
+		d.premios[i] = textoPremio(p)
+	end
+	for _, b in ipairs(HELBLAZER_DIARIO_DESCANSO) do
+		d.descanso[#d.descanso + 1] = {dias = b.dias, nome = b.nome, ativo = seq >= b.dias}
+	end
+	return d
+end
+
+local ext = CreatureEvent("FolgaOtDiarioOpcode")
+function ext.onExtendedOpcode(player, opcode, buffer)
+	if opcode ~= OPCODE then
+		return
+	end
+	local ok, p = pcall(json.decode, buffer)
+	if ok and type(p) == "table" and p.action == "pegar" then
+		diario.onSay(player, "!diario", "")
+	end
+	enviar(player, "estado", estado(player))
+end
+ext:register()
+
 local login = CreatureEvent("HelblazerDiarioLogin")
 
 function login.onLogin(player)
+	player:registerEvent("FolgaOtDiarioOpcode")
 	if proximoDia(player) then
-		player:sendTextMessage(MESSAGE_STATUS_CONSOLE_ORANGE, "Sua recompensa diaria esta disponivel! Digite !diario.")
+		player:sendTextMessage(MESSAGE_STATUS_CONSOLE_ORANGE, "Sua recompensa diaria esta disponivel! Digite !diario (ou botao Recompensa no cliente).")
+		-- como no Tibia: a janela abre sozinha quando tem recompensa para pegar
+		addEvent(function(cid)
+			local pl = Player(cid)
+			if pl and pl:isUsingOtClient() and proximoDia(pl) then
+				enviar(pl, "abrir")
+				enviar(pl, "estado", estado(pl))
+			end
+		end, 6000, player:getId())
 	end
 	return true
 end

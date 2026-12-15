@@ -264,6 +264,22 @@ local function atalhosTibiaAtual()
 	end
 end
 
+-- Os arcos de vida (verde) e mana (azul) em volta do personagem (modulo game_healthcircle do OTClient)
+-- pareciam uma "sombra" saindo do nada. Ficam desligados por padrao; quem quiser liga em Opcoes > Health Circle.
+local function desligarCirculos()
+	if g_settings.getBoolean('folgaot_circulos_padrao') then
+		return
+	end
+	g_settings.set('folgaot_circulos_padrao', true)
+	g_settings.set('healthcircle_hpcircle', true)
+	g_settings.set('healthcircle_mpcircle', true)
+	local hc = modules.game_healthcircle
+	if hc then
+		if hc.setHealthCircle then pcall(hc.setHealthCircle, false) end
+		if hc.setManaCircle then pcall(hc.setManaCircle, false) end
+	end
+end
+
 function init()
 	g_window.setTitle('FolgaOt')
 	atalhosTibiaAtual()
@@ -279,7 +295,9 @@ function init()
 	connect(g_game, { onClientVersionChange = ligarMontarias })
 	ligarMontarias(g_game.getClientVersion())
 	limparInterface()
+	desligarCirculos()
 	scheduleEvent(function()
+		desligarCirculos()
 		aplicarGraficos()
 		limparInterface()
 		ajustarLogin()

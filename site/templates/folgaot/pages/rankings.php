@@ -10,6 +10,7 @@ $VOC = [0 => 'Sem vocação', 1 => 'Sorcerer', 2 => 'Druid', 3 => 'Paladin', 4 =
 	5 => 'Master Sorcerer', 6 => 'Elder Druid', 7 => 'Royal Paladin', 8 => 'Elite Knight'];
 $TIPOS = [
 	'bosses' => 'Caçadores de bosses',
+	'bosses_semana' => 'Bosses da semana',
 	'bestiario' => 'Bestiário',
 	'tarefas' => 'Tarefas de caça',
 	'conquistas' => 'Conquistas',
@@ -32,6 +33,13 @@ try {
 		$linhas = $db->query('SELECT p.`name`, p.`level`, p.`vocation`, SUM(b.`mortes`) AS a, COUNT(*) AS b
 			FROM `folgaot_bosstiario` b JOIN `players` p ON p.`id` = b.`player_id`
 			WHERE p.`group_id` <= 1 GROUP BY b.`player_id` ORDER BY a DESC, b DESC LIMIT 50')->fetchAll();
+	} elseif ($tipo === 'bosses_semana') {
+		// mesma semana do servidor: os.date('%Y%W') (segunda a domingo; data/scripts/helblazer/boss_boosted.lua)
+		$semana = (int)(date('Y') . sprintf('%02d', intdiv((int)date('z') + 7 - (((int)date('w') + 6) % 7), 7)));
+		$colunas = ['Pontos', 'Bosses mortos'];
+		$linhas = $db->query('SELECT p.`name`, p.`level`, p.`vocation`, s.`pontos` AS a, s.`mortes` AS b
+			FROM `folgaot_boss_semana` s JOIN `players` p ON p.`id` = s.`player_id`
+			WHERE s.`semana` = ' . $semana . ' AND p.`group_id` <= 1 ORDER BY a DESC, b DESC LIMIT 50')->fetchAll();
 	} elseif ($tipo === 'bestiario') {
 		$colunas = ['Monstros descobertos', 'Monstros mortos'];
 		$linhas = $db->query('SELECT p.`name`, p.`level`, p.`vocation`, COUNT(*) AS a, SUM(b.`mortes`) AS b

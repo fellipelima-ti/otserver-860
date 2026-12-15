@@ -210,6 +210,7 @@ nascer:register()
 local login = CreatureEvent("FolgaOtProficienciaLogin")
 function login.onLogin(player)
 	player:registerEvent("FolgaOtProficienciaKill")
+	player:registerEvent("FolgaOtProficienciaOpcode")
 	player:registerEvent("FolgaOtProficienciaLogout")
 	return true
 end
@@ -266,6 +267,114 @@ local function mostrar(player)
 	player:showTextDialog(arma:getId(), table.concat(linhas, "\n"))
 end
 
+-- acoes (comando e janela do cliente): devolvem ok, mensagem
+local function escolher(player, nivel, opcao)
+	local arma = armaNaMao(player)
+	if not arma then
+		return false, "Segure a arma na mao."
+	end
+	local guid, id = player:getGuid(), arma:getId()
+	local dados = carregar(guid)
+	local p = dados[id] or {exp = 0, escolhas = ""}
+	dados[id] = p
+	if not nivel or not opcao or not P.vantagens[nivel] or not P.vantagens[nivel][opcao] then
+		return false, "Use: !proficiencia escolher <nivel> <1 ou 2>"
+	end
+	if nivel > nivelDe(p.exp) then
+		return false, "A arma ainda nao chegou a esse nivel."
+	end
+	if nivel ~= #p.escolhas + 1 then
+		return false, tonumber(p.escolhas:sub(nivel, nivel)) and "Esse nivel ja foi escolhido (trocar refaz tudo)."
+			or string.format("Escolha os niveis em ordem: o proximo e o %d.", #p.escolhas + 1)
+	end
+	p.escolhas = p.escolhas .. opcao
+	salvar(guid, id)
+	limparBonus(player)
+	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+	return true, string.format("[Proficiencia] %s, nivel %d: %s.", arma:getType():getName(), nivel, textoVantagem(P.vantagens[nivel][opcao]))
+end
+
+local function trocar(player)
+	local arma = armaNaMao(player)
+	local p = arma and carregar(player:getGuid())[arma:getId()]
+	if not p or p.escolhas == "" then
+		return false, "Essa arma nao tem escolhas para refazer."
+	end
+	local custo = #p.escolhas * P.custoTroca
+	if not player:removeTotalMoney(custo) then
+		return false, string.format("Refazer custa %d gold (mochila ou banco).", custo)
+	end
+	p.escolhas = ""
+	salvar(player:getGuid(), arma:getId())
+	limparBonus(player)
+	return true, string.format("[Proficiencia] Escolhas da %s zeradas (%d gold). Escolha de novo.", arma:getType():getName(), custo)
+end
+
+local function listaArmas(player)
+	local l = {}
+	for id, p in pairs(carregar(player:getGuid())) do
+		local it = ItemType(id)
+		l[#l + 1] = {nome = it:getName(), item = it:getClientId(), nivel = nivelDe(p.exp), exp = p.exp}
+	end
+	table.sort(l, function(a, b) return a.exp > b.exp end)
+	return l
+end
+
+-- ------------------------------------------------------------------ janela do OTClient FolgaOt (cliente/mods/folgaot_proficiencia)
+local OPCODE = 216
+local function enviar(player, acao, dados)
+	player:sendExtendedOpcode(OPCODE, json.encode({action = acao, data = dados or {}}))
+end
+
+local function estadoJanela(player)
+	local d = {max = #P.niveis, custoTroca = P.custoTroca, critico = math.floor(P.critico * 100), niveis = {}}
+	local arma = armaNaMao(player)
+	if arma then
+		local p = carregar(player:getGuid())[arma:getId()] or {exp = 0, escolhas = ""}
+		local nivel = nivelDe(p.exp)
+		d.arma = {nome = arma:getType():getName(), item = arma:getType():getClientId()}
+		d.nivel, d.exp = nivel, p.exp
+		d.anterior = nivel > 0 and P.niveis[nivel] or 0
+		d.proximo = P.niveis[nivel + 1]
+		for i, ops in ipairs(P.vantagens) do
+			local n = {meta = P.niveis[i], liberado = i <= nivel, escolha = tonumber(p.escolhas:sub(i, i)) or 0, opcoes = {}}
+			n.podeEscolher = n.liberado and n.escolha == 0 and i == #p.escolhas + 1
+			for _, v in ipairs(ops) do
+				n.opcoes[#n.opcoes + 1] = textoVantagem(v)
+			end
+			d.niveis[#d.niveis + 1] = n
+		end
+	end
+	local armas = listaArmas(player)
+	d.armas = {}
+	for i = 1, math.min(12, #armas) do
+		d.armas[i] = armas[i]
+	end
+	return d
+end
+
+local ext = CreatureEvent("FolgaOtProficienciaOpcode")
+function ext.onExtendedOpcode(player, opcode, buffer)
+	if opcode ~= OPCODE then
+		return
+	end
+	local ok, p = pcall(json.decode, buffer)
+	if not ok or type(p) ~= "table" then
+		return
+	end
+	local d = type(p.data) == "table" and p.data or {}
+	if p.action == "escolher" then
+		local certo, msg = escolher(player, tonumber(d.nivel), tonumber(d.opcao))
+		enviar(player, "msg", {texto = msg, erro = not certo})
+		if certo then player:sendTextMessage(MESSAGE_EVENT_ADVANCE, msg) end
+	elseif p.action == "trocar" then
+		local certo, msg = trocar(player)
+		enviar(player, "msg", {texto = msg, erro = not certo})
+	end
+	enviar(player, "estado", estadoJanela(player))
+end
+ext:register()
+
 local cmd = TalkAction("!proficiencia")
 function cmd.onSay(player, words, param)
 	local partes = {}
@@ -274,70 +383,28 @@ function cmd.onSay(player, words, param)
 	end
 	local acao = partes[1]
 	if acao == "escolher" then
-		local arma = armaNaMao(player)
-		local nivel, opcao = tonumber(partes[2]), tonumber(partes[3])
-		if not arma then
-			player:sendCancelMessage("Segure a arma na mao.")
-			return false
-		end
-		local guid, id = player:getGuid(), arma:getId()
-		local dados = carregar(guid)
-		local p = dados[id] or {exp = 0, escolhas = ""}
-		dados[id] = p
-		if not nivel or not opcao or not P.vantagens[nivel] or not P.vantagens[nivel][opcao] then
-			player:sendCancelMessage("Use: !proficiencia escolher <nivel> <1 ou 2>")
-			return false
-		end
-		if nivel > nivelDe(p.exp) then
-			player:sendCancelMessage("A arma ainda nao chegou a esse nivel.")
-			return false
-		end
-		if nivel ~= #p.escolhas + 1 then
-			player:sendCancelMessage(tonumber(p.escolhas:sub(nivel, nivel)) and "Esse nivel ja foi escolhido (!proficiencia trocar refaz tudo)."
-				or string.format("Escolha os niveis em ordem: o proximo e o %d.", #p.escolhas + 1))
-			return false
-		end
-		p.escolhas = p.escolhas .. opcao
-		salvar(guid, id)
-		limparBonus(player)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Proficiencia] %s, nivel %d: %s.",
-			arma:getType():getName(), nivel, textoVantagem(P.vantagens[nivel][opcao])))
-		player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+		local certo, msg = escolher(player, tonumber(partes[2]), tonumber(partes[3]))
+		if certo then player:sendTextMessage(MESSAGE_EVENT_ADVANCE, msg) else player:sendCancelMessage(msg) end
 		return false
 	elseif acao == "trocar" then
-		local arma = armaNaMao(player)
-		local p = arma and carregar(player:getGuid())[arma:getId()]
-		if not p or p.escolhas == "" then
-			player:sendCancelMessage("Essa arma nao tem escolhas para refazer.")
-			return false
-		end
-		local custo = #p.escolhas * P.custoTroca
-		if not player:removeTotalMoney(custo) then
-			player:sendCancelMessage(string.format("Refazer custa %d gold (mochila ou banco).", custo))
-			return false
-		end
-		p.escolhas = ""
-		salvar(player:getGuid(), arma:getId())
-		limparBonus(player)
-		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format("[Proficiencia] Escolhas da %s zeradas (%d gold). Escolha de novo: !proficiencia",
-			arma:getType():getName(), custo))
+		local certo, msg = trocar(player)
+		if certo then player:sendTextMessage(MESSAGE_EVENT_ADVANCE, msg) else player:sendCancelMessage(msg) end
 		return false
 	elseif acao == "lista" then
-		local dados = carregar(player:getGuid())
-		local l = {}
-		for id, p in pairs(dados) do
-			l[#l + 1] = {ItemType(id):getName(), nivelDe(p.exp), p.exp}
-		end
-		table.sort(l, function(a, b) return a[3] > b[3] end)
 		local linhas = {"Suas armas com proficiencia:", ""}
-		for i, a in ipairs(l) do
+		for i, a in ipairs(listaArmas(player)) do
 			if i > 40 then break end
-			linhas[#linhas + 1] = string.format("%s - nivel %d (%d de experiencia)", a[1], a[2], a[3])
+			linhas[#linhas + 1] = string.format("%s - nivel %d (%d de experiencia)", a.nome, a.nivel, a.exp)
 		end
-		if #l == 0 then
+		if #linhas == 2 then
 			linhas[#linhas + 1] = "nenhuma ainda. Mate monstros com uma arma na mao."
 		end
 		player:showTextDialog(1950, table.concat(linhas, "\n"))
+		return false
+	end
+	if player:isUsingOtClient() then
+		enviar(player, "abrir")
+		enviar(player, "estado", estadoJanela(player))
 		return false
 	end
 	mostrar(player)

@@ -745,6 +745,10 @@ login:register()
 
 local cmd = TalkAction("!bosses")
 function cmd.onSay(player, words, param)
+	if param and param:lower():find("semana") and folgaotBossSemanaMostrar then
+		folgaotBossSemanaMostrar(player)
+		return false
+	end
 	local linhas = {"Bosses do FolgaOt", ""}
 	for i, b in ipairs(HELBLAZER_BOSSES) do
 		local espera = player:getStorageValue(STORAGE_ESPERA + i) - os.time()
@@ -759,4 +763,5 @@ function cmd.onSay(player, words, param)
 	player:showTextDialog(BAU, table.concat(linhas, "\n"))
 	return false
 end
+cmd:separator(" ")
 cmd:register()
