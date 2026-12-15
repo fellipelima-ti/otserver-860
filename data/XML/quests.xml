@@ -107,6 +107,215 @@
 			<missionstate id="5" description="5 taints: voce perde 10% de vida e mana a cada 10 segundos em Zarganash. Os taints somem em 14 dias ou falando taints com o Flickering Soul." />
 		</mission>
 	</quest>
+	<quest name="The Spike - Tarefas dos Gnomos" startstorageid="62309" startstoragevalue="1">
+		<mission name="Pontos de fama" storageid="62309" startvalue="1" endvalue="100">
+			<missionstate id="1" description="Voce tem 1 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="2" description="Voce tem 2 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="3" description="Voce tem 3 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="4" description="Voce tem 4 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="5" description="Voce tem 5 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="6" description="Voce tem 6 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="7" description="Voce tem 7 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="8" description="Voce tem 8 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="9" description="Voce tem 9 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="10" description="Voce tem 10 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="11" description="Voce tem 11 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="12" description="Voce tem 12 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="13" description="Voce tem 13 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="14" description="Voce tem 14 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="15" description="Voce tem 15 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="16" description="Voce tem 16 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="17" description="Voce tem 17 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="18" description="Voce tem 18 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="19" description="Voce tem 19 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="20" description="Voce tem 20 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="21" description="Voce tem 21 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="22" description="Voce tem 22 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="23" description="Voce tem 23 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="24" description="Voce tem 24 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="25" description="Voce tem 25 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="26" description="Voce tem 26 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="27" description="Voce tem 27 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="28" description="Voce tem 28 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="29" description="Voce tem 29 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="30" description="Voce tem 30 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="31" description="Voce tem 31 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="32" description="Voce tem 32 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="33" description="Voce tem 33 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="34" description="Voce tem 34 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="35" description="Voce tem 35 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="36" description="Voce tem 36 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="37" description="Voce tem 37 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="38" description="Voce tem 38 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="39" description="Voce tem 39 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="40" description="Voce tem 40 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="41" description="Voce tem 41 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="42" description="Voce tem 42 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="43" description="Voce tem 43 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="44" description="Voce tem 44 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="45" description="Voce tem 45 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="46" description="Voce tem 46 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="47" description="Voce tem 47 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="48" description="Voce tem 48 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="49" description="Voce tem 49 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="50" description="Voce tem 50 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="51" description="Voce tem 51 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="52" description="Voce tem 52 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="53" description="Voce tem 53 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="54" description="Voce tem 54 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="55" description="Voce tem 55 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="56" description="Voce tem 56 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="57" description="Voce tem 57 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="58" description="Voce tem 58 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="59" description="Voce tem 59 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="60" description="Voce tem 60 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="61" description="Voce tem 61 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="62" description="Voce tem 62 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="63" description="Voce tem 63 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="64" description="Voce tem 64 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="65" description="Voce tem 65 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="66" description="Voce tem 66 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="67" description="Voce tem 67 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="68" description="Voce tem 68 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="69" description="Voce tem 69 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="70" description="Voce tem 70 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="71" description="Voce tem 71 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="72" description="Voce tem 72 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="73" description="Voce tem 73 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="74" description="Voce tem 74 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="75" description="Voce tem 75 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="76" description="Voce tem 76 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="77" description="Voce tem 77 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="78" description="Voce tem 78 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="79" description="Voce tem 79 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="80" description="Voce tem 80 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="81" description="Voce tem 81 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="82" description="Voce tem 82 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="83" description="Voce tem 83 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="84" description="Voce tem 84 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="85" description="Voce tem 85 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="86" description="Voce tem 86 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="87" description="Voce tem 87 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="88" description="Voce tem 88 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="89" description="Voce tem 89 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="90" description="Voce tem 90 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="91" description="Voce tem 91 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="92" description="Voce tem 92 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="93" description="Voce tem 93 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="94" description="Voce tem 94 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="95" description="Voce tem 95 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="96" description="Voce tem 96 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="97" description="Voce tem 97 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="98" description="Voce tem 98 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="99" description="Voce tem 99 ponto(s) de fama do Spike. Com 100, a Gnommander vende a roupa Cave Explorer." />
+			<missionstate id="100" description="Voce tem 100 pontos de fama: fale com a Gnommander (worthy)." />
+		</mission>
+		<mission name="Gnomilly: pacificar fantasmas" storageid="62110" startvalue="0" endvalue="7">
+			<missionstate id="0" description="Use o tuning fork nos ghost pacifiers do andar de cima (0 de 7)." />
+			<missionstate id="1" description="Use o tuning fork nos ghost pacifiers do andar de cima (1 de 7)." />
+			<missionstate id="2" description="Use o tuning fork nos ghost pacifiers do andar de cima (2 de 7)." />
+			<missionstate id="3" description="Use o tuning fork nos ghost pacifiers do andar de cima (3 de 7)." />
+			<missionstate id="4" description="Use o tuning fork nos ghost pacifiers do andar de cima (4 de 7)." />
+			<missionstate id="5" description="Use o tuning fork nos ghost pacifiers do andar de cima (5 de 7)." />
+			<missionstate id="6" description="Use o tuning fork nos ghost pacifiers do andar de cima (6 de 7)." />
+			<missionstate id="7" description="Pronto! Fale com a Gnomilly e diga report." />
+		</mission>
+		<mission name="Gnomilly: montes dos fantasmas" storageid="62112" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Cave os montes com a spirit shovel ate libertar um espirito (0 de 1)." />
+			<missionstate id="1" description="Pronto! Fale com a Gnomilly e diga report." />
+		</mission>
+		<mission name="Gnomilly: rastrear fantasmas" storageid="62114" startvalue="0" endvalue="3">
+			<missionstate id="0" description="Use o ghost detector e siga a direcao ate achar as presencas (0 de 3)." />
+			<missionstate id="1" description="Use o ghost detector e siga a direcao ate achar as presencas (1 de 3)." />
+			<missionstate id="2" description="Use o ghost detector e siga a direcao ate achar as presencas (2 de 3)." />
+			<missionstate id="3" description="Pronto! Fale com a Gnomilly e diga report." />
+		</mission>
+		<mission name="Gnomilly: demon skeletons" storageid="62116" startvalue="0" endvalue="7">
+			<missionstate id="0" description="Mate demon skeletons no andar de cima do Spike (0 de 7)." />
+			<missionstate id="1" description="Mate demon skeletons no andar de cima do Spike (1 de 7)." />
+			<missionstate id="2" description="Mate demon skeletons no andar de cima do Spike (2 de 7)." />
+			<missionstate id="3" description="Mate demon skeletons no andar de cima do Spike (3 de 7)." />
+			<missionstate id="4" description="Mate demon skeletons no andar de cima do Spike (4 de 7)." />
+			<missionstate id="5" description="Mate demon skeletons no andar de cima do Spike (5 de 7)." />
+			<missionstate id="6" description="Mate demon skeletons no andar de cima do Spike (6 de 7)." />
+			<missionstate id="7" description="Pronto! Fale com a Gnomilly e diga report." />
+		</mission>
+		<mission name="Gnombold: cargas geomanticas" storageid="62097" startvalue="0" endvalue="3">
+			<missionstate id="0" description="Carregue a pedra-ima em tres monolitos do andar do meio." />
+			<missionstate id="1" description="Pedra-ima carregada uma vez. Continue nos monolitos." />
+			<missionstate id="2" description="Pedra-ima carregada duas vezes. Falta um monolito." />
+			<missionstate id="3" description="Pronto! Fale com o Gnombold e diga report." />
+		</mission>
+		<mission name="Gnombold: fertilizar cogumelos" storageid="62099" startvalue="0" endvalue="4">
+			<missionstate id="0" description="Use o fertiliser nos gardener mushrooms do andar do meio (0 de 4)." />
+			<missionstate id="1" description="Use o fertiliser nos gardener mushrooms do andar do meio (1 de 4)." />
+			<missionstate id="2" description="Use o fertiliser nos gardener mushrooms do andar do meio (2 de 4)." />
+			<missionstate id="3" description="Use o fertiliser nos gardener mushrooms do andar do meio (3 de 4)." />
+			<missionstate id="4" description="Pronto! Fale com o Gnombold e diga report." />
+		</mission>
+		<mission name="Gnombold: ninhos de monstros" storageid="62101" startvalue="0" endvalue="5">
+			<missionstate id="0" description="Pise no transformador (perto do Gnombold) e destrua ninhos disfarcado (0 de 5)." />
+			<missionstate id="1" description="Pise no transformador (perto do Gnombold) e destrua ninhos disfarcado (1 de 5)." />
+			<missionstate id="2" description="Pise no transformador (perto do Gnombold) e destrua ninhos disfarcado (2 de 5)." />
+			<missionstate id="3" description="Pise no transformador (perto do Gnombold) e destrua ninhos disfarcado (3 de 5)." />
+			<missionstate id="4" description="Pise no transformador (perto do Gnombold) e destrua ninhos disfarcado (4 de 5)." />
+			<missionstate id="5" description="Pronto! Fale com o Gnombold e diga report." />
+		</mission>
+		<mission name="Gnombold: crystalcrushers" storageid="62103" startvalue="0" endvalue="7">
+			<missionstate id="0" description="Mate crystalcrushers no andar do meio do Spike (0 de 7)." />
+			<missionstate id="1" description="Mate crystalcrushers no andar do meio do Spike (1 de 7)." />
+			<missionstate id="2" description="Mate crystalcrushers no andar do meio do Spike (2 de 7)." />
+			<missionstate id="3" description="Mate crystalcrushers no andar do meio do Spike (3 de 7)." />
+			<missionstate id="4" description="Mate crystalcrushers no andar do meio do Spike (4 de 7)." />
+			<missionstate id="5" description="Mate crystalcrushers no andar do meio do Spike (5 de 7)." />
+			<missionstate id="6" description="Mate crystalcrushers no andar do meio do Spike (6 de 7)." />
+			<missionstate id="7" description="Pronto! Fale com o Gnombold e diga report." />
+		</mission>
+		<mission name="Gnomargery: entregar suprimentos" storageid="62090" startvalue="0" endvalue="4">
+			<missionstate id="0" description="Entregue os gnomish supplies aos Gnome Troopers (diga something) (0 de 4)." />
+			<missionstate id="1" description="Entregue os gnomish supplies aos Gnome Troopers (diga something) (1 de 4)." />
+			<missionstate id="2" description="Entregue os gnomish supplies aos Gnome Troopers (diga something) (2 de 4)." />
+			<missionstate id="3" description="Entregue os gnomish supplies aos Gnome Troopers (diga something) (3 de 4)." />
+			<missionstate id="4" description="Pronto! Fale com a Gnomargery e diga report." />
+		</mission>
+		<mission name="Gnomargery: relatorios disfarcados" storageid="62002" startvalue="0" endvalue="3">
+			<missionstate id="0" description="Fale com os gnomos disfarcados de monstro nas cavernas de baixo (0 de 3)." />
+			<missionstate id="1" description="Fale com os gnomos disfarcados de monstro nas cavernas de baixo (1 de 3)." />
+			<missionstate id="2" description="Fale com os gnomos disfarcados de monstro nas cavernas de baixo (2 de 3)." />
+			<missionstate id="3" description="Pronto! Fale com a Gnomargery e diga report." />
+		</mission>
+		<mission name="Gnomargery: temperatura da lava" storageid="62093" startvalue="0" endvalue="1">
+			<missionstate id="0" description="Use o termometro nas pocas de lava ate achar a mais quente." />
+			<missionstate id="1" description="Pronto! Fale com a Gnomargery e diga report." />
+		</mission>
+		<mission name="Gnomargery: drillworms" storageid="62095" startvalue="0" endvalue="7">
+			<missionstate id="0" description="Mate drillworms no andar de baixo do Spike (0 de 7)." />
+			<missionstate id="1" description="Mate drillworms no andar de baixo do Spike (1 de 7)." />
+			<missionstate id="2" description="Mate drillworms no andar de baixo do Spike (2 de 7)." />
+			<missionstate id="3" description="Mate drillworms no andar de baixo do Spike (3 de 7)." />
+			<missionstate id="4" description="Mate drillworms no andar de baixo do Spike (4 de 7)." />
+			<missionstate id="5" description="Mate drillworms no andar de baixo do Spike (5 de 7)." />
+			<missionstate id="6" description="Mate drillworms no andar de baixo do Spike (6 de 7)." />
+			<missionstate id="7" description="Pronto! Fale com a Gnomargery e diga report." />
+		</mission>
+	</quest>
+	<quest name="Deeplings - A Missao do Navigator" startstorageid="52722" startstoragevalue="1">
+		<mission name="O sangue de Qjell" storageid="52722" startvalue="1" endvalue="13">
+			<missionstate id="1" description="Bata nos cristais vermelhos das cavernas a oeste (andar 14) ate sair uma rough gem." />
+			<missionstate id="2" description="Continue batendo nos cristais vermelhos: so sairam lascas." />
+			<missionstate id="3" description="Continue batendo nos cristais vermelhos ate sair uma rough gem inteira." />
+			<missionstate id="4" description="Use a rough gem no vortice de cristal (33415, 31259, 15)." />
+			<missionstate id="5" description="Voce tem uma blood red gem. Volte ao Navigator (mission)." />
+			<missionstate id="6" description="Ponha a blood red gem na estatua de Qjell (33445, 31271, 14)." />
+			<missionstate id="7" description="Abra o bau antigo nas profundezas (33604, 31369, 15)." />
+			<missionstate id="8" description="Volte ao Navigator e peca outra missao." />
+			<missionstate id="9" description="Reviste os corais das cavernas a leste (andar 14). Cuidado com os guardas." />
+			<missionstate id="10" description="Continue revirando os corais." />
+			<missionstate id="11" description="Continue revirando os corais: falta pouco." />
+			<missionstate id="12" description="Use o que achou na rampa de caixas (33509, 31189, 14)." />
+			<missionstate id="13" description="Missao completa: derrote Jaul, Tanjis e Obujos e abra os baus deles." />
+		</mission>
+	</quest>
 	<quest name="Adoreduh" startstorageid="49600" startstoragevalue="1">
 		<mission name="Recompensa: silver rune emblem" storageid="49046" startvalue="1" endvalue="1">
 			<missionstate id="1" description="Voce pegou esta recompensa." />
@@ -1465,6 +1674,60 @@
 			<missionstate id="3" description="Report back to whichever principal you have chosen to help and you will receive Yalaharian Outfits." />
 			<missionstate id="4" description="You got the access to the reward room. Choose carefully which reward you pick as you can only take one item." />
 			<missionstate id="5" description="You have completed the Quest!" />
+		</mission>
+	</quest>
+	<quest name="Killing in the Name of..." startstorageid="102170" startstoragevalue="0">
+		<mission name="Paw and Fur - Hunting Elite" storageid="102170" startvalue="0" endvalue="1" description="Paw and Fur - Hunting Elite" />
+		<mission name="Paw and Fur - Rank: Huntsman" storageid="102171" startvalue="0" endvalue="1" description="You have been promoted to the rank of a 'Huntsman' in the 'Paw and Fur - Hunting Elite'." />
+		<mission name="Paw and Fur - Rank: Ranger" storageid="102171" startvalue="2" endvalue="3" description="You have been promoted to the rank of a 'Ranger' in the 'Paw and Fur - Hunting Elite'." />
+		<mission name="Paw and Fur - Rank: Big Game Hunter" storageid="102171" startvalue="4" endvalue="5" description="You have been promoted to the rank of a 'Big Game Hunter' in the 'Paw and Fur - Hunting Elite'." />
+		<mission name="Paw and Fur - Rank: Trophy Hunter" storageid="102171" startvalue="5" endvalue="6" description="You have been promoted to the rank of a 'Trophy Hunter' in the 'Paw and Fur - Hunting Elite'." />
+		<mission name="Paw and Fur - Rank: Elite Hunter" storageid="102171" startvalue="7" endvalue="8" description="You have been promoted to the rank of a 'Elite Hunter' in the 'Paw and Fur - Hunting Elite'." />
+		<mission name="Paw and Fur: Tiquandas Revenge" storageid="102167" startvalue="1" endvalue="3">
+			<missionstate id="1" description="You have the special task to bring down Tiquanda's Revenge." />
+			<missionstate id="2" description="You have fought 'Tiquanda's Revenge'. Report to Grizzly Adams about your special task." />
+			<missionstate id="3" description="You found the hideout of Tiquanda's Revenge and managed to kill it." />
+		</mission>
+		<mission name="Paw and Fur: Demodras" storageid="102168" startvalue="1" endvalue="3">
+			<missionstate id="1" description="You have the special task to bring down Demodras." />
+			<missionstate id="2" description="You have fought 'Demodras'. Report to Grizzly Adams about your special task." />
+			<missionstate id="3" description="You found the hideout of Demodras and managed to kill it." />
+		</mission>
+		<mission name="The Marid: Green Djinns" storageid="102172" startvalue="0" endvalue="3">
+			<missionstate id="1" description="If you dare, you can try finding and fighting Merikh the Slaughterer." />
+			<missionstate id="2" description="You faced Merikh the Slaughterer. Go back to Gabel." />
+			<missionstate id="3" description="You've finished this task. If you want to kill green djinns or Efreet again, talk to Gabel about this task." />
+		</mission>
+		<mission name="The Efreet: Blue Djinns" storageid="102173" startvalue="0" endvalue="3">
+			<missionstate id="1" description="If you dare, you can try finding and fighting Fahim the wise." />
+			<missionstate id="2" description="You faced Fahim the wise. Go back to Malor." />
+			<missionstate id="3" description="You've finished this task. If you want to kill blue djinns or Marid again, talk to Malor about this task." />
+		</mission>
+		<mission name="Meriana Rebels: Pirates" storageid="102174" startvalue="0" endvalue="3">
+			<missionstate id="1" description="You succesfully killed 3000 pirates. Striker sent you to find the secret hideout of the pirate leaders on Nargor and vanquish whoever you find inside." />
+			<missionstate id="2" description="You discovered the secret hideout of a pirate leader. Talk to Ray Striker if you like." />
+			<missionstate id="3" description="You succesfully killed 3000 pirates." />
+		</mission>
+		<mission name="Turmoil of War" storageid="102166" startvalue="0" endvalue="2">
+			<missionstate id="1" description="Budrik found the hideout of The Horned Fox! You have a single chance of bringing him down. Go for it." />
+			<missionstate id="2" description="You have slain 5000 minotaurs and fought The Horned Fox for Budrik and the whole dwarven kind." />
+		</mission>
+		<mission name="Lugri: Necromancers and Priestesses" storageid="102165" startvalue="0" endvalue="4">
+			<missionstate id="1" description="If you dare, you can try finding and fighting Necropharus in his Halls of Sacrifice, deep under Drefia. Note that this will be the only time you're allowed to enter his room, so be well prepared." />
+			<missionstate id="2" description="You faced Necropharus. Go back to Lugri if you like." />
+			<missionstate id="4" description="You've finished this task - for now. If you want to kill the different necromancers and priestesses again for an experience and money bonus, talk to Lugri about this task." />
+		</mission>
+		<mission name="Edron City: Trolls" storageid="102175" startvalue="0" endvalue="1">
+			<missionstate id="1" description="You succesfully killed 100 trolls. As long as you are level 20 or lower, you may repeat this task by talking to Daniel Steelsoul about it." />
+		</mission>
+		<mission name="Edron City: Goblins" storageid="102176" startvalue="0" endvalue="1">
+			<missionstate id="1" description="You succesfully killed 150 goblins. As long as you are level 20 or lower, you may repeat this task by talking to Daniel Steelsoul about it." />
+		</mission>
+		<mission name="Edron City: Rotworms" storageid="102177" startvalue="0" endvalue="1">
+			<missionstate id="1" description="You succesfully killed 300 rotworms. As long as you are level 40 or lower, you may repeat this task by talking to Daniel Steelsoul about it." />
+		</mission>
+		<mission name="Edron City: Cyclops" storageid="102178" startvalue="0" endvalue="1">
+			<missionstate id="1" description="You succesfully killed 500 cyclops. As long as you are level 60 or lower, you may repeat this task by talking to Daniel Steelsoul about it." />
 		</mission>
 	</quest>
 	<quest name="Outfit and Addon Quests" startstorageid="62067" startstoragevalue="1">
