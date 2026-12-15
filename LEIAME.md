@@ -1130,3 +1130,11 @@ Licença GPL-2.0 (veja `LICENSE`). O `key.pem` é a chave RSA padrão do OT, a m
   - baloes, lampioes e festoes nas paredes viradas para a rua (cerca de 220).
 - **Regras:** so em pisos livres, nunca em casas nem em escadas, e nada bloqueia passagem. Os enfeites tem o action id 46990, e os jogadores nao conseguem move-los nem pega-los.
 - **Desligar:** `DECORACAO.ativa = false` no arquivo (vale ao reiniciar), ou `/decoracao off` e `/decoracao on` no jogo (GM). A densidade de cada tipo tambem fica na tabela `DECORACAO`.
+
+## Balanceamento das hunts do !tp (dezembro de 2026)
+
+- **Iksupan:** passou de level 60 para level 100 (500 gold). A area e enorme e dava cerca de 9 vezes a experiencia da hunt de Dragons.
+- **Demons:** o `!tp demons` levava a uma sala minuscula com 6 demons. Agora leva a uma hunt de demons do mapa do Tibia, em 33471, 32070, 10. Sao 4.300 pisos com 35 demons, 41 grim reapers e 41 metal gargoyles, e a chegada fica longe dos monstros.
+- **Vampires:** 8 vampiros a mais espalhados pela caverna (15 no total). Ficam no bloco "FOLGAOT BALANCEAMENTO" do `forgotten-spawn.xml` e tambem no `tools/spawns_extras.xml`.
+- **Cobranca:** o `!tp` agora cobra da mochila ou do banco.
+- **Guia de hunts:** regerado com `python3 tools/gerar_guia_hunts.py`.

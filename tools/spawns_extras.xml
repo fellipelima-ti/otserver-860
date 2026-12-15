@@ -75,4 +75,29 @@
 	<spawn centerx="33798" centery="32755" centerz="5" radius="1">
 		<npc name="Marinheiro Folga" x="0" y="0" z="5" spawntime="60" direction="2" /><!-- Moonfall -->
 	</spawn>
+	<!-- FOLGAOT BALANCEAMENTO: mais vampires na hunt !tp vampires -->
+	<spawn centerx="124" centery="493" centerz="13" radius="2">
+		<monster name="Vampire" x="0" y="0" z="13" spawntime="60" />
+	</spawn>
+	<spawn centerx="139" centery="491" centerz="13" radius="2">
+		<monster name="Vampire" x="0" y="0" z="13" spawntime="60" />
+	</spawn>
+	<spawn centerx="115" centery="485" centerz="13" radius="2">
+		<monster name="Vampire" x="0" y="0" z="13" spawntime="60" />
+	</spawn>
+	<spawn centerx="118" centery="479" centerz="13" radius="2">
+		<monster name="Vampire" x="0" y="0" z="13" spawntime="60" />
+	</spawn>
+	<spawn centerx="119" centery="483" centerz="13" radius="2">
+		<monster name="Vampire" x="0" y="0" z="13" spawntime="60" />
+	</spawn>
+	<spawn centerx="120" centery="487" centerz="13" radius="2">
+		<monster name="Vampire" x="0" y="0" z="13" spawntime="60" />
+	</spawn>
+	<spawn centerx="128" centery="486" centerz="13" radius="2">
+		<monster name="Vampire" x="0" y="0" z="13" spawntime="60" />
+	</spawn>
+	<spawn centerx="128" centery="490" centerz="13" radius="2">
+		<monster name="Vampire" x="0" y="0" z="13" spawntime="60" />
+	</spawn>
 </spawns>

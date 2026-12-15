@@ -37,9 +37,9 @@ HELBLAZER_DESTINOS = {
 	{ nome = "spiders",  pos = Position(148, 519, 7),  level = 60,  preco = 300 },
 	{ nome = "dragons",  pos = Position(151, 577, 6),  level = 70,  preco = 500 },
 	{ nome = "vampires", pos = Position(146, 488, 13), level = 80,  preco = 500 },
-	{ nome = "demons",   pos = Position(193, 649, 13), level = 130, preco = 1000 },
+	{ nome = "demons",   pos = Position(33471, 32070, 10), level = 130, preco = 1000 }, -- hunt de demons do Tibia (35 demons, grim reapers, metal gargoyles); a sala antiga (193, 649, 13) tinha so 6
 	-- Hunts do Tibia atual (areas novas com os graficos do Tibia 15)
-	{ nome = "iksupan", pos = Position(34041, 31815, 9), level = 60, preco = 300 },
+	{ nome = "iksupan", pos = Position(34041, 31815, 9), level = 100, preco = 500 }, -- era level 60: dava 9 vezes a exp da hunt de dragons
 	{ nome = "candia", pos = Position(33396, 32147, 8), level = 150, preco = 1000 },
 	{ nome = "rhindeers", pos = Position(33765, 32572, 7), level = 250, preco = 1500 },
 	{ nome = "sineaters", pos = Position(33831, 32361, 7), level = 300, preco = 2000 },
@@ -126,8 +126,8 @@ function tpCmd.onSay(player, words, param)
 			player:sendCancelMessage("Voce precisa ser level " .. destino.level .. " para ir para " .. destino.nome .. ".")
 			return false
 		end
-		if destino.preco > 0 and not player:removeMoney(destino.preco) then
-			player:sendCancelMessage("Voce precisa de " .. destino.preco .. " gold para ir para " .. destino.nome .. ".")
+		if destino.preco > 0 and not player:removeTotalMoney(destino.preco) then -- mochila ou banco
+			player:sendCancelMessage("Voce precisa de " .. destino.preco .. " gold para ir para " .. destino.nome .. " (na mochila ou no banco).")
 			return false
 		end
 	end
