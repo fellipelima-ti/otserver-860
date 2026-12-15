@@ -823,6 +823,22 @@ efeito do servidor já são os do Tibia atual, então o mapa e os itens aparecem
   vazias que roubavam essas teclas da barra (`cliente/mods/folgaot/folgaot.lua`). Quem já tinha a barra configurada pode voltar ao
   padrão em Opções > Hotkeys.
 
+## Tetos flutuantes ("sombras" do nada) no mapa
+
+O `tools/importar_mapa_todo.py` trouxe do Canary cada piso que o nosso mapa não tinha. Onde o Tibia atual construiu uma casa
+ou telhado em cima de um terreno que no nosso mapa antigo continua grama/areia/pântano, veio só o andar de cima e ele ficava
+flutuando (o jogador via uma sombra, como em 32449, 32236, 7). `tools/remover_tetos_flutuantes.py <mapa antes da importação>
+<otservbr.otbm> --aplicar` acha e tira esses pisos (10.167 pisos em 646 lugares: Thais, Venore, Ankrahmun...); o lugar volta a
+ficar como no mapa antigo. Rode de novo depois de importar mapas.
+
+## Atualização automática do cliente: diagnóstico
+
+`./diagnosticar-atualizacao.sh` (na VPS) confere cada passo: endereço gravado no cliente publicado, lista de arquivos,
+resposta do `atualizar_cliente.php` pelo mesmo endereço que o cliente usa, download de um arquivo, `.json` liberado no nginx e
+se o publicado é o código atual. O cliente espera o site por até 50 s enquanto o logo gira (58 s na abertura) e anota o motivo
+de uma falha em `otclient.log` (linha `[FolgaOt] atualizacao automatica`). Cliente instalado antes da atualização automática
+existir precisa ser instalado de novo uma vez.
+
 ## Arcos de vida e mana em volta do personagem
 
 O OTClient desenha arcos de vida (verde) e mana (azul) em volta do personagem (módulo `game_healthcircle`), que pareciam uma

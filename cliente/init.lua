@@ -363,20 +363,21 @@ if Services.folgaotAtualizacao and Services.folgaotAtualizacao ~= '' and HTTP an
             atualizar(dados)
         end)
     end)
-    -- o site nao respondeu em 5 s: abre o cliente assim mesmo
+    -- o site nao respondeu em 50 s (o logo fica 58 s): abre o cliente assim mesmo
     scheduleEvent(function()
         if not respondeu then
             respondeu = true
             atualizacaoErro('o site nao respondeu')
         end
-    end, 5000)
+    end, 50000)
 end
 
--- o logo so some quando o cliente terminou de abrir: graficos carregados (pelo menos 7 s de abertura; no maximo 20 s)
+-- o logo fica girando ABERTURA_MS (58 s) e so some depois disso, com os graficos carregados
+local ABERTURA_MS = 58000
 local function aberturaConferir()
     local tempo = g_clock.millis() - aberturaInicio
     local carregado = modules.game_things and modules.game_things.isLoaded and modules.game_things.isLoaded()
-    if (tempo >= 7000 and carregado) or tempo >= 20000 then
+    if (tempo >= ABERTURA_MS and carregado) or tempo >= ABERTURA_MS + 15000 then
         aberturaPodeSumir = true
         aberturaSumir()
         return
