@@ -43,11 +43,18 @@ HELBLAZER_TASK_DIARIA = {multiplicador = 1.5, coinsExtra = 5}
 HELBLAZER_DIARIO = {
 	{gold = 5000},
 	{gold = 10000},
-	{pocoes = 25},
+	{pocoes = 25, coringas = 2},          -- coringas = prey wildcards
 	{gold = 20000},
-	{pocoes = 50},
-	{gold = 30000},
-	{gold = 50000, coins = 10},
+	{pocoes = 50, coringas = 2},
+	{gold = 30000, xpBoost = 30},         -- xpBoost = minutos de XP Boost (o mesmo da Store)
+	{gold = 50000, coins = 10, coringas = 3},
+}
+-- bonus da area de descanso (protection zone ou casa) pela sequencia de dias, como no Tibia
+HELBLAZER_DIARIO_DESCANSO = {
+	{dias = 2, nome = "regeneracao de vida", vida = 0.01},        -- % da vida maxima a cada 6 s
+	{dias = 3, nome = "regeneracao de mana", mana = 0.01},
+	{dias = 4, nome = "regeneracao de stamina", stamina = 1},     -- minutos de stamina a cada 3 min
+	{dias = 5, nome = "regeneracao de soul", soul = 1},           -- soul a cada 2 min
 }
 
 -- ===================== autoloot =====================

@@ -843,6 +843,13 @@ Undead Cavebear, Zushuka, as hordas de orcs, minotauros, piratas, dragões... Ca
 em média 3x mais espaçado que no Canary (uma raid a cada ~25 min no servidor). GM: `Game.startRaid("Orshabaal")`.
 `tools/importar_raids.py <pasta do canary>` refaz a lista (só entra raid com todos os monstros e o lugar no nosso mapa).
 
+## Recompensa diária (Daily Reward)
+
+`!diario` (ou o santuário da casa) uma vez por dia; dias seguidos aumentam o prêmio (7 dias, tabela `HELBLAZER_DIARIO` em
+`data/lib/core/helblazer_sistemas.lua`): gold, poções, FolgaCoins, prey wildcards (dias 3, 5 e 7) e 30 min de XP Boost (dia 6).
+Bônus da área de descanso (protection zone ou casa) pela sequência, como no Tibia: 2 dias vida, 3 mana, 4 stamina, 5 soul
+(`HELBLAZER_DIARIO_DESCANSO`). `!diario info` mostra a sequência, os bônus ativos e o prêmio de cada dia.
+
 ## Eventos sazonais
 
 Ligam e desligam sozinhos pela data (`data/scripts/helblazer/eventos_sazonais.lua`):
