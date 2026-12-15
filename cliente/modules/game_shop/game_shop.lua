@@ -149,6 +149,14 @@ function show()
     gameShopWindow:show()
     gameShopWindow:raise()
     gameShopWindow:focus()
+    -- FolgaOt: abre ja na primeira categoria (como a Store do Tibia), em vez da area de ofertas vazia
+    if not selected then
+        local lista = gameShopWindow:getChildById("categoriesList")
+        local primeira = lista and lista:getChildByIndex(1)
+        if primeira and primeira:getChildById("button") then
+            select(primeira:getChildById("button"))
+        end
+    end
 end
 
 function hide()

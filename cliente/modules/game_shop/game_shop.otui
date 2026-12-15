@@ -285,7 +285,7 @@ OfferPriceLabel < Label
   visible: false
 
 OfferWidget < UIWidget
-  height: 84
+  height: 160
   phantom: false
   image-source: images/cartao
   image-border: 4
@@ -297,47 +297,23 @@ OfferWidget < UIWidget
     image-source: images/cartao_sel
     image-color: #FFFFFF
 
-  ShopBalanceWidget
-    id: price
-    size: 100 21
-    anchors.right: parent.right
-    anchors.bottom: parent.bottom
-    margin: 4
-
-  ShopBalanceWidget
-    id: additionalPrice
-    size: 100 21
-    anchors.right: prev.right
-    anchors.bottom: prev.top
-    margin-bottom: 4
-    visible: false
-
-  OfferPriceLabel
-    id: count
-    anchors.right: price.left
-    anchors.verticalcenter: price.verticalcenter
-
-  OfferPriceLabel
-    id: additionalCount
-    anchors.right: additionalPrice.left
-    anchors.verticalcenter: additionalPrice.verticalcenter
-
   UIWidget
     id: imagePanel
-    anchors.left: parent.left
-    anchors.verticalcenter: parent.verticalcenter
-    margin-left: 6
-    size: 70 70
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
+    margin-top: 8
+    size: 84 84
     image-source: images/painel
     image-border: 3
+    phantom: true
 
     UIWidget
       id: image
       anchors.fill: parent
-      margin: 3
+      margin: 4
       visible: false
       phantom: true
-    
+
     UICreature
       id: outfit
       anchors.fill: parent
@@ -346,7 +322,7 @@ OfferWidget < UIWidget
       visible: false
       phantom: true
       animate: true
-    
+
     UICreature
       id: mount
       anchors.fill: parent
@@ -359,22 +335,54 @@ OfferWidget < UIWidget
     UIItem
       id: item
       anchors.centerIn: parent
-      size: 34 34
+      size: 64 64
       virtual: true
       visible: false
       phantom: true
-    
+
   Label
     id: name
-    anchors.top: parent.top
-    anchors.left: prev.right
+    anchors.top: imagePanel.bottom
+    anchors.left: parent.left
     anchors.right: parent.right
-    anchors.bottom: parent.bottom
-    margin: 8
-    text-align: topLeft
+    anchors.bottom: price.top
+    margin: 4 6 2 6
+    text-align: center
     text-wrap: true
     font: Verdana Bold-11px
     color: #F0C060
+    phantom: true
+
+  ShopBalanceWidget
+    id: price
+    height: 21
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin: 5
+
+  ShopBalanceWidget
+    id: additionalPrice
+    height: 21
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: price.top
+    margin: 0 5 3 5
+    visible: false
+
+  OfferPriceLabel
+    id: count
+    anchors.top: parent.top
+    anchors.right: parent.right
+    margin: 6 8 0 0
+    text-auto-resize: true
+
+  OfferPriceLabel
+    id: additionalCount
+    anchors.top: count.bottom
+    anchors.right: parent.right
+    margin: 2 8 0 0
+    text-auto-resize: true
 
 MainWindow
   id: shopWindow
@@ -640,9 +648,9 @@ MainWindow
       vertical-scrollbar: offersListScrollBar
       layout:
         type: grid
-        cell-size: 254 84
+        cell-size: 122 160
         cell-spacing: 6
-        num-columns: 2
+        num-columns: 4
         flow: true
 
     VerticalScrollBar
