@@ -1120,7 +1120,7 @@ Licença GPL-2.0 (veja `LICENSE`). O `key.pem` é a chave RSA padrão do OT, a m
   - escolher qualquer monstro da lista completa (5 coringas);
   - troca automatica de bonus e prey travado.
 - **Rodape:** os coringas e o ouro (mao + banco) aparecem nele.
-- **Tarefas de caca:** o botao antigo agora se chama "Tarefas de caca" e abre direto as Tarefas de caca e a Loja de tarefas.
+- **Tarefas de caca:** o botao antigo agora se chama "Tarefas de caca" e abre uma janela so com as Tarefas de caca e a Loja de tarefas (a aba de Prey antiga sumiu; a Prey fica so na janela oficial).
 
 ## Thais decorada para a inauguracao
 

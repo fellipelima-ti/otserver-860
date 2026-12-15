@@ -312,6 +312,7 @@ desenharLoja = function(d)
 end
 
 function mostrarAba(nova)
+  if nova == 'prey' and modules.game_prey then nova = 'tarefas' end
   aba = nova
   if not janela then return end
   janela.confirmar = nil
@@ -421,6 +422,14 @@ function alternar()
   end
   if modules.game_prey then aba = 'tarefas' end
   janela = g_ui.displayUI('folgaot_prey')
+  if modules.game_prey then
+    -- a Prey fica so na janela oficial (Prey Dialog): aqui ficam as Tarefas de caca e a Loja de tarefas
+    janela.abaPrey:hide()
+    janela.abaPrey:setWidth(0)
+    janela.abaTarefas:setMarginLeft(0)
+    janela:setText(tr('Tarefas de caça'))
+    if aba == 'prey' then aba = 'tarefas' end
+  end
   janela:show()
   janela:raise()
   janela:focus()
