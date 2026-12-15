@@ -1084,3 +1084,15 @@ Licença GPL-2.0 (veja `LICENSE`). O `key.pem` é a chave RSA padrão do OT, a m
 - **Bosses:** os 28 portais (The Snapper, Hide, Deathbine, The Many, Leviathan...) levam a uma sala com o boss; ha 10 minutos para matar e pegar o loot.
 - **Codigo:** do Canary, em `data/scripts/quests_canary/killing_in_the_name_of`, na lib `data/scripts/lib/quests_canary_killing_in_the_name_of.lua` e no NPC `data/npc/scripts/canary/grizzly_adams.lua`.
 - **Storages:** ficam em 102165-103000 (o layout do Canary + 60000) para os contadores com varios monstros (macacos, quaras, drakens) baterem entre o NPC e o script.
+
+## Deeplings (Navigator e os bosses Jaul, Tanjis e Obujos)
+
+- **Inicio:** fale com o **Navigator** (33640, 31379, 9) a partir do level 100: `hi`, `mission` e `yes`. Ele indica cada etapa com a posicao.
+- **Etapas:**
+  1. Bater nos cristais vermelhos das cavernas a oeste (andar 14) ate sair a rough gem. Um guarda aparece.
+  2. Usar a rough gem no vortice (33415, 31259, 15) para ter a blood red gem.
+  3. Voltar ao Navigator, por a joia na estatua de Qjell (33445, 31271, 14) e abrir o bau antigo (33604, 31369, 15).
+  4. Pedir outra `mission`, revirar os corais das cavernas a leste ate achar o objeto e usa-lo na rampa (33509, 31189, 14).
+- **Bosses:** Jaul, Tanjis e Obujos nascem a cada 30 min. Quem matou o boss e terminou a missao abre o bau dele uma vez por morte; o bau da trofeu, gold e chance de item raro.
+- **Codigo:** do Canary, em `data/scripts/quests_canary/deeplings_worldchange`. O Canary nao tinha quem iniciasse nem avancasse as etapas, e a estatua travava a quest; o Navigator (`data/npc/scripts/canary/navigator.lua`) agora conduz a missao. Os portais dos bosses do Canary nao existem no mapa e ficaram de fora.
+- **Storage:** 52722.

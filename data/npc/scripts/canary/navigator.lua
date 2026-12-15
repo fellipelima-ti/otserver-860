@@ -57,6 +57,48 @@ local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
 
+	-- FolgaOt: missao dos Deeplings (no Canary as etapas vinham soltas, sem quem as iniciasse)
+	-- storage 52722 (Storage.DeeplingsWorldChange.Crystal): 1 cristal, 4 joia bruta, 5 joia lapidada, 6 estatua,
+	-- 7 bau, 8 coral, 9-12 corais/rampa, 13 acesso aos bosses Jaul, Tanjis e Obujos
+	if MsgContains(message, "mission") or MsgContains(message, "missao") then
+		local etapa = math.max(0, getPlayerStorageValue(creature, 52722))
+		if player:getLevel() < 100 then
+			npcHandler:say("The deep is no place for weaklings. Come back when you have reached level 100.", npc, creature)
+		elseif etapa == 0 then
+			npcHandler:say("The Njey hide a blood red crystal in the caves to the west (33360-33395, 31240-31285, floor 14). Knock a rough gem out of the red crystals and bring me proof. Will you do it?", npc, creature)
+			npcHandler:setTopic(playerId, 20)
+		elseif etapa < 4 then
+			npcHandler:say("Keep hitting the red crystals in the western caves until you get a rough gem. Watch out for the guards.", npc, creature)
+		elseif etapa == 4 then
+			npcHandler:say("Good. Now use the rough gem on the crystal vortex in the depths (33415, 31259, 15). It will shape the gem.", npc, creature)
+		elseif etapa == 5 then
+			npcHandler:say("A blood red gem! Insert it into the statue of Qjell (33445, 31271, 14). Then search the old chest in the depths (33604, 31369, 15).", npc, creature)
+			setPlayerStorageValue(creature, 52722, 6)
+		elseif etapa == 6 then
+			npcHandler:say("Insert the blood red gem into the statue of Qjell (33445, 31271, 14).", npc, creature)
+		elseif etapa == 7 then
+			npcHandler:say("Search the old chest in the depths (33604, 31369, 15).", npc, creature)
+		elseif etapa == 8 then
+			npcHandler:say("The workers hide something among the corals in the eastern caves (33520-33572, 31180-31222, floor 14). Search the corals until you find it, then drop it on the box ramp (33509, 31189, 14). Ready?", npc, creature)
+			npcHandler:setTopic(playerId, 21)
+		elseif etapa < 13 then
+			npcHandler:say("Search the corals in the eastern caves and use what you find on the box ramp (33509, 31189, 14).", npc, creature)
+		else
+			npcHandler:say("You have done everything I asked. Jaul, Tanjis and Obujos rule the deep now: defeat them (they return every 30 minutes) and open their chests.", npc, creature)
+		end
+		return true
+	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 20 then
+		setPlayerStorageValue(creature, 52722, 1)
+		npcHandler:say("QJELL AFAR GOU JEY! Go now, and do not come back empty-handed.", npc, creature)
+		npcHandler:setTopic(playerId, 0)
+		return true
+	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 21 then
+		setPlayerStorageValue(creature, 52722, 9)
+		npcHandler:say("Then go. The corals are watched by the workers.", npc, creature)
+		npcHandler:setTopic(playerId, 0)
+		return true
+	end
+
 	if MsgContains(message, "flou") then
 		if getPlayerStorageValue(creature, 62195) < 1 then
 			npcHandler:say("Lhnjei gouthn naumpi! I know why you are here. I can {explain} everything.", npc, creature)

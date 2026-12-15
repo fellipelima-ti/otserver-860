@@ -796,6 +796,13 @@ QC_POS = {
 	["aid:40019"] = {aid = 43775, pos = {{Position(33505, 32286, 8), 0}}},
 	["aid:40020"] = {aid = 43776, pos = {{Position(33440, 32217, 8), 0}}},
 	["aid:56421"] = {aid = 43777, pos = {{Position(32242, 32611, 11), 1387}}},
+	["aid:28570"] = {aid = 43796, pos = {{Position(33364, 31243, 14), 8635}, {Position(33372, 31243, 14), 8635}, {Position(33378, 31237, 14), 8635}, {Position(33379, 31240, 14), 8635}, {Position(33386, 31243, 14), 8635}, {Position(33393, 31245, 14), 8635}, {Position(33396, 31247, 14), 8635}, {Position(33358, 31252, 14), 8635}, {Position(33364, 31250, 14), 8635}, {Position(33367, 31256, 14), 8635}, {Position(33360, 31262, 14), 8635}, {Position(33371, 31262, 14), 8635}, {Position(33379, 31252, 14), 8635}, {Position(33384, 31252, 14), 8635}, {Position(33386, 31254, 14), 8635}, {Position(33392, 31256, 14), 8635}, {Position(33394, 31259, 14), 8635}, {Position(33394, 31260, 14), 8635}, {Position(33353, 31271, 14), 8635}, {Position(33358, 31277, 14), 8635}, {Position(33365, 31273, 14), 8635}, {Position(33365, 31279, 14), 8635}, {Position(33366, 31279, 14), 8635}, {Position(33377, 31269, 14), 8635}, {Position(33389, 31275, 14), 8635}, {Position(33380, 31277, 14), 8635}, {Position(33395, 31266, 14), 8635}, {Position(33395, 31267, 14), 8635}, {Position(33394, 31269, 14), 8635}, {Position(33365, 31280, 14), 8635}, {Position(33382, 31282, 14), 8635}, {Position(33378, 31284, 14), 8635}}},
+	["aid:28572"] = {aid = 43797, pos = {{Position(33531, 31188, 14), 34163}, {Position(33522, 31194, 14), 34163}, {Position(33533, 31194, 14), 34163}, {Position(33524, 31200, 14), 34163}, {Position(33531, 31200, 14), 34163}, {Position(33528, 31207, 14), 34163}, {Position(33529, 31209, 14), 34163}, {Position(33525, 31216, 14), 34163}, {Position(33529, 31221, 14), 34163}, {Position(33536, 31182, 14), 34163}, {Position(33536, 31189, 14), 34163}, {Position(33549, 31198, 14), 34163}, {Position(33552, 31188, 14), 34163}, {Position(33557, 31192, 14), 34163}, {Position(33562, 31196, 14), 34163}, {Position(33571, 31189, 14), 34163}, {Position(33536, 31205, 14), 34163}, {Position(33551, 31204, 14), 34163}, {Position(33540, 31209, 14), 34163}, {Position(33546, 31208, 14), 34163}, {Position(33536, 31219, 14), 34163}}},
+	["uid:9302"] = {aid = 43800, pos = {{Position(33579, 31297, 11), 1740}}},
+	["uid:9303"] = {aid = 43801, pos = {{Position(33632, 31259, 11), 1740}}},
+	["uid:9304"] = {aid = 43802, pos = {{Position(33414, 31235, 11), 1740}}},
+	["uid:1105"] = {aid = 43798, pos = {{Position(33604, 31369, 15), 11415}}},
+	["uid:1106"] = {aid = 43799, pos = {{Position(33509, 31189, 14), 34164}}},
 }
 
 QC_EVENTOS = {
@@ -2180,6 +2187,7 @@ QS = {
 	["Storage.Quest.U8_5.KillingInTheNameOf.PirateTask"] = 102174,
 	["Storage.Quest.U8_5.KillingInTheNameOf.RotwormTask"] = 102177,
 	["Storage.Quest.U8_5.KillingInTheNameOf.TrollTask"] = 102175,
+	["Storage.DeeplingsWorldChange.Crystal"] = 52722,
 }
 
 -- FolgaOt: QS["X"] e um numero, mas varios scripts do Canary usam X.Sub (tabela de storages).
