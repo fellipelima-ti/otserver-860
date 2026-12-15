@@ -1075,3 +1075,12 @@ Licença GPL-2.0 (veja `LICENSE`). O `key.pem` é a chave RSA padrão do OT, a m
   - **Gnomargery** (andar 14, level 80+): entregar suprimentos, relatorios dos gnomos disfarcados, medir a temperatura da lava, matar 7 drillworms.
 - **Recompensa:** cada tarefa entregue da experiencia e 1 ponto de fama do Spike (storage 62309). Com 100 pontos, a **Gnommander** vende a roupa Cave Explorer e os addons (100 de fama mais gold cada).
 - **Codigo:** os scripts vem do Canary (`data/scripts/quests_canary/spike_tasks` e `the_spike_tasks`). Os NPCs usam `data/npc/scripts/canary/gnom*.lua`; fama e `string.diff` ficam em `data/npc/lib/canary_compat.lua`.
+
+## Killing in the Name of (Paw and Fur)
+
+- **Grizzly Adams** (Port Hope 32694, 32767, 6 e o outro em 32353, 32209, 7): `hi`, `join` para entrar na Paw and Fur e `task` para pegar uma tarefa de caca da sua faixa de level. Pode ter ate 3 tarefas ao mesmo tempo.
+- **Entrega:** mortes em grupo contam para todos. Com as mortes feitas, `task` ou `report` entrega a tarefa: da experiencia, pontos da sociedade e, nas tarefas com boss, libera o portal do boss.
+- **Ranks:** os pontos sobem o rank (Huntsman, Ranger, Big Game Hunter, Trophy Hunter, Elite Hunter); pedir `promotion` ao Grizzly. O rank libera a loja dele (`trade`).
+- **Bosses:** os 28 portais (The Snapper, Hide, Deathbine, The Many, Leviathan...) levam a uma sala com o boss; ha 10 minutos para matar e pegar o loot.
+- **Codigo:** do Canary, em `data/scripts/quests_canary/killing_in_the_name_of`, na lib `data/scripts/lib/quests_canary_killing_in_the_name_of.lua` e no NPC `data/npc/scripts/canary/grizzly_adams.lua`.
+- **Storages:** ficam em 102165-103000 (o layout do Canary + 60000) para os contadores com varios monstros (macacos, quaras, drakens) baterem entre o NPC e o script.

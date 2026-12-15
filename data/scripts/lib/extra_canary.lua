@@ -238,16 +238,7 @@ end
 -- ------------------------------------------------------------------ Encounter (lutas por etapas do Canary)
 -- Porte do data/libs/systems/encounters.lua do Canary. As etapas com tick (autoAdvance monstersKilled) e o
 -- startOnEnter sao conferidos a cada segundo em data/scripts/quests_canary/extra_canary_eventos.lua.
-if not Set then
-	function Set()
-		local itens = {}
-		return {
-			insert = function(_, v) itens[v] = true end,
-			remove = function(_, v) itens[v] = nil end,
-			iter = function() local k return function() k = next(itens, k) return k end end,
-		}
-	end
-end
+-- (Set: no fim deste arquivo)
 
 EncounterStage = {}
 setmetatable(EncounterStage, {
@@ -877,4 +868,55 @@ end
 if not Creature.setIcon then
 	function Creature:setIcon() return true end
 	function Creature:removeIcon() return true end
+end
+
+-- ------------------------------------------------------------------ Set (conjunto) do Canary: insert, remove, contains, union e iter
+-- (usado pelos Encounters e pelo Killing in the Name of)
+if not Set then
+	local SetMeta = {}
+	SetMeta.__index = SetMeta
+	function Set(lista, opcoes)
+		local s = setmetatable({itens = {}, insensivel = opcoes and opcoes.insensitive}, SetMeta)
+		for _, v in ipairs(lista or {}) do
+			s:insert(v)
+		end
+		return s
+	end
+	function SetMeta:insert(v)
+		if self.insensivel and type(v) == "string" then
+			v = v:lower()
+		end
+		self.itens[v] = true
+	end
+	function SetMeta:remove(v)
+		if self.insensivel and type(v) == "string" then
+			v = v:lower()
+		end
+		self.itens[v] = nil
+	end
+	function SetMeta:contains(v)
+		if self.insensivel and type(v) == "string" then
+			v = v:lower()
+		end
+		return self.itens[v] == true
+	end
+	function SetMeta:union(outro)
+		local s = Set({}, {insensitive = self.insensivel})
+		for v in pairs(self.itens) do
+			s:insert(v)
+		end
+		if getmetatable(outro) == SetMeta then
+			for v in pairs(outro.itens) do
+				s:insert(v)
+			end
+		else
+			for _, v in ipairs(outro or {}) do
+				s:insert(v)
+			end
+		end
+		return s
+	end
+	function SetMeta:iter()
+		return pairs(self.itens)
+	end
 end

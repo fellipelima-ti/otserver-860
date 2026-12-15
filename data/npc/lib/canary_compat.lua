@@ -285,6 +285,15 @@ for _, arq in ipairs({"npc", "npc_handler", "keyword_handler", "modules", "custo
 	end
 end
 
+-- storages das quests portadas (QS) e a lib do Killing in the Name of (tabela de tarefas do Grizzly Adams):
+-- os NPCs rodam num Lua separado do data/scripts, entao carregam aqui tambem
+for _, arq in ipairs({"data/scripts/lib/quests_canary_dados.lua", "data/scripts/lib/quests_canary_killing_in_the_name_of.lua"}) do
+	local ok, erro = pcall(dofile, arq)
+	if not ok then
+		print("[NPC Canary] nao carregou " .. arq .. ": " .. tostring(erro))
+	end
+end
+
 -- ambiente de cada NPC convertido
 function C.ambiente()
 	return setmetatable({}, {__index = B})
