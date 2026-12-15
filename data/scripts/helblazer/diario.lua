@@ -89,6 +89,10 @@ function diario.onSay(player, words, param)
 	end
 	player:getPosition():sendMagicEffect(CONST_ME_GIFT_WRAPS)
 	if folgaotPassePontos then folgaotPassePontos(player, PASSE.pontos.diario, "recompensa diaria") end
+	if folgaotDarConquista then
+		if sequencia >= 7 then folgaotDarConquista(player, 514) end
+		if sequencia >= 30 then folgaotDarConquista(player, 515) end
+	end
 
 	local proximo = HELBLAZER_DIARIO[dia % #HELBLAZER_DIARIO + 1]
 	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, string.format(

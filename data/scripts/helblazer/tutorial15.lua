@@ -53,7 +53,8 @@ local PAGINAS = {
 		"  - Bestiario e Charms: !bestiario. Bosstiary: bosses mortos dao pontos e bonus.",
 		"  - Criatura e boss do dia: !boosted.",
 		"  - Analisador de hunt: experiencia e lucro por hora.",
-		"  - Assistente (Ctrl+J): cura, magias, alvo e cavebot, sem bot."},
+		"  - Assistente (Ctrl+J): cura, magias, alvo e cavebot, sem bot.",
+		"  - Cyclopedia (botao Cyclopedia ou Ctrl+Shift+C): seu personagem, conquistas, mortes e recordes."},
 	{"Todo dia",
 		"  - !diario: recompensa diaria. Dias seguidos dao mais e liberam bonus na protection zone",
 		"    (vida, mana, stamina e soul). Veja !diario info.",
@@ -91,6 +92,7 @@ local function abrir(player, n)
 		local texto = player:helblazerRecompensa(0, pr.gold, nil, pr.pocoes)
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "[Tutorial] Concluido! Premio: " .. texto .. ".")
 		player:getPosition():sendMagicEffect(CONST_ME_GIFT_WRAPS)
+		if folgaotDarConquista then folgaotDarConquista(player, 516) end
 	end
 end
 

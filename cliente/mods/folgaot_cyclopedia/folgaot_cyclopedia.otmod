@@ -1,0 +1,11 @@
+Module
+  name: folgaot_cyclopedia
+  description: FolgaOt - Cyclopedia de personagem (status, conquistas, mortes e recordes)
+  author: FolgaOt
+  website: https://github.com/fellipelima-ti/otserver-860
+  sandboxed: true
+  autoload: true
+  autoload-priority: 1009
+  scripts: [ folgaot_cyclopedia ]
+  @onLoad: init()
+  @onUnload: terminate()

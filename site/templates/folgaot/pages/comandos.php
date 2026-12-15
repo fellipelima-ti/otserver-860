@@ -45,6 +45,7 @@ $grupos = [
 		['!transferir', 'passa o refino e a raridade de um item velho da mochila para o novo equipado (!transferir armadura etc.; gasta 1 pergaminho)'],
 		['!bless', 'compra as 5 bênçãos de uma vez (VIP tem 20% de desconto); !bless ver e !bless twist'],
 		['!guia', 'guia do jogador novo'],
+		['!cyclopedia', 'Cyclopedia do personagem: status, skills, conquistas, mortes e recordes (no cliente: botão Cyclopedia ou Ctrl+Shift+C)'],
 		['!tutorial', 'tutorial do cliente: barra de ações, magias, viagem, loot e sistemas (prêmio no fim)'],
 		['!sazonal', 'evento sazonal atual (Halloween, Natal, Páscoa, Orcsoberfest) e o próximo'],
 		['!vip', 'seu VIP, as vantagens e os pacotes'],

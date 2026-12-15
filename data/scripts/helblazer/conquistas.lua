@@ -20,7 +20,15 @@ local NOVAS = {
 	[511] = {name = "Heroi da Lua Vermelha", grade = 2, points = 3, description = "Ajudou a derrotar o Senhor da Lua Vermelha."},
 	[512] = {name = "Bencao de Rhyves", grade = 1, points = 1, description = "Teve VIP no FolgaOt."},
 	[513] = {name = "Campeao da Arena", grade = 3, points = 6, description = "Venceu o torneio semanal da arena."},
+	[514] = {name = "Fiel ao FolgaOt", grade = 1, points = 2, description = "Pegou a recompensa diaria 7 dias seguidos."},
+	[515] = {name = "Rotina de Ferro", grade = 2, points = 4, description = "Pegou a recompensa diaria 30 dias seguidos."},
+	[516] = {name = "Aprendiz Atento", grade = 1, points = 1, description = "Terminou o tutorial (!tutorial)."},
+	[517] = {name = "Comerciante", grade = 1, points = 1, description = "Vendeu um item no Mercado."},
+	[518] = {name = "Magnata do Mercado", grade = 2, points = 4, description = "Fez 100 vendas no Mercado."},
+	[519] = {name = "Espirito Festivo", grade = 1, points = 2, description = "Ajudou a derrotar o chefe de uma horda de evento sazonal."},
+	[520] = {name = "Explorador do Bosstiary", grade = 2, points = 3, description = "Derrotou 50 bosses diferentes."},
 }
+FOLGAOT_CONQUISTAS = NOVAS
 for id, a in pairs(NOVAS) do
 	achievements[id] = a
 end
@@ -65,6 +73,15 @@ function folgaotConferirConquistas(player)
 		if monstros >= qtd then
 			folgaotDarConquista(player, id)
 		end
+	end
+	local vendas = contar("SELECT COUNT(*) AS `n` FROM `player_shop_sales` WHERE `player_id` = " .. guid)
+	for qtd, id in pairs({[1] = 517, [100] = 518}) do
+		if vendas >= qtd then
+			folgaotDarConquista(player, id)
+		end
+	end
+	if contar("SELECT COUNT(*) AS `n` FROM `folgaot_bosstiario` WHERE `mortes` > 0 AND `player_id` = " .. guid) >= 50 then
+		folgaotDarConquista(player, 520)
 	end
 	if helblazerEhVip and helblazerEhVip(player) then
 		folgaotDarConquista(player, 512)
@@ -145,7 +162,7 @@ function cmd.onSay(player, words, param)
 	if #tibia == 0 then linhas[#linhas + 1] = "  nenhuma ainda" end
 	linhas[#linhas + 1] = ""
 	linhas[#linhas + 1] = "Faltam do FolgaOt:"
-	for id = 501, 513 do
+	for id = 501, 600 do
 		if NOVAS[id] and player:getStorageValue(PlayerStorageKeys.achievementsBase + id) <= 0 then
 			linhas[#linhas + 1] = string.format("  %s - %s", NOVAS[id].name, NOVAS[id].description)
 		end

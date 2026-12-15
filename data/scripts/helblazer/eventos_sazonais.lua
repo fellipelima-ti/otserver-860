@@ -153,6 +153,7 @@ function folgaotHordaSazonal()
 	local chefe = p and e.chefe and Game.createMonster(e.chefe, p, false, true)
 	if chefe then
 		criados[#criados + 1] = chefe:getId()
+		chefe:registerEvent("FolgaOtSazonalChefe")
 	end
 	Game.broadcastMessage(string.format("[%s] Uma horda do evento apareceu em volta do templo de %s!", e.nome, cidade:getName()), MESSAGE_EVENT_ADVANCE)
 	addEvent(function()
@@ -166,6 +167,19 @@ function folgaotHordaSazonal()
 	end, DURACAO_HORDA * 1000)
 	return true
 end
+
+-- quem ajudou a derrotar o chefe da horda ganha a conquista Espirito Festivo
+local chefeMorte = CreatureEvent("FolgaOtSazonalChefe")
+function chefeMorte.onDeath(creature, corpse, killer, mostDamageKiller)
+	for cid, _ in pairs(creature:getDamageMap()) do
+		local p = Player(cid)
+		if p and folgaotDarConquista then
+			folgaotDarConquista(p, 519)
+		end
+	end
+	return true
+end
+chefeMorte:register()
 
 local ultimoEvento, ultimaHorda = nil, os.time()
 local relogio = GlobalEvent("FolgaOtEventosSazonais")

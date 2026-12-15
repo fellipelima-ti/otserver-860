@@ -33,7 +33,8 @@ $FO_CONQUISTAS = [
 	501 => 'Primeiros Passos', 502 => 'Veterano do FolgaOt', 503 => 'Lenda Viva', 504 => 'Imortal',
 	505 => 'Caçador de Bosses', 506 => 'Matador de Lendas', 507 => 'Pesadelo dos Bosses', 508 => 'Naturalista',
 	509 => 'Enciclopédia Viva', 510 => 'Defensor das Cidades', 511 => 'Herói da Lua Vermelha', 512 => 'Bênção de Rhyves',
-	513 => 'Campeão da Arena',
+	513 => 'Campeão da Arena', 514 => 'Fiel ao FolgaOt', 515 => 'Rotina de Ferro', 516 => 'Aprendiz Atento',
+	517 => 'Comerciante', 518 => 'Magnata do Mercado', 519 => 'Espírito Festivo', 520 => 'Explorador do Bosstiary',
 ];
 
 $conq = $fo_um("SELECT COUNT(*) AS n FROM `player_storage` WHERE `player_id` = $fo_id AND `key` BETWEEN 300001 AND 300999 AND `value` > 0");

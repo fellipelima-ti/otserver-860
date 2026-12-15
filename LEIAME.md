@@ -843,6 +843,15 @@ Undead Cavebear, Zushuka, as hordas de orcs, minotauros, piratas, dragões... Ca
 em média 3x mais espaçado que no Canary (uma raid a cada ~25 min no servidor). GM: `Game.startRaid("Orshabaal")`.
 `tools/importar_raids.py <pasta do canary>` refaz a lista (só entra raid com todos os monstros e o lugar no nosso mapa).
 
+## Cyclopedia do personagem e conquistas
+
+Janela **Cyclopedia** no cliente (botão Cyclopedia, Ctrl+Shift+C ou `!cyclopedia`; mod `cliente/mods/folgaot_cyclopedia`,
+servidor `data/scripts/helblazer/cyclopedia.lua`, opcode 215). Abas: Personagem (experiência, vida, mana, stamina, banco, VIP,
+tempo de jogo, skills), Conquistas (as 418 do Tibia e do FolgaOt, com filtro Obtidas/Faltam/Do FolgaOt e busca; as secretas só
+mostram a descrição depois de ganhas), Mortes (as 15 últimas) e Recordes (bosses, bestiário, Mercado, arena).
+Conquistas novas do FolgaOt (514–520): 7 e 30 dias de recompensa diária, tutorial, primeira venda e 100 vendas no Mercado,
+chefe de horda sazonal e 50 bosses diferentes. O cliente recebe o mod pela atualização automática (`./publicar-cliente.sh`).
+
 ## Mercado no site
 
 Página **Mercado** (Comunidade): todas as ofertas do Mercado do jogo (tabela `player_shop_items`), com imagem, nome, quantidade,

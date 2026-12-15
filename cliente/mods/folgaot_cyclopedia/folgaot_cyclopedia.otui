@@ -1,0 +1,166 @@
+CycAba < Button
+  size: 110 22
+  margin-right: 4
+
+CycLinha < Panel
+  height: 18
+  Label
+    id: nome
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    width: 190
+    color: #a89a88
+    phantom: true
+  Label
+    id: valor
+    anchors.left: nome.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    color: #e8d8c0
+    text-auto-resize: false
+    phantom: true
+
+CycTexto < Label
+  text-wrap: true
+  text-auto-resize: true
+  margin-bottom: 4
+  color: #e8d8c0
+
+CycConquista < Panel
+  height: 44
+  background-color: #2a221f
+  border-width: 1
+  border-color: #3d2d26
+  margin-bottom: 2
+
+  Label
+    id: nome
+    anchors.left: parent.left
+    anchors.right: pontos.left
+    anchors.top: parent.top
+    margin-left: 6
+    margin-top: 3
+    color: #e0aa48
+    text-auto-resize: false
+    phantom: true
+
+  Label
+    id: pontos
+    anchors.right: parent.right
+    anchors.top: parent.top
+    margin-right: 6
+    margin-top: 3
+    width: 110
+    text-align: right
+    color: #c8b8a0
+    phantom: true
+
+  Label
+    id: desc
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: nome.bottom
+    anchors.bottom: parent.bottom
+    margin-left: 6
+    margin-right: 6
+    margin-top: 2
+    color: #a89a88
+    text-wrap: true
+    text-auto-resize: false
+    phantom: true
+
+MainWindow
+  id: cyclopediaWindow
+  text: Cyclopedia do personagem
+  size: 620 470
+  @onEscape: modules.folgaot_cyclopedia.fechar()
+
+  Panel
+    id: abas
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 24
+    layout:
+      type: horizontalBox
+
+    CycAba
+      id: personagem
+      text: Personagem
+    CycAba
+      id: conquistas
+      text: Conquistas
+    CycAba
+      id: mortes
+      text: Mortes
+    CycAba
+      id: recordes
+      text: Recordes
+
+  Panel
+    id: filtros
+    anchors.top: abas.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 6
+    height: 22
+    visible: false
+
+    ComboBox
+      id: tipo
+      anchors.left: parent.left
+      anchors.verticalCenter: parent.verticalCenter
+      width: 150
+
+    TextEdit
+      id: busca
+      anchors.left: tipo.right
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      margin-left: 6
+      placeholder: Buscar conquista...
+
+  ScrollablePanel
+    id: conteudo
+    anchors.top: filtros.bottom
+    anchors.left: parent.left
+    anchors.right: conteudoBarra.left
+    anchors.bottom: rodape.top
+    margin-top: 6
+    margin-bottom: 6
+    vertical-scrollbar: conteudoBarra
+    layout:
+      type: verticalBox
+
+  VerticalScrollBar
+    id: conteudoBarra
+    anchors.top: filtros.bottom
+    anchors.bottom: rodape.top
+    anchors.right: parent.right
+    margin-top: 6
+    margin-bottom: 6
+    step: 46
+    pixels-scroll: true
+
+  Panel
+    id: rodape
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 22
+
+    Label
+      id: status
+      anchors.left: parent.left
+      anchors.right: fechar.left
+      anchors.verticalCenter: parent.verticalCenter
+      color: #a89a88
+      text-auto-resize: false
+
+    Button
+      id: fechar
+      text: Fechar
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+      width: 80
+      @onClick: modules.folgaot_cyclopedia.fechar()
