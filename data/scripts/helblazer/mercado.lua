@@ -275,6 +275,66 @@ local function retirar(player, id)
 	end
 end
 
+-- ------------------------------------------------------------------ ponte para o Market oficial do cliente (game_market)
+-- O mod folgaot_mercado troca as mensagens de Market do protocolo novo (que o 8.60 nao tem) por acoes mk_* deste
+-- opcode. As ofertas de venda do Market sao as ofertas em gold das lojas de jogador; "criar oferta de venda" poe a venda
+-- um item da mochila; nao ha ofertas de compra. Cada oferta vai com counter = id da oferta.
+local VALIDADE = 30 * 24 * 60 * 60 -- so para mostrar uma data de fim na janela
+local function mkEntrar(player)
+	local grupos = itensVendaveis(player)
+	local porCliente = {}
+	for _, g in pairs(grupos) do
+		local cid = ItemType(g.itemid):getClientId()
+		porCliente[cid] = (porCliente[cid] or 0) + g.qtd
+	end
+	local itens = {}
+	for cid, n in pairs(porCliente) do
+		itens[#itens + 1] = {cid, n}
+	end
+	enviar(player, "mk_entrar", {itens = itens, ofertas = contarOfertas(player), mao = player:getMoney(),
+		banco = player:getBankBalance(), voc = player:getVocation():getClientId()})
+end
+
+local function mkOfertas(player, clienteId, deJogador)
+	local onde = deJogador and (" AND `i`.`player_id` = " .. player:getGuid()) or ""
+	local r = db.storeQuery("SELECT `i`.`id`, `i`.`itemid`, `i`.`count`, `i`.`price`, `p`.`name` FROM `player_shop_items` `i` INNER JOIN `players` `p` ON `p`.`id` = `i`.`player_id` WHERE `i`.`currency` = " .. LOJA_GOLD .. onde .. " ORDER BY `i`.`price` ASC LIMIT 300")
+	local l = {}
+	if r then
+		repeat
+			local it = ItemType(result.getNumber(r, "itemid"))
+			if deJogador or it:getClientId() == clienteId then
+				l[#l + 1] = {result.getNumber(r, "id"), it:getClientId(), result.getNumber(r, "count"), result.getNumber(r, "price"), result.getString(r, "name")}
+			end
+		until not result.next(r)
+		result.free(r)
+	end
+	return l
+end
+
+local function mkHistorico(player)
+	local r = db.storeQuery("SELECT `itemid`, `count`, `total`, `date` FROM `player_shop_sales` WHERE `currency` = " .. LOJA_GOLD .. " AND `player_id` = " .. player:getGuid() .. " ORDER BY `date` DESC LIMIT 100")
+	local l = {}
+	if r then
+		repeat
+			local n = math.max(1, result.getNumber(r, "count"))
+			l[#l + 1] = {ItemType(result.getNumber(r, "itemid")):getClientId(), n, math.floor(result.getNumber(r, "total") / n), result.getNumber(r, "date")}
+		until not result.next(r)
+		result.free(r)
+	end
+	return l
+end
+
+local function mkVender(player, clienteId, qtd, preco)
+	local grupos = itensVendaveis(player)
+	for chave, g in pairs(grupos) do
+		if ItemType(g.itemid):getClientId() == clienteId then
+			vender(player, chave, qtd, preco, "gold")
+			return
+		end
+	end
+	avisar(player, "Esse item nao esta na sua mochila (o Mercado vende o que esta na mochila).", true)
+end
+
 local evento = CreatureEvent("FolgaOtMercadoOpcode")
 function evento.onExtendedOpcode(player, opcode, buffer)
 	if opcode ~= OPCODE then
@@ -302,6 +362,36 @@ function evento.onExtendedOpcode(player, opcode, buffer)
 		enviarMinhas(player)
 	elseif p.action == "retirar" then
 		retirar(player, d.id)
+	-- Market oficial (mod folgaot_mercado)
+	elseif p.action == "mk_abrir" then
+		if not pertoDoDepot(player) then
+			avisar(player, "Va ate o depot (fique ao lado de um armario) para usar o Mercado.", true)
+		else
+			mkEntrar(player)
+		end
+	elseif p.action == "mk_item" then
+		enviar(player, "mk_ofertas", {item = tonumber(d.item) or 0, ofertas = mkOfertas(player, tonumber(d.item) or 0, false)})
+	elseif p.action == "mk_minhas" then
+		enviar(player, "mk_minhas", {ofertas = mkOfertas(player, 0, true)})
+	elseif p.action == "mk_historico" then
+		enviar(player, "mk_historico", {vendas = mkHistorico(player)})
+	elseif p.action == "mk_comprar" then
+		local antes = oferta(d.id or 0)
+		comprar(player, d.id, d.qtd)
+		mkEntrar(player)
+		-- a janela oficial so atualiza a oferta que mudou: manda a quantidade que sobrou (0 = acabou)
+		if antes then
+			local depois = oferta(antes.id)
+			enviar(player, "mk_atualiza", {oferta = {antes.id, ItemType(antes.itemid):getClientId(), depois and depois.count or 0, antes.price, antes.dono.nome}})
+		end
+	elseif p.action == "mk_vender" then
+		mkVender(player, tonumber(d.item) or 0, d.qtd, d.preco)
+		mkEntrar(player)
+		enviar(player, "mk_ofertas", {item = tonumber(d.item) or 0, ofertas = mkOfertas(player, tonumber(d.item) or 0, false)})
+	elseif p.action == "mk_retirar" then
+		retirar(player, d.id)
+		mkEntrar(player)
+		enviar(player, "mk_minhas", {ofertas = mkOfertas(player, 0, true)})
 	end
 	return true
 end

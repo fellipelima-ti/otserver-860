@@ -172,12 +172,99 @@ local function mostrarSaldo(s)
   end
 end
 
+-- ------------------------------------------------------------------ ponte para o Market oficial (game_market)
+-- O Market do OTClient fala com o servidor pelas mensagens de market do protocolo novo, que o 8.60 nao tem. Aqui elas
+-- viram acoes mk_* deste opcode. Ofertas de venda = ofertas em gold das lojas de jogador; vende-se o que esta na mochila;
+-- nao ha ofertas de compra. O counter de cada oferta e o id dela no servidor.
+local FIM = 0
+local function fimOferta()
+  -- data de fim so para mostrar (fixa no dia, para a janela reconhecer a mesma oferta entre uma resposta e outra)
+  if FIM == 0 then FIM = (math.floor(os.time() / 86400) + 30) * 86400 end
+  return FIM
+end
+
+local function lerOferta(o, var, estado, quando)
+  -- o = {id, itemCliente, quantidade, preco, vendedor}
+  signalcall(g_game.onMarketReadOffer, 1, o[3], o[1], o[2], o[5] or '', o[4], estado or 0, quando or fimOferta(), var or 0, 0)
+end
+
+local originais = {}
+local PONTE = {
+  browseMarket = function(tipo, itemId, tier)
+    if tipo == 3 then enviar('mk_item', {item = itemId})
+    elseif tipo == 2 then enviar('mk_minhas')
+    elseif tipo == 1 then enviar('mk_historico') end
+  end,
+  acceptMarketOffer = function(timestamp, counter, amount) enviar('mk_comprar', {id = counter, qtd = amount}) end,
+  createMarketOffer = function(tipo, itemId, tier, amount, price, anonimo)
+    if tipo == 1 then
+      enviar('mk_vender', {item = itemId, qtd = amount, preco = price})
+    else
+      displayInfoBox(tr('Mercado'), tr('No FolgaOt o Mercado tem so ofertas de venda: escolha o item e compre de quem esta vendendo, ou crie uma oferta de venda com um item da sua mochila.'))
+    end
+  end,
+  cancelMarketOffer = function(timestamp, counter) enviar('mk_retirar', {id = counter}) end,
+  leaveMarket = function() end,
+}
+
+local function ligarPonte()
+  for nome, f in pairs(PONTE) do
+    if originais[nome] == nil then originais[nome] = g_game[nome] or false end
+    g_game[nome] = f
+  end
+end
+
+local function desligarPonte()
+  for nome, f in pairs(originais) do g_game[nome] = f or nil end
+  originais = {}
+end
+
+local function ponte(acao, d)
+  if acao == 'mk_entrar' then
+    local p = g_game.getLocalPlayer()
+    if p and ResourceTypes then
+      p:setResourceBalance(ResourceTypes.BANK_BALANCE, d.banco or 0)
+      p:setResourceBalance(ResourceTypes.GOLD_EQUIPPED, d.mao or 0)
+    end
+    signalcall(g_game.onMarketEnter, d.itens or {}, d.ofertas or 0, (d.mao or 0) + (d.banco or 0), d.voc or 0)
+  elseif acao == 'mk_ofertas' then
+    for _, o in ipairs(d.ofertas or {}) do lerOferta(o, 0) end
+    signalcall(g_game.onMarketBrowse, {}, {})
+  elseif acao == 'mk_atualiza' then
+    lerOferta(d.oferta, 0)
+    signalcall(g_game.onMarketBrowse, {}, {})
+  elseif acao == 'mk_minhas' then
+    for _, o in ipairs(d.ofertas or {}) do lerOferta(o, 2) end
+    signalcall(g_game.onMarketBrowse, {}, {})
+  elseif acao == 'mk_historico' then
+    local nome = g_game.getCharacterName()
+    for _, v in ipairs(d.vendas or {}) do lerOferta({0, v[1], v[2], v[3], nome}, 1, 3, v[4]) end
+    signalcall(g_game.onMarketBrowse, {}, {})
+  else
+    return false
+  end
+  return true
+end
+
 local function onOpcode(protocol, opcode, buffer)
   local ok, p = pcall(function() return json.decode(buffer) end)
   if not ok or type(p) ~= 'table' then
     return
   end
   local d = p.data or {}
+  if type(p.action) == 'string' and p.action:sub(1, 3) == 'mk_' then
+    ponte(p.action, d)
+    return
+  end
+  -- com o Market oficial carregado, abrir o mercado (botao ou depot) abre a janela oficial
+  if p.action == 'abrir' and modules.game_market then
+    enviar('mk_abrir')
+    return
+  end
+  if p.action == 'msg' and d.erro and modules.game_market and modules.game_market.marketWindow and modules.game_market.marketWindow:isVisible() then
+    displayInfoBox(tr('Mercado'), d.texto or '')
+    return
+  end
   if p.action == 'abrir' then
     if not janela then
       janela = g_ui.displayUI('folgaot_mercado')
@@ -223,6 +310,7 @@ end
 
 function init()
   ProtocolGame.registerExtendedOpcode(OPCODE, onOpcode)
+  ligarPonte()
   connect(g_game, { onGameStart = avisar, onGameEnd = fechar })
   if modules.game_mainpanel and modules.game_mainpanel.addToggleButton then
     botao = modules.game_mainpanel.addToggleButton('mercadoButton', tr('Mercado (no depot)'), '/images/topbuttons/shop', alternar, false, 99998)
@@ -234,6 +322,7 @@ end
 
 function terminate()
   ProtocolGame.unregisterExtendedOpcode(OPCODE, onOpcode)
+  desligarPonte()
   disconnect(g_game, { onGameStart = avisar, onGameEnd = fechar })
   fechar()
   if botao then

@@ -1152,3 +1152,14 @@ Licença GPL-2.0 (veja `LICENSE`). O `key.pem` é a chave RSA padrão do OT, a m
   - a loja de NPC do Canary mostrava tudo para todos; agora respeita o storage minimo de cada item (trofeus do Grizzly Adams por rank);
   - a pedra-ima do Spike comparava com ids de cliente e chamava `Position.getFreePosition`, que nao existia;
   - o Gnombold falava em oito ninhos, mas a tarefa conta cinco.
+
+## Market oficial do Tibia 2025 no cliente
+
+- **Como abrir:** o botao "Mercado" e o depot abrem a janela de Market do OTClient, ligada ao nosso mercado (`data/scripts/helblazer/mercado.lua`, opcode 203, acoes `mk_*`; ponte no mod `cliente/mods/folgaot_mercado`).
+- **Funcionamento:**
+  - **Ofertas de venda:** sao as ofertas em gold das lojas de jogador (o mesmo estoque da loja e do site).
+  - **Comprar:** aceita a oferta; o gold sai da mochila e do banco, e o vendedor recebe menos a taxa.
+  - **Vender:** "Criar oferta de venda" poe a venda um item da mochila. O Market mostra como "no depot" os itens que estao na mochila.
+  - **Minhas ofertas e cancelar:** mostra as ofertas do jogador; cancelar devolve o item para a mochila.
+  - **Historico:** mostra as vendas do jogador.
+- **Limites:** nao ha ofertas de compra (o FolgaOt usa lojas de jogador). As ofertas em coins continuam so no site e na loja do jogador.
