@@ -433,7 +433,8 @@ local function estado(player)
 			end
 		end
 	end
-	return {slots = slots, coringas = coringas(player)}
+	return {slots = slots, coringas = coringas(player), gold = player:getMoney() + player:getBankBalance(),
+		duracao = P.duracao, listaGratis = P.listaGratis}
 end
 
 local comJanela = {}

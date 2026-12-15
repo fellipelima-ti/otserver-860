@@ -56,77 +56,161 @@ local function marcarAbas()
     or 'Loja de tarefas: troque os pontos das tarefas de caça.'))
 end
 
+local selecionado = {} -- slot -> indice da criatura marcada na grade
+
+local function abrirStore()
+  if modules.game_shop and modules.game_shop.show then modules.game_shop.show() end
+end
+
+local function rodapePrey(d)
+  local prey = aba == 'prey'
+  janela.ouro:setVisible(prey)
+  janela.cartas:setVisible(prey)
+  janela.lojaBotao:setVisible(prey)
+  janela.coringas:setVisible(not prey)
+  if prey and d then
+    janela.ouro.texto:setText(formatar(d.gold or 0))
+    janela.cartas.texto:setText(tostring(d.coringas or 0))
+    janela.lojaBotao.onClick = abrirStore
+  end
+end
+
+local function curto(n)
+  n = tonumber(n) or 0
+  if n >= 1000000 then return (string.format('%.1fkk', n / 1000000):gsub('%.0kk', 'kk')) end
+  if n >= 1000 then return string.format('%dk', math.floor(n / 1000)) end
+  return tostring(n)
+end
+
+local function outfitDe(lk)
+  lk = lk or {}
+  if (lk[1] or 0) <= 0 then return nil end
+  return {type = lk[1], head = lk[2], body = lk[3], legs = lk[4], feet = lk[5], addons = lk[6]}
+end
+
+-- botao de lista nova (gratis a cada 20 h ou gold) e barra do tempo ate a proxima gratis
+local function botaoLista(w, slot, s, d, confirmarAntes)
+  local total = math.max(1, d.listaGratis or 72000)
+  local falta = s.gratisEm or 0
+  w.caixa.tempo:setPercent(math.floor(100 * (total - falta) / total))
+  w.caixa.tempo:setText(falta > 0 and tempo(falta) or 'Gratis')
+  w.preco.texto:setText(falta > 0 and curto(s.custoLista) or '0')
+  w:setTooltip(falta > 0 and string.format('Lista nova de criaturas: %s gold (gratis em %s).', formatar(s.custoLista), tempo(falta))
+    or 'Lista nova de criaturas: gratis agora.')
+  w.caixa.botao.onClick = function()
+    if confirmarAntes then
+      if janela.confirmar == 'lista' .. slot then
+        janela.confirmar = nil
+        enviar('lista', {slot = slot})
+      else
+        janela.confirmar = 'lista' .. slot
+        janela.status:setText('Clique de novo para trocar de lista (o prey de ' .. s.monstro .. ' acaba).')
+        janela.status:setColor('#ffd98a')
+      end
+    else
+      enviar('lista', {slot = slot})
+    end
+  end
+end
+
+local function botaoEscolher(w, c, slot)
+  w.preco.texto:setText('5')
+  w:setTooltip('Escolher qualquer criatura do jogo: 5 coringas de prey.')
+  w.botao.onClick = function()
+    c.nomeCaixa:setVisible(true)
+    c.nomeCaixa:raise()
+    c.nomeCaixa.nome:setText('')
+    c.nomeCaixa.nome:focus()
+  end
+  c.nomeCaixa.cancelar.onClick = function() c.nomeCaixa:setVisible(false) end
+  c.nomeCaixa.ok.onClick = function()
+    local nome = c.nomeCaixa.nome:getText()
+    if nome ~= '' then enviar('monstro', {slot = slot, nome = nome}) end
+    c.nomeCaixa:setVisible(false)
+  end
+  c.nomeCaixa.nome.onEnter = c.nomeCaixa.ok.onClick
+end
+
 local function desenhar(d)
   ultimoPrey = d
   if not janela or aba ~= 'prey' then return end
   marcarAbas()
+  rodapePrey(d)
   janela.colunas:destroyChildren()
-  janela.coringas:setText(string.format('Coringas: %d', d.coringas or 0))
   for slot, s in ipairs(d.slots or {}) do
-    local c = g_ui.createWidget('PreyColuna', janela.colunas)
-    c.titulo:setText('Prey ' .. slot)
+    local c = g_ui.createWidget('FpSlot', janela.colunas)
+    c.inativo:setVisible(false)
+    c.ativo:setVisible(false)
+    c.bloqueado:setVisible(false)
     if not s.liberado then
-      c.ativo:setVisible(false)
-      c.escolha:setVisible(false)
+      c.titulo:setText('Prey ' .. slot .. ' - bloqueado')
       c.bloqueado:setVisible(true)
+      c.bloqueado.verVip.onClick = abrirStore
     elseif s.ativo then
+      c.titulo:setText(s.monstro)
       c.ativo:setVisible(true)
-      c.escolha:setVisible(false)
-      local lk = s.look or {}
-      if (lk[1] or 0) > 0 then
-        c.ativo.criatura:setOutfit({type = lk[1], head = lk[2], body = lk[3], legs = lk[4], feet = lk[5], addons = lk[6]})
-      end
-      c.ativo.monstro:setText(s.monstro)
-      c.ativo.icone:setImageSource('/images/game/prey/' .. (ICONE[s.bonus] or 'prey_bignobonus'))
-      c.ativo.bonus:setText(string.format('%s +%d%%', s.nomeBonus, s.valor))
+      local a = c.ativo
+      local o = outfitDe(s.look)
+      if o then a.criatura:setOutfit(o) end
+      a.monstro:setText(s.monstro)
+      a.bonus.icone:setImageSource('/images/game/prey/' .. (ICONE[s.bonus] or 'prey_bignobonus'))
+      a.bonus.icone:setTooltip(string.format('%s +%d%%', s.nomeBonus, s.valor))
+      a.bonus.valor:setText(string.format('+%d%%', s.valor))
+      a.bonus:setTooltip(string.format('%s +%d%% contra %s (%d de 10 estrelas).', s.nomeBonus, s.valor, s.monstro, s.estrelas))
       for i = 1, 10 do
-        local e = g_ui.createWidget('UIWidget', c.ativo.estrelas)
-        e:setSize({width = 12, height = 12})
+        local e = g_ui.createWidget('UIWidget', a.bonus.estrelas)
+        e:setSize({width = 9, height = 10})
         e:setImageSource('/images/game/prey/' .. (i <= s.estrelas and 'prey_star' or 'prey_nostar'))
+        e:setPhantom(true)
       end
-      c.ativo.resta:setText('Resta ' .. tempo(s.resta))
-      c.ativo.trocarBonus.onClick = function() enviar('bonus', {slot = slot}) end
-      -- ao acabar as 2 horas (como no Tibia atual): troca automatica de bonus ou prey travado
-      c.ativo.autoBonus:setChecked(s.auto == 1)
-      c.ativo.autoTravar:setChecked(s.auto == 2)
-      c.ativo.autoBonus.onCheckChange = function(w, marcado)
-        enviar('auto', {slot = slot, modo = marcado and 'bonus' or 'nada'})
-      end
-      c.ativo.autoTravar.onCheckChange = function(w, marcado)
-        enviar('auto', {slot = slot, modo = marcado and 'travar' or 'nada'})
-      end
-      -- voltar para a escolha: lista nova (gratis a cada 20 horas, senao custa gold); o prey atual acaba
-      c.ativo.trocarMonstro:setTooltip((s.gratisEm or 0) > 0 and string.format('Custa %s gold (gratis em %s). O prey atual acaba.', formatar(s.custoLista), tempo(s.gratisEm)) or 'Gratis. O prey atual acaba.')
-      c.ativo.trocarMonstro.onClick = function()
-        if janela and janela.confirmar == slot then
-          janela.confirmar = nil
-          enviar('lista', {slot = slot})
-        elseif janela then
-          janela.confirmar = slot
-          janela.status:setText('Clique de novo para confirmar (o prey de ' .. s.monstro .. ' acaba).')
-          janela.status:setColor('#ffd98a')
-        end
-      end
+      local dur = math.max(1, d.duracao or 7200)
+      a.tempo:setPercent(math.floor(100 * (s.resta or 0) / dur))
+      a.tempo:setText(tempo(s.resta))
+      a.tempo:setTooltip('Tempo que falta deste prey.')
+      botaoLista(a.lista, slot, s, d, true)
+      botaoEscolher(a.escolher, c, slot)
+      a.trocarBonus.preco.texto:setText('1')
+      a.trocarBonus:setTooltip('Sortear outro bonus (1 coringa). As estrelas nunca diminuem.')
+      a.trocarBonus.botao.onClick = function() enviar('bonus', {slot = slot}) end
+      a.autoBonusPreco.texto:setText('1')
+      a.autoTravarPreco.texto:setText('5')
+      a.autoBonus:setTooltip('Quando as 2 horas acabam: gasta 1 coringa, sorteia outro bonus e renova.')
+      a.autoTravar:setTooltip('Quando as 2 horas acabam: gasta 5 coringas e renova com o mesmo monstro e bonus.')
+      a.autoBonus:setChecked(s.auto == 1)
+      a.autoTravar:setChecked(s.auto == 2)
+      a.autoBonus.onCheckChange = function(w, marcado) enviar('auto', {slot = slot, modo = marcado and 'bonus' or 'nada'}) end
+      a.autoTravar.onCheckChange = function(w, marcado) enviar('auto', {slot = slot, modo = marcado and 'travar' or 'nada'}) end
     else
-      c.ativo:setVisible(false)
-      c.escolha:setVisible(true)
+      c.titulo:setText('Escolha a criatura do prey')
+      c.inativo:setVisible(true)
+      local p = c.inativo
+      local caixas = {}
       for i, nome in ipairs(s.opcoes or {}) do
-        local b = g_ui.createWidget('PreyOpcao', c.escolha.opcoes)
-        b:setText(nome)
-        local lk = (s.looks or {})[i] or {}
-        if (lk[1] or 0) > 0 then
-          b.criatura:setOutfit({type = lk[1], head = lk[2], body = lk[3], legs = lk[4], feet = lk[5], addons = lk[6]})
+        local b = g_ui.createWidget('FpCriatura', p.grade)
+        local o = outfitDe((s.looks or {})[i])
+        if o then b.criatura:setOutfit(o) end
+        b:setTooltip(nome)
+        caixas[i] = b
+        b.onClick = function()
+          selecionado[slot] = i
+          for k, x in pairs(caixas) do x:setChecked(k == i) end
+          p.confirmar.botao:setEnabled(true)
+          janela.status:setText('Criatura marcada: ' .. nome .. '. Clique no botao de confirmar.')
+          janela.status:setColor('#dfdfdf')
         end
-        b.onClick = function() enviar('escolher', {slot = slot, n = i}) end
       end
-      if (s.gratisEm or 0) > 0 then
-        c.escolha.novaLista:setText(string.format('Lista nova (%s gold)', formatar(s.custoLista)))
-        c.escolha.novaLista:setTooltip('Gratis em ' .. tempo(s.gratisEm))
-      else
-        c.escolha.novaLista:setText('Lista nova (gratis)')
+      local sel = selecionado[slot]
+      if sel and caixas[sel] then caixas[sel]:setChecked(true) else selecionado[slot] = nil end
+      p.confirmar.botao:setEnabled(selecionado[slot] ~= nil)
+      p.confirmar:setTooltip('Confirmar a criatura marcada (2 horas de prey com um bonus sorteado).')
+      p.confirmar.botao.onClick = function()
+        if selecionado[slot] then
+          enviar('escolher', {slot = slot, n = selecionado[slot]})
+          selecionado[slot] = nil
+        end
       end
-      c.escolha.novaLista.onClick = function() enviar('lista', {slot = slot}) end
-      c.escolha.qualquer.onClick = function() enviar('monstro', {slot = slot, nome = c.escolha.nome:getText()}) end
+      botaoLista(p.lista, slot, s, d, false)
+      botaoEscolher(p.escolher, c, slot)
     end
   end
 end
@@ -142,6 +226,7 @@ desenharTarefas = function(d)
   if aba == 'loja' then return desenharLoja(d) end
   if aba ~= 'tarefas' then return end
   marcarAbas()
+  rodapePrey(nil)
   janela.colunas:destroyChildren()
   janela.coringas:setText(string.format('Pontos de tarefa: %d', d.pontos or 0))
   for slot, s in ipairs(d.slots or {}) do
@@ -210,6 +295,7 @@ desenharLoja = function(d)
   ultimoTarefas = d
   if not janela or aba ~= 'loja' then return end
   marcarAbas()
+  rodapePrey(nil)
   janela.colunas:destroyChildren()
   janela.coringas:setText(string.format('Pontos de tarefa: %d', d.pontos or 0))
   local lista = g_ui.createWidget('Panel', janela.colunas)
