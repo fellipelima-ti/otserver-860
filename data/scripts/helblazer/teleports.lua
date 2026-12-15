@@ -50,6 +50,7 @@ HELBLAZER_DESTINOS = {
 	{ nome = "fungos", pos = Position(33874, 31711, 14), level = 650, preco = 5000 },
 	{ nome = "darklight", pos = Position(33851, 31874, 14), level = 700, preco = 5000 },
 	{ nome = "pilares", pos = Position(34043, 31877, 14), level = 700, preco = 5000 },
+	{ nome = "soulpit", pos = Position(32373, 31158, 8), level = 8, preco = 0 },
 }
 
 -- ===================== Portais fisicos =====================

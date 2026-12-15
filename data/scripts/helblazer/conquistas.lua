@@ -27,6 +27,7 @@ local NOVAS = {
 	[518] = {name = "Magnata do Mercado", grade = 2, points = 4, description = "Fez 100 vendas no Mercado."},
 	[519] = {name = "Espirito Festivo", grade = 1, points = 2, description = "Ajudou a derrotar o chefe de uma horda de evento sazonal."},
 	[520] = {name = "Explorador do Bosstiary", grade = 2, points = 3, description = "Derrotou 50 bosses diferentes."},
+	[521] = {name = "Mestre das Almas", grade = 1, points = 2, description = "Venceu a Soul Pit pela primeira vez."},
 }
 FOLGAOT_CONQUISTAS = NOVAS
 for id, a in pairs(NOVAS) do

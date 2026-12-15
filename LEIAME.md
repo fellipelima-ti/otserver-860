@@ -1055,3 +1055,13 @@ O mapa junta o **nosso mapa original** (5 cidades) com o **continente do Tibia g
 - Mapa global 8.60, NPCs e spawns: [otservme/global860](https://github.com/otservme/global860) (Global 8.60 do Chaito, TFS 0.4)
 
 Licença GPL-2.0 (veja `LICENSE`). O `key.pem` é a chave RSA padrão do OT, a mesma que o OTClient usa.
+
+## Soul Pit e Animus Mastery (Tibia 2025)
+
+- **Soul cores** caem dos monstros (0,5% por monstro morto com dono; 15% de ser do proprio monstro, senao de outro da mesma classe do bestiario). **Soul prism** cai em 0,1%.
+- **Fundir:** usar um soul core em outro troca os dois por um soul core aleatorio.
+- **Arena:** `!tp soulpit` (32373, 31158, 8). O grupo (ate 5) fica nos pisos ao lado do obelisco (32375, 31157, 8) e um deles usa o soul core no obelisco.
+- **Ondas:** 4 ondas do monstro do core com pilhas x1, x5, x15 e o chefe x40. As pilhas tem vida x pilha e batem mais forte; o chefe ganha critico forte ou fica mais resistente com menos vida. O limite e de 10 minutos.
+- **Recompensa:** vencer da a **Animus Mastery** do monstro: +1% de experiencia contra ele (+0,1% a cada 10 masteries, ate 4%) e a conquista "Mestre das Almas". Veja com `!animus`.
+- Os ajustes ficam em `SOULPIT` em `data/scripts/helblazer/soulpit.lua`; os dados, na tabela `folgaot_animus`.
+- Os itens (673 soul cores, soul prism e obelisco) foram adicionados ao items.otb/items.xml por `tools/estender_itens15.py`. Por isso a VPS precisa de `./install.sh`.
