@@ -843,6 +843,12 @@ Undead Cavebear, Zushuka, as hordas de orcs, minotauros, piratas, dragões... Ca
 em média 3x mais espaçado que no Canary (uma raid a cada ~25 min no servidor). GM: `Game.startRaid("Orshabaal")`.
 `tools/importar_raids.py <pasta do canary>` refaz a lista (só entra raid com todos os monstros e o lugar no nosso mapa).
 
+## Tutorial do cliente (Tibia 15)
+
+`!tutorial` (`data/scripts/helblazer/tutorial15.lua`): 7 páginas com a barra de ações (F1–F12, Shift, Ctrl), magias e recarga,
+andar e viajar, loot, hunts e sistemas, e o que fazer todo dia. `!tutorial proximo`/`anterior`/`<n>`. No fim, prêmio de
+20k gold e 50 poções (uma vez). Quem ainda não terminou recebe o aviso no login.
+
 ## Recompensa diária (Daily Reward)
 
 `!diario` (ou o santuário da casa) uma vez por dia; dias seguidos aumentam o prêmio (7 dias, tabela `HELBLAZER_DIARIO` em

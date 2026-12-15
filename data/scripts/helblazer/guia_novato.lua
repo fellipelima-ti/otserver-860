@@ -46,6 +46,7 @@ local function textoGuia(player)
 		"  - +30% de experiencia (ate +50% em Rhyves e nas hunts VIP), cidade VIP Rhyves, hunts e bosses VIP,",
 		"    recompensa VIP todo dia, montarias, autoloot e mais. Veja com !vip.",
 		"",
+		"Tutorial da barra de acoes, magias e sistemas: !tutorial.",
 		"Comandos: !comandos. Abrir este guia de novo: !guia.",
 		"Boa caca!",
 	}, "\n")
@@ -139,6 +140,9 @@ local COMANDOS = {
 	"  !transferir <parte> - passa o refino e a raridade do item velho (mochila) para o novo equipado",
 	"  !bless - compra as 5 bencaos de uma vez (VIP: 20% de desconto); !bless ver / !bless twist",
 	"  !guia - guia do jogador novo",
+	"  !tutorial - tutorial do cliente: barra de acoes, magias, viagem, loot e sistemas (premio no fim)",
+	"  !sazonal - evento sazonal atual (Halloween, Natal, Pascoa, Orcsoberfest) e o proximo",
+	"  !diario info - sequencia da recompensa diaria e bonus da area de descanso",
 	"  (site) Guia de hunts: level, monstros, loot e experiencia/lucro por hora de cada hunt",
 	"  !vip - seu VIP, as vantagens e os pacotes",
 	"  !vip comprar 30 - compra 30 dias de VIP (ou 90)",

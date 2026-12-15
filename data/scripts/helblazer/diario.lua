@@ -101,6 +101,7 @@ function diario.onSay(player, words, param)
 	return false
 end
 
+diario:separator(" ")
 diario:register()
 
 -- o santuario de recompensa diaria das casas (Store, kits_casa.lua) usa o mesmo premio

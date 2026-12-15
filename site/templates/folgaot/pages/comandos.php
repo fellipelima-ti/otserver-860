@@ -4,6 +4,7 @@ $title = 'Comandos';
 $grupos = [
 	'Básico' => [
 		['!diario', 'pega a recompensa diária'],
+		['!diario info', 'sequência da recompensa diária, prêmio de cada dia e bônus da área de descanso'],
 		['!task', 'tasks de caça com recompensa'],
 		['!boosted', 'criatura do dia (+50% exp e loot em dobro)'],
 		['!bosses', 'bosses, salas livres e o seu tempo de espera'],
@@ -44,6 +45,8 @@ $grupos = [
 		['!transferir', 'passa o refino e a raridade de um item velho da mochila para o novo equipado (!transferir armadura etc.; gasta 1 pergaminho)'],
 		['!bless', 'compra as 5 bênçãos de uma vez (VIP tem 20% de desconto); !bless ver e !bless twist'],
 		['!guia', 'guia do jogador novo'],
+		['!tutorial', 'tutorial do cliente: barra de ações, magias, viagem, loot e sistemas (prêmio no fim)'],
+		['!sazonal', 'evento sazonal atual (Halloween, Natal, Páscoa, Orcsoberfest) e o próximo'],
 		['!vip', 'seu VIP, as vantagens e os pacotes'],
 		['!vip comprar 30', 'compra 30 dias de VIP (ou 90)'],
 	],
