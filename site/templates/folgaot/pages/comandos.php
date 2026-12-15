@@ -43,7 +43,7 @@ $grupos = [
 		['!passe', 'passe de temporada do mês: 30 níveis com recompensas grátis e VIP; !passe coletar'],
 		['!refinar', 'refina o equipamento de +1 até +10 (só em protection zone, paga em gold); !refinar arma, escudo, elmo, armadura, calca ou bota; acrescente "protegido" para usar a pedra de proteção'],
 		['!transferir', 'passa o refino e a raridade de um item velho da mochila para o novo equipado (!transferir armadura etc.; gasta 1 pergaminho)'],
-		['!bless', 'compra as 5 bênçãos de uma vez (VIP tem 20% de desconto); !bless ver e !bless twist'],
+		['!bless', 'mostra as suas bênçãos e onde comprar: cada uma no NPC dela; as 5 de uma vez só no Henricus (Thais), para quem terminou The Inquisition; !bless twist compra a Twist of Fate'],
 		['!guia', 'guia do jogador novo'],
 		['!bosses semana', 'ranking semanal de bosses: o Boosted Boss e o Boss do dia valem 3 pontos; os 3 primeiros ganham FolgaCoins na segunda'],
 		['!proficiencia', 'proficiência da arma na mão: 7 níveis, em cada um você escolhe uma vantagem (!proficiencia escolher <nível> <1/2>, trocar, lista)'],

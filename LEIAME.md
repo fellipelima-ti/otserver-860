@@ -823,6 +823,15 @@ efeito do servidor já são os do Tibia atual, então o mapa e os itens aparecem
   vazias que roubavam essas teclas da barra (`cliente/mods/folgaot/folgaot.lua`). Quem já tinha a barra configurada pode voltar ao
   padrão em Opções > Hotkeys.
 
+## Bênçãos como no Tibia
+
+Cada bênção é comprada no NPC dela: Eremo (Wisdom of Solitude), Kawill ou Pydar (Spark of the Phoenix), Edala (Fire of the
+Suns), Norf (Spiritual Shielding) e Humphrey (Embrace of Tibia). As cinco de uma vez só com o **Henricus** (Thais, diga
+`blessing`), para quem terminou a quest The Inquisition; ele cobra só as que faltam. Preço do Tibia: 2.000 gold até o level
+30, +200 por level, 20.000 do 120 em diante; VIP tem 20% de desconto; paga da mochila e do banco. `!bless` mostra as suas
+bênçãos e onde comprar (não vende mais as cinco); `!bless twist` compra a Twist of Fate. A venda dos NPCs
+(`StdModule.bless` em `data/npc/lib/npcsystem/modules.lua`) aceita os NPCs antigos e os do Canary (numeração convertida).
+
 ## Tetos flutuantes ("sombras" do nada) no mapa
 
 O `tools/importar_mapa_todo.py` trouxe do Canary cada piso que o nosso mapa não tinha. Onde o Tibia atual construiu uma casa

@@ -140,7 +140,7 @@ local COMANDOS = {
 	"  !passe - passe de temporada do mes (30 niveis, trilha gratis e VIP); !passe coletar",
 	"  !refinar - refina o equipamento de +1 ate +10 (arma, escudo, elmo, armadura, calca, bota); !refinar arma protegido usa a pedra de protecao",
 	"  !transferir <parte> - passa o refino e a raridade do item velho (mochila) para o novo equipado",
-	"  !bless - compra as 5 bencaos de uma vez (VIP: 20% de desconto); !bless ver / !bless twist",
+	"  !bless - suas bencaos e onde comprar (cada uma no NPC dela; todas de uma vez no Henricus, em Thais, depois da The Inquisition); !bless twist",
 	"  !guia - guia do jogador novo",
 	"  !tutorial - tutorial do cliente: barra de acoes, magias, viagem, loot e sistemas (premio no fim)",
 	"  !sazonal - evento sazonal atual (Halloween, Natal, Pascoa, Orcsoberfest) e o proximo",

@@ -124,6 +124,19 @@ if Modules == nil then
 		return true
 	end
 
+	-- FolgaOt: bencaos como no Tibia. Aceita os NPCs antigos (number, baseCost/levelCost) e os do Canary
+	-- (bless na numeracao do Canary: 1 Twist of Fate, 2 Wisdom of Solitude, 3 Spark of the Phoenix, 4 Fire of the Suns,
+	-- 5 Spiritual Shielding, 6 Embrace of Tibia). Preco do Tibia: 2.000 gp ate o level 30, +200 por level, 20.000 do 120 em
+	-- diante (VIP com 20% de desconto). Numeracao daqui: 1 Wisdom, 2 Spark, 3 Fire, 4 Spiritual, 5 Embrace, 6 Twist of Fate.
+	local BLESS_DO_CANARY = {[1] = 6, [2] = 1, [3] = 2, [4] = 3, [5] = 4, [6] = 5}
+	function folgaotPrecoBencao(player)
+		local preco = math.min(20000, 2000 + math.max(0, player:getLevel() - 30) * 200)
+		if helblazerEhVip and helblazerEhVip(player) then
+			preco = math.floor(preco * 0.8)
+		end
+		return preco
+	end
+
 	function StdModule.bless(cid, message, keywords, parameters, node)
 		local npcHandler = parameters.npcHandler
 		if npcHandler == nil then
@@ -135,17 +148,21 @@ if Modules == nil then
 		end
 
 		local player = Player(cid)
-		if player:isPremium() or not parameters.premium then
-			if player:hasBlessing(parameters.bless) then
-				npcHandler:say("Gods have already blessed you with this blessing!", cid)
-			elseif not player:removeTotalMoney(parameters.cost) then
-				npcHandler:say("Voce nao tem dinheiro suficiente para a bencao.", cid)
-			else
-				player:addBlessing(parameters.bless)
-				npcHandler:say("You have been blessed by one of the five gods!", cid)
-			end
+		local numero = parameters.number or BLESS_DO_CANARY[tonumber(parameters.bless) or 0]
+		if not numero then
+			npcHandler:say("Essa bencao ainda nao existe no FolgaOt.", cid)
+			npcHandler:resetNpc(cid)
+			return true
+		end
+		local preco = folgaotPrecoBencao(player)
+		if player:hasBlessing(numero) then
+			npcHandler:say("Os deuses ja te deram essa bencao!", cid)
+		elseif not player:removeTotalMoney(preco) then
+			npcHandler:say(string.format("Voce precisa de %d gold (mochila ou banco) para essa bencao.", preco), cid)
 		else
-			npcHandler:say("You need a premium account in order to be blessed.", cid)
+			player:addBlessing(numero)
+			player:getPosition():sendMagicEffect(CONST_ME_HOLYDAMAGE)
+			npcHandler:say(parameters.text or string.format("Voce recebeu a bencao por %d gold. Que os deuses te protejam!", preco), cid)
 		end
 		npcHandler:resetNpc(cid)
 		return true

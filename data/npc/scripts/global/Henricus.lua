@@ -23,15 +23,12 @@ local highLevelPrice = 20000 --(Real Tibia Price: 20000) price for players level
         local pricePerLevel = 200 --(Real Tibia Price: 200) this price only applies to players between level 30 & 120, formula=((pricePerLevel*playerLevel)+lowLevelPrice)
 
 local getCost = function(cid)
-	local l, s = getPlayerLevel(cid)
-	if l <= 30 then
-		s = lowLevelPrice * 4
-	elseif l >= 200 then
-		s = highLevelPrice * 4
-	else
-		s = (((l-30) * pricePerLevel) + lowLevelPrice) * 4
+	-- FolgaOt: as bencaos que faltam pelo preco de cada uma (Tibia: 2.000 ate o level 30, +200 por level, 20.000 do 120 em diante; VIP 20% off)
+	local p, falta = Player(cid), 0
+	for i = 1, 5 do
+		if not p:hasBlessing(i) then falta = falta + 1 end
 	end
-	return math.ceil(s)
+	return math.max(1, falta) * folgaotPrecoBencao(p)
 end
  
 function greetCallback(cid)
@@ -261,7 +258,10 @@ function creatureSayCallback(cid, type, msg)
     			doPlayerAddOutfit(cid, 289, 2)
 		end
 end
-	elseif msgcontains(msg, 'blessing') and v >= 17 then
+	elseif (msgcontains(msg, 'blessing') or msgcontains(msg, 'bencao') or msgcontains(msg, 'bless')) and v < 17 then
+		npcHandler:say('A bencao da inquisicao - as cinco bencaos de uma vez - e so para quem serviu a inquisicao ate o fim (quest The Inquisition). Ate la, receba cada bencao no templo do seu deus: Eremo, Kawill ou Pydar, Edala, Norf e Humphrey.', cid)
+		Topic[cid] = 0
+	elseif (msgcontains(msg, 'blessing') or msgcontains(msg, 'bencao') or msgcontains(msg, 'bless')) and v >= 17 then
 		npcHandler:say('Quer receber a bencao da inquisicao - ou seja, as cinco bencaos - por '..getCost(cid)..' gold?', cid)
 		Topic[cid] = 10 
     elseif Topic[cid] == 10 then -- Blessing
@@ -270,7 +270,7 @@ end
 		npcHandler:say("Os deuses ja te deram essa bencao!", cid)
 		Topic[cid] = 0
 		else
-		if doPlayerRemoveMoney(cid, getCost(cid)) then
+		if Player(cid):removeTotalMoney(getCost(cid)) then
 		doPlayerAddBlessing(cid, 1)
 		doPlayerAddBlessing(cid, 2)
 		doPlayerAddBlessing(cid, 3)
@@ -279,7 +279,7 @@ end
 		npcHandler:say("Que assim seja!", cid)
 		Topic[cid] = 0
 		else
-		npcHandler:say('Voce nao tem dinheiro para as 5 bencaos.', cid)
+		npcHandler:say('Voce nao tem dinheiro (mochila e banco) para as bencaos.', cid)
 		Topic[cid] = 0
 		end
 		end

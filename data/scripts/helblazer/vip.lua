@@ -228,7 +228,7 @@ function cmd.onSay(player, words, param)
 		"    (fale com o Marinheiro VIP, no barco VIP do porto de Thais)",
 		"  - Usar montarias (as compradas so andam com VIP ativo)",
 		"  - !autoloot: os itens da sua lista caem direto na LootFOC",
-		"  - !bless: 20% de desconto nas bencaos",
+		"  - 20% de desconto nas bencaos (NPCs de bencao e Henricus)",
 		"  - !refinar: +5% de chance no refinamento",
 		"  - Passe de temporada: trilha VIP com FolgaCoins, mais gold e coringas (!passe)",
 		"  - Centro de Treino VIP (portal em Thais): 480 cabines, skills 50% mais rapido",

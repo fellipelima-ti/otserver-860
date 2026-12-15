@@ -81,7 +81,7 @@ end
 -- Wisdom of Solitude
 local blessKeyword = keywordHandler:addKeyword({ "solitude" }, StdModule.say, {
 	npcHandler = npcHandler,
-	text = "Would you like to receive that protection for a sacrifice of |BLESSCOST| gold, child?",
+	text = "Would you like to receive that protection for a sacrifice of o preco da bencao (2.000 gold ate o level 30, +200 por level, no maximo 20.000; VIP 20% de desconto), child?",
 })
 blessKeyword:addChildKeyword({ "yes" }, StdModule.bless, {
 	npcHandler = npcHandler,

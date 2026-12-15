@@ -20,12 +20,12 @@ keywordHandler:addKeyword({'priyla'}, StdModule.say, {npcHandler = npcHandler, o
 keywordHandler:addKeyword({'excalibug'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "It is true that this weapon brings great power. But you should not look for power. It is wisdom you really need."})
 keywordHandler:addKeyword({'new'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = "News? I don't care about news."})
 
-local node1 = keywordHandler:addKeyword({'third bless'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Aqui na Torre do Sol voce pode receber a bencao O Fogo dos Sois. Mas pedimos que sacrifique 2000 gold. Ainda tem interesse?'})
+local node1 = keywordHandler:addKeyword({'third bless'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Aqui na Torre do Sol voce pode receber a bencao O Fogo dos Sois. Custa 2.000 gold ate o level 30, +200 por level, no maximo 20.000 (VIP tem 20% de desconto). Quer receber?'})
 	node1:addChildKeyword({'yes'}, StdModule.bless, {npcHandler = npcHandler, number = 3, premium = true, baseCost = 2000, levelCost = 200, startLevel = 30, endLevel = 120})
 	node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, reset = true, text = 'Caro demais, e?'})
 	
-	local node2 = keywordHandler:addKeyword({'fire of the suns'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Aqui na Torre do Sol voce pode receber a bencao O Fogo dos Sois. Mas pedimos que sacrifique 2000 gold. Ainda tem interesse?'})
-	node1:addChildKeyword({'yes'}, StdModule.bless, {npcHandler = npcHandler, number = 3, premium = true, baseCost = 2000, levelCost = 200, startLevel = 30, endLevel = 120})
-	node1:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, reset = true, text = 'Oh. Voce nao tem dinheiro suficiente.'})
+	local node2 = keywordHandler:addKeyword({'fire of the suns'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, text = 'Aqui na Torre do Sol voce pode receber a bencao O Fogo dos Sois. Custa 2.000 gold ate o level 30, +200 por level, no maximo 20.000 (VIP tem 20% de desconto). Quer receber?'})
+	node2:addChildKeyword({'yes'}, StdModule.bless, {npcHandler = npcHandler, number = 3, premium = true, baseCost = 2000, levelCost = 200, startLevel = 30, endLevel = 120})
+	node2:addChildKeyword({'no'}, StdModule.say, {npcHandler = npcHandler, onlyFocus = true, reset = true, text = 'Oh. Voce nao tem dinheiro suficiente.'})
 
 npcHandler:addModule(FocusModule:new())
